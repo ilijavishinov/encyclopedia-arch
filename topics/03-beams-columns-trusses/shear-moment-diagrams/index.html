@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shear force &amp; bending moment diagrams</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="shear-moment-diagrams">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A beam carries loads sideways to its supports, and every slice of it has to pass the load on to the next slice. Imagine sawing through the beam at some point. The left piece would drop and spin if nothing held it, so in the uncut beam the right piece must be holding it in two ways: with an up-or-down force across the cut, the <b>shear force</b>, and with a turning effect, the <b>bending moment</b>, that stops it rotating. You can find both at any point with nothing more than the balance of forces from <a href="../../01-forces-loads/equilibrium/index.html">equilibrium</a>. Do it at every point and plot the results: the two diagrams show where the beam is pushed hardest to slide apart (shear) and where it is bent hardest (moment), which is where engineers look first.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Find the support reactions: the whole beam must balance, so the supports push up with exactly the force and moment the loads need.</li>
+    <li>Cut the beam at a point $x$ and keep the piece on the left of the cut.</li>
+    <li>Balance the up and down forces on that piece: the force the cut face must carry is the shear force $V(x)$.</li>
+    <li>Balance the turning effects about the cut: the couple the cut face must carry is the bending moment $M(x)$.</li>
+    <li>Repeat at every $x$ and plot $V$ and $M$: the moment is largest where the shear crosses zero.</li>
+  </ol>
+</div>
+<h2>From Galileo's cantilever to the diagrams on every drawing</h2>
+<p>In 1638 Galileo Galilei asked in his <i>Two New Sciences</i> how much load a beam sticking out of a wall can take before it breaks at the wall, the first printed attempt to reason about bending. The idea that a beam carries an internal force and an internal moment at every section, found by cutting it and balancing one piece, became a teaching method in Claude-Louis Navier's lectures at the École des Ponts et Chaussées, published in 1826. In 1866 Karl Culmann's <i>Die graphische Statik</i> showed how to draw these quantities with ruler and compass: the shape a hanging cable takes under the same loads (the funicular polygon) has exactly the shape of the bending moment diagram. Today software draws the diagrams for whole buildings, but engineers still sketch them by hand to check that the computer's answer makes sense.</p>
+<p>Two sign conventions matter. A <b>sagging</b> moment bends the beam into a smile, stretching the bottom face; a <b>hogging</b> moment bends it into a frown, stretching the top, as over the support of an overhang or at the wall of a <a href="../../01-forces-loads/equilibrium/index.html">cantilever</a>. This page plots sagging as positive, upwards. Many engineers (in the UK, for example) draw the moment on the tension side of the beam instead, so sagging appears below the line: check the convention before reading a diagram.</p>
+$$ \frac{dV}{dx} = -w(x), \qquad \frac{dM}{dx} = V(x) $$
+<span class="fx"><b>In words:</b> moving along the beam, the shear force falls at the rate of the distributed load and jumps by the full amount at each point load or support. The moment changes at the rate given by the shear: where the shear is large the moment climbs steeply, and where the shear passes through zero the moment stops climbing, which is its peak. The area under the shear diagram between two points equals the change in moment between them.<span class="sym">$x$ — position along the beam (m); $w$ — distributed load (kN/m); $V$ — shear force (kN); $M$ — bending moment (kNm)</span></span>
+$$ M_{\max} = \frac{w L^2}{8}\ \text{(uniform load, simple span)}, \qquad M_{\max} = \frac{P L}{4}\ \text{(central point load)}, \qquad M_{\text{wall}} = -\frac{w L^2}{2}\ \text{(uniform load, cantilever)} $$
+<span class="fx"><b>In words:</b> three results every engineer knows by heart. The moment grows with the square of the span for a spread load, so a beam twice as long carries four times the moment under the same load per metre. A cantilever of the same length and load has four times the moment of the simple span, and it is hogging, with the tension at the top.<span class="sym">$L$ — span or length (m); $P$ — point load (kN); $M_{\max}$ — largest moment (kNm)</span></span>
+<p>The diagrams are what the rest of the design is built on. The peak moment sets the size of the section through the <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress</a>; the shear near the supports sets the web and, in concrete, the stirrups; the sign of the moment says which face needs the steel in <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a>. The same loads also make the beam sag, which is the subject of <a href="../../03-beams-columns-trusses/beam-deflection/index.html">beam deflection</a>.</p>
+<div class="callout"><b>Pitfalls</b>The shear force is not the load: it is the internal force at a cut, and it changes sign along a simply supported beam. The largest moment is not always at mid-span: with a point load off-centre it sits under that load, where the shear crosses zero. And an overhang or a cantilever bends the "wrong" way, with tension at the top, which is why concrete cantilevers have their main bars near the top.</div>
+<p><b>About the model.</b> The lab uses textbook statics for a straight, weightless beam on rigid supports (statically determinate: the reactions follow from equilibrium alone), with sagging moments positive. The distributed load is uniform over the whole length; the point loads snap to 0.1 m. Real beams are designed by a licensed engineer to the local code, with load and material safety factors and many more load cases.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 6 m simply supported beam with 5 kN/m and P₁ = 20 kN at 2 m. The reactions are 28.3 kN and 21.7 kN, and the largest moment, 46.7 kNm, sits under the point load, exactly where the shear diagram crosses zero.</li>
+  <li>Set P₁ to 0 and w to 10 kN/m: the moment diagram becomes a parabola with its peak of 45.0 kNm at mid-span, which is $wL^2/8$. Now shorten the span to 3 m: the peak falls to a quarter, 11.3 kNm.</li>
+  <li>Back at the start values, switch to the cantilever: the wall carries 50 kN and a hogging moment of −130 kNm. Drag P₁ to the free end: the wall moment grows to −210 kNm, because the same load now acts on a longer lever arm.</li>
+  <li>Choose the overhang with only w = 5 kN/m (P₁ = 0): over the second support the beam hogs by −8.1 kNm, between the supports it sags by up to 7.3 kNm, and the moment crosses zero in between, at a point of contraflexure. Press ▶ to watch a cut travel along the beam with its shear and moment.</li>
+</ul></div>
+<div class="refs">References: Galileo Galilei, "Discorsi e dimostrazioni matematiche intorno a due nuove scienze" (Leiden, 1638); C.-L. Navier, "Résumé des leçons données à l'École des Ponts et Chaussées sur l'application de la mécanique à l'établissement des constructions et des machines" (Paris, 1826); K. Culmann, "Die graphische Statik" (Zürich, 1866); J. M. Gere and B. J. Goodno, "Mechanics of Materials" (Cengage), chapter on shear forces and bending moments; R. C. Hibbeler, "Structural Analysis" (Pearson), chapter on internal loadings; S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="cv"></canvas></div>
+<div class="viz"><canvas id="cm"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- internal shear and moment of a statically determinate beam (linear statics, rigid supports, sagging positive) ----
+const PAD = { l: 60, b: 26, r: 16, t: 10 };
+const PB = new L.Plot("#c", { height: 220, xlim: [-0.7, 6.7], ylim: [-1.8, 2.4], pad: { l: 60, b: 8, r: 16, t: 8 } });
+const PV = new L.Plot("#cv", { height: 165, xlim: [-0.7, 6.7], ylim: [-40, 40], pad: PAD });
+const PM = new L.Plot("#cm", { height: 165, xlim: [-0.7, 6.7], ylim: [-40, 40], pad: Object.assign({}, PAD) });
+let fr = [1 / 3, 0.75], cut = null, dragK = -1;
+const ui = L.controls("#ctl", {
+  sup: { type: "select", label: "supports", options: { simple: "simply supported: pin + roller", cant: "cantilever: fixed into a wall", over: "overhang: 2nd support at 0.7 L" }, value: "simple" },
+  Lm: { label: "length L", min: 2, max: 10, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  P1: { label: "point load P₁ (drag it along the beam)", min: 0, max: 50, step: 1, value: 20, fmt: (v) => v + " kN" },
+  P2: { label: "point load P₂ (drag it along the beam)", min: 0, max: 50, step: 1, value: 0, fmt: (v) => v + " kN" },
+  w: { label: "distributed load w", min: 0, max: 20, step: 0.5, value: 5, fmt: (v) => v + " kN/m" },
+  btns: { type: "buttons", items: [{ label: "▶ Move a cut along the beam", primary: true, id: "play" }] },
+}, () => draw());
+const pos = (k) => Math.round(fr[k] * ui.v.Lm * 10) / 10;
+function solve() {
+  const Lm = ui.v.Lm, w = ui.v.w, sup = ui.v.sup;
+  const loads = [[pos(0), ui.v.P1, "P₁"], [pos(1), ui.v.P2, "P₂"]].filter((l) => l[1] > 0);
+  const W = w * Lm + loads.reduce((s, l) => s + l[1], 0);                      // total load (kN)
+  const Mo = w * Lm * Lm / 2 + loads.reduce((s, l) => s + l[1] * l[0], 0);     // its moment about x = 0 (kNm)
+  const F = loads.map(([x, P]) => ({ x, F: -P }));
+  let Ra = 0, Rb = 0, xb = Lm, Mw = 0;
+  if (sup === "cant") { Ra = W; Mw = -Mo; }
+  else { xb = sup === "over" ? Math.round(0.7 * Lm * 10) / 10 : Lm; Rb = Mo / xb; Ra = W - Rb; F.push({ x: 0, F: Ra }, { x: xb, F: Rb }); }
+  // internal forces from the piece to the RIGHT of the cut (works for every support type)
+  const V = (x) => { let s = 0; F.forEach((f) => { if (f.x > x) s += f.F; }); return -(s - w * (Lm - x)); };
+  const M = (x) => { let s = 0; F.forEach((f) => { if (f.x > x) s += f.F * (f.x - x); }); return s - w * (Lm - x) ** 2 / 2; };
+  let xs = L.linspace(0, Lm, 601);
+  F.forEach((f) => xs.push(f.x - 1e-6, f.x + 1e-6));
+  xs = xs.filter((x) => x >= 0 && x <= Lm).sort((a, b) => a - b);
+  const Vs = xs.map(V), Ms = xs.map(M);
+  const iV = L.argmax(Vs.map(Math.abs)), iM = L.argmax(Ms), im = L.argmin(Ms);
+  const zeros = [];
+  for (let i = 1; i < xs.length; i++) if (xs[i] > 0.02 && xs[i] < Lm - 0.02 && Ms[i - 1] * Ms[i] < 0 && Math.abs(Ms[i] - Ms[i - 1]) < 1) zeros.push(xs[i]);
+  return { Lm, w, sup, loads, Ra, Rb, xb, Mw, W, V, M, xs, Vs, Ms, iV, iM, im, zeros };
+}
+let S = null;
+function support(x, roller) {
+  const c = PB.ctx, X = PB.X(x), Y = PB.Y(-0.13); c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 11, Y + 17); c.lineTo(X + 11, Y + 17); c.closePath(); c.fill(); c.stroke();
+  if (roller) { [-6, 6].forEach((d) => { c.beginPath(); c.arc(X + d, Y + 21, 3.5, 0, 7); c.stroke(); }); }
+  c.beginPath(); c.moveTo(X - 16, Y + (roller ? 25 : 18)); c.lineTo(X + 16, Y + (roller ? 25 : 18)); c.stroke(); c.restore();
+}
+function drawBeam() {
+  const { Lm, sup, xb, w } = S, ink2 = L.col("ink2");
+  PB.setLimits([-0.7, Lm + 0.7], [-1.8, 2.4]); PB.clear();
+  if (w > 0) {
+    const h = 0.35 + 0.8 * w / 20, n = Math.max(4, Math.round(Lm * 2));
+    PB.rect(0, 0.2, Lm, 0.2 + h, { color: L.col("s2"), alpha: 0.12 }); PB.line([0, Lm], [0.2 + h, 0.2 + h], { color: L.col("s2"), width: 1.5 });
+    for (let i = 0; i <= n; i++) PB.arrow(i * Lm / n, 0.2 + h, i * Lm / n, 0.17, { color: L.col("s2"), width: 1.2, head: 6 });
+    PB.text("w = " + w + " kN/m", Lm * 0.5, 0.2 + h + 0.2, { size: 11, color: L.col("s2") });
+  }
+  S.loads.forEach(([x, P, n]) => { const top = 0.55 + 1.3 * P / 50 + (w > 0 ? 0.3 : 0);
+    PB.arrow(x, top, x, 0.15, { color: L.col("s8"), width: 3, head: 11 });
+    PB.text(n + " = " + P + " kN", x, top + 0.2, { size: 11.5, weight: 600, color: L.col("s8"), align: x > Lm * 0.8 ? "right" : x < Lm * 0.2 ? "left" : "center" }); });
+  PB.rect(0, -0.12, Lm, 0.12, { color: ink2, alpha: 0.3, stroke: ink2, width: 1.5 });
+  const rArrow = (x, R, label, align) => {
+    const yA = PB.iy(PB.Y(-0.13) + 30), up = R >= 0;
+    PB.arrow(x, up ? -1.55 : yA, x, up ? yA : -1.55, { color: L.col("s3"), width: 3, head: 10 });
+    PB.text(label + " = " + L.fmt(R, 1) + " kN", x + (align === "left" ? 0.12 : -0.12), -1.45, { size: 11.5, weight: 600, color: L.col("s3"), align });
+  };
+  if (sup === "cant") {
+    PB.rect(-0.35, -1.0, 0, 1.0, { color: ink2, alpha: 0.25, stroke: ink2 });
+    for (let k = 0; k < 7; k++) PB.line([-0.35, -0.1], [-1 + k * 0.3, -0.75 + k * 0.3], { color: ink2, width: 1 });
+    rArrow(0.15, S.Ra, "R", "left");
+    PB.text("wall moment " + L.fmt(S.Mw, 1) + " kNm", 0.15, -1.0, { size: 11.5, weight: 600, color: L.col("s3"), align: "left" });
+  } else {
+    support(0, false); support(xb, true);
+    rArrow(0, S.Ra, "R₁", "left"); rArrow(xb, S.Rb, "R₂", sup === "over" ? "left" : "right");
+  }
+  if (cut !== null) { PB.vline(cut, { color: L.col("s1"), dash: [5, 4], width: 2 }); PB.text("cut", cut, 2.25, { size: 11, color: L.col("s1") }); }
+}
+function drawDiag(Pl, ys, col, title, unit, marks) {
+  const lo = Math.min(0, ...ys), hi = Math.max(0, ...ys), span = Math.max(hi - lo, 5);
+  Pl.setLimits([-0.7, S.Lm + 0.7], [lo - 0.22 * span - (lo < 0 ? 0 : 0.05 * span), hi + 0.25 * span]);
+  Pl.clear().axes({ xlabel: "x (m)", ylabel: title + " (" + unit + ")", xAxisAt0: true });
+  Pl.area(S.xs, ys, { color: col, alpha: 0.18 }); Pl.line(S.xs, ys, { color: col, width: 2.2 });
+  marks.forEach(([x, y, s]) => { if (Math.abs(y) < 1e-6) return; Pl.dot(x, y, { r: 5, color: col });
+    Pl.text(s, x, y, { size: 11.5, weight: 600, color: col, dy: y >= 0 ? -13 : 13, align: x > S.Lm * 0.75 ? "right" : x < S.Lm * 0.25 ? "left" : "center" }); });
+  if (cut !== null) { const v = Pl === PV ? S.V(cut) : S.M(cut); Pl.vline(cut, { color: L.col("s1"), dash: [5, 4], width: 1.5 }); Pl.dot(cut, v, { r: 6, color: L.col("ink") }); }
+}
+function draw() {
+  S = solve();
+  drawBeam();
+  const xv = S.xs[S.iV], xm = S.xs[S.iM], xh = S.xs[S.im];
+  drawDiag(PV, S.Vs, L.col("s1"), "shear V", "kN", [[xv, S.Vs[S.iV], "|V| max " + L.fmt(Math.abs(S.Vs[S.iV]), 1) + " kN"]]);
+  const mm = [];
+  if (S.Ms[S.iM] > 0.05) mm.push([xm, S.Ms[S.iM], "max " + L.fmt(S.Ms[S.iM], 1) + " kNm at " + L.fmt(xm, 1) + " m"]);
+  if (S.Ms[S.im] < -0.05) mm.push([xh, S.Ms[S.im], L.fmt(S.Ms[S.im], 1) + " kNm"]);
+  drawDiag(PM, S.Ms, L.col("s7"), "moment M", "kNm", mm);
+  S.zeros.forEach((x) => { PM.marker(x, 0, { color: L.col("ink2"), r: 6, width: 1.5 }); PM.text("M = 0", x, 0, { size: 10.5, color: L.col("ink2"), dy: 14 }); });
+  const ro = S.sup === "cant" ? { "wall reaction": L.fmt(S.Ra, 1) + " kN and " + L.fmt(S.Mw, 1) + " kNm" } : { "reactions R₁, R₂": L.fmt(S.Ra, 1) + " kN, " + L.fmt(S.Rb, 1) + " kN" };
+  ro["largest shear |V|"] = L.fmt(Math.abs(S.Vs[S.iV]), 1) + " kN";
+  ro["largest sagging M"] = S.Ms[S.iM] > 0.05 ? L.fmt(S.Ms[S.iM], 1) + " kNm at " + L.fmt(xm, 1) + " m" : "none";
+  ro["largest hogging M"] = S.Ms[S.im] < -0.05 ? L.fmt(S.Ms[S.im], 1) + " kNm at " + L.fmt(xh, 1) + " m" : "none";
+  if (cut !== null) ro["at the cut x = " + L.fmt(cut, 2) + " m"] = "V = " + L.fmt(S.V(cut), 1) + " kN, M = " + L.fmt(S.M(cut), 1) + " kNm";
+  L.readout("#ro", ro);
+}
+PB.ondraw = draw; PV.ondraw = draw; PM.ondraw = draw;
+PB.interact({
+  down(x, y) { const tol = 0.05 * (ui.v.Lm + 1.4); dragK = -1;
+    [0, 1].forEach((k) => { if ((k ? ui.v.P2 : ui.v.P1) > 0 && Math.abs(x - pos(k)) < tol && y > -0.2) dragK = k; }); return dragK >= 0; },
+  drag(x) { if (dragK < 0) return; fr[dragK] = L.clamp(x / ui.v.Lm, 0, 1); draw(); },
+  up() { dragK = -1; },
+});
+L.legend("#leg", [{ label: "point loads", color: L.col("s8"), kind: "line" }, { label: "distributed load", color: L.col("s2"), kind: "box" },
+  { label: "support reactions", color: L.col("s3"), kind: "line" }, { label: "shear force V", color: L.col("s1"), kind: "box" }, { label: "bending moment M (sagging +)", color: L.col("s7"), kind: "box" }]);
+const loop = L.loop((dt) => { cut = Math.min(ui.v.Lm, (cut === null ? 0 : cut) + ui.v.Lm * dt / 6); draw(); if (cut >= ui.v.Lm) { cut = null; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Move a cut along the beam", "⏸ Pause"]);
+function init() { cut = null; }
+
+// ---- mechanism flow: a 6 m simply supported beam with 10 kN/m, cut at 2 m ----
+(() => {
+  const Lf = 6, wf = 10, R = wf * Lf / 2, xc = 2;
+  const Vf = (x) => R - wf * x, Mf = (x) => R * x - wf * x * x / 2;
+  const geo = (g, by) => { const x0 = g.W * 0.12, x1 = g.W * 0.88; return { x0, x1, by, X: (x) => x0 + (x1 - x0) * x / Lf }; };
+  const beam = (g, o = {}) => {
+    const b = geo(g, o.by || g.H * 0.4), a = o.alpha === undefined ? 1 : o.alpha, upto = o.upto === undefined ? Lf : o.upto, gap = o.gap || 0;
+    const seg = (xa, xb, al, dx, tone) => {
+      for (let x = xa; x <= xb + 1e-9; x += 0.5) g.arrow(b.X(x) + dx, b.by - 46, b.X(x) + dx, b.by - 9, { color: "s2", lw: 1.3, head: 6, alpha: al });
+      g.line([[b.X(xa) + dx, b.by - 46], [b.X(xb) + dx, b.by - 46]], { color: "s2", lw: 1.5, alpha: al });
+      g.box(b.X(xa) + dx, b.by - 8, b.X(xb) - b.X(xa), 16, { tone: tone || null, alpha: al, r: 2 });
+    };
+    if (upto >= Lf) seg(0, Lf, a, 0, o.tone);
+    else { seg(0, upto, 1, 0, "s1"); seg(upto, Lf, o.rightAlpha === undefined ? 0.25 : o.rightAlpha, gap); }
+    const tri = (x, al, dx) => { const X = b.X(x) + dx; g.line([[X, b.by + 8], [X - 10, b.by + 24], [X + 10, b.by + 24]], { color: "ink2", lw: 1.5, close: true, alpha: al }); };
+    tri(0, 1, 0); tri(Lf, upto >= Lf ? a : (o.rightAlpha === undefined ? 0.25 : o.rightAlpha), upto >= Lf ? 0 : gap);
+    return b;
+  };
+  const react = (g, b, x, p, al = 1) => { g.arrow(b.X(x), b.by + 78, b.X(x), b.by + 28, { color: "s3", lw: 3, head: 10, p, alpha: al }); g.chip(b.X(x), b.by + 92, "30 kN", { tone: "s3", alpha: al * g.seg(p, 0.5, 1) }); };
+  const steps = [
+    { how: 0, title: "Loads and support reactions", dur: 4,
+      text: "A 6 m beam carries 10 kN/m, 60 kN in total. The beam is symmetric, so each support pushes up with half: 30 kN.",
+      draw(g, p) { const b = beam(g); react(g, b, 0, g.seg(p, 0.2, 0.7)); react(g, b, Lf, g.seg(p, 0.2, 0.7));
+        g.chip(g.W / 2, b.by - 64, "10 kN/m × 6 m = 60 kN", { tone: "s2", alpha: g.seg(p, 0, 0.3) }); } },
+    { how: 1, title: "Cut the beam at x = 2 m", dur: 3.5,
+      text: "Saw through the beam (in your head) 2 m from the left support and keep the left piece. The right piece is set aside.",
+      draw(g, p) { const b = beam(g, { upto: xc, gap: 22 * g.seg(p, 0.3, 0.8) }); react(g, b, 0, 1);
+        g.line([[b.X(xc), b.by - 60], [b.X(xc), b.by + 40]], { color: "ink", lw: 1.5, dash: [5, 4], alpha: g.seg(p, 0, 0.3) });
+        g.chip(b.X(xc), b.by - 72, "cut at x = 2 m", { tone: "s1", alpha: g.seg(p, 0, 0.4) }); } },
+    { how: 2, title: "Up equals down: the shear force", dur: 4.5,
+      text: "On the left piece, 30 kN pushes up and 10 × 2 = 20 kN of load pushes down. The cut face must carry the difference: $V = 30 - 20 = 10$ kN.",
+      draw(g, p) { const b = beam(g, { upto: xc, gap: 22, rightAlpha: 0.12 }); react(g, b, 0, 1);
+        g.arrow(b.X(1), b.by - 100, b.X(1), b.by - 52, { color: "s2", lw: 3.5, head: 11, p: g.seg(p, 0, 0.4) });
+        g.chip(b.X(1), b.by - 112, "20 kN", { tone: "s2", alpha: g.seg(p, 0.2, 0.5) });
+        g.arrow(b.X(xc) - 6, b.by - 34, b.X(xc) - 6, b.by + 6, { color: "s1", lw: 3.5, head: 11, p: g.seg(p, 0.45, 0.8) });
+        g.chip(b.X(xc) + 12, b.by + 46, "V = 30 − 20 = 10 kN", { tone: "s1", align: "left", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 3, title: "Turning effects balance: the bending moment", dur: 4.5,
+      text: "About the cut, the reaction turns the piece with $30 \\times 2 = 60$ kNm one way, the load with $20 \\times 1 = 20$ kNm the other. The cut face must resist $M = 40$ kNm, a sagging moment.",
+      draw(g, p) { const b = beam(g, { upto: xc, gap: 22, rightAlpha: 0.12 }); react(g, b, 0, 1);
+        g.arrow(b.X(1), b.by - 100, b.X(1), b.by - 52, { color: "s2", lw: 3.5, head: 11 });
+        g.chip(b.X(1), b.by - 112, "20 kN at 1 m", { tone: "s2" });
+        const c = g.ctx, X = b.X(xc), r = 30, e = -Math.PI * 0.75 + Math.PI * 1.5 * g.seg(p, 0.2, 0.8);
+        c.save(); c.strokeStyle = g.c("s7"); c.lineWidth = 3; c.beginPath(); c.arc(X, b.by, r, -Math.PI * 0.75, e); c.stroke();
+        const hx = X + r * Math.cos(e), hy = b.by + r * Math.sin(e); c.fillStyle = g.c("s7"); c.beginPath();
+        c.moveTo(hx + 9 * Math.cos(e + 1.2), hy + 9 * Math.sin(e + 1.2)); c.lineTo(hx - 5 * Math.cos(e + 1.2) + 6 * Math.cos(e), hy - 5 * Math.sin(e + 1.2) + 6 * Math.sin(e)); c.lineTo(hx - 6 * Math.cos(e), hy - 6 * Math.sin(e)); c.fill(); c.restore();
+        g.chip(X + 40, b.by + 46, "M = 30×2 − 20×1 = 40 kNm", { tone: "s7", align: "left", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "Slide the cut along: the diagrams", dur: 5.5,
+      text: "Repeat the balance at every point. The shear falls in a straight line from +30 to −30 kN; the moment is a parabola that peaks at $wL^2/8 = 45$ kNm at mid-span, exactly where the shear is zero.",
+      draw(g, p) { const b = beam(g, { by: Math.max(58, g.H * 0.16) }), xn = Lf * g.seg(p, 0, 0.8);
+        const vy = g.H * 0.46, vs = g.H * 0.1 / 30, my = g.H * 0.95, ms = g.H * 0.27 / 45;
+        g.line([[b.x0, vy], [b.x1, vy]], { color: "axis", lw: 1 }); g.line([[b.x0, my], [b.x1, my]], { color: "axis", lw: 1 });
+        g.text(b.x0 - 8, vy, "V", { size: 12, bold: true, color: "s1", align: "right" }); g.text(b.x0 - 8, my, "M", { size: 12, bold: true, color: "s7", align: "right" });
+        const vp = [], mp = []; for (let x = 0; x <= xn + 1e-9; x += 0.05) { vp.push([b.X(x), vy - Vf(x) * vs]); mp.push([b.X(x), my - Mf(x) * ms]); }
+        if (vp.length > 1) { g.line(vp, { color: "s1", lw: 2.5 }); g.line(mp, { color: "s7", lw: 2.5 }); }
+        g.line([[b.X(xn), b.by - 50], [b.X(xn), my]], { color: "ink2", lw: 1, dash: [4, 4] });
+        g.dot(b.X(xn), vy - Vf(xn) * vs, 5, { tone: "s1" }); g.dot(b.X(xn), my - Mf(xn) * ms, 5, { tone: "s7" });
+        g.chip(b.X(0) + 4, vy - 30 * vs - 12, "+30 kN", { tone: "s1", align: "left" }); g.chip(b.X(Lf) - 4, vy + 30 * vs + 12, "−30 kN", { tone: "s1", align: "right", alpha: g.seg(p, 0.75, 0.9) });
+        g.chip(b.X(Lf / 2), my - 45 * ms - 14, "45 kNm, V = 0", { tone: "s7", alpha: g.seg(p, 0.55, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch a beam being cut and balanced", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

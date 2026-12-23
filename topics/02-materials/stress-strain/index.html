@@ -152,10 +152,16 @@ function init() { ramp = 0; }
         g.chip(r.x0 + r.len + g.W * 0.08, r.yc - 30, "F = 100 kN", { tone: "s2", alpha: g.seg(p, 0.4, 0.8) }); } },
     { how: 1, title: "Stress: force per square millimetre", dur: 4.5,
       text: "The cross-section is $\\pi \\times 12.5^2 = 491$ mm². Shared over it, every square millimetre carries $\\sigma = 100\\,000 / 491 = 204$ N, a stress of 204 MPa.",
-      draw(g, p) { const r = rod(g, { tone: "s1" }); const cx = g.W * 0.885, cy = g.H * 0.45, R = 38 * g.seg(p, 0, 0.5);
-        g.ring(cx, cy, R, { tone: "s1", lw: 2 }); g.dot(cx, cy, R * 0.98, { tone: "s1", alpha: 0.2 });
-        for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j <= 5) g.dot(cx + i * 13, cy + j * 13, 3, { tone: "s2", alpha: g.seg(p, 0.5, 0.9) });
-        g.chip(cx - 20, cy + 58, "σ = 204 MPa", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); g.text(cx - 10, cy - 52, "cross-section, 491 mm²", { size: 11, color: "ink2" }); } },
+      draw(g, p) { const r = rod(g, { tone: "s1" }); const xc = r.x0 + r.len * 0.55, cx = xc, cy = r.yc + r.h / 2 + 30 + 34, R = 34 * g.seg(p, 0.15, 0.55);
+        g.line([[xc, r.yc - r.h / 2 - 10], [xc, r.yc + r.h / 2 + 10]], { color: "ink", lw: 1.5, dash: [4, 3] });
+        g.text(xc, r.yc - r.h / 2 - 20, "cut here", { size: 11, color: "ink2" });
+        g.arrow(r.x0 + r.len, r.yc, r.x0 + r.len + g.W * 0.13, r.yc, { color: "s2", lw: 3, head: 10 });
+        g.text(r.x0 + r.len + g.W * 0.07, r.yc - 24, "100 kN", { size: 11, color: "s2", bold: true });
+        if (R > 1) { g.ring(cx, cy, R, { tone: "s1", lw: 2 }); g.dot(cx, cy, R * 0.98, { tone: "s1", alpha: 0.2 }); }
+        for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j <= 5) g.dot(cx + i * 11.5, cy + j * 11.5, 2.6, { tone: "s2", alpha: g.seg(p, 0.5, 0.9) });
+        g.text(cx + 48, cy - 8, "cross-section", { size: 11, color: "ink2", align: "left", alpha: g.seg(p, 0.3, 0.6) });
+        g.text(cx + 48, cy + 8, "π × 12.5² = 491 mm²", { size: 11, color: "ink2", align: "left", alpha: g.seg(p, 0.3, 0.6) });
+        g.chip(cx - 48, cy, "σ = 204 MPa", { tone: "s1", align: "right", alpha: g.seg(p, 0.6, 1) }); } },
     { how: 2, title: "Strain: each millimetre stretches a little", dur: 4,
       text: "Steel's modulus is 210 GPa = 210,000 MPa, so the strain is $\\varepsilon = 204 / 210\\,000 = 0.00097$: each metre of rod gets 0.97 mm longer.",
       draw(g, p) { const r = rod(g, { tone: "s1" });

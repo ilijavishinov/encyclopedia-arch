@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columns &amp; buckling</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="column-buckling">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Press down on the end of a long, thin ruler standing on a table: at first nothing happens, then quite suddenly it bows out sideways and will not carry any more. Press on a short stub of the same ruler and it carries far more before anything gives. A column under load is always slightly crooked, and the load pressing on that crookedness bends it a little further, which makes the crookedness larger, which bends it further. For a slender column this feedback runs away at a definite load, Euler's critical load, long before the material itself is crushed. That load falls with the square of the length: twice as tall, a quarter of the load.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load $P$ presses down along the column's axis and squeezes it with a stress $P/A$.</li>
+    <li>No real column is perfectly straight: it has a small initial bow $\delta_0$.</li>
+    <li>The load acting on the bow bends the column with a moment $P\delta$, which bows it further (the P-delta effect).</li>
+    <li>As $P$ approaches the critical load $P_{cr}$ the bow grows without limit and the column buckles sideways.</li>
+    <li>A short, stocky column reaches its crushing (squash) load $f A$ first; a long, slender one buckles first.</li>
+  </ol>
+</div>
+<h2>Euler (1744), the strut formula and why real columns fail earlier</h2>
+<p>Leonhard Euler found the critical load of an elastic column in 1744, in an appendix on elastic curves to his book on the calculus of variations, and returned to it in 1757 in "Sur la force des colonnes". For a century the formula was a mathematical curiosity: the cast-iron and timber columns of the time were stocky, and Eaton Hodgkinson's tests around 1840 showed that short columns crush well below Euler's value. The rise of slender iron and steel members changed that. In 1886 William Ayrton and John Perry explained the gap between test results and theory by the small crookedness every real strut has, the idea behind the P-delta amplification in this lab, and today's design curves in the codes are built on it. The collapse of the Quebec Bridge during construction in 1907, when a compression chord buckled, made buckling one of the first checks every engineer learns.</p>
+$$ P_{cr} = \frac{\pi^2 E I}{(K L)^2} $$
+<span class="fx"><b>In words:</b> the load at which a perfectly straight elastic column buckles grows with the stiffness of the material and the bending stiffness of the section ($EI$), and falls with the square of the effective length $KL$. The factor $K$ describes the ends: 1 for two pinned ends, 2 for a flagpole fixed at the base and free at the top, 0.7 for one fixed and one pinned end, 0.5 for two fixed ends. Clamping both ends halves the effective length and so quadruples the critical load.<span class="sym">$P_{cr}$ — Euler critical load (N); $E$ — Young's modulus (MPa); $I$ — second moment of area about the weaker axis (mm⁴); $L$ — length (mm); $K$ — effective length factor</span></span>
+$$ \delta = \frac{\delta_0}{1 - P/P_{cr}}, \qquad \lambda = \frac{K L}{r},\ \ r = \sqrt{I/A} $$
+<span class="fx"><b>In words:</b> the sideways bow of a slightly crooked column is its initial bow magnified by $1/(1 - P/P_{cr})$: at half the critical load the bow doubles, at 90 % it is ten times larger, and at the critical load it has no limit. The slenderness $\lambda$, effective length over radius of gyration, says which failure comes first: stocky columns (small $\lambda$) crush, slender ones buckle.<span class="sym">$\delta_0$ — initial bow (mm); $\delta$ — bow under load (mm); $\lambda$ — slenderness ratio; $r$ — radius of gyration (mm); $A$ — cross-section area (mm²)</span></span>
+<p>The bending stiffness $I$ comes from the shape of the section, as on the page on <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress and section shape</a>: a hollow tube or box puts the material far from the axis and so resists buckling in every direction, which is why so many columns are tubes. The crushing strength comes from the material, see <a href="../../02-materials/stress-strain-curves/index.html">stress–strain curves</a>. Ideal end conditions are never perfect, so design guides use somewhat larger effective length factors than the theoretical ones (the American AISC guidance, for example, recommends 0.65 instead of 0.5 for two fixed ends and 2.1 instead of 2 for a flagpole).</p>
+<div class="callout"><b>Pitfalls</b>Buckling is sudden and gives little warning, unlike the slow bending of an overloaded beam. A column buckles about its weakest axis, so a plank-like section buckles flat-wise even if it is stiff the other way. Raising the material strength does not help a slender column at all: Euler's load contains $E$, not the strength. And removing a brace or a floor that holds a column at mid-height doubles its buckling length and cuts its capacity to a quarter.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing, shortening, cutting into or unbracing any column, post or load-bearing wall, and anything that changes how a column is held at its ends or along its height. This page explains how buckling works so you can recognise the risk; the work itself needs a structural engineer's design and, in most places, a permit.</div>
+<p><b>About the model.</b> The lab uses Euler's formula for an elastic column with ideal end conditions and the textbook P-delta amplification of an assumed initial bow of a thousandth of the effective length. Its failure load is the textbook Ayrton–Perry estimate: the load at which the squeeze plus the bending from the bow first reaches the material's strength at the outer face. Values: steel S355 (E 210 GPa, strength 355 MPa), square hollow sections with sharp corners; timber C24 with the mean E of 11 GPa and the characteristic compressive strength of 21 MPa from EN 338 (design codes use the lower 5th-percentile stiffness, 7.4 GPa, for buckling). No safety factors. Real columns are designed by a licensed engineer to the local code, whose buckling curves are calibrated on tests.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a steel tube 100 × 100 × 5 mm, 3 m tall with pinned ends. Euler's load is 660 kN and the squash load 675 kN, almost the same, but the crooked column fails at about 488 kN, well below both. Press ▶ and watch the bow grow as the load rises.</li>
+  <li>Make it 6 m tall: Euler's load falls to a quarter, 165 kN. Now fix both ends: the effective length halves to 3 m and the critical load is back at 660 kN. A 3 m flagpole (fixed–free) has only 165 kN.</li>
+  <li>Shorten the pinned tube to 1 m: Euler's load is 5940 kN, far above the squash load, so it would crush, not buckle (failure load in the model 650 kN).</li>
+  <li>Choose the C24 timber post 100 × 100 mm, 3 m, pinned: Euler's load is 100 kN against a squash load of 210 kN, so it buckles. The 150 × 150 post has 2.25 times the area but five times the I: Euler's load jumps to 509 kN, now above its squash load of 473 kN, and the model's failure load rises from 88 to 345 kN.</li>
+</ul></div>
+<div class="refs">References: L. Euler, "Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes", appendix "De curvis elasticis" (Lausanne, 1744); L. Euler, "Sur la force des colonnes", Mémoires de l'Académie de Berlin (1757); W. E. Ayrton and J. Perry, "On struts", The Engineer (1886); S. P. Timoshenko and J. M. Gere, "Theory of Elastic Stability" (McGraw-Hill, 1961); S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953); AISC 360 "Specification for Structural Steel Buildings", commentary to appendix 7, table of effective length factors (AISC); EN 1993-1-1 "Design of steel structures" (CEN, 2005); EN 338 "Structural timber: strength classes" (CEN, 2016).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Euler buckling with P-delta amplification of an assumed initial bow (Ayrton-Perry), ideal end conditions ----
+const SECS = {
+  s100: { name: "steel tube 100 × 100 × 5 mm (S355)", a: 100, t: 5, E: 210000, f: 355 },
+  s150: { name: "steel tube 150 × 150 × 5 mm (S355)", a: 150, t: 5, E: 210000, f: 355 },
+  w100: { name: "timber post C24, 100 × 100 mm", a: 100, t: 0, E: 11000, f: 21 },
+  w150: { name: "timber post C24, 150 × 150 mm", a: 150, t: 0, E: 11000, f: 21 },
+};
+for (const s of Object.values(SECS)) { const b = s.t ? s.a - 2 * s.t : 0; s.A = s.a * s.a - b * b; s.I = (s.a ** 4 - b ** 4) / 12; s.W = s.I / (s.a / 2); s.r = Math.sqrt(s.I / s.A); }
+const ENDS = { pp: { name: "pinned – pinned (K = 1)", K: 1 }, fp: { name: "fixed – pinned (K = 0.7)", K: 0.7 }, ff: { name: "fixed – fixed (K = 0.5)", K: 0.5 }, fr: { name: "fixed base, free top (K = 2)", K: 2 } };
+// buckled shape, z from 0 (base) to 1 (top), max 1
+const SHAPE = { pp: (z) => Math.sin(Math.PI * z), ff: (z) => (1 - Math.cos(2 * Math.PI * z)) / 2, fr: (z) => 1 - Math.cos(Math.PI * z / 2),
+  fp: (z) => { const k = 4.4934; return (k * (1 - Math.cos(k * z)) - k * z + Math.sin(k * z)) / 4.0; } };
+const fpMax = Math.max(...L.linspace(0, 1, 400).map(SHAPE.fp)); const SH = (e, z) => (e === "fp" ? SHAPE.fp(z) / fpMax : SHAPE[e](z));
+const PC = new L.Plot("#c", { height: 330, xlim: [-1, 1], ylim: [-0.3, 8.6], pad: { l: 10, r: 10, t: 10, b: 10 } });
+const PF = new L.Plot("#c2", { height: 210, xlim: [0, 8], ylim: [0, 1000], pad: { l: 60, b: 30, r: 16, t: 14 } });
+const ui = L.controls("#ctl", {
+  sec: { type: "select", label: "section", options: Object.fromEntries(Object.entries(SECS).map(([k, s]) => [k, s.name])), value: "s100" },
+  ends: { type: "select", label: "end fixity", options: Object.fromEntries(Object.entries(ENDS).map(([k, e]) => [k, e.name])), value: "pp" },
+  Lm: { label: "length L", min: 0.5, max: 8, step: 0.1, value: 3, fmt: (v) => v.toFixed(1) + " m" },
+  P: { label: "load P", min: 0, max: 1200, step: 1, value: 300, fmt: (v) => v + " kN" },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the load until it fails", primary: true, id: "play" }] },
+}, () => draw());
+function calc(sk, ek, Lm) {
+  const s = SECS[sk], Le = ENDS[ek].K * Lm * 1000, Pcr = Math.PI ** 2 * s.E * s.I / Le ** 2 / 1000, Psq = s.f * s.A / 1000, d0 = Le / 1000;
+  const stress = (P) => P * 1000 / s.A + P * 1000 * d0 / (1 - P / Pcr) / s.W;   // outer-face stress (MPa) of the bowed column
+  let lo = 0, hi = Math.min(Pcr, Psq); for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (stress(m) < s.f) lo = m; else hi = m; }
+  return { s, Le, Pcr, Psq, d0, Pf: lo, lam: Le / s.r };
+}
+let C = null;
+function draw() {
+  const sk = ui.v.sec, ek = ui.v.ends, Lm = ui.v.Lm, P = ui.v.P; C = calc(sk, ek, Lm);
+  const failed = P >= C.Pf, d = failed ? Infinity : C.d0 / (1 - P / C.Pcr);
+  // column drawing, 8.6 m tall frame; the bow is drawn 20 times larger (capped)
+  PC.clear(); const c = PC.ctx, X0 = PC.W * 0.32, base = PC.Y(0), top = PC.Y(Lm), pxm = (base - PC.Y(1)) / 1000, half = Math.max(3, C.s.a / 2 * pxm * 2.2);
+  const amp = failed ? 0.16 * PC.W : Math.min(0.16 * PC.W, 20 * d * pxm);
+  const pts = L.linspace(0, 1, 60).map((z) => [X0 + amp * SH(ek, z), base + (top - base) * z]);
+  const col = failed ? L.col("s8") : L.col("s1");
+  c.save(); c.lineCap = "round"; c.strokeStyle = col; c.lineWidth = 2 * half; c.globalAlpha = 0.25; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
+  c.globalAlpha = 1; c.lineWidth = 2.5; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
+  c.setLineDash([4, 4]); c.strokeStyle = L.col("ink2"); c.lineWidth = 1; c.beginPath(); c.moveTo(X0, base); c.lineTo(X0, top); c.stroke(); c.setLineDash([]);
+  // ends: fixed = hatched block, pinned = small circle on a plate, free = nothing
+  const fixedAt = (y, up) => { c.fillStyle = L.col("ink2"); c.globalAlpha = 0.3; c.fillRect(X0 - 34, up ? y - 12 : y, 68, 12); c.globalAlpha = 1; c.strokeStyle = L.col("ink2"); c.strokeRect(X0 - 34, up ? y - 12 : y, 68, 12); };
+  const pinAt = (x, y, up) => { c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(x - 20, up ? y - 6 : y + 6); c.lineTo(x + 20, up ? y - 6 : y + 6); c.stroke(); };
+  if (ek === "pp") { pinAt(X0, base, false); pinAt(X0, top, true); } else { fixedAt(base, false); if (ek === "ff") fixedAt(top, true); else if (ek === "fp") pinAt(X0, top, true); }
+  const xt = pts[pts.length - 1][0];
+  PC.arrow(PC.ix(xt), PC.iy(top - 56), PC.ix(xt), PC.iy(top - 8), { color: L.col("s2"), width: 4, head: 12 });
+  PC.text("P = " + P + " kN", xt + 10, top - 40, { px: true, size: 12, weight: 700, color: L.col("s2"), align: "left" });
+  PC.text("L = " + Lm.toFixed(1) + " m", X0 - 44, (base + top) / 2, { px: true, size: 11.5, color: L.col("ink2"), align: "right" });
+  PC.text(failed ? (C.Pcr < C.Psq ? "BUCKLED" : "CRUSHED") : "bow drawn 20 × larger", PC.W * 0.6, PC.pt + 14, { px: true, size: failed ? 15 : 11, weight: failed ? 800 : 400, color: failed ? L.col("s8") : L.col("ink2"), align: "left" });
+  // utilisation gauges: P / Pcr and P / Pfail
+  const gx = PC.W * 0.6, gw = PC.W * 0.34;
+  [["P / Euler load", P / C.Pcr, "s7"], ["P / squash load", P / C.Psq, "s3"], ["P / failure load (model)", P / C.Pf, "s8"]].forEach(([n, v, tone], i) => {
+    const y = PC.pt + 56 + i * 52; PC.text(n + ": " + L.fmt(100 * v, 0) + " %", gx, y, { px: true, size: 11.5, color: L.col("ink"), align: "left" });
+    c.fillStyle = L.col("grid"); c.fillRect(gx, y + 10, gw, 12); c.fillStyle = L.col(tone); c.fillRect(gx, y + 10, gw * Math.min(1, v), 12); });
+  // failure load against length
+  const Ls = L.linspace(0.3, 8, 160), cur = (q) => calc(sk, ek, q), ymax = Math.max(300, C.Psq * 1.25, P * 1.1);
+  PF.setLimits([0, 8], [0, ymax]);
+  PF.clear().axes({ xlabel: "length L (m)", ylabel: "load (kN)" }); PF.clip(true);
+  PF.line(Ls, Ls.map((q) => cur(q).Pcr), { color: L.col("s7"), width: 2, dash: [6, 4] });
+  PF.hline(C.Psq, { color: L.col("s3"), dash: [6, 4], width: 2 });
+  PF.line(Ls, Ls.map((q) => cur(q).Pf), { color: L.col("s8"), width: 2.5 });
+  PF.clip(false);
+  PF.marker(Lm, C.Pf, { color: L.col("s8"), r: 6, width: 2 }); PF.dot(Lm, Math.min(P, ymax), { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "Euler critical load P_cr": L.fmt(C.Pcr, 0) + " kN", "squash load f·A": L.fmt(C.Psq, 0) + " kN", "failure load (model)": L.fmt(C.Pf, 0) + " kN, " + (C.Pcr < C.Psq ? "buckling governs" : "crushing governs"),
+    "slenderness KL/r": L.fmt(C.lam, 0), "sideways bow": failed ? "runs away" : L.fmt(d, 1) + " mm (initial " + L.fmt(C.d0, 1) + " mm)",
+  });
+}
+PC.ondraw = draw; PF.ondraw = draw;
+L.legend("#leg", [{ label: "Euler critical load", color: L.col("s7"), kind: "dash" }, { label: "squash load (crushing)", color: L.col("s3"), kind: "dash" },
+  { label: "failure load of the crooked column (model)", color: L.col("s8"), kind: "line" }, { label: "applied load", color: L.col("s2"), kind: "dot" }]);
+let ramp = 0;
+const loop = L.loop((dt) => { ramp += dt / 6; const Pt = Math.round(Math.min(1, ramp) * C.Pf * 1.04); ui.set("P", Math.min(1200, Pt), false); draw(); if (ramp >= 1) { ramp = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Raise the load until it fails", "⏸ Pause"]);
+function init() { ramp = 0; }
+
+// ---- mechanism flow: the start column, steel tube 100 x 100 x 5, 3 m, pinned ends ----
+(() => {
+  const F = calc("s100", "pp", 3), d0 = F.d0, bow = (P) => d0 / (1 - P / F.Pcr);
+  const colm = (g, ampPx, o = {}) => { const x = g.W * 0.3, yb = g.H * 0.92, yt = Math.max(62, g.H * 0.17);
+    const pts = L.linspace(0, 1, 50).map((z) => [x + ampPx * Math.sin(Math.PI * z), yb + (yt - yb) * z]);
+    g.line(pts, { color: o.tone || "s1", lw: 12, alpha: 0.25 }); g.line(pts, { color: o.tone || "s1", lw: 2.5 });
+    g.line([[x, yb], [x, yt]], { color: "ink2", lw: 1, dash: [4, 4] });
+    g.dot(x, yb, 5, { tone: "ink2" }); g.dot(x, yt, 5, { tone: "ink2" });
+    if (o.P) { g.arrow(x, yt - 50, x, yt - 6, { color: "s2", lw: 4, head: 12 }); g.chip(x + 14, yt - 34, o.P, { tone: "s2", align: "left" }); }
+    return { x, yb, yt, mid: (yb + yt) / 2 }; };
+  const steps = [
+    { how: 0, title: "The load squeezes the column", dur: 4,
+      text: "A 3 m steel tube 100 × 100 × 5 mm carries 300 kN. Spread over its 1900 mm², that is a squeeze of $300\\,000 / 1900 = 158$ MPa, less than half of the 355 MPa the steel can take.",
+      draw(g, p) { const k = colm(g, 0, { P: "P = 300 kN" });
+        for (let i = 0; i < 6; i++) { const y = k.yt + (k.yb - k.yt) * (i + 0.5) / 6; g.arrow(k.x + 40, y - 12 * g.seg(p, 0, 0.6), k.x + 40, y + 12 * g.seg(p, 0, 0.6), { color: "s1", lw: 1.5, head: 6, alpha: g.seg(p, 0, 0.4) }); }
+        g.chip(g.W * 0.62, g.H * 0.45, "σ = P / A = 158 MPa", { tone: "s1", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "No column is perfectly straight", dur: 3.5,
+      text: "Real columns have a small bow from rolling, welding and erection. The model assumes a thousandth of the length: 3 mm at mid-height (drawn 20 times larger).",
+      draw(g, p) { const k = colm(g, 20 * d0 * g.seg(p, 0, 0.7) * (g.H * 0.78 / 3000), { P: "300 kN" });
+        g.chip(g.W * 0.62, k.mid, "initial bow δ₀ = 3 mm", { tone: "s3", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 2, title: "Load on a bow bends it further", dur: 4.5,
+      text: "The 300 kN acting 3 mm off the axis is a bending moment, which bows the column more, which adds more moment. The bow settles at $3 / (1 - 300/660) = 5.5$ mm.",
+      draw(g, p) { const sc = 20 * g.H * 0.78 / 3000, a = g.seg(p, 0, 0.8), dd = d0 + (bow(300) - d0) * a, k = colm(g, dd * sc, { P: "300 kN" });
+        g.arrow(k.x + dd * sc + 6, k.mid, k.x + dd * sc + 36, k.mid, { color: "s7", lw: 2.5, head: 9, alpha: g.seg(p, 0, 0.3) });
+        g.chip(g.W * 0.62, k.mid - 30, "moment P·δ", { tone: "s7", alpha: g.seg(p, 0, 0.4) });
+        g.chip(g.W * 0.62, k.mid + 10, "δ = " + dd.toFixed(1) + " mm", { tone: "s3" }); } },
+    { how: 3, title: "Near the critical load it runs away", dur: 5,
+      text: "Euler's load for this column is $\\pi^2 E I / L^2 = 660$ kN. At 600 kN the bow is already 33 mm, and the outer face yields at about 488 kN in the model: the column buckles sideways.",
+      draw(g, p) { const sc = 20 * g.H * 0.78 / 3000, Pn = 300 + 300 * g.seg(p, 0, 0.75), dd = Math.min(bow(Pn), 40), k = colm(g, Math.min(dd * sc, g.W * 0.22), { P: Math.round(Pn) + " kN", tone: Pn > F.Pf ? "s8" : "s1" });
+        g.chip(g.W * 0.62, k.mid - 30, "P / P_cr = " + (Pn / F.Pcr * 100).toFixed(0) + " %", { tone: "s7" });
+        g.chip(g.W * 0.62, k.mid + 10, "δ = " + bow(Pn).toFixed(0) + " mm", { tone: Pn > F.Pf ? "s8" : "s3" }); } },
+    { how: 4, title: "Crush or buckle: it depends on length", dur: 5,
+      text: "The squash load $fA$ does not depend on length; Euler's load falls with $1/L^2$. Below about 3 m this tube would crush first, above it buckles first; the real failure load stays below both.",
+      draw(g, p) { const x0 = g.W * 0.14, x1 = g.W * 0.92, y0 = g.H * 0.88, y1 = g.H * 0.1, Lmax = 8, Pm = 1400;
+        const X = (q) => x0 + (x1 - x0) * q / Lmax, Y = (P) => y0 + (y1 - y0) * Math.min(P, Pm) / Pm, a = g.seg(p, 0, 0.8), Lq = L.linspace(0.6, 0.6 + (Lmax - 0.6) * a, 80);
+        g.line([[x0, y0], [x1, y0]], { color: "axis" }); g.line([[x0, y0], [x0, y1]], { color: "axis" });
+        g.text(x1, y0 + 14, "length (m)", { size: 11, color: "ink2", align: "right" }); g.text(x0 + 6, y1, "load (kN)", { size: 11, color: "ink2", align: "left" });
+        g.line([[X(0), Y(F.Psq)], [X(Lmax), Y(F.Psq)]], { color: "s3", lw: 2, dash: [6, 4] }); g.chip(X(7.3), Y(F.Psq) - 14, "crush 675", { tone: "s3", align: "right" });
+        const eu = Lq.filter((q) => calc("s100", "pp", q).Pcr < Pm).map((q) => [X(q), Y(calc("s100", "pp", q).Pcr)]); if (eu.length > 1) g.line(eu, { color: "s7", lw: 2, dash: [6, 4] });
+        if (Lq.length > 1) { g.line(Lq.map((q) => [X(q), Y(calc("s100", "pp", q).Pf)]), { color: "s8", lw: 2.5 }); }
+        g.dot(X(3), Y(F.Pf), 6, { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); g.chip(X(3) + 12, Y(F.Pf) + 18, "3 m: fails at 488 kN", { tone: "s8", align: "left", alpha: g.seg(p, 0.6, 0.9) });
+        g.chip(X(5.6), Y(calc("s100", "pp", 5.6).Pcr) - 16, "Euler", { tone: "s7", alpha: g.seg(p, 0.7, 1) }); } },
+  ];
+  L.flow({ title: "Watch a column buckle", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

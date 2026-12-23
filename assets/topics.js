@@ -53,6 +53,21 @@ window.TOPICS = [
   { slug: "stress-strain-curves", cat: "mat", year: 1862, title: "Stress–strain curves: ductile and brittle",
     who: "David Kirkaldy (1862)", paper: "Results of an Experimental Inquiry into the Tensile Strength and other Properties of various kinds of Wrought-Iron and Steel (1862)",
     blurb: "Every material starts out springy, but then mild steel yields and stretches a quarter of its length before it breaks, while glass, concrete and timber in tension snap with no warning; that difference is ductility." },
+  { slug: "shear-moment-diagrams", cat: "elem", year: null, title: "Shear force & bending moment diagrams",
+    who: "Galileo Galilei (1638); Claude-Louis Navier (1826); Karl Culmann (1866)", paper: "",
+    blurb: "Cut a beam anywhere, balance the piece, and you get the shear force and bending moment there: their diagrams show where a beam works hardest." },
+  { slug: "bending-stress", cat: "elem", year: 1826, title: "Bending stress & section shape",
+    who: "Charles-Augustin de Coulomb (1773); Claude-Louis Navier (1826)", paper: "Résumé des leçons données à l'École des Ponts et Chaussées (1826)",
+    blurb: "Bending squeezes one face of a beam and stretches the other; the stress grows with distance from the middle, so material far out, as in an I-beam, does the most work." },
+  { slug: "beam-deflection", cat: "elem", year: 1750, title: "Beam deflection & stiffness",
+    who: "Jacob Bernoulli (1694); Leonhard Euler (1744); Claude-Louis Navier (1826)", paper: "",
+    blurb: "How far a beam sags grows with the fourth power of its span and falls with its stiffness E times I: double the span and it sags sixteen times as much." },
+  { slug: "column-buckling", cat: "elem", year: 1744, title: "Columns & buckling",
+    who: "Leonhard Euler (1744)", paper: "Methodus inveniendi lineas curvas, appendix De curvis elasticis (1744)",
+    blurb: "A slender column fails by bowing sideways at Euler's critical load, which falls with the square of its length; a short, stocky column crushes instead." },
+  { slug: "reinforced-concrete", cat: "mat", year: 1867, title: "Reinforced concrete",
+    who: "Joseph-Louis Lambot (1848); Joseph Monier (1867); François Hennebique (1892)", paper: "",
+    blurb: "Concrete cracks under a small pull, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforced concrete</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="reinforced-concrete">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Concrete is artificial stone: superb in compression, but it breaks under a pull of only a tenth or so of what it can take in a squeeze. Bend a plain concrete beam and the stretched underside cracks at a modest load; the crack runs straight up and the beam snaps without warning. Put steel bars in the bottom, where the stretching is, and the picture changes. The concrete still cracks there, but the bars hold the cracks together and carry the pull, while the concrete above the cracks carries the push. The two materials suit each other: they stick together, they expand almost equally with heat, and the alkaline concrete protects the steel from rust.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load bends the beam: the top is squeezed, the bottom stretched.</li>
+    <li>Where the stretching stress exceeds concrete's small tensile strength, about 3 MPa, the concrete cracks.</li>
+    <li>Steel bars across the cracks take over the pull; the uncracked concrete above the neutral axis carries the push.</li>
+    <li>The push in the concrete and the pull in the steel form a couple: the moment the beam carries is $M = T\,z$.</li>
+    <li>With the right amount of steel, the bars yield first, so cracks widen and the beam sags long before it fails; with too much steel the concrete crushes first, without warning.</li>
+  </ol>
+</div>
+<h2>From flower pots to frames: Lambot, Monier, Hennebique</h2>
+<p>In 1848 Joseph-Louis Lambot built a small boat of cement mortar over an iron mesh, shown at the Paris Exposition of 1855. Joseph Monier, a Paris gardener tired of cracked planters, patented iron-reinforced concrete tubs in 1867 and went on to patents for pipes (1868) and bridges (1873). The method only became an engineering system when François Hennebique patented in 1892 a way of casting beams, slabs and columns together as one frame, with bars where the tension is and stirrups against shear; within a decade thousands of buildings used it, and Emil Mörsch's book of 1902 gave the calculation method that is still the basis of design. Today reinforced concrete is the most used structural material in the world, in everything from footings to high-rise cores.</p>
+$$ M_{cr} = f_{ct}\,\frac{b h^2}{6} $$
+<span class="fx"><b>In words:</b> the moment at which the first crack opens: the concrete's tensile strength times the section modulus of the uncracked rectangle (as on the page on <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress</a>). For the 300 × 500 mm beam of the lab, with $f_{ct}$ = 2.9 MPa, that is only about 36 kNm, which a 6 m span reaches under 8 kN/m, about twice the beam's own weight.<span class="sym">$M_{cr}$ — cracking moment (N·mm); $f_{ct}$ — tensile strength of concrete (MPa); $b$ — width (mm); $h$ — depth (mm)</span></span>
+$$ M = T\,z = A_s\,\sigma_s\,z, \qquad M_u \approx A_s f_y \left(d - 0.4\,x\right) $$
+<span class="fx"><b>In words:</b> after cracking, the bars carry the whole pull $T$, and the concrete above the neutral axis an equal push. The moment is the pull times the distance $z$ between the two, the lever arm, usually 0.8 to 0.95 times the effective depth $d$. When the bars yield, the pull cannot grow any more; the strength of an under-reinforced beam is then the bars' yield force times a lever arm that shrinks a little as the compression zone (depth $x$) grows. The factor 0.4 comes from the rectangular stress block of the codes, a design-code simplification.<span class="sym">$T$ — tension force in the bars (N); $A_s$ — area of the bars (mm²); $\sigma_s$ — stress in the bars (MPa); $f_y$ — yield strength of the bars (MPa); $z$ — lever arm (mm); $d$ — effective depth, top face to bar centre (mm); $x$ — depth of the compression zone (mm)</span></span>
+<p>The bars must sit on the stretched face, which is found from the <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">bending moment diagram</a>: at the bottom in the middle of a simple span, at the top over supports and in cantilevers. Codes also set a minimum amount of steel, so the bars do not snap when the first crack opens (for the lab's beam about 204 mm² by EN 1992-1-1), and a maximum, so the steel yields before the concrete crushes. The cracked beam is also much less stiff than the uncracked one, which matters for <a href="../../03-beams-columns-trusses/beam-deflection/index.html">deflection</a>.</p>
+<div class="callout"><b>Pitfalls</b>Cracks in a reinforced concrete beam are normal: the steel only starts working once the concrete around it has cracked. What matters is their width and pattern: fine vertical cracks near mid-span are expected; wide, diagonal or growing cracks are not. Bars in the wrong face do nothing: a sagging beam with its bars at the top behaves like plain concrete. And steel needs cover: too little concrete over the bars lets moisture and carbonation reach them, and the rust bursts the concrete off.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Cutting, coring or drilling into a concrete beam, slab or column, cutting or exposing bars, and assessing wide, diagonal or growing cracks or rust stains. Cutting one bar can remove a large share of a beam's strength. This page explains how reinforced concrete works; changing it needs a structural engineer, and usually a permit.</div>
+<p><b>About the model.</b> A simply supported 6 m beam, 300 × 500 mm, of concrete C30/37 with mean values (compressive 38 MPa, tensile 2.9 MPa, E 33 GPa) and B500 bars (yield 500 MPa, E 200 GPa, no strain hardening), bars 50 mm from the face. The mid-span section is analysed by strain compatibility: plane sections stay plane, the compression curve is EN 1992-1-1 expression (3.14), a design-code formula, concrete carries tension up to 2.9 MPa and nothing once cracked, and the beam fails when the top fibre reaches 0.35 % strain or the bars reach 5 % strain. Bond, shear, tension stiffening between cracks and safety factors are left out; the crack pattern is schematic. Real concrete members are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: four 20 mm bars at the bottom and 20 kN/m (90 kNm at mid-span). The middle of the beam is cracked, as a real beam is in service: the compression zone is 132 mm deep, the bars carry 173 MPa, the top concrete 11.4 MPa, and the lever arm is 413 mm. The first crack appeared at only 8.6 kN/m.</li>
+  <li>Choose "no bars": the beam breaks at its first crack, at 7.9 kN/m. Put the four bars at the top instead: no better (7.7 kN/m), because there they sit in the squeezed zone and nothing holds the crack at the bottom.</li>
+  <li>Back to four 20 mm bars at the bottom, press ▶: the bars yield at 56.4 kN/m, the cracks widen and reach high up, and the concrete crushes at 58.7 kN/m (264 kNm), almost seven times the cracking load.</li>
+  <li>Try the extremes. Two 12 mm bars (226 mm², just above the code minimum of 204 mm²) carry only 50 kNm and the bars over-stretch. Seven 32 mm bars carry 790 kNm, but the concrete crushes while the steel is still elastic (strain 0.21 %): strong but brittle, which is why codes cap the amount of steel.</li>
+</ul></div>
+<div class="refs">References: J. Monier, French patent 77165 "Système de caisses-bassins mobiles en fer et ciment" (1867); F. Hennebique, French patent 223546 (1892); E. Mörsch, "Der Eisenbetonbau, seine Theorie und Anwendung" (Stuttgart, 1902); EN 1992-1-1 "Design of concrete structures: general rules and rules for buildings" (CEN, 2004), section 3.1 and 9.2.1.1; J. G. MacGregor and J. K. Wight, "Reinforced Concrete: Mechanics and Design" (Pearson), chapters on flexure; A. W. Beeby and R. S. Narayanan, "Designers' Guide to EN 1992-1-1 and EN 1992-1-2" (Thomas Telford, 2005); A. Forty, "Concrete and Culture: A Material History" (Reaktion, 2012).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- cracked-section analysis of a simply supported RC beam (strain compatibility, monotonic load, mean values) ----
+const B = 300, H = 500, SPAN = 6, FCM = 38, FCTM = 2.9, ECM = 33000, EC1 = 0.0022, ECU = 0.0035, FY = 500, ES = 200000, ESU = 0.05, ECR = FCTM / ECM;
+const BARS = { b2h12: { name: "2 bars of 12 mm (226 mm²)", As: 226 }, b3h16: { name: "3 bars of 16 mm (603 mm²)", As: 603 }, b4h20: { name: "4 bars of 20 mm (1257 mm²)", As: 1257 },
+  b4h25: { name: "4 bars of 25 mm (1963 mm²)", As: 1963 }, b6h25: { name: "6 bars of 25 mm (2945 mm²)", As: 2945 }, b7h32: { name: "7 bars of 32 mm (5630 mm²): too much steel", As: 5630 } };
+// concrete in compression: EN 1992-1-1 expression (3.14), a design-code curve, with mean values; in tension: linear up to f_ctm, then cracked (zero)
+const sigc = (e) => { if (e <= 0 || e > ECU) return 0; const k = 1.05 * ECM * EC1 / FCM, eta = e / EC1; return FCM * (k * eta - eta * eta) / (1 + (k - 2) * eta); };
+const sigma = (e) => (e >= 0 ? sigc(e) : (-e <= ECR ? ECM * e : 0));      // compression positive
+const sigs = (e) => L.clamp(ES * e, -FY, FY);                             // steel, elastic - perfectly plastic
+const NS = 100;
+function sectionAt(phi, As, ds) {
+  const N = (x) => { let s = 0; for (let i = 0; i < NS; i++) { const z = (i + 0.5) * H / NS; s += sigma(phi * (x - z)); } return s * B * H / NS + As * sigs(phi * (ds - x) * -1); };
+  let lo = -H, hi = 2 * H; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (N(m) < 0) lo = m; else hi = m; }
+  const x = (lo + hi) / 2; let M = 0;
+  for (let i = 0; i < NS; i++) { const z = (i + 0.5) * H / NS; M += sigma(phi * (x - z)) * (H / 2 - z); }
+  const es = -phi * (ds - x), ss = sigs(es);
+  M = (M * B * H / NS + As * ss * (H / 2 - ds)) / 1e6;
+  return { phi, x, M, etop: phi * x, ebot: phi * (H - x), es: -es, ss: -ss };   // es, ss: tension positive
+}
+const CACHE = {};
+function curve(As, ds) {
+  const key = As + "_" + ds; if (CACHE[key]) return CACHE[key];
+  const pts = []; let end = "none";
+  for (let k = 0; k <= 420; k++) { const phi = 4e-4 * (k / 420) ** 2.4; const s = sectionAt(phi, As, ds);
+    if (s.etop >= ECU) { end = "crush"; break; } if (As > 0 && s.es >= ESU) { end = "steel"; break; } pts.push(s); }
+  let iCr = pts.findIndex((s) => s.ebot > ECR); if (iCr < 0) iCr = pts.length;
+  const iMax = L.argmax(pts.map((s) => s.M)), Mu = pts[iMax].M, Mcr = Math.max(...pts.slice(0, iCr).map((s) => s.M));
+  const iY = pts.findIndex((s) => s.ss >= FY - 1e-6);
+  // no bars on the stretched face: the first crack runs straight up and the beam breaks
+  if (!(As > 0 && ds > H / 2)) { const i0 = L.argmax(pts.slice(0, iCr).map((s) => s.M)); return (CACHE[key] = { pts, Mcr, Mu: Mcr, iCr, iMax: i0, iY: -1, end: "crack", mode: "first crack" }); }
+  const mode = iMax < iCr ? "first crack" : iY >= 0 && iY <= iMax ? (end === "steel" ? "steel stretch" : "ductile") : "crush";
+  return (CACHE[key] = { pts, Mcr, Mu, iCr, iMax, iY, end, mode });
+}
+// state of the mid-span section under a moment M (load control: the first point of the curve that reaches M)
+function stateAt(cv, M) {
+  for (let i = 0; i <= cv.iMax; i++) { const b = cv.pts[i]; if (b.M < M) continue;
+    if (i === 0 || i === cv.iCr) return b;                      // no blending across the jump at the first crack
+    const a = cv.pts[i - 1], t = (M - a.M) / (b.M - a.M), o = {}; for (const k in b) o[k] = a[k] + t * (b[k] - a[k]); return o; }
+  return null; }
+const P1 = new L.Plot("#c", { height: 210, xlim: [-0.45, 6.45], ylim: [0, 1], pad: { l: 14, r: 14, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 270, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  w: { label: "load w on the 6 m span (including self-weight)", min: 0, max: 220, step: 0.5, value: 20, fmt: (v) => v + " kN/m" },
+  bars: { type: "select", label: "steel bars", options: Object.fromEntries(Object.entries(BARS).map(([k, b]) => [k, b.name])), value: "b4h20" },
+  pos: { type: "select", label: "bar position", options: { bottom: "bottom (50 mm from the underside)", top: "top (50 mm from the top face)", none: "no bars: plain concrete" }, value: "bottom" },
+  btns: { type: "buttons", items: [{ label: "▶ Load it to failure", primary: true, id: "play" }] },
+}, () => draw());
+const cfg = () => ({ As: ui.v.pos === "none" ? 0 : BARS[ui.v.bars].As, ds: ui.v.pos === "top" ? 50 : H - 50 });
+const crackR = L.Random(7), JAG = L.range(40).map(() => L.range(8).map(() => crackR.u() - 0.5));
+let R = null;
+function solveNow() { const { As, ds } = cfg(), cv = curve(As, ds), w = ui.v.w, Mmid = w * SPAN * SPAN / 8, st = stateAt(cv, Mmid);
+  return { As, ds, cv, w, Mmid, st, failed: !st, wcr: cv.Mcr * 8 / SPAN ** 2, wu: cv.Mu * 8 / SPAN ** 2 }; }
+function drawBeam() {
+  const c = P1.ctx, { cv, w, st, failed, ds, As } = R, X = (x) => P1.X(x), top = 74, hp = 72, k = hp / H;
+  P1.clear();
+  // load
+  const n = 24, ah = 14 + 26 * Math.min(1, w / 60);
+  for (let i = 0; i <= n; i++) P1.arrow(i * SPAN / n, P1.iy(top - 6 - ah), i * SPAN / n, P1.iy(top - 3), { color: L.col("s2"), width: 1.2, head: 5 });
+  P1.text("w = " + w + " kN/m", SPAN / 2, P1.iy(top - 14 - ah), { size: 11.5, color: L.col("s2"), weight: 600 });
+  // concrete body (broken in two if failed)
+  const drop = failed ? 16 : 0, mid = X(3);
+  c.save(); c.fillStyle = L.col("ink2"); c.globalAlpha = 0.18;
+  if (!failed) c.fillRect(X(0), top, X(SPAN) - X(0), hp);
+  else { c.beginPath(); c.moveTo(X(0), top); c.lineTo(mid - 4, top + drop); c.lineTo(mid + 6, top + hp + drop); c.lineTo(X(0), top + hp); c.fill();
+    c.beginPath(); c.moveTo(X(SPAN), top); c.lineTo(mid + 4, top + drop); c.lineTo(mid + 10, top + hp + drop); c.lineTo(X(SPAN), top + hp); c.fill(); }
+  c.globalAlpha = 1; c.strokeStyle = L.col("ink2"); c.lineWidth = 1.2; if (!failed) c.strokeRect(X(0), top, X(SPAN) - X(0), hp); c.restore();
+  // bars
+  if (As > 0) { const yb = top + ds * k; c.save(); c.strokeStyle = L.col("s7"); c.lineWidth = 2 + Math.min(3, As / 1500); c.beginPath();
+    if (!failed || ds < H / 2) { c.moveTo(X(0.05), yb); c.lineTo(X(SPAN - 0.05), yb); } else { c.moveTo(X(0.05), yb); c.lineTo(mid, yb + drop * 0.9); c.lineTo(X(SPAN - 0.05), yb); }
+    c.stroke(); c.restore(); }
+  // cracks where the moment exceeds the cracking moment
+  let ncr = 0;
+  if (!failed) for (let j = 0; j < 40; j++) { const xp = 0.15 + j * (SPAN - 0.3) / 39, Mx = w * xp * (SPAN - xp) / 2; if (Mx <= cv.Mcr) continue;
+    const s = stateAt(cv, Mx); if (!s) continue; ncr++;
+    const hgt = Math.max(0.1, (H - s.x) / H) * hp * 0.92, wid = L.clamp(0.8 + 900 * s.es, 0.8, 4);
+    c.save(); c.strokeStyle = L.col("s8"); c.lineWidth = wid; c.beginPath();
+    JAG[j].forEach((jg, q) => { const yy = top + hp - hgt * q / 7, xx = X(xp) + jg * 5 * (q > 0 ? 1 : 0); q ? c.lineTo(xx, yy) : c.moveTo(xx, yy); }); c.stroke(); c.restore(); }
+  else { c.save(); c.strokeStyle = L.col("s8"); c.lineWidth = 3; c.beginPath(); c.moveTo(mid, top + drop); c.lineTo(mid + 6, top + hp + drop); c.stroke(); c.restore(); }
+  // supports
+  [0, SPAN].forEach((x, i) => { const Xs = X(x), Y = top + hp; c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(Xs, Y); c.lineTo(Xs - 9, Y + 14); c.lineTo(Xs + 9, Y + 14); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  const msg = failed ? (cv.mode === "first crack" ? "BROKEN at the first crack: nothing carries the tension" : cv.mode === "crush" ? "FAILED: the concrete crushed before the steel yielded (no warning)" : "FAILED after the steel yielded: wide cracks and sag gave warning")
+    : ncr ? ncr + " cracks drawn (red) where the tension exceeds " + FCTM + " MPa; " + (R.st.ss >= FY - 1e-6 ? "the steel is yielding" : "bars in tension") : "no cracks yet: the whole section works";
+  P1.text(msg, P1.W / 2, top + hp + 34, { px: true, size: 12, weight: failed ? 700 : 500, color: failed ? L.col("s8") : L.col("ink2"), align: "center" });
+  P1.text("6 m span, section 300 × 500 mm (depth drawn about twice true scale)", P1.W / 2, P1.H - 12, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function drawSection() {
+  const c = P2.ctx, W = P2.W, Hc = P2.H, { st, failed, ds, As, cv } = R, top = 46, hp = Hc - 84, k = hp / H;
+  P2.clear();
+  const s = failed ? cv.pts[cv.pts.length - 1] : st, cols = [0.04 * W, 0.37 * W, 0.68 * W], pw = 0.27 * W;
+  P2.text("mid-span section", cols[0] + 60 * k * 1.0 + 20, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  P2.text("strain", cols[1] + pw / 2, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  P2.text("stress and forces", cols[2] + pw / 2, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  // cross-section to scale
+  const sx = cols[0] + 10, sw = B * k; c.save(); c.fillStyle = L.col("ink2"); c.globalAlpha = 0.18; c.fillRect(sx, top, sw, hp); c.globalAlpha = 1;
+  c.strokeStyle = L.col("ink2"); c.strokeRect(sx, top, sw, hp);
+  if (s && s.x > 0 && s.x < H && s.ebot > ECR) { c.fillStyle = L.col("s8"); c.globalAlpha = 0.12; c.fillRect(sx, top + s.x * k, sw, hp - s.x * k); }
+  c.globalAlpha = 1; c.restore();
+  if (As > 0) { const nb = { 226: 2, 603: 3, 1257: 4, 1963: 4, 2945: 6, 5630: 7 }[As] || 4, dia = Math.sqrt(As / nb * 4 / Math.PI) * k;
+    for (let i = 0; i < nb; i++) P2.dot(P2.ix(sx + 40 * k + i * (sw - 80 * k) / (nb - 1)), P2.iy(top + ds * k), { r: Math.max(2.5, dia / 2), color: L.col("s7") }); }
+  if (!s) return;
+  const yNA = top + L.clamp(s.x, 0, H) * k;
+  c.save(); c.setLineDash([5, 4]); c.strokeStyle = L.col("ink2"); c.beginPath(); c.moveTo(sx - 6, yNA); c.lineTo(W - 6, yNA); c.stroke(); c.restore();
+  P2.text("neutral axis, x = " + L.fmt(s.x, 0) + " mm", sx + sw + 6, yNA - 9, { px: true, size: 10.5, color: L.col("ink2"), align: "left" });
+  // strain diagram: straight line
+  const z1 = cols[1] + pw / 2, es = Math.max(Math.abs(s.etop), Math.abs(s.ebot), 1e-9), kx = pw / 2 / es;
+  c.save(); c.strokeStyle = L.col("axis"); c.beginPath(); c.moveTo(z1, top); c.lineTo(z1, top + hp); c.stroke();
+  c.fillStyle = L.col("s1"); c.globalAlpha = 0.25; c.beginPath(); c.moveTo(z1, yNA); c.lineTo(z1 - s.etop * kx, top); c.lineTo(z1, top); c.closePath(); c.fill();
+  c.fillStyle = L.col("s8"); c.beginPath(); c.moveTo(z1, yNA); c.lineTo(z1 + s.ebot * kx, top + hp); c.lineTo(z1, top + hp); c.closePath(); c.fill();
+  c.globalAlpha = 1; c.strokeStyle = L.col("ink"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(z1 - s.etop * kx, top); c.lineTo(z1 + s.ebot * kx, top + hp); c.stroke(); c.restore();
+  P2.text("−" + L.fmt(s.etop * 1000, 2) + " ‰", z1 - 4, top - 9, { px: true, size: 11, weight: 600, color: L.col("s1"), align: "right" });
+  if (As > 0) { const ysb = top + ds * k, esb = s.es; P2.dot(P2.ix(z1 + esb * kx), P2.iy(ysb), { r: 5, color: L.col("s7") });
+    P2.text((esb >= 0 ? "bars +" : "bars ") + L.fmt(esb * 1000, 2) + " ‰", z1 + esb * kx + (esb >= 0 ? -6 : 8), ysb + (ds > H / 2 ? 16 : -14), { px: true, size: 11, weight: 600, color: L.col("s7"), align: esb >= 0 ? "right" : "left" }); }
+  P2.text("ε_cr = " + L.fmt(ECR * 1000, 3) + " ‰ cracks", z1 + 4, top + hp + 22, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  // stress diagram: concrete curve, steel force
+  const z2 = cols[2] + 10, ksig = (pw - 30) / FCM;
+  c.save(); c.strokeStyle = L.col("axis"); c.beginPath(); c.moveTo(z2, top); c.lineTo(z2, top + hp); c.stroke();
+  c.fillStyle = L.col("s1"); c.globalAlpha = 0.3; c.beginPath(); c.moveTo(z2, top);
+  for (let i = 0; i <= 60; i++) { const z = H * i / 60, sg = sigma(s.phi * (s.x - z)); c.lineTo(z2 + Math.max(0, sg) * ksig, top + z * k); }
+  c.lineTo(z2, top + hp); c.closePath(); c.fill(); c.globalAlpha = 1;
+  c.fillStyle = L.col("s8"); c.beginPath(); c.moveTo(z2, top);
+  for (let i = 0; i <= 60; i++) { const z = H * i / 60, sg = sigma(s.phi * (s.x - z)); c.lineTo(z2 + Math.min(0, sg) * ksig * 5, top + z * k); }
+  c.lineTo(z2, top + hp); c.closePath(); c.globalAlpha = 0.35; c.fill(); c.restore();
+  const smax = Math.max(...L.range(61).map((i) => sigma(s.phi * (s.x - H * i / 60))));
+  P2.text("concrete " + L.fmt(smax, 1) + " MPa", z2 + 4, top - 9, { px: true, size: 11, weight: 600, color: L.col("s1"), align: "left" });
+  if (As > 0) { const ysb = top + ds * k, T = As * s.ss / 1000, al = Math.min(pw - 20, 12 + Math.abs(T) / 25);
+    if (Math.abs(T) > 0.5) P2.arrow(P2.ix(z2 + (T > 0 ? 4 : al)), P2.iy(ysb), P2.ix(z2 + (T > 0 ? al : 4)), P2.iy(ysb), { color: L.col("s7"), width: 3, head: 9 });
+    P2.text("steel " + L.fmt(s.ss, 0) + " MPa, " + L.fmt(Math.abs(T), 0) + " kN", z2 + 4, ysb + (ds > H / 2 ? 18 : -16), { px: true, size: 11, weight: 600, color: L.col("s7"), align: "left" }); }
+}
+function draw() {
+  R = solveNow(); drawBeam(); drawSection();
+  const { cv, st, failed } = R, lev = st && R.As > 0 && st.ss > 1 && st.ebot > ECR ? R.Mmid * 1e6 / (R.As * st.ss) : NaN;
+  const modeTxt = { "first crack": "brittle: breaks at the first crack", ductile: "ductile: steel yields, then concrete crushes", "steel stretch": "steel yields and over-stretches (5 % strain)", crush: "brittle: concrete crushes first" }[cv.mode];
+  L.readout("#ro", {
+    "mid-span moment": L.fmt(R.Mmid, 1) + " kNm", "first crack at": L.fmt(cv.Mcr, 1) + " kNm (w = " + L.fmt(R.wcr, 1) + " kN/m)",
+    "capacity (model)": L.fmt(cv.Mu, 0) + " kNm (w = " + L.fmt(R.wu, 1) + " kN/m)", "failure mode": modeTxt,
+    "steel stress": failed ? "–" : R.As ? L.fmt(st.ss, 0) + " MPa" + (st.ss >= FY - 1e-6 ? " (yielding)" : "") : "no steel",
+    "lever arm z = M / T": isFinite(lev) ? L.fmt(lev, 0) + " mm" : "–",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "concrete compression", color: L.col("s1"), kind: "box" }, { label: "tension, cracks", color: L.col("s8"), kind: "box" },
+  { label: "steel bars", color: L.col("s7"), kind: "line" }, { label: "load", color: L.col("s2"), kind: "line" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt += dt / 7; const wt = Math.min(1, tt) * R.wu * 1.03 + 0.5; ui.set("w", Math.min(220, Math.round(wt * 2) / 2), false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Load it to failure", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: the start beam, 4 bars of 20 mm at the bottom, 20 kN/m on 6 m (M = 90 kNm) ----
+(() => {
+  const cv = curve(1257, 450), plain = curve(0, 450), st = stateAt(cv, 90), T = 1257 * st.ss / 1000, z = 90e6 / (1257 * st.ss), My = cv.pts[cv.iY].M;
+  const f1 = (v) => v.toFixed(1), f0 = (v) => v.toFixed(0);
+  const beam = (g, o = {}) => { const x0 = g.W * 0.08, x1 = g.W * 0.92, top = o.top || g.H * 0.36, hp = o.hp || 64;
+    g.box(x0, top, x1 - x0, hp, { fill: g.a("ink2", 0.15), stroke: "ink2", r: 2 });
+    if (o.bars) g.line([[x0 + 6, top + hp - 7], [x1 - 6, top + hp - 7]], { color: "s7", lw: 3.5 });
+    [x0, x1].forEach((X) => g.line([[X, top + hp + 2], [X - 9, top + hp + 16], [X + 9, top + hp + 16]], { color: "ink2", lw: 1.5, close: true }));
+    for (let i = 0; i <= 20; i++) { const X = x0 + (x1 - x0) * i / 20; g.arrow(X, top - 30, X, top - 4, { color: "s2", lw: 1.1, head: 5 }); }
+    return { x0, x1, top, hp, mid: (x0 + x1) / 2 }; };
+  const crack = (g, X, yb, h, wid, a = 1) => g.line([[X, yb], [X + 2, yb - h * 0.35], [X - 2, yb - h * 0.7], [X + 1, yb - h]], { color: "s8", lw: wid, alpha: a });
+  const steps = [
+    { how: 0, title: "The load bends the beam", dur: 4,
+      text: "A 6 m beam, 300 × 500 mm, carries 20 kN/m, a mid-span moment of $20 \\times 6^2 / 8 = 90$ kNm. The top is squeezed, the bottom stretched.",
+      draw(g, p) { const b = beam(g, { bars: true }), a = g.seg(p, 0.2, 0.7);
+        g.arrow(b.mid - 20, b.top + 12, b.mid - 20 + 40 * a, b.top + 12, { color: "s1", lw: 3, head: 9 }); g.arrow(b.mid + 20, b.top + 12, b.mid + 20 - 40 * a, b.top + 12, { color: "s1", lw: 3, head: 9 });
+        g.arrow(b.mid - 20, b.top + b.hp - 18, b.mid - 20 - 40 * a, b.top + b.hp - 18, { color: "s8", lw: 3, head: 9 }); g.arrow(b.mid + 20, b.top + b.hp - 18, b.mid + 20 + 40 * a, b.top + b.hp - 18, { color: "s8", lw: 3, head: 9 });
+        g.chip(b.mid, b.top + b.hp + 40, "M = 90 kNm at mid-span", { tone: "s7", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 1, title: "Plain concrete cracks and snaps", dur: 4.5,
+      text: "Without bars, the bottom reaches concrete's tensile strength of 2.9 MPa at only " + f1(plain.Mcr) + " kNm (" + f1(plain.Mcr * 8 / 36) + " kN/m). The crack runs straight up and the beam breaks: brittle, no warning.",
+      draw(g, p) { const b = beam(g), a = g.seg(p, 0.1, 0.8); crack(g, b.mid, b.top + b.hp, b.hp * a, 2.5);
+        g.chip(b.mid, b.top + b.hp + 40, "plain concrete: breaks at " + f0(plain.Mcr) + " kNm", { tone: "s8", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 2, title: "Bars carry the pull across the cracks", dur: 4.5,
+      text: "With four 20 mm bars (1257 mm²) at the bottom, cracks still open, first at " + f1(cv.Mcr) + " kNm, but they stop part-way up: at 90 kNm the bars carry " + f0(st.ss) + " MPa and the concrete above the cracks does the squeezing.",
+      draw(g, p) { const b = beam(g, { bars: true }), hc = (1 - st.x / H) * b.hp;
+        [-3, -2, -1, 0, 1, 2, 3].forEach((k, i) => { const X = b.mid + k * (b.x1 - b.x0) * 0.075, sc = 1 - Math.abs(k) * 0.18; crack(g, X, b.top + b.hp, hc * sc * g.seg(p, i * 0.08, i * 0.08 + 0.4), 1.5); });
+        g.chip(b.mid, b.top + b.hp + 40, "bars: σ = " + f0(st.ss) + " MPa", { tone: "s7", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 3, title: "Push and pull make a couple", dur: 5,
+      text: "At mid-span the compression zone is " + f0(st.x) + " mm deep. The bars pull with $T = 1257 \\times " + f0(st.ss) + " = " + f0(T) + "$ kN, the concrete pushes back as hard, " + f0(z) + " mm higher: $" + f0(T) + " \\times 0." + f0(z) + " = 90$ kNm.",
+      draw(g, p) { const k = (g.H * 0.72) / H, sx = g.W * 0.16, top = g.H * 0.12, sw = 300 * k, hp = H * k, yx = top + st.x * k, yb = top + 450 * k;
+        g.box(sx, top, sw, hp, { fill: g.a("ink2", 0.15), stroke: "ink2", r: 1 });
+        g.box(sx, top, sw, st.x * k, { tone: "s1", alpha: 0.5, r: 1 });
+        for (let i = 0; i < 4; i++) g.dot(sx + 30 * k + i * (sw - 60 * k) / 3, yb, 4, { tone: "s7" });
+        g.line([[sx - 8, yx], [g.W * 0.92, yx]], { color: "ink2", lw: 1, dash: [5, 4] }); g.text(sx + sw + 8, yx - 9, "neutral axis", { size: 10.5, color: "ink2", align: "left" });
+        const xa = g.W * 0.55, a = g.seg(p, 0, 0.6), yc = top + st.x * k / 3;
+        g.arrow(xa + 90, yc, xa + 90 - 80 * a, yc, { color: "s1", lw: 4, head: 12 }); g.chip(xa + 96, yc, "C = " + f0(T) + " kN", { tone: "s1", align: "left", alpha: g.seg(p, 0.3, 0.7) });
+        g.arrow(xa, yb, xa + 80 * a, yb, { color: "s7", lw: 4, head: 12 }); g.chip(xa + 86, yb, "T = " + f0(T) + " kN", { tone: "s7", align: "left", alpha: g.seg(p, 0.3, 0.7) });
+        g.line([[xa - 20, yc], [xa - 20, yb]], { color: "ink", lw: 1.5, alpha: g.seg(p, 0.5, 0.8) }); g.text(xa - 26, (yc + yb) / 2, "z = " + f0(z) + " mm", { size: 11, align: "right", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "Yield first, then crush: a warning", dur: 5.5,
+      text: "Load it further: the bars yield at " + f0(My) + " kNm (" + f1(My * 8 / 36) + " kN/m), the cracks widen and the beam bends a lot; the top concrete crushes at " + f0(cv.Mu) + " kNm, almost seven times the load that made the first crack.",
+      draw(g, p) { const x0 = g.W * 0.12, x1 = g.W * 0.9, y0 = g.H * 0.88, y1 = g.H * 0.1, last = cv.pts[cv.iMax], pm = last.phi, Mm = cv.Mu * 1.1;
+        const X = (ph) => x0 + (x1 - x0) * ph / pm, Y = (m) => y0 + (y1 - y0) * m / Mm, n = Math.max(2, Math.round(cv.iMax * g.seg(p, 0, 0.85)));
+        g.line([[x0, y0], [x1, y0]], { color: "axis" }); g.line([[x0, y0], [x0, y1]], { color: "axis" });
+        g.text(x1, y0 + 14, "curvature (bending)", { size: 11, color: "ink2", align: "right" }); g.text(x0 + 6, y1, "moment (kNm)", { size: 11, color: "ink2", align: "left" });
+        g.line(cv.pts.slice(0, n + 1).map((s) => [X(s.phi), Y(s.M)]), { color: "s7", lw: 2.5 });
+        const mk = (i, s, tone, lab, al) => { const q = cv.pts[i]; g.dot(X(q.phi), Y(q.M), 5, { tone, alpha: al }); g.chip(X(q.phi) + 10, Y(q.M) + 16, lab, { tone, align: "left", alpha: al }); };
+        mk(cv.iCr, 0, "s8", "first crack " + f0(cv.Mcr), g.seg(p, 0.05, 0.2)); mk(cv.iY, 0, "s4", "bars yield " + f0(My), g.seg(p, 0.5, 0.65));
+        const q = cv.pts[cv.iMax]; g.dot(X(q.phi), Y(q.M), 6, { tone: "s1", alpha: g.seg(p, 0.85, 1) }); g.chip(X(q.phi) - 8, Y(q.M) - 16, "concrete crushes " + f0(cv.Mu), { tone: "s1", align: "right", alpha: g.seg(p, 0.85, 1) }); } },
+  ];
+  L.flow({ title: "Watch a reinforced concrete beam work", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam deflection &amp; stiffness</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="beam-deflection">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand in the middle of a long plank across a stream and it dips; on a short plank you hardly notice. A beam that is strong enough not to break can still bend too much: floors that bounce, plaster that cracks, doors that stick. How much it sags depends on three things. The load and the span make it bend; the material's stiffness $E$ (steel is about twenty times stiffer than wood) and the shape of the section, through its second moment of area $I$, resist bending. The span matters far more than anything else: every metre of span bends more because the moment there is larger, and there are more metres of it to add up, so the sag grows with the span to the fourth power.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load bends the beam: the bending moment $M$ is largest at mid-span.</li>
+    <li>Each short slice curves in proportion to $M/EI$: a stiffer material or a deeper section curves less.</li>
+    <li>The small curvatures add up along the span, first into a slope and then into a downward deflection.</li>
+    <li>The sag at mid-span is compared with a limit such as span/360.</li>
+    <li>Curvature grows with $wL^2$ and adding it up over the span multiplies by $L^2$ again, so the sag grows with $L^4$.</li>
+  </ol>
+</div>
+<h2>From the elastic curve to a floor that does not bounce</h2>
+<p>In 1694 Jacob Bernoulli showed that the curvature of a bent elastic strip is proportional to the bending moment at that point. Leonhard Euler worked out the shapes this produces in 1744 (his study of the "elastica"), and the combination became known as the Euler–Bernoulli beam theory, in use by about 1750. Engineers did not trust it for real beams until Claude-Louis Navier, in 1826, put the neutral axis in the right place and gave the stiffness as the product $EI$. Today every floor, roof and bridge is checked for deflection as well as strength, and for many beams, especially long timber and steel ones, the deflection check is the one that sets the size.</p>
+$$ \frac{d^2 y}{dx^2} = \frac{M(x)}{E\,I} $$
+<span class="fx"><b>In words:</b> how sharply the beam curves at a point is the bending moment there divided by the bending stiffness $EI$. Add up (integrate) the curvature once along the beam and you get its slope; add up the slope and you get the deflection.<span class="sym">$y$ — deflection (mm); $x$ — position along the span (mm); $M$ — bending moment (N·mm); $E$ — Young's modulus (MPa); $I$ — second moment of area (mm⁴)</span></span>
+$$ \delta_{\max} = \frac{5\,w L^4}{384\,E I}\ \ \text{(uniform load)}, \qquad \delta_{\max} = \frac{P L^3}{48\,E I}\ \ \text{(point load at mid-span)} $$
+<span class="fx"><b>In words:</b> the mid-span sag of a simply supported beam. For a load spread along the beam it grows with the fourth power of the span: twice the span gives $2^4 = 16$ times the sag under the same load per metre. A deeper section helps a lot, because $I$ of a rectangle grows with the cube of its depth: twice as deep sags eight times less, while twice as wide only halves the sag.<span class="sym">$\delta_{\max}$ — mid-span deflection (mm); $w$ — load per length (N/mm = kN/m); $L$ — span (mm); $P$ — point load (N)</span></span>
+<p>What limit to use is a design decision written into codes. In the United States, the International Building Code (table 1604.3) limits floor members to span/360 under live load and span/240 under dead plus live load; European practice leaves the limits to national annexes and the project. A 4 m floor joist checked at span/360 may sag 11 mm. Timber also creeps: under a long-lasting load its sag keeps growing, by a factor of 1.6 for solid timber in a heated building under Eurocode 5 ($1 + k_{\text{def}}$ with $k_{\text{def}} = 0.6$). The moment that drives the sag is the one from the <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">bending moment diagram</a>, and the $I$ that resists it is the one from <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress and section shape</a>.</p>
+<div class="callout"><b>Pitfalls</b>Strong is not stiff: a steel beam can be at half its strength and still sag beyond the limit, and an aluminium beam of the same shape is just as strong as some steels but sags three times as much. Do not mix units: with $w$ in kN/m (= N/mm), $L$ in mm, $E$ in MPa and $I$ in mm⁴, the deflection comes out in mm. And concrete beams sag far more after they crack than the uncracked $I$ suggests.</div>
+<p><b>About the model.</b> Euler–Bernoulli beam theory for a simply supported, linear elastic beam under a uniform load that includes its self-weight; no creep, no shear deformation, no cracking. Mean stiffness values: timber C24 from EN 338 (11 GPa), glulam GL24h from EN 14080 (11.5 GPa), steel 210 GPa, aluminium 70 GPa. The steel and aluminium I-beams have flanges half as wide as the depth and a thickness of a thirtieth of the depth, a shape close to rolled beams. The lab checks the total load against span/360 for simplicity. Real floors are designed by a licensed engineer to the local code, which also covers vibration, creep and the load cases.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a C24 timber joist 75 × 225 mm spanning 4 m with 2 kN/m. It sags 8.5 mm, inside the span/360 limit of 11.1 mm.</li>
+  <li>Double the span to 8 m: the sag becomes 136 mm, sixteen times as much, while the limit only doubles to 22.2 mm. The curve below shows that the longest span this joist can do within the limit is 4.4 m.</li>
+  <li>Back at 4 m, double the depth to 450 mm: the sag falls eight times, to 1.06 mm.</li>
+  <li>Choose the steel I-beam, 300 mm deep, at 8 m with 10 kN/m. It sags 34.3 mm, more than the 22.2 mm limit, although its bending stress is only 162 MPa, under half the 355 MPa it could take: stiffness, not strength, sets the size. The same shape in aluminium sags three times as much, 103 mm.</li>
+</ul></div>
+<div class="refs">References: J. Bernoulli, "Curvatura laminae elasticae", Acta Eruditorum (1694); L. Euler, "Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes", appendix "De curvis elasticis" (Lausanne, 1744); C.-L. Navier, "Résumé des leçons données à l'École des Ponts et Chaussées" (Paris, 1826); S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953); J. M. Gere and B. J. Goodno, "Mechanics of Materials" (Cengage), chapter on deflections of beams; International Code Council, "International Building Code", table 1604.3 (deflection limits); EN 338 "Structural timber: strength classes" (CEN, 2016); EN 14080 "Timber structures: glued laminated timber" (CEN, 2013); EN 1995-1-1 "Design of timber structures", table 3.2 (k_def) (CEN, 2004).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Euler-Bernoulli deflection of a simply supported beam under a uniform load (linear elastic) ----
+const MATS = {
+  c24: { name: "timber C24 joist, 75 mm wide", E: 11000, b: 75, fname: "C24 strength f_m,k = 24 MPa" },
+  gl: { name: "glulam GL24h, 140 mm wide", E: 11500, b: 140, fname: "GL24h strength f_m,g,k = 24 MPa" },
+  st: { name: "steel I-beam (S355)", E: 210000, I: true, fname: "S355 yields at 355 MPa" },
+  al: { name: "aluminium I-beam, same shape", E: 70000, I: true, fname: "6082-T6 proof strength about 250 MPa" },
+};
+const PD = new L.Plot("#c", { height: 250, xlim: [-0.3, 4.3], ylim: [-20, 5], pad: { l: 56, b: 30, r: 16, t: 14 } });
+const PS = new L.Plot("#c2", { height: 200, xlim: [0, 12], ylim: [0, 60], pad: { l: 56, b: 30, r: 16, t: 14 } });
+const ui = L.controls("#ctl", {
+  mat: { type: "select", label: "beam", options: Object.fromEntries(Object.entries(MATS).map(([k, m]) => [k, m.name])), value: "c24" },
+  Lm: { label: "span L", min: 2, max: 12, step: 0.25, value: 4, fmt: (v) => v + " m" },
+  h: { label: "depth h", min: 100, max: 600, step: 5, value: 225, fmt: (v) => v + " mm" },
+  w: { label: "load w (including self-weight)", min: 0.5, max: 30, step: 0.5, value: 2, fmt: (v) => v + " kN/m" },
+  btns: { type: "buttons", items: [{ label: "▶ Stretch the span", primary: true, id: "play" }] },
+}, () => draw());
+function sec(m, h) {
+  if (!m.I) return { I: m.b * h ** 3 / 12, W: m.b * h ** 2 / 6 };
+  const b = 0.5 * h, tf = h / 30, tw = 0.6 * tf, I = (b * h ** 3 - (b - tw) * (h - 2 * tf) ** 3) / 12;
+  return { I, W: I / (h / 2) };
+}
+const defl = (w, Lmm, E, I, x) => w * x * (Lmm ** 3 - 2 * Lmm * x * x + x ** 3) / (24 * E * I);   // mm, w in N/mm
+const dmax = (w, Lmm, E, I) => 5 * w * Lmm ** 4 / (384 * E * I);
+let R = null;
+function calc() {
+  const m = MATS[ui.v.mat], s = sec(m, ui.v.h), Lmm = ui.v.Lm * 1000, w = ui.v.w;
+  const d = dmax(w, Lmm, m.E, s.I), lim = Lmm / 360, Lmax = Math.cbrt(384 * m.E * s.I / (5 * w * 360)) / 1000;
+  const sig = w * Lmm * Lmm / 8 / s.W;
+  return { m, s, Lmm, w, d, lim, Lmax, sig, EI: m.E * s.I / 1e9 };
+}
+function support(Pl, x, y, roller) {
+  const c = Pl.ctx, X = Pl.X(x), Y = Pl.Y(y); c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 9, Y + 14); c.lineTo(X + 9, Y + 14); c.closePath(); c.fill(); c.stroke();
+  if (roller) [-5, 5].forEach((d) => { c.beginPath(); c.arc(X + d, Y + 17.5, 3, 0, 7); c.stroke(); });
+  c.restore();
+}
+function draw() {
+  R = calc(); const { m, s, Lmm, w, d, lim } = R, Lm = ui.v.Lm;
+  const ymax = Math.max(1.3 * d, 1.6 * lim);
+  PD.setLimits([-0.35, Lm + 0.35], [-ymax, 0.3 * ymax]);
+  PD.clear().axes({ xlabel: "position along the span (m)", ylabel: "sag (mm)", yfmt: (v) => L.fmt(Math.abs(v), 1) });
+  const xs = L.linspace(0, Lm, 161), ys = xs.map((x) => -defl(w, Lmm, m.E, s.I, x * 1000));
+  PD.hline(-lim, { color: L.col("s8"), dash: [6, 4], width: 1.5 });
+  PD.text("limit span/360 = " + L.fmt(lim, 1) + " mm", Lm, -lim, { size: 11, color: L.col("s8"), align: "right", dy: 11 });
+  PD.line([0, Lm], [0, 0], { color: L.col("ink2"), width: 1, dash: [3, 4] });
+  PD.area(xs, ys, { color: d > lim ? L.col("s8") : L.col("s1"), alpha: 0.12 });
+  PD.line(xs, ys, { color: L.col("s1"), width: 4 });
+  support(PD, 0, 0, false); support(PD, Lm, 0, true);
+  const n = Math.max(6, Math.round(Lm * 2)); for (let i = 0; i <= n; i++) PD.arrow(i * Lm / n, 0.27 * ymax, i * Lm / n, 0.05 * ymax, { color: L.col("s2"), width: 1.2, head: 6 });
+  PD.text("w = " + w + " kN/m", Lm / 2, 0.27 * ymax, { size: 11, color: L.col("s2"), dy: -9 });
+  PD.dot(Lm / 2, -d, { r: 6, color: d > lim ? L.col("s8") : L.col("s1") });
+  PD.text("δ = " + L.fmt(d, d < 10 ? 2 : 1) + " mm", Lm / 2, -d, { size: 12, weight: 700, color: L.col("ink"), dy: d > 0.75 * ymax ? -14 : 14 });
+  // sag against span for this beam and load
+  const Ls = L.linspace(0.5, 12, 120), ds = Ls.map((x) => dmax(w, x * 1000, m.E, s.I));
+  const top = Math.max(50, Math.min(4 * Math.max(d, 12000 / 360), 2000));
+  PS.setLimits([0, 12], [0, top]);
+  PS.clear().axes({ xlabel: "span L (m)", ylabel: "mid-span sag (mm)" });
+  PS.clip(true);
+  PS.line([0, 12], [0, 12000 / 360], { color: L.col("s8"), dash: [6, 4], width: 1.5 });
+  PS.line(Ls, ds, { color: L.col("s1"), width: 2.5 });
+  PS.clip(false);
+  if (R.Lmax <= 12) { PS.marker(R.Lmax, R.Lmax * 1000 / 360, { color: L.col("s8"), r: 6, width: 2 }); PS.text("longest span " + L.fmt(R.Lmax, 1) + " m", R.Lmax, R.Lmax * 1000 / 360, { size: 11, color: L.col("s8"), align: "right", dx: -12, dy: -16 }); }
+  if (d <= top) PS.dot(Lm, d, { r: 6, color: L.col("s2") });
+  L.readout("#ro", {
+    "mid-span sag δ": L.fmt(d, d < 10 ? 2 : 1) + " mm (span/" + L.fmt(Lmm / d, 0) + ")", "limit span/360": L.fmt(lim, 1) + " mm: " + (d <= lim ? "OK" : "too much sag"),
+    "span-to-depth ratio": L.fmt(Lmm / ui.v.h, 1), "bending stiffness EI": L.fmt(R.EI, 0) + " kNm²",
+    "longest span within span/360": R.Lmax > 30 ? "over 30 m" : L.fmt(R.Lmax, 2) + " m", "bending stress (for comparison)": L.fmt(R.sig, 0) + " MPa (" + m.fname + ")",
+  });
+}
+PD.ondraw = draw; PS.ondraw = draw;
+L.legend("#leg", [{ label: "deflected beam (vertical scale in mm)", color: L.col("s1"), kind: "line" }, { label: "limit span/360", color: L.col("s8"), kind: "dash" },
+  { label: "uniform load", color: L.col("s2"), kind: "line" }, { label: "this span (lower chart)", color: L.col("s2"), kind: "dot" }]);
+let t = 0;
+const loop = L.loop((dt) => { t = Math.min(1, t + dt / 6); ui.set("Lm", Math.round((2 + 10 * t) * 4) / 4, false); draw(); if (t >= 1) { t = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Stretch the span", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: a 75 x 225 mm C24 joist, 4 m span, 2 kN/m ----
+(() => {
+  const E = 11000, I = 75 * 225 ** 3 / 12, EI = E * I / 1e9, Lf = 4, wf = 2, Mmax = wf * Lf * Lf / 8;
+  const dm = dmax(wf, 4000, E, I), slope = wf * 4000 ** 3 / (24 * E * I), kap = Mmax / EI;
+  const geo = (g) => { const x0 = g.W * 0.1, x1 = g.W * 0.9; return { x0, x1, X: (x) => x0 + (x1 - x0) * x / Lf }; };
+  const beamLine = (g, G, y0, sagPx, o = {}) => { const pts = L.linspace(0, Lf, 60).map((x) => [G.X(x), y0 + sagPx * defl(wf, 4000, E, I, x * 1000) / dm]);
+    g.line(pts, { color: o.color || "s1", lw: o.lw || 5 });
+    [[G.X(0), false], [G.X(Lf), true]].forEach(([X]) => g.line([[X, y0 + 4], [X - 9, y0 + 18], [X + 9, y0 + 18]], { color: "ink2", lw: 1.5, close: true })); return pts; };
+  const steps = [
+    { how: 0, title: "The load makes a bending moment", dur: 4,
+      text: "The joist carries 2 kN/m over 4 m. The bending moment is zero at the supports and largest at mid-span: $wL^2/8 = 2 \\times 4^2 / 8 = 4$ kNm.",
+      draw(g, p) { const G = geo(g), y0 = g.H * 0.28; beamLine(g, G, y0, 0);
+        for (let i = 0; i <= 12; i++) g.arrow(G.X(i / 3), y0 - 40, G.X(i / 3), y0 - 7, { color: "s2", lw: 1.2, head: 6 });
+        const my = g.H * 0.5, ms = g.H * 0.35 / Mmax, a = g.seg(p, 0, 0.7);
+        const pts = L.linspace(0, Lf, 50).map((x) => [G.X(x), my + a * ms * wf * x * (Lf - x) / 2]);
+        g.line([[G.X(0), my], [G.X(Lf), my]], { color: "axis", lw: 1 }); g.line(pts, { color: "s7", lw: 2.5 });
+        g.chip(G.X(2), my + a * ms * Mmax + 16, "M = 4 kNm", { tone: "s7", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 1, title: "Each slice curves by M / EI", dur: 4.5,
+      text: "$EI = 11\\,000$ MPa × 71.2 × 10⁶ mm⁴ = 783 kNm². At mid-span the curvature is $4 / 783 = 0.0051$ per metre, a curve with a radius of 196 m; near the supports it is almost zero.",
+      draw(g, p) { const G = geo(g), y0 = g.H * 0.45; beamLine(g, G, y0, 0, { color: "ink2", lw: 2 });
+        [0.25, 1, 2, 3, 3.75].forEach((x, i) => { const k = x * (Lf - x) / 4, a = g.seg(p, i * 0.12, i * 0.12 + 0.35), X = G.X(x), r = 22;
+          g.box(X - 10, y0 - 18, 20, 36, { tone: "s1", alpha: 0.25 + 0.5 * k * a, r: 2 });
+          g.line(L.linspace(-1, 1, 12).map((u) => [X + u * r, y0 + 30 + 18 * k * a * (1 - u * u) * 0.6]), { color: "s1", lw: 2.5, alpha: a });
+          g.text(X, y0 + 62, (kap * k).toFixed(4) + " /m", { size: 10.5, color: "ink2", alpha: a }); });
+        g.text(g.W / 2, y0 - 34, "curvature = M / EI", { size: 12, bold: true, color: "s1" }); } },
+    { how: 2, title: "Curvatures add up to a sag", dur: 4.5,
+      text: "Added along the span, the curvatures give the ends a slope of 0.0068 (0.39°) and the middle a sag of 8.5 mm, drawn here many times larger.",
+      draw(g, p) { const G = geo(g), y0 = g.H * 0.3, a = g.seg(p, 0, 0.8); beamLine(g, G, y0, g.H * 0.3 * a);
+        g.line([[G.X(0), y0], [G.X(Lf), y0]], { color: "ink2", lw: 1, dash: [4, 4] });
+        g.arrow(G.X(2) + 40, y0, G.X(2) + 40, y0 + g.H * 0.3 * a, { color: "s1", lw: 2, alpha: g.seg(p, 0.5, 0.9) });
+        g.chip(G.X(2) + 50, y0 + g.H * 0.15 * a, "δ = 8.5 mm", { tone: "s1", align: "left", alpha: g.seg(p, 0.6, 1) });
+        g.line([[G.X(0), y0], [G.X(0) + 70, y0 + 70 * 0.4 * a]], { color: "s3", lw: 2, alpha: g.seg(p, 0.4, 0.8) });
+        g.text(G.X(0) + 76, y0 + 26 * a + 10, "end slope 0.39°", { size: 11, color: "s3", align: "left", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 3, title: "Check against the limit", dur: 4,
+      text: "The limit span/360 is $4000 / 360 = 11.1$ mm. The joist sags 8.5 mm: it passes, with 77 % of the allowance used.",
+      draw(g, p) { const G = geo(g), y0 = g.H * 0.3, sc = g.H * 0.3; beamLine(g, G, y0, sc);
+        const yl = y0 + sc * 11.1 / dm; g.line([[G.X(0), yl], [G.X(Lf), yl]], { color: "s8", lw: 1.5, dash: [6, 4], alpha: g.seg(p, 0, 0.4) });
+        g.chip(G.X(Lf) - 4, yl + 16, "limit 11.1 mm", { tone: "s8", align: "right", alpha: g.seg(p, 0, 0.4) });
+        g.chip(G.X(2), y0 + sc * 0.55, "8.5 mm: OK", { tone: "good", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "Double the span: sixteen times the sag", dur: 5,
+      text: "At 8 m the moment is four times as large and acts over twice the length: $2^4 = 16$ times the sag, 136 mm, against a limit of only 22.2 mm.",
+      draw(g, p) { const x0 = g.W * 0.1, x1 = g.W * 0.9, y0 = g.H * 0.18, a = g.seg(p, 0, 0.8), half = x0 + (x1 - x0) / 2;
+        const s4 = 8.5 / 136 * g.H * 0.62, s8 = g.H * 0.62 * a;
+        const shape = (xa, xb, sag, tone, lw) => g.line(L.linspace(0, 1, 60).map((u) => [xa + (xb - xa) * u, y0 + sag * 16 / 5 * u * (1 - 2 * u * u + u ** 3)]), { color: tone, lw });
+        shape(x0, half, s4, "s1", 4); shape(x0, x1, Math.max(s4, s8), "s8", 4);
+        [x0, half, x1].forEach((X) => g.line([[X, y0 + 4], [X - 9, y0 + 18], [X + 9, y0 + 18]], { color: "ink2", lw: 1.5, close: true }));
+        g.chip(x0 + (half - x0) / 2, y0 + s4 + 20, "4 m: 8.5 mm", { tone: "s1" });
+        g.chip(g.W / 2, y0 + Math.max(s4, s8) + 22, "8 m: 136 mm", { tone: "s8", alpha: g.seg(p, 0.6, 1) }); } },
+  ];
+  L.flow({ title: "Watch a joist sag", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -163,19 +163,23 @@ function init() { shown = 99; }
 (() => {
   const lx = 6, ly = 5, A = 30, w = 8.5, per = w * A, Wc = WCOL, n = 4;
   const Ns = [1, 2, 3, 4].map((m) => m * (per + Wc));   // storey forces from the top
-  const plan = (g, hl) => {   // plan of a 3 x 2 bay corner of the grid
-    const sc = Math.min((g.W * 0.46) / 15, (g.H - 70) / 10), ox = 28, oy = 30;
+  const plan = (g, hl) => {   // plan of the top-left corner of a larger floor: slab edges top and left, the floor continues right and down
+    const sc = Math.min((g.W * 0.46) / 15, (g.H - 82) / 12.5), ox = 28, oy = 30;
     const X = (x) => ox + x * sc, Y = (y) => oy + y * sc;
-    g.box(X(0), Y(0), 15 * sc, 10 * sc, { fill: "surface", stroke: "ink2", r: 2, lw: 1 });
+    g.box(X(0), Y(0), 15 * sc, 12.5 * sc, { fill: "surface", stroke: "surface", r: 0, lw: 1 });
     if (hl) hl.forEach(([x0, y0, x1, y1, tone, a]) => g.box(X(x0), Y(y0), (x1 - x0) * sc, (y1 - y0) * sc, { tone, alpha: a, r: 2 }));
-    for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) if (i * 6 <= 15 && j * 5 <= 10) g.dot(X(i * 6), Y(j * 5), 5, { tone: "ink2" });
+    g.line([[X(0), Y(12.5)], [X(0), Y(0)], [X(15), Y(0)]], { color: "ink2", lw: 2 });
+    g.line([[X(15), Y(0)], [X(15), Y(12.5)], [X(0), Y(12.5)]], { color: "ink2", lw: 1, dash: [2, 5] });
+    g.text(X(9), Y(0) - 11, "slab edge", { size: 10.5, color: "ink2" });
+    g.text(X(15), Y(12.5) + 13, "floor continues", { size: 10.5, color: "ink2", align: "right" });
+    for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) g.dot(X(i * 6), Y(j * 5), 5, { tone: "ink2" });
     return { X, Y, sc };
   };
   const steps = [
     { how: 0, title: "Halfway lines give each column its patch", dur: 4,
       text: "On a 6 m × 5 m grid the lines halfway between columns cut the floor into rectangles. The interior column gets 6 m × 5 m = 30 m².",
       draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", g.seg(p, 0.5, 1)]]);
-        [3, 9].forEach((x) => g.line([[t.X(x), t.Y(0)], [t.X(x), t.Y(10)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
+        [3, 9].forEach((x) => g.line([[t.X(x), t.Y(0)], [t.X(x), t.Y(12.5)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
         [2.5, 7.5].forEach((y) => g.line([[t.X(0), t.Y(y)], [t.X(15), t.Y(y)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
         g.dot(t.X(6), t.Y(5), 8, { tone: "s1" });
         g.chip(t.X(6), t.Y(5) + 26, "A_T = 30 m²", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
@@ -205,7 +209,8 @@ function init() { shown = 99; }
     { how: 4, title: "Edge and corner columns carry less", dur: 4.5,
       text: "An edge column's patch stops at the slab edge: 3 m × 5 m = 15 m², so 4 × (127.5 + 14) = 566 kN. A corner column has 3 m × 2.5 m = 7.5 m² and 311 kN.",
       draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", 0.5], [0, 2.5, 3, 7.5, "s4", g.seg(p, 0, 0.4)], [0, 0, 3, 2.5, "s5", g.seg(p, 0.4, 0.8)]]);
-        g.dot(t.X(0), t.Y(5), 8, { tone: "s4" }); g.dot(t.X(0), t.Y(0), 8, { tone: "s5" }); g.dot(t.X(6), t.Y(5), 6, { tone: "s1" });
+        g.dot(t.X(0), t.Y(5), 8, { tone: "s4" }); g.dot(t.X(0), t.Y(0), 8, { tone: "s5" }); g.dot(t.X(6), t.Y(5), 8, { tone: "s1" });
+        [["corner", 1.6, 1.4, g.seg(p, 0.4, 0.8)], ["edge", 1.6, 3.9, g.seg(p, 0, 0.4)], ["interior", 6, 3.9, 1]].forEach(([s, x, y, a]) => g.text(t.X(x), t.Y(y), s, { size: 10.5, bold: true, color: "ink", alpha: a }));
         const bx = g.W * 0.58, bw = g.W * 0.26, maxN = 1076;
         [["interior", 1076, "s1"], ["edge", 566, "s4"], ["corner", 311, "s5"]].forEach(([s, v, tone], k) => {
           const y = g.H * 0.22 + k * 44, a = k === 0 ? 1 : g.seg(p, k * 0.35, k * 0.35 + 0.3);

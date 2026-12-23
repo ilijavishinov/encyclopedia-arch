@@ -24,7 +24,7 @@ Timber: grain & moisture | wood is strong along the grain and weak across it, an
 Engineered timber: glulam, LVL & CLT | gluing many thin layers averages out knots and defects, giving stronger, more predictable and larger members, and cross-laminated panels resist shrinkage and act as walls and slabs
 Steel: iron, carbon & ductility | steel is iron with a little carbon, and the carbon content and cooling set the mix of soft ferrite and hard pearlite that trades strength against ductility and weldability
 Concrete: cement, water & strength | cement reacts with water to make a stone-like paste, and extra water beyond what hydration needs leaves pores, so strength falls as the water–cement ratio rises and grows with curing
-Reinforced concrete | concrete cracks under small tension, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam
+Reinforced concrete | concrete cracks under small tension, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam | reinforced-concrete
 Prestressed concrete | squeezing a beam with tensioned tendons before it is loaded cancels the tension the loads will cause, allowing longer, thinner, crack-free spans
 Masonry: units, mortar & bond | brick and block walls are strong in compression but weak in tension, and overlapping bond patterns spread loads and tie the wall together
 Glass: annealed, toughened & laminated | glass breaks at surface flaws, toughening puts the surface in compression to make it several times stronger, and laminating keeps broken pieces in place
@@ -32,12 +32,12 @@ Fibre composites | strong fibres in a resin matrix give stiffness that depends o
 Durability: carbonation, corrosion & decay | materials degrade by known mechanisms, for example carbon dioxide carbonates concrete at a depth growing with the square root of time until it reaches the steel and corrosion starts
 
 ## Beams, columns & trusses
-Shear force & bending moment diagrams | cutting a beam at every point and balancing each piece gives the internal shear and bending moment, whose diagrams show where a beam works hardest
-Bending stress & section shape | bending squeezes one face and stretches the other, stress grows with distance from the neutral axis, so material far from the middle (as in an I-beam) does the most work
-Beam deflection & stiffness | how far a beam sags grows with the fourth power of span and falls with stiffness E times I, so doubling the span gives sixteen times the sag
+Shear force & bending moment diagrams | cutting a beam at every point and balancing each piece gives the internal shear and bending moment, whose diagrams show where a beam works hardest | shear-moment-diagrams
+Bending stress & section shape | bending squeezes one face and stretches the other, stress grows with distance from the neutral axis, so material far from the middle (as in an I-beam) does the most work | bending-stress
+Beam deflection & stiffness | how far a beam sags grows with the fourth power of span and falls with stiffness E times I, so doubling the span gives sixteen times the sag | beam-deflection
 Shear in beams: why stacked planks slip | bending makes layers try to slide past each other, so a glued stack is many times stiffer than loose planks, and webs and connections must carry this shear
 Continuous beams & indeterminacy | a beam over several supports shares load between spans, with smaller sagging moments but hogging over supports, and indeterminate structures react to support settlement
-Columns & buckling | a slender column fails by bowing sideways at Euler's critical load, which falls with the square of its effective length, while short stocky columns crush instead
+Columns & buckling | a slender column fails by bowing sideways at Euler's critical load, which falls with the square of its effective length, while short stocky columns crush instead | column-buckling
 Triangulation & rigidity | a triangle cannot change shape without changing a side length, so triangulated frames are rigid, and counting bars against joints tells you if a frame is a mechanism
 Trusses: the method of joints | in a pin-jointed truss every member is only in tension or compression, and balancing forces joint by joint finds them all
 Truss forms & depth | top and bottom chords carry the bending moment divided by the depth and the diagonals carry the shear, so deeper trusses use less material and diagonal direction decides which members are struts

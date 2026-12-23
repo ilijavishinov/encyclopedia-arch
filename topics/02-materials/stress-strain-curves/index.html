@@ -172,9 +172,16 @@ function draw() {
       const ie = cq.es.findIndex((x) => x * 100 > xmax), j = ie < 0 ? cq.es.length - 1 : ie - 1;
       const name = MAT[q].name.replace(/,.*$/, MAT[q].tension ? " (t)" : " (c)").replace("high-strength steel", "HS steel");
       if (cq.es[j] * 100 < 0.04 * xmax) tiny.push(name); else labs.push({ name, x: cq.es[j] * 100, y: cq.ss[j], right: ie >= 0 }); });
-    labs.sort((u, v) => v.y - u.y); let lastY = -1e9;   // keep labels at least 13 px apart
-    labs.forEach((l) => { let Y = P.Y(l.y) - 8; if (Y < lastY + 13) Y = lastY + 13; lastY = Y;
-      P.text(l.name, P.X(l.x) + (l.right ? -2 : 4), Y, { px: true, size: 10.5, color: L.col("ink2"), align: l.right ? "right" : "left" }); });
+    // place each label near its curve end; where two labels would overlap, try the free slot closest to it, inside the plot
+    labs.sort((u, v) => v.y - u.y); const placed = [], yTop = P.Y(ymax) + 22, yBot = P.Y(0) - 6;
+    P.ctx.save(); P.ctx.font = "10.5px sans-serif";
+    labs.forEach((l) => { const w = P.ctx.measureText(l.name).width + 8, xa = P.X(l.x) + (l.right ? -2 : 4), x0 = l.right ? xa - w : xa, x1 = x0 + w, Y0 = P.Y(l.y) - 8;
+      const free = (Y) => Y >= yTop && Y <= yBot && placed.every((q) => q.x1 < x0 || q.x0 > x1 || Math.abs(q.Y - Y) >= 13);
+      let Y = Y0; for (let k = 1; k < 40 && !free(Y); k++) Y = Y0 + 13 * Math.ceil(k / 2) * (k % 2 ? -1 : 1);
+      if (!free(Y)) Y = L.clamp(Y0, yTop, yBot);
+      placed.push({ x0, x1, Y }); l.X = xa; l.Y = Y; });
+    P.ctx.restore();
+    labs.forEach((l) => P.text(l.name, l.X, l.Y, { px: true, size: 10.5, color: L.col("ink2"), align: l.right ? "right" : "left" }));
     if (tiny.length) P.text("ending near 0: " + tiny.join(", "), P.X(xmax * 0.03), P.pt + 10, { px: true, size: 10.5, color: L.col("ink2") });
   }
   // the whole curve faint, the traced part bold, the area so far shaded
