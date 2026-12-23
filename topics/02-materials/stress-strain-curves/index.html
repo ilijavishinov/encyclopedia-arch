@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress–strain curves: ductile and brittle</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="stress-strain-curves">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Bend a paper clip and it stays bent; bend it back and forth and it bends a long way before it finally breaks. Bend a glass rod and it springs back perfectly, right up to the moment it snaps. Both started out the same way, springy and proportional, but beyond a certain load they part company. A <b>stress–strain curve</b> records that whole story for a material: pull a standard specimen in a testing machine, measure the force and the stretch, divide by the area and the length, and plot one against the other. The shape of the curve tells an engineer how stiff the material is, how strong, how far it can stretch, and above all whether it gives a warning before it fails.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At first every material is elastic: stress grows in proportion to strain, with slope $E$, and the specimen springs back if unloaded.</li>
+    <li>Mild steel then yields: it keeps stretching at an almost constant stress, and this stretch stays when the load is removed.</li>
+    <li>As it stretches further the steel hardens, and the stress climbs to the tensile strength.</li>
+    <li>Then one spot thins (necking), the force falls, and the bar breaks after stretching by about a quarter of its length.</li>
+    <li>Brittle materials (glass, and concrete and timber in tension) skip all this: they crack from a flaw while still elastic and break suddenly.</li>
+    <li>The area under the curve is the energy each cubic centimetre absorbs before it breaks, its toughness: the warning and the reserve a structure has.</li>
+  </ol>
+</div>
+<h2>Kirkaldy's testing machine</h2>
+<p>In the middle of the 19th century iron and early steel were bought on reputation, and failures of boilers, rails and bridges were common. The Scottish engineer David Kirkaldy tested hundreds of bars to destruction and published the results in 1862 as <i>Results of an Experimental Inquiry into the Tensile Strength and other Properties of various kinds of Wrought-Iron and Steel</i>. His key observation was that the breaking strength alone says little: a good iron also had to stretch and narrow a lot before breaking, while a brittle one broke at a similar load with almost no stretch. In 1865 he opened a public testing works in Southwark, London, with a huge hydraulic machine, and its motto, "Facts not Opinions", is still over the door. Today every batch of structural steel and reinforcing bar comes with a mill certificate listing yield strength, tensile strength and elongation from such a test.</p>
+$$ \sigma = \frac{F}{A_0} \qquad \varepsilon = \frac{\Delta L}{L_0} $$
+<span class="fx"><b>In words:</b> the engineering stress and strain divide the measured force and stretch by the original area and length of the specimen. That is why the curve of a steel bar falls after necking: the narrowing neck needs less force, and the original area in the formula hides that the true stress in the neck is still rising.<span class="sym">$F$ — force from the machine (N); $A_0$ — original cross-section (mm²); $\Delta L$ — stretch of the gauge length (mm); $L_0$ — original gauge length (mm)</span></span>
+<h2>Ductile and brittle</h2>
+<p>A <b>ductile</b> material, such as mild steel, aluminium or copper, flows plastically before it breaks. Mild steel (here grade S275, yield 275 MPa, tensile strength 430 MPa) stays elastic only to a strain of about 0.13 %, then stretches at its yield stress to about 2 %, hardens to its tensile strength at about 16 % and breaks at about 25 %. High-strength steels such as S690 are stronger but have no yield plateau and stretch less, at least 14 % by the standard. A <b>brittle</b> material has a straight line that simply ends. Annealed glass breaks at about 0.06 % strain, and concrete in tension at about 0.01 %, a tenth of the strain at which steel yields. Concrete in compression is in between: its curve rounds over at about 0.2 % and it crushes at 0.35 %, the limit used in design. Timber is brittle in tension but crushes slowly and fairly ductilely in compression.</p>
+$$ U = \int_0^{\varepsilon_f} \sigma \, d\varepsilon $$
+<span class="fx"><b>In words:</b> the energy needed to break a cubic centimetre of material is the area under its stress–strain curve, up to the strain at fracture. A curve that is tall but short (glass) encloses almost no area; a curve that is lower but very long (mild steel) encloses thousands of times more. Because 1 MPa × 1 = 1 MJ/m³ = 1 J/cm³, the area in MPa times strain is directly the energy per cubic centimetre.<span class="sym">$U$ — energy absorbed per volume (J/cm³ = MJ/m³); $\sigma$ — stress (MPa); $\varepsilon_f$ — strain at fracture</span></span>
+<h2>Why codes want ductility</h2>
+<p>A ductile structure that is overloaded sags, cracks and creaks visibly long before it collapses, and it can spread load from an overloaded part to its neighbours while it yields. That is the warning that lets people get out and lets engineers fix the problem. A brittle failure gives none. That is why design codes require a minimum elongation and a minimum ratio of tensile to yield strength for structural steel and reinforcing bars (for example a strain of at least 5 % at maximum force and a ratio of at least 1.08 for class B reinforcing bars in Eurocode 2), and why reinforced concrete beams are designed so that the steel yields before the concrete crushes. Brittle materials are still used every day, but with larger safety margins and details that stop a crack from running: laminated glass, reinforcement in concrete, and many nails or bolts in timber joints.</p>
+<p><b>About the model.</b> The curves are simplified, illustrative engineering stress–strain curves built from typical values; real curves vary from batch to batch and with test speed and temperature. Mild steel S275 (fy 275 MPa, fu 430 MPa) uses a yield plateau to 2 %, a smooth hardening curve to 16 % and necking to fracture at 25 %. S690 uses a Ramberg–Osgood curve (yield 690, tensile 790 MPa) to 7 % and fracture at 16 %. Concrete C30/37 in compression uses the Eurocode 2 curve (EN 1992-1-1 expression 3.14, a design-code formula) to 0.35 %. Timber C24 uses the characteristic strengths of EN 338 (14.5 MPa in tension, 21 MPa in compression), so it represents a weak piece; clear, knot-free wood is much stronger. Glass uses the characteristic strength of annealed glass, 45 MPa. The specimen picture shows the stretch at true scale. Structural design is done by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Pick mild steel and press ▶ Load the specimen: the elastic line ends at 275 MPa and 0.13 % strain, then the stress stays at 275 MPa while the strain grows to 2 %, rises to 430 MPa at 16 %, and the bar necks and breaks at 25 %.</li>
+  <li>Read the energy at fracture: about 95 J/cm³ for mild steel, against 0.014 J/cm³ for annealed glass, more than 6000 times less.</li>
+  <li>Switch the axes to "first 0.5 % of strain" and pick glass: its line rises at a third of the steel's slope (70 against 210 GPa) to 45 MPa and breaks at 0.064 % strain, before the steel has even started to yield at 0.13 %.</li>
+  <li>Compare timber in tension (snaps at 14.5 MPa) with timber in compression (crushes at 21 MPa but keeps carrying load to 1.2 % strain), and concrete in compression (peak 38 MPa at 0.22 %) with concrete in tension (breaks at 2.9 MPa and 0.009 %).</li>
+</ul></div>
+<div class="refs">References: D. Kirkaldy, "Results of an Experimental Inquiry into the Tensile Strength and other Properties of various kinds of Wrought-Iron and Steel" (Glasgow, 1862); EN ISO 6892-1 "Metallic materials: tensile testing, method of test at room temperature" (ISO); EN 10025 "Hot rolled products of structural steels" (CEN, 2019); EN 1992-1-1 "Design of concrete structures: general rules", section 3.1.5 and annex C (CEN, 2004); EN 338 "Structural timber: strength classes" (CEN, 2016); J. E. Gordon, "The New Science of Strong Materials" (Penguin, 1968); W. D. Callister and D. G. Rethwisch, "Materials Science and Engineering: An Introduction" (Wiley); W. Ramberg and W. R. Osgood, "Description of stress–strain curves by three parameters" (NACA Technical Note 902, 1943).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- simplified engineering stress-strain curves (typical values; real curves vary) ----
+const MAT = {
+  mild: { name: "mild steel S275", kind: "steel", E: 210000, fy: 275, fu: 430, esh: 0.02, eu: 0.16, ef: 0.25, sf: 0.82, tension: true, ductile: true },
+  hss: { name: "high-strength steel S690", kind: "ro", E: 210000, fy: 690, fu: 790, eu: 0.07, ef: 0.16, sf: 0.85, tension: true, ductile: true },
+  timt: { name: "timber C24, tension along the grain", kind: "brittle", E: 11000, f: 14.5, tension: true },
+  timc: { name: "timber C24, compression along the grain", kind: "crush", E: 11000, f: 21, ef: 0.012, tension: false },
+  conc: { name: "concrete C30/37, compression", kind: "ec2", fcm: 38, Ecm: 33000, ec1: 0.0022, ecu: 0.0035, tension: false },
+  conct: { name: "concrete C30/37, tension", kind: "brittle", E: 33000, f: 2.9, tension: true },
+  glass: { name: "annealed glass", kind: "brittle", E: 70000, f: 45, tension: true },
+};
+// Ramberg–Osgood exponent so that the curve reaches fu at eu: eps = s/E + 0.002 (s/fy)^n
+MAT.hss.n = Math.log((MAT.hss.eu - MAT.hss.fu / MAT.hss.E) / 0.002) / Math.log(MAT.hss.fu / MAT.hss.fy);
+function sigma(m, e) {
+  if (m.kind === "brittle") return m.E * e;
+  if (m.kind === "steel") {
+    const ey = m.fy / m.E;
+    if (e <= ey) return m.E * e;
+    if (e <= m.esh) return m.fy;
+    if (e <= m.eu) { const t = (e - m.esh) / (m.eu - m.esh); return m.fy + (m.fu - m.fy) * (1 - (1 - t) ** 2); }
+    const t = (e - m.eu) / (m.ef - m.eu); return m.fu - (m.fu - m.sf * m.fu) * t * t;
+  }
+  if (m.kind === "ro") {
+    if (e > m.eu) { const t = (e - m.eu) / (m.ef - m.eu); return m.fu - (m.fu - m.sf * m.fu) * t * t; }
+    let lo = 0, hi = m.fu;   // invert eps(s) by bisection
+    for (let i = 0; i < 50; i++) { const s = (lo + hi) / 2; if (s / m.E + 0.002 * (s / m.fy) ** m.n < e) lo = s; else hi = s; }
+    return lo;
+  }
+  if (m.kind === "ec2") {   // EN 1992-1-1 expression (3.14)
+    const k = 1.05 * m.Ecm * m.ec1 / m.fcm, eta = e / m.ec1;
+    return m.fcm * (k * eta - eta * eta) / (1 + (k - 2) * eta);
+  }
+  if (m.kind === "crush") {   // illustrative: linear to 0.8 f, rounded peak, slowly falling plateau
+    const e8 = 0.8 * m.f / m.E, ep = 1.5 * m.f / m.E;
+    if (e <= e8) return m.E * e;
+    if (e <= ep) { const t = (e - e8) / (ep - e8); return 0.8 * m.f + 0.2 * m.f * (1 - (1 - t) ** 2); }
+    return m.f * (1 - 0.15 * (e - ep) / (m.ef - ep));
+  }
+}
+const efail = (m) => (m.kind === "brittle" ? m.f / m.E : m.kind === "ec2" ? m.ecu : m.ef);
+const eyield = (m) => (m.kind === "steel" ? m.fy / m.E : m.kind === "ro" ? m.fy / m.E + 0.002 : m.kind === "crush" ? 0.8 * m.f / m.E : m.kind === "ec2" ? 0.4 * m.fcm / m.Ecm : efail(m));
+// precomputed curves: strain points dense near zero, cumulative energy (J/cm³ = MPa × strain)
+const CURVE = {};
+for (const [k, m] of Object.entries(MAT)) {
+  const ef = efail(m), N = 700, es = [], ss = [], U = [0];
+  for (let i = 0; i <= N; i++) { const e = ef * (i / N) ** 2; es.push(e); ss.push(sigma(m, e)); if (i) U.push(U[i - 1] + 0.5 * (ss[i] + ss[i - 1]) * (es[i] - es[i - 1])); }
+  CURVE[k] = { es, ss, U, ef, smax: Math.max(...ss) };
+}
+const energyAt = (k, e) => { const c = CURVE[k]; let i = 0; while (i < c.es.length - 1 && c.es[i + 1] <= e) i++;
+  return c.U[i] + (i < c.es.length - 1 ? 0.5 * (c.ss[i] + sigma(MAT[k], e)) * (e - c.es[i]) : 0); };
+
+const P = new L.Plot("#c", { height: 300, xlim: [0, 30], ylim: [0, 500], pad: { l: 52, b: 34, r: 14 } });
+const S = new L.Plot("#c2", { height: 120, xlim: [-1.2, 13.2], ylim: [-2, 2], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const ui = L.controls("#ctl", {
+  mat: { type: "select", label: "material", options: Object.fromEntries(Object.entries(MAT).map(([k, m]) => [k, m.name])), value: "mild" },
+  load: { label: "strain applied (share of this material's breaking strain)", min: 0, max: 110, step: 0.5, value: 60, fmt: (v) => v + " %" },
+  view: { type: "select", label: "axes", options: { fit: "fit this material", all: "compare all: 0–30 % strain", el: "zoom: first 0.5 % of strain" }, value: "fit" },
+  btns: { type: "buttons", items: [{ label: "▶ Load the specimen", primary: true, id: "play" }] },
+}, () => draw());
+const strainNow = () => (ui.v.load / 100) * CURVE[ui.v.mat].ef;
+function stateOf(m, e) {
+  const ef = efail(m);
+  if (e > ef) return m.tension ? "broken" : "crushed";
+  if (m.kind === "brittle") return "elastic: springs back, until it snaps";
+  if (m.kind === "steel") return e <= m.fy / m.E ? "elastic: springs back" : e <= m.esh ? "yielding at constant stress" : e <= m.eu ? "strain hardening" : "necking: the force falls";
+  if (m.kind === "ro") return e <= m.fy / m.E * 0.85 ? "elastic: springs back" : e <= m.eu ? "yielded, hardening" : "necking: the force falls";
+  if (m.kind === "ec2") return e <= 0.4 * m.fcm / m.Ecm ? "nearly elastic" : e <= m.ec1 ? "micro-cracking: curve bends over" : "past the peak: crushing";
+  return e <= 0.8 * m.f / m.E ? "elastic: springs back" : "fibres kink and crush, still carrying load";
+}
+function drawSpecimen(m, e, broke) {
+  S.clear();
+  const col = L.col("s1"), w0 = 0.9;
+  if (m.tension) {
+    const L0 = 6, Ln = L0 * (1 + Math.min(e, efail(m))), x0 = 3, x1 = x0 + Ln;
+    const neck = m.ductile && e > m.eu ? (Math.min(e, m.ef) - m.eu) / (m.ef - m.eu) : 0;
+    const prof = (x) => w0 * (1 - 0.5 * neck * Math.exp(-(((x - (x0 + x1) / 2) / (0.6 + 0.4 * (1 - neck))) ** 2)));
+    const xs = L.linspace(x0, x1, 80);
+    const half = (from, to) => { const xx = xs.filter((x) => x >= from && x <= to);
+      S.polyline(xx.map((x) => [x, prof(x) / 2]).concat(xx.slice().reverse().map((x) => [x, -prof(x) / 2])).concat([[xx[0], prof(xx[0]) / 2]]), { color: col, width: 2 });
+      S.ctx.save(); S.ctx.globalAlpha = 0.25; S.ctx.fillStyle = col; S.ctx.beginPath(); xx.forEach((x, i) => (i ? S.ctx.lineTo(S.X(x), S.Y(prof(x) / 2)) : S.ctx.moveTo(S.X(x), S.Y(prof(x) / 2))));
+      xx.slice().reverse().forEach((x) => S.ctx.lineTo(S.X(x), S.Y(-prof(x) / 2))); S.ctx.fill(); S.ctx.restore(); };
+    const g = broke ? 0.35 : 0, mid = (x0 + x1) / 2;
+    S.rect(x0 - 2.2, -1.2, x0, 1.2, { color: L.col("ink2"), alpha: 0.35, stroke: L.col("ink2") });
+    S.rect(x1 + g, -1.2, x1 + 2.2 + g, 1.2, { color: L.col("ink2"), alpha: 0.35, stroke: L.col("ink2") });
+    if (!broke) half(x0, x1);
+    else { half(x0, mid - 0.02); S.ctx.save(); S.ctx.translate(S.sx(g), 0); half(mid + 0.02, x1); S.ctx.restore();
+      if (m.ductile) { S.line([mid, mid - 0.15, mid], [0.2, 0, -0.2], { color: L.col("s8"), width: 2 }); }
+      else S.line([mid, mid], [-w0 / 2, w0 / 2], { color: L.col("s8"), width: 2.5 }); }
+    S.text("gauge length " + L0 * 10 + " mm → " + L.fmt(L0 * 10 * (1 + Math.min(e, efail(m))), 1) + " mm (true scale)", 6, -1.65, { size: 10.5, align: "center", color: L.col("ink2") });
+  } else {
+    const H0 = 2.4, Hn = H0 * (1 - Math.min(e, efail(m))), x0 = 5, bul = m.kind === "ec2" ? 0.08 * Math.max(0, e - m.ec1) / (m.ecu - m.ec1) : 0;
+    const wdt = 1.6 * (1 + bul);
+    S.rect(x0 - 1.6, -1.5, x0 + 1.6 + 2.4, -1.5 + 0.25, { color: L.col("ink2"), alpha: 0.4 });
+    S.rect(x0 - 1.6, -1.25 + Hn, x0 + 1.6 + 2.4, -1.0 + Hn, { color: L.col("ink2"), alpha: 0.4 });
+    S.rect(x0 + 1.2 - wdt / 2 * 1.5, -1.25, x0 + 1.2 + wdt / 2 * 1.5, -1.25 + Hn, { color: col, alpha: 0.3, stroke: col, width: 2 });
+    const past = m.kind === "ec2" ? e > m.ec1 : e > 1.5 * m.f / m.E;
+    if (past || broke) {
+      const c = x0 + 1.2, hw = wdt * 0.75;
+      if (m.kind === "ec2") { S.line([c - hw, c, c + hw], [-1.25 + Hn, -1.25 + Hn / 2, -1.25 + Hn], { color: L.col("s8"), width: 2 }); S.line([c - hw, c, c + hw], [-1.25, -1.25 + Hn / 2, -1.25], { color: L.col("s8"), width: 2 }); }
+      else S.line([c - hw, c + hw], [-1.25 + Hn * 0.35, -1.25 + Hn * 0.6], { color: L.col("s8"), width: 2.5 });
+    }
+    S.arrow(x0 + 1.2, 1.95, x0 + 1.2, 1.35, { color: L.col("s2"), width: 3, head: 9 });
+    S.text("height " + (H0 * 50).toFixed(0) + " mm → " + L.fmt(H0 * 50 * (1 - Math.min(e, efail(m))), 2) + " mm", x0 + 4.5, 0, { size: 10.5, color: L.col("ink2") });
+  }
+}
+function draw() {
+  const k = ui.v.mat, m = MAT[k], c = CURVE[k], e = strainNow(), broke = e > c.ef + 1e-12;
+  const ec = Math.min(e, c.ef), sNow = broke ? 0 : sigma(m, ec);
+  const view = ui.v.view;
+  const xmax = view === "all" ? 30 : view === "el" ? 0.5 : c.ef * 100 * 1.12;
+  const keys = view === "fit" ? [k] : Object.keys(MAT);
+  const ymax = 1.15 * Math.max(...keys.filter((q) => view !== "el" || true).map((q) => (view === "el" ? sigma(MAT[q], Math.min(0.005, CURVE[q].ef)) : CURVE[q].smax)), c.smax);
+  P.setLimits([0, xmax], [0, ymax]);
+  P.clear().axes({ xlabel: "strain ε (%)", ylabel: view === "fit" ? (m.tension ? "tensile" : "compressive") + " stress σ (MPa)" : "stress σ (MPa): (t) tension, (c) compression" });
+  P.clip(true);
+  if (view !== "fit") {
+    const labs = [], tiny = [];
+    Object.keys(MAT).forEach((q) => { if (q === k) return; const cq = CURVE[q];
+      P.line(cq.es.map((x) => x * 100), cq.ss, { color: L.col("ink2"), width: 1.2, alpha: 0.5 });
+      const ie = cq.es.findIndex((x) => x * 100 > xmax), j = ie < 0 ? cq.es.length - 1 : ie - 1;
+      const name = MAT[q].name.replace(/,.*$/, MAT[q].tension ? " (t)" : " (c)").replace("high-strength steel", "HS steel");
+      if (cq.es[j] * 100 < 0.04 * xmax) tiny.push(name); else labs.push({ name, x: cq.es[j] * 100, y: cq.ss[j], right: ie >= 0 }); });
+    labs.sort((u, v) => v.y - u.y); let lastY = -1e9;   // keep labels at least 13 px apart
+    labs.forEach((l) => { let Y = P.Y(l.y) - 8; if (Y < lastY + 13) Y = lastY + 13; lastY = Y;
+      P.text(l.name, P.X(l.x) + (l.right ? -2 : 4), Y, { px: true, size: 10.5, color: L.col("ink2"), align: l.right ? "right" : "left" }); });
+    if (tiny.length) P.text("ending near 0: " + tiny.join(", "), P.X(xmax * 0.03), P.pt + 10, { px: true, size: 10.5, color: L.col("ink2") });
+  }
+  // the whole curve faint, the traced part bold, the area so far shaded
+  P.line(c.es.map((x) => x * 100), c.ss, { color: L.col("s1"), width: 1.5, alpha: 0.25, dash: [4, 4] });
+  const n = c.es.findIndex((x) => x > ec), idx = n < 0 ? c.es.length : n;
+  const xs = c.es.slice(0, idx).map((x) => x * 100).concat([ec * 100]), ys = c.ss.slice(0, idx).concat([sigma(m, ec)]);
+  P.area(xs, ys, { color: L.col("s3"), alpha: 0.22 });
+  P.line(xs, ys, { color: L.col("s1"), width: 3 });
+  P.clip(false);
+  if (broke) P.cross(c.ef * 100, sigma(m, c.ef), { color: L.col("s8"), size: 8 });
+  else P.dot(ec * 100, sNow, { r: 6, color: L.col("s2") });
+  drawSpecimen(m, e, broke);
+  L.readout("#ro", {
+    "strain": L.fmt(ec * 100, ec < 0.01 ? 4 : 2) + " %", "stress": broke ? "0 (" + (m.tension ? "broken" : "crushed") + ")" : L.fmt(sNow, 1) + " MPa",
+    "state": stateOf(m, e), "energy absorbed": L.fmt(energyAt(k, ec), energyAt(k, ec) < 1 ? 4 : 1) + " J/cm³",
+    "ductility (fracture strain ÷ end of elastic)": L.fmt(c.ef / eyield(m), 0) + " ×",
+  });
+}
+P.ondraw = draw; S.ondraw = draw;
+L.legend("#leg", [{ label: "curve traced so far", color: L.col("s1"), kind: "line" }, { label: "the rest of the curve", color: L.col("s1"), kind: "dash" },
+  { label: "area = energy absorbed (toughness)", color: L.col("s3"), kind: "box" }, { label: "other materials (compare views)", color: L.col("ink2"), kind: "line" }, { label: "fracture", color: L.col("s8"), kind: "dot" }]);
+let t = 0;
+const loop = L.loop((dt) => { t = Math.min(1, t + dt / 7); ui.set("load", Math.round(L.clamp(110 * Math.pow(t, 1.6), 0, 110) * 2) / 2, false); draw(); if (t >= 1) { t = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Load the specimen", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: a tensile test of mild steel, then of glass ----
+(() => {
+  const m = MAT.mild, c = CURVE.mild, gl = MAT.glass;
+  const Uend = c.U[c.U.length - 1], Ugl = CURVE.glass.U[CURVE.glass.U.length - 1];
+  // broken strain axis: 0–0.3 % on the first quarter, 0.3–30 % on the rest
+  const xm = (e) => (e <= 0.003 ? 0.25 * e / 0.003 : 0.25 + 0.75 * (e - 0.003) / 0.297);
+  const chart = (g, eTo, o = {}) => {
+    const x0 = 56, x1 = g.W - 20, y0 = g.H - 34, y1 = 20, X = (e) => x0 + (x1 - x0) * xm(e), Y = (s) => y0 - (y0 - y1) * s / 470;
+    g.line([[x0, y1], [x0, y0], [x1, y0]], { color: "axis", lw: 1.2 });
+    [[0.001, "0.1 %"], [0.003, "0.3 %"], [0.1, "10 %"], [0.2, "20 %"], [0.3, "30 %"]].forEach(([e, s]) => g.text(X(e), y0 + 12, s, { size: 10.5, color: "ink2" }));
+    [0, 200, 400].forEach((s) => g.text(x0 - 6, Y(s), s + "", { size: 10.5, color: "ink2", align: "right" }));
+    g.text(x0 - 6, y1 - 8, "MPa", { size: 10.5, color: "ink2", align: "right" });
+    g.text(X(0.003) + 3, y0 - 8, "//", { size: 11, color: "ink2", align: "left" });
+    const pts = []; for (let i = 0; i < c.es.length && c.es[i] <= eTo; i++) pts.push([X(c.es[i]), Y(c.ss[i])]);
+    if (eTo < c.ef) pts.push([X(eTo), Y(sigma(m, eTo))]);
+    if (o.area) g.line(pts.concat([[pts[pts.length - 1][0], y0], [x0, y0]]), { color: "s3", fill: g.a("s3", 0.22), lw: 0, alpha: o.area });
+    g.line(pts, { color: o.dim ? "ink2" : "s1", lw: 3, alpha: o.dim ? 0.4 : 1 });
+    return { X, Y, pts };
+  };
+  const glassLine = (g, t, u) => { const ef = gl.f / gl.E; const e = ef * u; g.line([[t.X(0), t.Y(0)], [t.X(e), t.Y(gl.E * e)]], { color: "s5", lw: 3 }); return [t.X(ef), t.Y(gl.f)]; };
+  const ey = m.fy / m.E;
+  const steps = [
+    { how: 0, title: "Elastic: a straight, springy line", dur: 3.5,
+      text: "Mild steel S275 stretches in proportion to the stress, with slope $E$ = 210 GPa, up to 275 MPa at a strain of only 0.13 %. Unloaded here, it would spring back to its original length.",
+      draw(g, p) { const t = chart(g, ey * g.seg(p, 0, 0.8)); g.chip(t.X(ey) + 4, t.Y(275) - 18, "yield: 275 MPa at 0.13 %", { tone: "s1", align: "left", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 1, title: "Yield: stretching at constant stress", dur: 3.5,
+      text: "At 275 MPa the steel yields: it stretches from 0.13 % to 2 % with no increase in stress. This stretch is permanent.",
+      draw(g, p) { const t = chart(g, ey + (m.esh - ey) * g.seg(p, 0, 0.9)); g.chip(t.X(0.011), t.Y(275) - 18, "yield plateau", { tone: "s1", alpha: g.seg(p, 0.5, 1) }); } },
+    { how: 2, title: "Strain hardening to the tensile strength", dur: 4,
+      text: "Stretching further makes the steel harder: the stress rises again, to its tensile strength of 430 MPa at about 16 % strain.",
+      draw(g, p) { const t = chart(g, m.esh + (m.eu - m.esh) * g.seg(p, 0, 0.9)); g.chip(t.X(m.eu), t.Y(430) - 16, "430 MPa", { tone: "s1", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 3, title: "Necking and fracture", dur: 4,
+      text: "One spot of the bar starts to thin. Less force is needed to stretch the neck, so the curve falls, and the bar breaks at about 25 % strain: a 200 mm gauge length has grown to 250 mm.",
+      draw(g, p) { const t = chart(g, m.eu + (m.ef - m.eu) * g.seg(p, 0, 0.8)); if (p > 0.8) g.text(t.X(m.ef), t.Y(sigma(m, m.ef)), "✕", { size: 18, bold: true, color: "s8", alpha: g.seg(p, 0.8, 1) });
+        g.chip(t.X(m.ef) - 10, t.Y(sigma(m, m.ef)) + 26, "broken at 25 %", { tone: "s8", align: "right", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 4, title: "Glass: a line that simply stops", dur: 4,
+      text: "Annealed glass is about as steep as aluminium, $E$ = 70 GPa, but breaks from a surface flaw at about 45 MPa and 0.064 % strain, with no yielding and no warning.",
+      draw(g, p) { const t = chart(g, m.ef, { dim: true }); const [x, y] = glassLine(g, t, g.seg(p, 0, 0.7));
+        if (p > 0.7) g.text(x, y, "✕", { size: 16, bold: true, color: "s8" }); g.chip(x + 8, y - 20, "glass breaks: 45 MPa, 0.064 %", { tone: "s5", align: "left", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 5, title: "Toughness: the area under the curve", dur: 4.5,
+      text: "The area under the steel curve is about " + Math.round(Uend) + " J/cm³; the glass triangle holds about " + Ugl.toFixed(3) + " J/cm³. Steel soaks up thousands of times more energy before it breaks, and shows it by stretching.",
+      draw(g, p) { const t = chart(g, m.ef, { area: g.seg(p, 0, 0.6) }); glassLine(g, t, 1);
+        g.chip(t.X(0.12), t.Y(170), "steel: " + Math.round(Uend) + " J/cm³", { tone: "s3", alpha: g.seg(p, 0.4, 0.8) });
+        g.chip(t.X(0.0009) + 30, t.Y(120), "glass: " + Ugl.toFixed(3) + " J/cm³", { tone: "s5", alpha: g.seg(p, 0.6, 1), align: "left" }); } },
+  ];
+  L.flow({ title: "Watch a tensile test", steps, height: (w) => Math.max(280, Math.min(360, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

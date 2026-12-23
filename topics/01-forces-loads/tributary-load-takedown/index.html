@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tributary areas &amp; load takedown</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="tributary-load-takedown">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Imagine rain falling on a flat roof held up by a grid of posts, with the water running to whichever post is closest. Each post collects the rain from the patch of roof nearer to it than to any other post: a rectangle that reaches halfway to each neighbour. Floor loads behave the same way. That patch is the column's <b>tributary area</b>, and multiplying it by the floor load gives the force the column picks up at each floor. A column in a ten-storey building picks up such a patch ten times, once at every floor, so the force in it grows as you go down. Adding it up floor by floor, from the roof to the foundation, is called a <b>load takedown</b>.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Draw lines halfway between the columns in both directions: each column gets the rectangle of floor nearest to it, its tributary area $A_T$.</li>
+    <li>Multiply that area by the floor load (dead plus live, in kN/m²): that is the force the column picks up at each floor.</li>
+    <li>Going down, the column in each storey carries its own floor plus everything above it, and the weight of the columns above.</li>
+    <li>At the bottom the total reaches the footing, which must spread it into the ground.</li>
+    <li>Edge columns have only half a rectangle and corner columns a quarter, so they carry about a half and a quarter of an interior column's load.</li>
+  </ol>
+</div>
+<h2>The engineer's first estimate</h2>
+<p>Before any computer model exists, an engineer sizes the columns and footings of a new building with a load takedown on paper: list the loads per square metre for each floor, find each column's tributary area from the grid, multiply, and add down the building. The results are checked later against the full analysis, but they are usually close. They also catch the big errors early, such as a footing that would be too big for the site or a column that would not fit in the wall.</p>
+$$ A_T = a_x\, a_y \qquad N_{\text{floor}} = (g + q)\, A_T $$
+<span class="fx"><b>In words:</b> the tributary area is the width times the depth of the rectangle that reaches halfway to the neighbouring columns; for an interior column on a regular grid that is one full bay, $L_x \times L_y$. Each floor then hands the column its area times the load per square metre. In the lab's default 6 m × 5 m grid with 6 kN/m² dead and 2.5 kN/m² live load, an interior column picks up $8.5 \times 30 = 255$ kN at every floor.<span class="sym">$A_T$ — tributary area (m²); $a_x, a_y$ — its sides (m); $g$ — dead load, the permanent weight of slab, finishes and services (kN/m²); $q$ — live load from people and contents (kN/m²); $N_{\text{floor}}$ — force picked up at one floor (kN)</span></span>
+$$ N_{\text{footing}} = n\,\big[(g + q)\,A_T + W_c\big] $$
+<span class="fx"><b>In words:</b> with $n$ identical floors above the footing, the footing carries $n$ times the floor share plus the weight of $n$ storeys of column. The default six-storey interior column gives $6 \times (255 + 14) = 1614$ kN at the footing, about the weight of 160 cars.<span class="sym">$n$ — number of floors carried, including the roof (here treated like a floor); $W_c$ — self-weight of one storey of column, 14 kN for a 400 mm square concrete column 3.5 m tall</span></span>
+<h2>Not every floor is full at once</h2>
+<p>The live load in the code is a pressure that a small area of floor can realistically reach: a crowded meeting room, a stack of files. The chance that every square metre on every floor reaches it at the same moment is tiny. Codes therefore allow the live load to be reduced for members that support a large area. The US standard ASCE 7 uses the design-code formula below; Eurocode 1 (EN 1991-1-1) has a similar rule for columns, a factor $\alpha_n = (2 + (n-2)\,\psi_0)/n$ for $n$ storeys, with $\psi_0 = 0.7$ for homes and offices. Dead load is never reduced: the concrete is always there.</p>
+$$ L = L_0 \left(0.25 + \frac{4.57}{\sqrt{K_{LL}\,A_T}}\right) $$
+<span class="fx"><b>In words:</b> this is a code coefficient formula (ASCE 7, SI version), not physics. The larger the area a member supports, the smaller the share of the nominal live load it has to be designed for. The reduction only applies when $K_{LL} A_T$ is at least 37.16 m² (400 ft²), and it may not go below 50 % of $L_0$ for a member that supports one floor, or 40 % for two or more. For our six-storey interior column, $A_T = 6 \times 30 = 180$ m² and $L = 0.42\,L_0$.<span class="sym">$L_0$ — nominal live load (kN/m²); $L$ — reduced live load (kN/m²); $K_{LL}$ — live-load element factor, 4 for columns without cantilevered slabs; $A_T$ — total tributary area of all floors the member supports (m²)</span></span>
+<p>Design then multiplies the loads by partial safety factors, for example $1.35\,G + 1.5\,Q$ in Eurocode (EN 1990, expression 6.10) or $1.2D + 1.6L$ in ASCE 7. These coefficients come from the codes and cover the chance that loads come out larger than expected; the lab can show the Eurocode one.</p>
+<div class="callout"><b>Where the simple rule is off</b>Tributary areas assume every beam and slab is simply supported. In a continuous slab or beam the first interior support takes more than its share (about 10–25 % more next to an edge column, which gets correspondingly less), and the walls or cladding on an edge column add a line load the floor area misses. The takedown is the starting estimate; the structural analysis refines it.</div>
+<p><b>About the model.</b> The lab is a simplified teaching model: a regular grid of 5 × 4 columns with the slab edge on the outer column lines (no cantilevers), every level including the roof carrying the same floor loads, 3.5 m storeys, and 400 mm square concrete columns of 14 kN per storey. The live-load reduction is the ASCE 7 formula with $K_{LL} = 4$ applied to every column; the factored load uses the Eurocode coefficients 1.35 and 1.5. These are design-code coefficients, shown for teaching, and real structures are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the default 6 m × 5 m grid, 6 storeys and 6 + 2.5 kN/m², the interior column has 30 m² and carries 1614 kN at the footing. Click an edge column: 15 m² and 849 kN. Click a corner column: 7.5 m² and 467 kN.</li>
+  <li>Back on the interior column, stretch the grid to 9 m in x: the area grows to 45 m² and the footing load to 2379 kN. Bigger bays mean fewer but much heavier columns and footings.</li>
+  <li>Tick the live-load reduction: at the footing the live load falls to 42 % of its nominal value and the footing load from 1614 to 1353 kN. The top storey, which supports only the roof's 30 m², gets the mildest cut, to 67 %.</li>
+  <li>Tick the factored load (without the reduction): the footing design load becomes 1.35 × 1164 + 1.5 × 450 = 2246 kN.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-1 "Actions on structures: densities, self-weight, imposed loads for buildings", section 6.3.1.2 (CEN, 2002); EN 1990 "Basis of structural design", expression 6.10 (CEN, 2002); ASCE/SEI 7-16 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures", section 4.7 "Reduction in live loads" (American Society of Civil Engineers, 2017); The Institution of Structural Engineers, "Manual for the design of concrete building structures to Eurocode 2" (IStructE, 2006); E. Allen and J. Iano, "The Architect's Studio Companion" (Wiley), on sizing structure by rule of thumb.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- regular grid of (NX+1) x (NY+1) columns, slab edge on the outer column lines (teaching model) ----
+const NX = 4, NY = 3, HS = 3.5, WCOL = 0.4 * 0.4 * HS * 25;   // 14 kN per storey of 400 mm square concrete column
+const P = new L.Plot("#c", { height: 290, equal: true, xlim: [-1.5, 25.5], ylim: [-1.5, 16.5], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const B = new L.Plot("#c2", { height: 270, xlim: [0, 2000], ylim: [-0.7, 6.7], pad: { l: 70, b: 34, r: 16 } });
+let sel = [1, 1];
+const ui = L.controls("#ctl", {
+  lx: { label: "column spacing Lx", min: 3, max: 10, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  ly: { label: "column spacing Ly", min: 3, max: 10, step: 0.5, value: 5, fmt: (v) => v + " m" },
+  ns: { label: "storeys (the roof counts as a floor)", min: 1, max: 20, step: 1, value: 6 },
+  g: { label: "dead load g", min: 3, max: 10, step: 0.5, value: 6, fmt: (v) => v + " kN/m²" },
+  q: { label: "live load q", min: 1, max: 5, step: 0.5, value: 2.5, fmt: (v) => v + " kN/m²" },
+  red: { type: "check", label: "ASCE 7 live-load reduction (code formula)", value: false },
+  fac: { type: "check", label: "show factored load 1.35 G + 1.5 Q (EN 1990)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Take the load down", primary: true, id: "play" }] },
+}, () => draw());
+let shown = 99;   // storeys revealed by the takedown animation (from the top)
+
+function trib(i, j) {
+  const lx = ui.v.lx, ly = ui.v.ly;
+  const x0 = i * lx - (i > 0 ? lx / 2 : 0), x1 = i * lx + (i < NX ? lx / 2 : 0);
+  const y0 = j * ly - (j > 0 ? ly / 2 : 0), y1 = j * ly + (j < NY ? ly / 2 : 0);
+  const edges = (i === 0 || i === NX ? 1 : 0) + (j === 0 || j === NY ? 1 : 0);
+  return { x0, x1, y0, y1, ax: x1 - x0, ay: y1 - y0, A: (x1 - x0) * (y1 - y0), type: ["interior", "edge", "corner"][edges] };
+}
+// ASCE 7 live-load reduction factor (SI): K_LL = 4, limits 0.5 (one floor) / 0.4 (two or more)
+function redFactor(AT, m) {
+  if (!ui.v.red || 4 * AT < 37.16) return 1;
+  return Math.min(1, Math.max(m === 1 ? 0.5 : 0.4, 0.25 + 4.57 / Math.sqrt(4 * AT)));
+}
+function takedown() {
+  const t = trib(sel[0], sel[1]), n = ui.v.ns, rows = [];
+  for (let k = n; k >= 1; k--) {   // storey k (1 = ground) carries m = n - k + 1 floors
+    const m = n - k + 1, R = redFactor(m * t.A, m);
+    const D = m * (ui.v.g * t.A + WCOL), Lv = m * ui.v.q * t.A * R;
+    rows.push({ k, m, D, Lv, R, N: D + Lv, Nf: 1.35 * D + 1.5 * Lv });
+  }
+  return { t, rows, foot: rows[rows.length - 1] };
+}
+
+function drawPlan(T) {
+  const lx = ui.v.lx, ly = ui.v.ly, X = NX * lx, Y = NY * ly;
+  P.setLimits([-2.2, X + 2.2], [-2.6, Y + 1.6]);
+  P.clear();
+  P.rect(0, 0, X, Y, { color: L.col("ink2"), alpha: 0.08, stroke: L.col("ink2") });
+  P.rect(T.t.x0, T.t.y0, T.t.x1, T.t.y1, { color: L.col("s1"), alpha: 0.28, stroke: L.col("s1"), width: 2 });
+  for (let i = 0; i < NX; i++) P.line([(i + 0.5) * lx, (i + 0.5) * lx], [0, Y], { color: L.col("ink2"), width: 1, dash: [4, 4], alpha: 0.6 });
+  for (let j = 0; j < NY; j++) P.line([0, X], [(j + 0.5) * ly, (j + 0.5) * ly], { color: L.col("ink2"), width: 1, dash: [4, 4], alpha: 0.6 });
+  for (let i = 0; i <= NX; i++) P.line([i * lx, i * lx], [0, Y], { color: L.col("ink2"), width: 1.2, alpha: 0.5 });
+  for (let j = 0; j <= NY; j++) P.line([0, X], [j * ly, j * ly], { color: L.col("ink2"), width: 1.2, alpha: 0.5 });
+  for (let i = 0; i <= NX; i++) for (let j = 0; j <= NY; j++) {
+    const on = i === sel[0] && j === sel[1];
+    P.dot(i * lx, j * ly, { r: on ? 7.5 : 5, color: on ? L.col("s1") : L.col("ink2") });
+  }
+  const cx = (T.t.x0 + T.t.x1) / 2, cy = (T.t.y0 + T.t.y1) / 2;
+  P.text(L.fmt(T.t.A, 1) + " m²", cx, cy + (sel[1] === 0 ? 0.22 : sel[1] === NY ? -0.22 : 0.27) * T.t.ay + (sel[1] === 0 ? 0.3 : 0), { size: 12.5, weight: 650, align: "center", color: L.col("s1") });
+  P.text(L.fmt(T.t.ax, 2) + " m × " + L.fmt(T.t.ay, 2) + " m", cx, cy + (sel[1] === 0 ? 0.36 : sel[1] === NY ? -0.36 : -0.27) * T.t.ay + (sel[1] === 0 ? 0.3 : 0), { size: 11, align: "center", color: L.col("s1") });
+  P.text("Lx = " + lx + " m", lx / 2, -1.1, { size: 11, align: "center", color: L.col("ink2") });
+  P.text("Ly = " + ly + " m", -0.5, ly / 2, { size: 11, align: "right", color: L.col("ink2") });
+  P.text("click a column", X, -1.1, { size: 11, align: "right", color: L.col("ink2") });
+}
+function drawBars(T) {
+  const n = ui.v.ns, top = Math.max(...T.rows.map((r) => (ui.v.fac ? r.Nf : r.N)));
+  B.setLimits([0, top * 1.12], [-0.7, n + 0.7]);
+  const step = n > 12 ? 4 : n > 6 ? 2 : 1, yt = [0]; for (let k = step; k <= n; k += step) yt.push(k); if (!yt.includes(n)) yt.push(n);
+  B.clear().axes({ xlabel: "force in the column (kN)", yticks: yt, yfmt: (k) => (k === 0 ? "footing" : "storey " + k), grid: true });
+  const h = Math.min(0.4, 0.42);
+  T.rows.forEach((r) => {
+    const hidden = n - r.k + 1 > shown; if (hidden) return;
+    B.rect(0, r.k - h, r.D, r.k + h, { color: L.col("s1"), alpha: 0.85 });
+    B.rect(r.D, r.k - h, r.N, r.k + h, { color: L.col("s2"), alpha: 0.85 });
+    if (ui.v.fac) B.rect(0, r.k - h, r.Nf, r.k + h, { fill: false, stroke: L.col("s8"), width: 1.5 });
+    if (n <= 10 || r.k === 1 || r.k === n) B.text(Math.round(ui.v.fac ? r.Nf : r.N) + " kN", ui.v.fac ? r.Nf : r.N, r.k, { size: 10.5, dx: 4, color: L.col("ink") });
+  });
+  if (shown >= n) {
+    const f = T.foot;
+    B.rect(0, -h, f.N, h, { color: L.col("s3"), alpha: 0.85 });
+    if (ui.v.fac) B.rect(0, -h, f.Nf, h, { fill: false, stroke: L.col("s8"), width: 1.5 });
+    B.text(Math.round(ui.v.fac ? f.Nf : f.N) + " kN", ui.v.fac ? f.Nf : f.N, 0, { size: 10.5, weight: 650, dx: 4, color: L.col("ink") });
+  }
+}
+function draw() {
+  const T = takedown(), f = T.foot;
+  drawPlan(T); drawBars(T);
+  const ro = {
+    "column": T.t.type, "tributary area": L.fmt(T.t.A, 1) + " m²",
+    "per floor": Math.round((ui.v.g + ui.v.q) * T.t.A) + " kN",
+    "footing load": Math.round(f.N) + " kN",
+  };
+  if (ui.v.red) ro["live load at footing"] = Math.round(f.R * 100) + " % of nominal";
+  if (ui.v.fac) ro["factored footing load"] = Math.round(f.Nf) + " kN";
+  L.readout("#ro", ro);
+}
+P.ondraw = draw; B.ondraw = draw;
+P.interact({ click(x, y) {
+  const pts = []; for (let i = 0; i <= NX; i++) for (let j = 0; j <= NY; j++) pts.push([i * ui.v.lx, j * ui.v.ly]);
+  const k = P.nearest(pts, x, y, 30); if (k < 0) return;
+  sel = [Math.floor(k / (NY + 1)), k % (NY + 1)]; draw();
+} });
+L.legend("#leg", [{ label: "tributary area of the chosen column", color: L.col("s1"), kind: "box" }, { label: "halfway lines", color: L.col("ink2"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "dead load incl. columns", color: L.col("s1"), kind: "box" }, { label: "live load", color: L.col("s2"), kind: "box" },
+  { label: "footing", color: L.col("s3"), kind: "box" }, { label: "factored (when ticked)", color: L.col("s8"), kind: "dash" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt; if (acc > 0.45) { acc = 0; shown++; draw(); } if (shown > ui.v.ns) { shown = 99; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Take the load down", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (shown >= ui.v.ns) { shown = 0; acc = 0; draw(); } }, true);
+function init() { shown = 99; }
+
+// ---- mechanism flow: a 4-storey building on a 6 m × 5 m grid, 6 + 2.5 kN/m² ----
+(() => {
+  const lx = 6, ly = 5, A = 30, w = 8.5, per = w * A, Wc = WCOL, n = 4;
+  const Ns = [1, 2, 3, 4].map((m) => m * (per + Wc));   // storey forces from the top
+  const plan = (g, hl) => {   // plan of a 3 x 2 bay corner of the grid
+    const sc = Math.min((g.W * 0.46) / 15, (g.H - 70) / 10), ox = 28, oy = 30;
+    const X = (x) => ox + x * sc, Y = (y) => oy + y * sc;
+    g.box(X(0), Y(0), 15 * sc, 10 * sc, { fill: "surface", stroke: "ink2", r: 2, lw: 1 });
+    if (hl) hl.forEach(([x0, y0, x1, y1, tone, a]) => g.box(X(x0), Y(y0), (x1 - x0) * sc, (y1 - y0) * sc, { tone, alpha: a, r: 2 }));
+    for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) if (i * 6 <= 15 && j * 5 <= 10) g.dot(X(i * 6), Y(j * 5), 5, { tone: "ink2" });
+    return { X, Y, sc };
+  };
+  const steps = [
+    { how: 0, title: "Halfway lines give each column its patch", dur: 4,
+      text: "On a 6 m × 5 m grid the lines halfway between columns cut the floor into rectangles. The interior column gets 6 m × 5 m = 30 m².",
+      draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", g.seg(p, 0.5, 1)]]);
+        [3, 9].forEach((x) => g.line([[t.X(x), t.Y(0)], [t.X(x), t.Y(10)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
+        [2.5, 7.5].forEach((y) => g.line([[t.X(0), t.Y(y)], [t.X(15), t.Y(y)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
+        g.dot(t.X(6), t.Y(5), 8, { tone: "s1" });
+        g.chip(t.X(6), t.Y(5) + 26, "A_T = 30 m²", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 1, title: "Area times floor load", dur: 3.5,
+      text: "Each floor carries 6 kN/m² of dead load and 2.5 kN/m² of live load. The column picks up $8.5 \\times 30 = 255$ kN at every floor, plus 14 kN for one storey of its own weight.",
+      draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", 1]]);
+        for (let x = 3.75; x < 9; x += 1.5) for (let y = 3.2; y < 7.5; y += 1.5) g.arrow(t.X(x), t.Y(y), t.X(6) + (x - 6) * 2, t.Y(5) + (y - 5) * 2, { p: g.seg(p, 0, 0.7), color: "s2", lw: 1.2, head: 5 });
+        g.dot(t.X(6), t.Y(5), 8, { tone: "s1" });
+        g.box(g.W * 0.58, g.H * 0.3, g.W * 0.38, 64, { tone: "s2", text: "255 kN per floor", sub: "8.5 kN/m² × 30 m²", alpha: g.seg(p, 0.5, 1) }); } },
+    { how: 2, title: "The load piles up storey by storey", dur: 5,
+      text: "In a 4-storey building the top storey's column carries 269 kN. Each storey down adds another floor and another column length: 538, 807, then 1076 kN in the ground storey.",
+      draw(g, p) { const x = g.W * 0.5, top = 30, hs = (g.H - 90) / n;
+        for (let k = 0; k < n; k++) { const y0 = top + k * hs, on = g.seg(p, k / n * 0.85, (k + 1) / n * 0.85);
+          g.line([[x - 120, y0], [x + 120, y0]], { color: "ink2", lw: 3 });
+          g.line([[x, y0], [x, y0 + hs]], { color: "s1", lw: 2 + 2.5 * (k + 1) * on, alpha: 0.3 + 0.7 * on });
+          g.chip(x + 16, y0 + hs / 2, "storey " + (n - k) + ": " + Math.round(Ns[k]) + " kN", { tone: "s1", align: "left", alpha: on });
+          g.text(x - 130, y0, k === 0 ? "roof" : "floor " + (n - k), { size: 11, color: "ink2", align: "right" }); }
+        g.line([[x - 140, top + n * hs], [x + 140, top + n * hs]], { color: "ink2", lw: 1.5 }); } },
+    { how: 3, title: "The footing takes the total", dur: 4,
+      text: "1076 kN arrive at the footing. If the ground can safely carry 200 kPa (an assumed value for firm ground), the footing needs $1076 / 200 = 5.4$ m², a pad about 2.3 m square.",
+      draw(g, p) { const x = g.W * 0.5, y = g.H * 0.42, s = 2.3 * 38 * g.seg(p, 0.2, 0.8) + 20;
+        g.line([[x, 20], [x, y]], { color: "s1", lw: 10 }); g.chip(x + 14, 40, "1076 kN", { tone: "s1", align: "left" });
+        g.line([[30, y], [g.W - 30, y]], { color: "ink2", lw: 1.5 });
+        g.box(x - s / 2, y, s, 22, { tone: "s3", text: "footing", size: 11.5 });
+        for (let k = -4; k <= 4; k++) g.arrow(x + k * s / 9, y + 22, x + k * s / 7, y + 60, { color: "s3", lw: 1.2, head: 5, p: g.seg(p, 0.5, 1) });
+        g.chip(x, y + 80, "5.4 m² at 200 kPa", { tone: "s3", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "Edge and corner columns carry less", dur: 4.5,
+      text: "An edge column's patch stops at the slab edge: 3 m × 5 m = 15 m², so 4 × (127.5 + 14) = 566 kN. A corner column has 3 m × 2.5 m = 7.5 m² and 311 kN.",
+      draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", 0.5], [0, 2.5, 3, 7.5, "s4", g.seg(p, 0, 0.4)], [0, 0, 3, 2.5, "s5", g.seg(p, 0.4, 0.8)]]);
+        g.dot(t.X(0), t.Y(5), 8, { tone: "s4" }); g.dot(t.X(0), t.Y(0), 8, { tone: "s5" }); g.dot(t.X(6), t.Y(5), 6, { tone: "s1" });
+        const bx = g.W * 0.58, bw = g.W * 0.26, maxN = 1076;
+        [["interior", 1076, "s1"], ["edge", 566, "s4"], ["corner", 311, "s5"]].forEach(([s, v, tone], k) => {
+          const y = g.H * 0.22 + k * 44, a = k === 0 ? 1 : g.seg(p, k * 0.35, k * 0.35 + 0.3);
+          g.text(bx, y - 12, s, { size: 11.5, align: "left", color: "ink2", alpha: a });
+          g.box(bx, y - 4, bw * v / maxN * a + 1, 16, { tone, r: 3, alpha: a });
+          g.text(bx + bw * v / maxN * a + 6, y + 4, v + " kN", { size: 11.5, align: "left", bold: true, alpha: a }); }); } },
+  ];
+  L.flow({ title: "Watch a load takedown", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress, strain &amp; stiffness</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="stress-strain">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pull on a steel rope and on a rubber band of the same thickness with the same force: the rope barely moves, the band stretches a long way. Pull on a thick rope and a thin one: the thin one stretches more, because each strand carries more of the force. Engineers separate these effects with two ideas. <b>Stress</b> is how hard each square millimetre of material is being pulled, so it accounts for thickness. <b>Strain</b> is how much each millimetre of length stretches, so it accounts for length. For most building materials, at working loads, strain is simply proportional to stress, and the ratio is a property of the material alone: its stiffness, called <b>Young's modulus</b>. How much stress the material can take before it yields or breaks is a different property, its <b>strength</b>, and a stiff material is not necessarily a strong one.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A force $F$ pulls on the end of a bar.</li>
+    <li>The force spreads over the cross-section: the stress $\sigma = F/A$ is the force carried by each square millimetre.</li>
+    <li>Each small piece of the bar stretches in proportion to its stress: the strain is $\varepsilon = \sigma / E$.</li>
+    <li>The small stretches add up along the length: the bar gets longer by $\Delta L = \varepsilon L$.</li>
+    <li>Compare the stress with the material's strength: stiffness says how much the bar stretches, strength says how much stress it can take.</li>
+  </ol>
+</div>
+<h2>Hooke (1678), Young (1807) and the numbers engineers use</h2>
+<p>In 1676 Robert Hooke published an anagram, "ceiiinosssttuv", and in 1678 he revealed it in <i>Lectures de Potentia Restitutiva, or of Spring</i>: <i>ut tensio, sic vis</i>, "as the extension, so the force". Springs, wires and beams all stretch in proportion to the load on them, as long as the load is not too large. Hooke's law was a statement about whole objects. In 1807 Thomas Young described the stiffness of the <i>material</i> itself by a single number, and in 1822 Augustin-Louis Cauchy gave stress its modern meaning as force per area inside a body. Divide out the size and shape, and what is left is the modulus named after Young, which every structural calculation of deflection and stiffness uses today.</p>
+$$ \sigma = \frac{F}{A} \qquad \varepsilon = \frac{\Delta L}{L} $$
+<span class="fx"><b>In words:</b> stress is the force shared out over the cross-section, and strain is the change in length shared out over the original length. Because 1 N/mm² is the same as 1 MPa, a 100 kN force on a 1000 mm² bar gives a stress of 100 MPa. Strain has no unit: it is a ratio, often written in percent or in millionths ("microstrain").<span class="sym">$\sigma$ — stress (MPa = N/mm²); $F$ — force (N, kN); $A$ — cross-sectional area (mm²); $\varepsilon$ — strain (dimensionless); $\Delta L$ — elongation (mm); $L$ — original length (mm)</span></span>
+$$ \sigma = E\,\varepsilon \qquad \Rightarrow \qquad \Delta L = \frac{F\,L}{E\,A} $$
+<span class="fx"><b>In words:</b> Hooke's law for a material: stress is the modulus times strain. Put the three equations together and the elongation of a bar grows with the force and the length, and shrinks with the stiffness of the material and the size of its cross-section. The group $EA/L$ is the bar's axial stiffness, the force per millimetre of stretch.<span class="sym">$E$ — Young's modulus, the material's stiffness (GPa; 1 GPa = 1000 MPa)</span></span>
+<h2>Stiffness is not strength</h2>
+<p>Typical values, from the design standards and handbooks (real values vary between products and batches): structural steel has $E$ = 210 GPa and, for grade S355, yields at 355 MPa. Aluminium alloy 6061-T6 has 69 GPa and yields at about 276 MPa. Softwood of strength class C24, pulled along the grain, has a mean $E$ of 11 GPa and a characteristic tensile strength of only 14.5 MPa (a 5th-percentile value that already allows for knots). Concrete C30/37 is fairly stiff, 33 GPa, but cracks in tension at about 2.9 MPa, which is why it is reinforced with steel. Annealed glass is as stiff as aluminium, 70 GPa, but its characteristic strength is 45 MPa, and it breaks without warning. A pultruded carbon-fibre plate reaches 165 GPa and about 2900 MPa.</p>
+<p>So glass and aluminium stretch by the same amount under the same stress, but the glass breaks at a sixth of the stress the aluminium can take. Steel and carbon fibre are similarly stiff, yet the carbon is eight times stronger. Which property governs depends on the job: a floor beam is usually sized so it does not sag or bounce too much (stiffness), a hanger rod so it does not break (strength). The next page, <a href="../../02-materials/stress-strain-curves/index.html">stress–strain curves</a>, follows the materials beyond the straight line to yielding and breaking.</p>
+<div class="callout"><b>Pitfalls</b>"Stiff" and "strong" are not the same, and neither is the same as "tough". Stress is not force: a thin bar under a small force can be more highly stressed than a thick one under a large force. And mind the units: 1 MPa = 1 N/mm², 1 GPa = 1000 MPa, so a strain of 0.1 % in steel means a stress of 210 MPa.</div>
+<p><b>About the model.</b> The lab uses the straight-line (linear elastic) part of each material only, with typical textbook and standard values: S355 and S235 steel and C30/37 concrete from the Eurocodes, C24 timber from EN 338 (characteristic strength, mean stiffness), annealed glass from EN 16612, 6061-T6 aluminium from handbook data, and a carbon plate from manufacturer data. Real materials vary, and beyond the strength shown here steel and aluminium yield while the others break. The stretch is drawn 200 times larger than it is. Structural members are designed by a licensed engineer to the local code with safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: an S355 steel bar of 1000 mm², 3 m long, pulled with 100 kN. The stress is 100 MPa, the strain 0.048 % and the bar grows by 1.43 mm. Double the length to 6 m: the stress stays at 100 MPa, the stretch doubles to 2.86 mm.</li>
+  <li>The comparison bar is C24 timber of the same 1000 mm²: at 100 MPa it would carry almost seven times its strength. Switch the sizing to "same utilisation": the timber bar grows to 24,483 mm² (about 156 mm square) and then stretches only 1.11 mm, but weighs 30.8 kg against the steel's 23.6 kg.</li>
+  <li>Compare aluminium with glass at the same area and 40 kN: both stretch about 0.057–0.058 %, because their moduli are almost equal, but the glass is at 89 % of its strength and the aluminium at 14 %.</li>
+  <li>Choose concrete (in tension) as the first bar: it cracks above 2.9 kN on 1000 mm², less than 1 % of the 355 kN the steel bar carries at its yield point.</li>
+</ul></div>
+<div class="refs">References: R. Hooke, "Lectures de Potentia Restitutiva, or of Spring" (London, 1678); T. Young, "A Course of Lectures on Natural Philosophy and the Mechanical Arts" (London, 1807); J. E. Gordon, "The New Science of Strong Materials" (Penguin, 1968); EN 1993-1-1 "Design of steel structures: general rules" (CEN, 2005), table 3.1; EN 1992-1-1 "Design of concrete structures" (CEN, 2004), table 3.1; EN 338 "Structural timber: strength classes" (CEN, 2016); EN 16612 "Glass in building: determination of the lateral load resistance of glass panes" (CEN, 2019); Sika, "Sika CarboDur S" product data sheet; W. D. Callister and D. G. Rethwisch, "Materials Science and Engineering: An Introduction" (Wiley), chapter on mechanical properties.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- linear elastic bars in tension: typical material values (real values vary) ----
+const MATS = {
+  s355: { name: "steel S355", E: 210, f: 355, rho: 7850, ductile: true },
+  s235: { name: "steel S235", E: 210, f: 235, rho: 7850, ductile: true },
+  alu: { name: "aluminium 6061-T6", E: 69, f: 276, rho: 2700, ductile: true },
+  c24: { name: "timber C24 (along the grain)", E: 11, f: 14.5, rho: 420, ductile: false },
+  conc: { name: "concrete C30/37 in tension", E: 33, f: 2.9, rho: 2400, ductile: false },
+  glass: { name: "annealed glass", E: 70, f: 45, rho: 2500, ductile: false },
+  cfrp: { name: "carbon-fibre plate", E: 165, f: 2900, rho: 1600, ductile: false },
+};
+const OPTS = Object.fromEntries(Object.entries(MATS).map(([k, m]) => [k, m.name]));
+const EXAG = 200;
+const P = new L.Plot("#c", { height: 250, xlim: [-1.6, 14.6], ylim: [-0.2, 7.2], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const Q = new L.Plot("#c2", { height: 230, xlim: [0, 0.2], ylim: [0, 400], pad: { l: 52, b: 34, r: 14 } });
+const ui = L.controls("#ctl", {
+  m1: { type: "select", label: "bar 1 material", options: OPTS, value: "s355" },
+  m2: { type: "select", label: "bar 2 material (comparison)", options: OPTS, value: "c24" },
+  size: { type: "select", label: "size of bar 2", options: { same: "same cross-section as bar 1", util: "same utilisation (equal strength)" }, value: "same" },
+  F: { label: "pulling force F", min: 0, max: 500, step: 1, value: 100, fmt: (v) => v + " kN" },
+  A: { label: "cross-section A of bar 1", min: 50, max: 5000, step: 10, value: 1000, fmt: (v) => v + " mm²" },
+  Lm: { label: "length L", min: 0.5, max: 10, step: 0.5, value: 3, fmt: (v) => v + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Ramp the force up", primary: true, id: "play" }] },
+}, () => draw());
+function bar(key, A) {
+  const m = MATS[key], F = ui.v.F * 1000, Lmm = ui.v.Lm * 1000;
+  const s = F / A, e = s / (m.E * 1000), dL = e * Lmm;
+  return { m, A, s, e, dL, u: s / m.f, mass: m.rho * A * ui.v.Lm / 1e6 };
+}
+function bars() {
+  const b1 = bar(ui.v.m1, ui.v.A);
+  const A2 = ui.v.size === "same" ? ui.v.A : ui.v.A * MATS[ui.v.m1].f / MATS[ui.v.m2].f;
+  return [b1, bar(ui.v.m2, A2)];
+}
+const uCol = (u) => (u > 1 ? L.col("s8") : L.rgbStr(L.seq(0.15 + 0.75 * Math.min(1, u))));
+function drawBar(b, yc, label) {
+  const L0 = 11, broken = b.u > 1 && !b.m.ductile, ext = broken ? 0.5 : Math.min(0.6, b.e * EXAG) * L0;
+  const h = Math.min(2.3, 0.12 * Math.sqrt(b.A / 100));
+  P.line([0, 0], [yc - 1.4, yc + 1.4], { color: L.col("ink2"), width: 3 });
+  for (let k = -3; k <= 3; k++) P.line([0, -0.35], [yc + k * 0.4, yc + k * 0.4 - 0.3], { color: L.col("ink2"), width: 1 });
+  P.rect(0, yc - h / 2, L0, yc + h / 2, { fill: false, stroke: L.col("ink2"), width: 1 });   // unstretched outline
+  if (broken) {
+    P.rect(0, yc - h / 2, L0 * 0.48, yc + h / 2, { color: L.col("s8"), alpha: 0.75 });
+    P.rect(L0 * 0.55 + ext, yc - h / 2, L0 + ext, yc + h / 2, { color: L.col("s8"), alpha: 0.75 });
+  } else P.rect(0, yc - h / 2, L0 + ext, yc + h / 2, { color: uCol(b.u), alpha: 0.85, stroke: uCol(b.u) });
+  P.arrow(L0 + ext + 0.1, yc, L0 + ext + 1.6, yc, { color: L.col("s2"), width: 3, head: 10 });
+  P.text("F", L0 + ext + 1.7, yc, { size: 12, weight: 650, color: L.col("s2") });
+  P.text(label + ": " + b.m.name + ", " + Math.round(b.A).toLocaleString("en") + " mm² (E " + b.m.E + " GPa, f " + b.m.f + " MPa)", 0.2, yc + h / 2 + 0.38, { size: 11.5, weight: 650 });
+  const state = b.u <= 1 ? "σ = " + L.fmt(b.s, 1) + " MPa · ε = " + L.fmt(b.e * 100, 3) + " % · ΔL = " + L.fmt(b.dL, 2) + " mm"
+    : (b.m.ductile ? "σ = " + L.fmt(b.s, 0) + " MPa is above yield: it would stretch permanently" : "σ = " + L.fmt(b.s, 0) + " MPa is above its strength: it breaks");
+  P.text(state, 0.2, yc - h / 2 - 0.36, { size: 11, color: b.u > 1 ? L.col("s8") : L.col("ink2") });
+}
+function draw() {
+  const [b1, b2] = bars();
+  P.clear();
+  drawBar(b1, 5.2, "bar 1"); drawBar(b2, 1.75, "bar 2");
+  P.text("stretch drawn " + EXAG + "× larger", 14.4, 7.0, { size: 10.5, align: "right", color: L.col("ink2") });
+  // stress–strain lines up to the strength
+  const emax = Math.max(b1.m.f / b1.m.E, b2.m.f / b2.m.E) / 1000 * 100 * 1.15;
+  const smax = Math.max(b1.m.f, b2.m.f) * 1.15;
+  Q.setLimits([0, emax], [0, smax]);
+  Q.clear().axes({ xlabel: "strain ε (%)", ylabel: "stress σ (MPa)" });
+  [[b1, L.col("s1")], [b2, L.col("s3")]].forEach(([b, col]) => {
+    const ef = b.m.f / b.m.E / 10;   // strain at the strength, in %
+    Q.line([0, ef], [0, b.m.f], { color: col, width: 2.5 });
+    if (b.m.ductile) Q.line([ef, Math.min(emax, ef * 1.6)], [b.m.f, b.m.f], { color: col, width: 2, dash: [5, 4] });
+    else Q.cross(ef, b.m.f, { color: col, size: 6 });
+    const sNow = Math.min(b.s, b.m.f);
+    Q.dot(sNow / b.m.E / 10, sNow, { r: 6, color: col });
+  });
+  L.readout("#ro", {
+    "bar 1 stress": L.fmt(b1.s, 1) + " MPa", "bar 1 stretch ΔL": b1.u > 1 ? "beyond elastic" : L.fmt(b1.dL, 2) + " mm",
+    "bar 1 use of strength": Math.round(b1.u * 100) + " %", "bar 1 mass": L.fmt(b1.mass, 1) + " kg",
+    "bar 2 stress": L.fmt(b2.s, 1) + " MPa", "bar 2 stretch ΔL": b2.u > 1 ? "beyond elastic" : L.fmt(b2.dL, 2) + " mm",
+    "bar 2 use of strength": Math.round(b2.u * 100) + " %", "bar 2 mass": L.fmt(b2.mass, 1) + " kg",
+  });
+}
+P.ondraw = draw; Q.ondraw = draw;
+L.legend("#leg", [{ label: "stress colour: low", color: L.rgbStr(L.seq(0.15)), kind: "box" }, { label: "near the strength", color: L.rgbStr(L.seq(0.9)), kind: "box" },
+  { label: "over the strength", color: L.col("s8"), kind: "box" }, { label: "pulling force", color: L.col("s2"), kind: "line" }]);
+L.legend("#leg2", [{ label: "bar 1: slope = E, ends at its strength", color: L.col("s1"), kind: "line" }, { label: "bar 2", color: L.col("s3"), kind: "line" },
+  { label: "yield (steel, aluminium)", color: L.col("ink2"), kind: "dash" }, { label: "now", color: L.col("ink2"), kind: "dot" }]);
+let ramp = 0;
+const loop = L.loop((dt) => { ramp = Math.min(1, ramp + dt / 5); ui.set("F", Math.round(ramp * 500), false); draw(); if (ramp >= 1) { ramp = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Ramp the force up", "⏸ Pause"]);
+function init() { ramp = 0; }
+
+// ---- mechanism flow: a 25 mm steel rod, 3 m long, pulled with 100 kN ----
+(() => {
+  const F = 100, A = Math.PI * 12.5 ** 2, s = F * 1000 / A, e = s / 210000, dL = e * 3000, u = s / 355;
+  const rod = (g, o = {}) => {
+    const x0 = g.W * 0.08, len = g.W * 0.7, yc = g.H * 0.45, h = 26, ext = (o.ext || 0) * len;
+    g.line([[x0, yc - 40], [x0, yc + 40]], { color: "ink2", lw: 4 });
+    g.box(x0, yc - h / 2, len + ext, h, { tone: o.tone || null, r: 3, lw: 1.5 });
+    return { x0, len, yc, h, ext };
+  };
+  const steps = [
+    { how: 0, title: "A force pulls on the rod", dur: 3.5,
+      text: "A steel rod 25 mm in diameter and 3 m long hangs from a support and is pulled with 100 kN, about the weight of ten tonnes.",
+      draw(g, p) { const r = rod(g); g.arrow(r.x0 + r.len, r.yc, r.x0 + r.len + g.W * 0.15 * g.seg(p, 0, 0.6) + 2, r.yc, { color: "s2", lw: 4, head: 11 });
+        g.chip(r.x0 + r.len + g.W * 0.08, r.yc - 30, "F = 100 kN", { tone: "s2", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "Stress: force per square millimetre", dur: 4.5,
+      text: "The cross-section is $\\pi \\times 12.5^2 = 491$ mm². Shared over it, every square millimetre carries $\\sigma = 100\\,000 / 491 = 204$ N, a stress of 204 MPa.",
+      draw(g, p) { const r = rod(g, { tone: "s1" }); const cx = g.W * 0.885, cy = g.H * 0.45, R = 38 * g.seg(p, 0, 0.5);
+        g.ring(cx, cy, R, { tone: "s1", lw: 2 }); g.dot(cx, cy, R * 0.98, { tone: "s1", alpha: 0.2 });
+        for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j <= 5) g.dot(cx + i * 13, cy + j * 13, 3, { tone: "s2", alpha: g.seg(p, 0.5, 0.9) });
+        g.chip(cx - 20, cy + 58, "σ = 204 MPa", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); g.text(cx - 10, cy - 52, "cross-section, 491 mm²", { size: 11, color: "ink2" }); } },
+    { how: 2, title: "Strain: each millimetre stretches a little", dur: 4,
+      text: "Steel's modulus is 210 GPa = 210,000 MPa, so the strain is $\\varepsilon = 204 / 210\\,000 = 0.00097$: each metre of rod gets 0.97 mm longer.",
+      draw(g, p) { const r = rod(g, { tone: "s1" });
+        for (let k = 0; k <= 3; k++) { const x = r.x0 + r.len * k / 3 + k * 8 * g.seg(p, 0.1, 0.7); g.line([[x, r.yc - 22], [x, r.yc + 22]], { color: "s3", lw: 2 }); }
+        g.chip(r.x0 + r.len / 2, r.yc + 46, "+0.97 mm per metre", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 3, title: "The stretches add up along the length", dur: 4,
+      text: "Three metres of rod, each 0.97 mm longer: $\\Delta L = 0.00097 \\times 3000 = 2.9$ mm in total (drawn much larger here).",
+      draw(g, p) { const r = rod(g, { tone: "s1", ext: 0.08 * g.seg(p, 0, 0.7) });
+        g.arrow(r.x0 + r.len + r.ext, r.yc, r.x0 + r.len + r.ext + g.W * 0.1, r.yc, { color: "s2", lw: 4, head: 11 });
+        g.line([[r.x0 + r.len, r.yc + 30], [r.x0 + r.len, r.yc + 52]], { color: "ink2", dash: [3, 3] });
+        g.chip(r.x0 + r.len + r.ext / 2, r.yc + 62, "ΔL = 2.9 mm", { tone: "s3", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "Compare with the strength", dur: 4,
+      text: "S355 steel yields at 355 MPa, so the rod is at $204/355 = 57$ % of its strength. A C24 timber rod of the same size would break: its strength along the grain is only 14.5 MPa.",
+      draw(g, p) { const x0 = g.W * 0.12, w = g.W * 0.7, y = g.H * 0.3;
+        g.text(x0, y - 18, "steel S355: 204 of 355 MPa", { size: 12, align: "left", bold: true });
+        g.box(x0, y - 6, w, 18, { fill: "surface", r: 3, lw: 1 }); g.box(x0, y - 6, w * u * g.seg(p, 0, 0.6) + 1, 18, { tone: "s1", r: 3 });
+        g.text(x0, y + 52, "timber C24: 204 vs 14.5 MPa", { size: 12, align: "left", bold: true, alpha: g.seg(p, 0.4, 0.7) });
+        g.box(x0, y + 64, w, 18, { fill: "surface", r: 3, lw: 1, alpha: g.seg(p, 0.4, 0.7) }); g.box(x0, y + 64, w * g.seg(p, 0.5, 0.9) + 1, 18, { tone: "s8", r: 3, alpha: g.seg(p, 0.4, 0.7) });
+        g.chip(x0 + w + 4, y + 73, "×14", { tone: "s8", align: "left", alpha: g.seg(p, 0.7, 1) }); g.chip(x0 + w * u + 6, y + 3, "57 %", { tone: "s1", align: "left", alpha: g.seg(p, 0.5, 0.8) }); } },
+  ];
+  L.flow({ title: "Watch a steel rod being pulled", steps, height: (w) => Math.max(260, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

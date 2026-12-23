@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a building stands up: load paths</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="load-paths">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a licensed professional</b>Never remove, cut, notch or drill into a wall, beam, column or slab until a structural engineer has confirmed what it carries and, where needed, a building permit is in place. A wall that looks like a partition may be holding up the floor above. This page explains how loads travel and how to recognise the signs of a broken load path; it is not a guide to altering a structure.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A building is a relay race for weight. Everything in it, from the concrete of the floors to the people standing on them, is pulled down by gravity, and that pull has to be handed on, member by member, until it reaches the ground. The floor passes its weight to the beams, the beams hand it to the columns or walls at their ends, the columns pass it down storey by storey, and the footings spread it into the soil. This chain of hand-offs is the <b>load path</b>. Like a bucket chain, it only works if every link is there and strong enough: take one person out of the line and the buckets pile up on the neighbours or drop.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load lands on the floor: the slab's own weight, finishes, furniture and people, measured as a pressure $q$ in kN/m².</li>
+    <li>The slab spans to the nearest beams; each beam collects a strip of floor as wide as the beam spacing $s$, a line load $w = q\,s$ in kN/m.</li>
+    <li>Each beam carries its load sideways to its two ends, where it rests on columns or walls: each end gets a reaction of $wL/2$.</li>
+    <li>The columns collect a reaction from every floor; an interior column gets one from each side, and its force grows storey by storey on the way down.</li>
+    <li>The footings spread each column's force over enough ground that the soil pressure stays below what the soil can carry.</li>
+    <li>Remove a link and the load must find another path; if the members around the gap are not strong enough for it, the part above fails.</li>
+  </ol>
+</div>
+<h2>Every load needs a way down</h2>
+<p>Engineers split the weight a building carries into two kinds. <b>Dead load</b> is permanent: the structure itself, screeds, finishes, ceilings and fixed services. A 200 mm reinforced concrete slab alone weighs about 5 kN/m², because reinforced concrete weighs about 25 kN/m³ (EN 1991-1-1 gives this value). <b>Live load</b> (imposed load) is what comes and goes: people, furniture, stored goods. Codes give it as a uniform pressure: for homes about 1.5–2.0 kN/m² in Eurocode countries (the national annex picks the value) and 40 psf (1.9 kN/m²) in the US standard ASCE 7; for offices 2–3 kN/m² (ASCE 7: 50 psf, 2.4 kN/m²). Together a typical concrete floor carries about 7–9 kN/m², which is why the lab starts at 8 kN/m².</p>
+<p>Gravity loads follow the stiffest, most direct route down, and the structure is laid out so that route exists: floors span between beams, beams between columns, and columns stand on top of each other all the way to the foundations. Sideways loads from wind and earthquakes need their own path too, through walls, braces or rigid frames, but this page follows the vertical one.</p>
+$$ w = q\,s \qquad R = \frac{w\,L}{2} $$
+<span class="fx"><b>In words:</b> a beam collects the floor pressure over the strip it supports, so its load per metre is the pressure times the strip width. A beam on two supports passes half of its total load $wL$ to each end. In the lab, 8 kN/m² on a 5 m strip gives 40 kN/m, and a 6 m beam hands 120 kN to each column.<span class="sym">$q$ — floor load (kN/m²); $s$ — spacing of the beams, the width of floor each one carries (m); $w$ — line load on the beam (kN/m); $L$ — beam span (m); $R$ — reaction at each end (kN)</span></span>
+<h2>Forces grow on the way down</h2>
+<p>A column carries everything above it. Its force in a given storey is the sum of the beam reactions from every floor above that storey, so the ground-floor columns are the most heavily loaded members of the frame, and the footings carry the largest forces of all. An interior column receives a reaction from beams on both sides, so it carries about twice as much as an edge column, and a corner column about a quarter of an interior one. The page on <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas and load takedown</a> does this bookkeeping on a full column grid.</p>
+$$ N_k = \sum_{j \ge k} R_j $$
+<span class="fx"><b>In words:</b> the force in a column in storey $k$ is the sum of the reactions it picks up at that floor and every floor above. In the lab's default three-storey frame the interior column carries 240 kN per floor, so 720 kN reach its footing.<span class="sym">$N_k$ — compressive force in the column in storey $k$ (kN); $R_j$ — the reaction it receives at floor $j$ (kN)</span></span>
+<p>At the bottom the footing spreads the column force over its area so that the soil is not overstressed: 720 kN on a 2 m × 2 m footing is 180 kN/m² (180 kPa), a pressure many firm soils carry (the page on bearing capacity explains how much).</p>
+<h2>When a link is missing</h2>
+<p>Remove a column and the beams that sat on it have nothing to rest on. If they were simply supported they drop. Even if the beam runs continuously over the gap, it now has to span twice as far, and a beam's bending moment grows with the square of its span ($M = wL^2/8$), so doubling the span quadruples the moment before anything else happens. On top of that, the column above the gap now stands on the beam and presses on it with all the floors above it. In the lab a three-storey frame loses a ground-floor interior column and the beam over the gap is asked to carry 7.5 times its capacity.</p>
+<p>Real failures follow the same story. At Ronan Point in London (1968) a gas explosion on the 18th floor of a 22-storey block blew out a load-bearing wall panel; the floors above it lost their support and fell, and their impact took down the corner of the building below, killing four people. At the Hyatt Regency in Kansas City (1981) a change to the hanger-rod detail of two stacked walkways made one connection carry both walkways; it pulled through, and 114 people died. Both disasters changed building codes: today designers check that a structure can survive the loss of a member (robustness), and every change to a connection or member goes back to the engineer.</p>
+<div class="callout"><b>Signs of a load path in trouble</b>New diagonal cracks above door and window corners, doors that start to stick, a floor that bounces or sags more than before, cracked plaster along a beam line, or a wall that was "opened up" without a beam being fitted. These are reasons to call a structural engineer, not to investigate with a saw.</div>
+<p><b>About the model.</b> The lab is a simplified teaching model: a two-dimensional frame slice with three 6 m bays, 3.5 m storeys and frames 5 m apart; floor beams act as simple beams between columns; the self-weight of the columns is ignored; and every beam has a bending capacity of 288 kNm, 1.6 times what a 8 kN/m² floor needs (a rough stand-in for the safety factors of a design code), and every column 1920 kN. When a column is removed, the lab gives the beam the best case: it is assumed continuous over the gap, so it spans two bays (or cantilevers from the next column at an edge). Real frames can also hang the floors from the beams above and share loads in three dimensions, which the page on robustness and progressive collapse explores. Real structures are designed by a licensed engineer to the local building code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Keep 3 storeys and 8 kN/m² and set P to 0: the footings read 360, 720, 720 and 360 kN. The interior footings carry exactly twice the edge ones.</li>
+  <li>The 60 kN load starts on the roof beam a third of the way across the middle bay. Press ▶ Trace the load: two thirds of it (40 kN) go to the nearer column B and one third (20 kN) to column C, and those shares arrive unchanged at the footings. Click another beam to move it.</li>
+  <li>With P at 0, raise the storeys from 1 to 5: the ground-floor interior column climbs from 240 to 1200 kN, one floor's worth (240 kN) per storey.</li>
+  <li>With P at 0, remove column B with 1 storey: the roof beam over the gap must now span 12 m and is 2.5 times over its capacity. With 3 storeys the column above presses 480 kN onto it and the overload reaches 7.5 times.</li>
+</ul></div>
+<div class="refs">References: EN 1990 "Basis of structural design" and EN 1991-1-1 "Actions on structures: densities, self-weight, imposed loads for buildings" (CEN, 2002); ASCE/SEI 7 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (American Society of Civil Engineers); H. Griffiths, A. Pugsley and O. Saunders, "Report of the Inquiry into the Collapse of Flats at Ronan Point, Canning Town" (HMSO, 1968); National Bureau of Standards, "Investigation of the Kansas City Hyatt Regency Walkways Collapse" (NBSIR 82-2465, 1982); M. Salvadori, "Why Buildings Stand Up" (W. W. Norton, 1980); J. E. Gordon, "Structures, or Why Things Don't Fall Down" (Penguin, 1978).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- frame model: 3 bays of 6 m, storeys 3.5 m, frames 5 m apart (teaching model) ----
+const HS = 3.5, LB = 6, SP = 5, XC = [0, 6, 12, 18], NAMES = ["A", "B", "C", "D"];
+const QDES = 8, RESERVE = 1.6;
+const MCAP = RESERVE * QDES * SP * LB * LB / 8;     // 288 kNm: beam capacity
+const NCAP = RESERVE * 5 * QDES * SP * LB;           // 1920 kN: column capacity (interior column under 5 floors)
+const P = new L.Plot("#c", { aspect: 0.72, xlim: [-3.2, 21.2], ylim: [-3.1, 14.4], pad: { l: 6, r: 6, t: 6, b: 6 } });
+// keep metres square: fit the frame height, widen whichever range has room to spare
+function fit(ns) { const need = ns * HS + 3.4 + 3.1, ratio = (P.H - 12) / (P.W - 12);
+  if (need / 24.4 > ratio) { const half = need / ratio / 2; P.setLimits([9 - half, 9 + half], [-3.1, -3.1 + need]); }
+  else P.setLimits([-3.2, 21.2], [-3.1, -3.1 + 24.4 * ratio]); }
+let load = { lv: 3, x: 8 };   // the dropped load: floor level (1 = first floor) and position (m)
+let anim = 1;                 // 0..1 progress of the traced load
+const ui = L.controls("#ctl", {
+  ns: { label: "storeys", min: 1, max: 5, step: 1, value: 3 },
+  q: { label: "floor load q (dead + live)", min: 3, max: 15, step: 0.5, value: 8, fmt: (v) => v.toFixed(1) + " kN/m²" },
+  pl: { label: "dropped point load P (click a beam to move it)", min: 0, max: 300, step: 10, value: 60, fmt: (v) => v + " kN" },
+  cut: { type: "select", label: "remove a ground-floor column", options: { none: "none: all columns stand", A: "column A (edge)", B: "column B (interior)", C: "column C (interior)", D: "column D (edge)" }, value: "none" },
+  btns: { type: "buttons", items: [{ label: "▶ Trace the load", primary: true, id: "play" }] },
+}, () => { if (load.lv > ui.v.ns) load.lv = ui.v.ns; draw(); });
+
+// simply supported span a..b: UDL w and point loads [[x, P]] -> end reactions and largest moment
+function span(a, b, w, pts) {
+  const Ls = b - a; let Rb = w * Ls / 2, tot = w * Ls;
+  pts.forEach(([x, p]) => { Rb += p * (x - a) / Ls; tot += p; });
+  const Ra = tot - Rb; let Mmax = 0;
+  for (let i = 0; i <= 240; i++) {
+    const x = a + Ls * i / 240; let M = Ra * (x - a) - w * (x - a) ** 2 / 2;
+    pts.forEach(([xp, p]) => { if (x > xp) M -= p * (x - xp); });
+    Mmax = Math.max(Mmax, Math.abs(M));
+  }
+  return { Ra, Rb, Mmax };
+}
+// cantilever from support s to free end e: UDL w and point loads
+function canti(s, e, w, pts) {
+  const Lc = Math.abs(e - s); let R = w * Lc, M = w * Lc * Lc / 2;
+  pts.forEach(([x, p]) => { R += p; M += p * Math.abs(x - s); });
+  return { R, Mmax: M };
+}
+const inside = (pts, a, b) => pts.filter(([x]) => x >= Math.min(a, b) - 1e-9 && x <= Math.max(a, b) + 1e-9);
+
+function solve() {
+  const ns = ui.v.ns, w = ui.v.q * SP, cut = ui.v.cut === "none" ? -1 : NAMES.indexOf(ui.v.cut);
+  const N = XC.map(() => new Array(ns + 2).fill(0));   // N[c][k] = force in column c, storey k (1..ns)
+  const beams = [];                                     // members of every floor: {lv, a, b, sup:[cols], kind, M, util}
+  for (let lv = ns; lv >= 1; lv--) {
+    const pts = load.lv === lv && ui.v.pl > 0 ? [[load.x, ui.v.pl]] : [];
+    const R = [0, 0, 0, 0];
+    const simple = (j) => { const a = XC[j], b = XC[j + 1], r = span(a, b, w, inside(pts, a, b).filter(([x]) => x < b || j === 2));
+      R[j] += r.Ra; R[j + 1] += r.Rb; beams.push({ lv, a, b, sup: [j, j + 1], kind: "span", M: r.Mmax }); };
+    if (lv === 1 && cut >= 0) {
+      const Pc = N[cut][2];                                   // the column above the gap now stands on this beam
+      const ptsC = pts.concat(Pc > 0 ? [[XC[cut], Pc]] : []);
+      if (cut === 1 || cut === 2) {
+        const a = XC[cut - 1], b = XC[cut + 1], r = span(a, b, w, inside(ptsC, a, b));
+        R[cut - 1] += r.Ra; R[cut + 1] += r.Rb; beams.push({ lv, a, b, sup: [cut - 1, cut + 1], kind: "bridge", M: r.Mmax });
+        simple(cut === 1 ? 2 : 0);
+      } else {
+        const s = cut === 0 ? XC[1] : XC[2], e = XC[cut], sc = cut === 0 ? 1 : 2, c = canti(s, e, w, inside(ptsC, s, e));
+        R[sc] += c.R; beams.push({ lv, a: Math.min(s, e), b: Math.max(s, e), sup: [sc], kind: "canti", M: c.Mmax });
+        if (cut === 0) { simple(1); simple(2); } else { simple(0); simple(1); }
+      }
+    } else { simple(0); simple(1); simple(2); }
+    for (let c = 0; c < 4; c++) N[c][lv] = N[c][lv + 1] + R[c];
+  }
+  if (cut >= 0) N[cut][1] = 0;
+  beams.forEach((b) => (b.util = b.M / MCAP));
+  return { ns, w, cut, N, beams };
+}
+
+const tone = (u) => (u > 1 ? L.col("s8") : u > 0.8 ? L.col("s4") : L.col("s1"));
+// paths of the dropped load: from the load along its beam to the supports, then down the columns
+function routes(S) {
+  const out = [];
+  const go = (x, lv, share, pre) => {
+    const b = S.beams.find((m) => m.lv === lv && x >= m.a - 1e-9 && x <= m.b + 1e-9);
+    if (!b) return;
+    const y = lv * HS;
+    const parts = b.kind === "canti" ? [[b.sup[0], 1]] : [[b.sup[0], (b.b - x) / (b.b - b.a)], [b.sup[1], (x - b.a) / (b.b - b.a)]];
+    parts.forEach(([c, f]) => {
+      if (f < 1e-6) return;
+      const pts = pre.concat([[x, y], [XC[c], y]]);
+      if (c === S.cut && lv > 1) go(XC[c], 1, share * f, pts.concat([[XC[c], HS]]));
+      else out.push({ pts: pts.concat([[XC[c], -0.3]]), share: share * f, col: c });
+    });
+  };
+  go(load.x, load.lv, 1, []);
+  return out;
+}
+const alongW = (pts, u) => {
+  const d = [0]; for (let k = 1; k < pts.length; k++) d.push(d[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+  const t = L.clamp(u, 0, 1) * d[d.length - 1]; let k = 1; while (k < pts.length - 1 && d[k] < t) k++;
+  const f = (t - d[k - 1]) / (d[k] - d[k - 1] || 1); return [L.lerp(pts[k - 1][0], pts[k][0], f), L.lerp(pts[k - 1][1], pts[k][1], f)];
+};
+
+function draw() {
+  const S = solve(), ns = S.ns;
+  fit(ns); P.clear();
+  // ground and footings
+  P.line([P.xlim[0], P.xlim[1]], [0, 0], { color: L.col("ink2"), width: 1.5 });
+  for (let x = P.xlim[0] + 0.2; x < P.xlim[1]; x += 0.8) P.line([x, x - 0.5], [0, -0.5], { color: L.col("ink2"), width: 1, alpha: 0.4 });
+  XC.forEach((x, k) => {
+    P.rect(x - 1, -0.9, x + 1, -0.3, { color: L.col("ink2"), alpha: 0.35, stroke: L.col("ink2") });
+    const Nf = S.N[k][1];
+    P.text(NAMES[k] + ": " + Math.round(Nf) + " kN", x, -1.6, { size: 12, weight: 650, align: "center", color: k === S.cut ? L.col("s8") : L.col("ink") });
+    P.text(Math.round(Nf / 4) + " kPa", x, -2.5, { size: 10.5, align: "center", color: L.col("ink2") });
+  });
+  // columns: width grows with force, colour by utilisation
+  for (let k = 1; k <= ns; k++) XC.forEach((x, ci) => {
+    const y0 = (k - 1) * HS - (k === 1 ? 0.3 : 0), y1 = k * HS, Nk = S.N[ci][k];
+    if (k === 1 && ci === S.cut) {
+      P.line([x, x], [y0, y1], { color: L.col("ink2"), width: 1.5, dash: [4, 4] });
+      P.cross(x, (y0 + y1) / 2, { color: L.col("s8"), size: 9 });
+      return;
+    }
+    P.line([x, x], [y0, y1], { color: tone(Nk / NCAP), width: 2 + 7 * Math.min(1.3, Nk / NCAP) });
+    P.text(Math.round(Nk) + " kN", x + 0.35, (y0 + y1) / 2, { size: 10.5, color: L.col("ink2") });
+  });
+  // beams (sag drawn exaggerated where a beam is over capacity) and the floor load arrows
+  S.beams.forEach((b) => {
+    const y = b.lv * HS, col = tone(b.util), fail = b.util > 1;
+    if (fail) {
+      const xs = L.linspace(b.a, b.b, 40), dip = Math.min(1.4, 0.35 * b.util);
+      const ys = xs.map((x) => b.kind === "canti" ? y - dip * ((Math.abs(x - (S.cut === 0 ? b.b : b.a))) / (b.b - b.a)) ** 2 * 1.5
+        : y - dip * 4 * (x - b.a) * (b.b - x) / (b.b - b.a) ** 2);
+      P.line(xs, ys, { color: col, width: 4 });
+      P.text("over capacity × " + b.util.toFixed(1), (b.a + b.b) / 2, y - Math.min(1.4, 0.35 * b.util) - 0.55, { size: 11.5, weight: 650, align: "center", color: L.col("s8") });
+    } else P.line([b.a, b.b], [y, y], { color: col, width: 4 });
+    for (let x = b.a + 0.5; x < b.b; x += 1) P.arrow(x, y + 0.75, x, y + 0.12, { color: L.col("ink2"), width: 1, head: 5, alpha: 0.55 });
+  });
+  // the dropped load and its traced shares
+  if (ui.v.pl > 0) {
+    const y = load.lv * HS;
+    P.arrow(load.x, y + 2.3, load.x, y + 0.15, { color: L.col("s2"), width: 3, head: 11 });
+    P.text("P = " + ui.v.pl + " kN", load.x, y + 2.7, { size: 12, weight: 650, align: "center", color: L.col("s2") });
+    if (anim < 1) routes(S).forEach((r) => {
+      P.polyline(r.pts.slice(0, 2 + Math.floor(anim * (r.pts.length - 1))), { color: L.col("s2"), width: 1.5, alpha: 0.5, dash: [3, 3] });
+      const [x, yy] = alongW(r.pts, anim);
+      P.dot(x, yy, { r: 4 + 6 * Math.sqrt(r.share), color: L.col("s2") });
+      P.text(Math.round(r.share * ui.v.pl) + " kN", x, yy, { size: 11, weight: 650, dx: 10, dy: -10, color: L.col("s2") });
+    });
+  }
+  // storey labels
+  for (let k = 1; k <= ns; k++) P.text(k === ns ? "roof" : "floor " + k, -1.1, k * HS, { size: 10.5, align: "right", color: L.col("ink2") });
+  const worst = S.beams.reduce((m, b) => (b.util > m.util ? b : m), S.beams[0]);
+  const wcol = S.N.reduce((m, col, ci) => Math.max(m, col[1] / NCAP), 0);
+  const ok = worst.util <= 1 && wcol <= 1;
+  L.readout("#ro", {
+    "beam line load w": L.fmt(S.w, 0) + " kN/m",
+    "ground-floor column B": Math.round(S.N[1][1]) + " kN",
+    "worst beam": Math.round(worst.M) + " / " + MCAP + " kNm",
+    "status": ok ? "every member within capacity" : (worst.util > 1 ? "beam fails: " + worst.util.toFixed(1) + "× over" : "column overloaded"),
+  });
+}
+P.ondraw = draw;
+P.interact({ click(x, y) {
+  const lv = L.clamp(Math.round(y / HS), 1, ui.v.ns);
+  if (Math.abs(y - lv * HS) > 1.6 || x < -0.5 || x > 18.5) return;
+  let xx = L.clamp(Math.round(x * 4) / 4, 0.25, 17.75); if (xx % 6 === 0) xx += 0.25; load = { lv, x: xx }; anim = 1; draw();
+} });
+L.legend("#leg", [{ label: "within capacity", color: L.col("s1"), kind: "line" }, { label: "above 80 %", color: L.col("s4"), kind: "line" },
+  { label: "over capacity", color: L.col("s8"), kind: "line" }, { label: "dropped load P and its shares", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { anim = Math.min(1, anim + dt / 4); draw(); if (anim >= 1) { anim = 0.999; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Trace the load", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (anim >= 0.999) anim = 0; }, true);
+function init() { anim = 1; }
+
+// ---- mechanism flow: a 3-storey frame, 8 kN/m² on 5 m strips, 6 m bays ----
+(() => {
+  const q = 8, s = 5, Lb = 6, w = q * s, Rend = w * Lb / 2, ns = 3;
+  const Nint = [0, 3, 2, 1].map((k) => k * 2 * Rend), Nedge = [0, 3, 2, 1].map((k) => k * Rend);   // storey 1..3
+  const Mbridge = w * 144 / 8 + 2 * 2 * Rend * 12 / 4;   // 12 m span with 480 kN from the column above
+  const T = (g) => { const sc = Math.min((g.W - 20) / 25, (g.H - 20) / 15.6); const ox = (g.W - 25 * sc) / 2 + 3.2 * sc, oy = 10 + 12.6 * sc;
+    return { X: (x) => ox + x * sc, Y: (y) => oy - y * sc, sc }; };
+  // the frame; hl = which part is lit: "slab", "beam", "col", "foot"; cut = remove column B
+  const frame = (g, hl, o = {}) => {
+    const t = T(g), dim = (on) => (on ? 1 : 0.35);
+    g.line([[t.X(-3), t.Y(0)], [t.X(21), t.Y(0)]], { color: "ink2", lw: 1.5 });
+    XC.forEach((x, k) => g.box(t.X(x - 1), t.Y(-0.3), 2 * t.sc, 0.6 * t.sc, { tone: hl === "foot" ? "s3" : null, alpha: dim(hl === "foot" || !hl), r: 2 }));
+    for (let lv = 1; lv <= ns; lv++) {
+      XC.forEach((x, k) => { if (o.cut && lv === 1 && k === 1) { g.line([[t.X(x), t.Y(0)], [t.X(x), t.Y(HS)]], { color: "s8", lw: 1.5, dash: [4, 4] }); return; }
+        g.line([[t.X(x), t.Y((lv - 1) * HS)], [t.X(x), t.Y(lv * HS)]], { color: hl === "col" ? "s1" : "ink2", lw: hl === "col" ? 2 + (k === 1 || k === 2 ? 2 * (4 - lv) : 4 - lv) : 2.5, alpha: dim(hl === "col" || !hl) }); });
+      if (!(o.cut && lv === 1)) g.line([[t.X(0), t.Y(lv * HS)], [t.X(18), t.Y(lv * HS)]], { color: hl === "beam" ? "s1" : hl === "slab" ? "s4" : "ink2", lw: hl === "beam" || hl === "slab" ? 5 : 3, alpha: dim(hl === "beam" || hl === "slab" || !hl) });
+    }
+    return t;
+  };
+  const steps = [
+    { how: 0, title: "The load lands on the floor", dur: 3.5,
+      text: "Every square metre of floor carries 8 kN: about 5 kN/m² for a 200 mm concrete slab, 1 kN/m² of finishes and 2 kN/m² of people and furniture.",
+      draw(g, p) { const t = frame(g, "slab"); for (let lv = 1; lv <= ns; lv++) for (let x = 0.5; x < 18; x += 1) g.arrow(t.X(x), t.Y(lv * HS + 1.1), t.X(x), t.Y(lv * HS + 0.15), { p: g.seg(p, 0, 0.6), color: "s4", lw: 1.3, head: 5 });
+        g.chip(t.X(9), t.Y(ns * HS + 1.7), "q = 8 kN/m²", { tone: "s4", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "The slab hands a strip to each beam", dur: 3.5,
+      text: "The frames stand 5 m apart, so each beam collects a 5 m wide strip of floor: $w = q\\,s = 8 \\times 5 = 40$ kN/m along its length.",
+      draw(g, p) { const t = frame(g, "beam"); const y = t.Y(ns * HS);
+        g.box(t.X(0), y - 0.9 * t.sc, 18 * t.sc, 0.6 * t.sc, { tone: "s4", alpha: g.seg(p, 0, 0.4), r: 3 });
+        g.text(t.X(9), y - 1.4 * t.sc, "each beam carries a 5 m wide strip of floor", { size: 11.5, color: "ink2", alpha: g.seg(p, 0.2, 0.5) });
+        g.chip(t.X(9), y + 22, "w = 8 × 5 = 40 kN/m", { tone: "s1", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 2, title: "Each beam carries its load to its ends", dur: 4,
+      text: "A 6 m beam carries $40 \\times 6 = 240$ kN in total and passes half, 120 kN, to the column at each end.",
+      draw(g, p) { const t = frame(g, "beam"); const y = t.Y(ns * HS), u = g.seg(p, 0.1, 0.8);
+        [0, 1, 2].forEach((j) => { const xm = XC[j] + 3; g.dot(t.X(xm - 3 * u), y, 6, { tone: "s2" }); g.dot(t.X(xm + 3 * u), y, 6, { tone: "s2" }); });
+        XC.forEach((x, k) => g.chip(t.X(x), y - 16, (k === 0 || k === 3 ? 120 : 240) + " kN", { tone: "s2", alpha: g.seg(p, 0.75, 1) })); } },
+    { how: 3, title: "Columns collect from every floor", dur: 5,
+      text: "Interior column B gets 120 kN from each side, 240 kN per floor. Going down it adds a floor at a time: 240, then 480, then 720 kN in the ground storey. Edge column A carries half: 120, 240, 360 kN.",
+      draw(g, p) { const t = frame(g, "col");
+        for (let k = 1; k <= ns; k++) { const a = g.seg(p, (ns - k) / ns * 0.8, (ns - k + 1) / ns * 0.8);
+          g.chip(t.X(6) + 30, t.Y((k - 0.5) * HS), Nint[k] + " kN", { tone: "s1", alpha: a, align: "left" });
+          g.chip(t.X(0) + 30, t.Y((k - 0.5) * HS), Nedge[k] + " kN", { tone: "s1", alpha: a, align: "left" }); }
+        const tok = (x) => g.dot(t.X(x), t.Y(ns * HS * (1 - g.seg(p, 0, 0.85))), 6, { tone: "s2" }); tok(0); tok(6); } },
+    { how: 4, title: "Footings spread the force into the soil", dur: 3.5,
+      text: "The 720 kN under column B spreads over a 2 m × 2 m footing: $720 / 4 = 180$ kN/m² (180 kPa), a pressure a firm soil can carry. The edge footing sees 90 kPa.",
+      draw(g, p) { const t = frame(g, "foot"); const y = t.Y(-0.3);
+        for (let k = -3; k <= 3; k++) g.arrow(t.X(6 + k * 0.3), y, t.X(6 + k * 0.45), y + (14 + 18 * g.seg(p, 0, 0.6)), { color: "s3", lw: 1.2, head: 4 });
+        g.chip(t.X(6), y + 44, "720 kN / 4 m² = 180 kPa", { tone: "s3", alpha: g.seg(p, 0.4, 0.8) });
+        g.chip(t.X(0), y + 44, "90 kPa", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 5, title: "Cut one column and the path breaks", dur: 5,
+      text: "Remove ground-floor column B. Even as one continuous member the first-floor beam must now span 12 m and carry the 480 kN column above it: $M = 40 \\times 12^2/8 + 480 \\times 12/4 = 2160$ kNm, 7.5 times its 288 kNm capacity. It fails.",
+      draw(g, p) { const t = frame(g, null, { cut: true }); const y = HS, u = g.seg(p, 0.3, 1);
+        const pts = L.linspace(0, 12, 30).map((x) => [t.X(x), t.Y(y - 1.2 * u * 4 * x * (12 - x) / 144)]);
+        g.line(pts, { color: "s8", lw: 5 }); g.line([[t.X(12), t.Y(y)], [t.X(18), t.Y(y)]], { color: "ink2", lw: 3, alpha: 0.35 });
+        g.arrow(t.X(6), t.Y(y + 2.2), t.X(6), t.Y(y + 0.2), { color: "s2", lw: 3, p: g.seg(p, 0, 0.3) });
+        g.chip(t.X(6) + 40, t.Y(y + 1.7), "480 kN from above", { tone: "s2", alpha: g.seg(p, 0.1, 0.4), align: "left" });
+        g.chip(t.X(6), t.Y(y - 2.1), "2160 kNm vs 288: × " + (Mbridge / MCAP).toFixed(1), { tone: "s8", alpha: g.seg(p, 0.6, 1) }); } },
+  ];
+  L.flow({ title: "Watch a load find its way down", steps, height: (w) => Math.max(300, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

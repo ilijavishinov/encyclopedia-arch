@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium &amp; free-body diagrams</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="equilibrium">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A seesaw with a child on each end stays level only if the pushes balance: the total weight must be held up by the pivot, and the turning effects on the two sides must cancel. A building, a beam or a bridge at rest is a seesaw that has found its balance. Nothing is accelerating, so every push is cancelled by another push, and nothing is starting to spin, so every turning effect is cancelled by another. That gives us equations, and the trick of the <b>free-body diagram</b> is to cut a piece out of the structure, replace everything it touched with the forces those things exert, and use the equations to find the forces we did not know.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Cut the piece free from its supports and draw it alone: this is the free-body diagram.</li>
+    <li>Draw every force acting on it: the loads you know, and an unknown reaction wherever a support was.</li>
+    <li>Take moments about one support: its own reaction has no lever arm there, which leaves one equation with one unknown, the other reaction.</li>
+    <li>Add up the vertical forces: the first reaction is whatever is still needed to balance the total load.</li>
+    <li>Check: the moments about any other point must also add up to zero.</li>
+  </ol>
+</div>
+<h2>From the lever to every structure</h2>
+<p>Archimedes stated the law of the lever around 250 BCE in <i>On the Equilibrium of Planes</i>: weights balance at distances inversely proportional to their size. In 1586 the Flemish engineer Simon Stevin showed with his "wreath of spheres" (a loop of balls draped over a triangular prism that does not start to move by itself) how forces on slopes balance, and he used what we now call the triangle of forces. Newton's laws (1687) put both on one footing: a body at rest has no net force and no net turning effect on it. Every structural calculation since starts here. Before an engineer can size a beam, a column or a footing, they need the forces on it, and for many structures equilibrium alone gives them.</p>
+$$ \sum F_x = 0 \qquad \sum F_y = 0 \qquad \sum M_O = 0 $$
+<span class="fx"><b>In words:</b> for a flat (two-dimensional) structure at rest, the horizontal forces cancel, the vertical forces cancel, and the turning effects about any point you choose cancel. Three independent equations, so at most three unknown forces can be found from them alone.<span class="sym">$F_x, F_y$ — horizontal and vertical force components (kN); $M_O$ — moment (turning effect) about a point $O$, force times its perpendicular distance from $O$ (kNm)</span></span>
+<h2>The free-body diagram</h2>
+<p>The free-body diagram is the most important sketch in structural engineering. Draw the beam on its own. Wherever it rested on something, draw the force that thing exerts instead: a <b>pin</b> can push in any direction, so it gets a vertical and a horizontal reaction; a <b>roller</b> can only push at right angles to its surface, so it gets one vertical reaction. Then draw every load. A distributed load such as the beam's own weight, $w$ kN per metre along a length $\ell$, can be replaced by a single force $w\ell$ at its centre, as far as equilibrium is concerned. Our beam has a pin, a roller and only vertical loads, so the horizontal reaction is zero and two unknowns remain: $R_A$ and $R_B$.</p>
+$$ R_B = \frac{\sum_i P_i\,(x_i - x_A)}{x_B - x_A} \qquad R_A = \sum_i P_i - R_B $$
+<span class="fx"><b>In words:</b> take moments about support A. $R_A$ passes through A, so it drops out; each load turns the beam by its size times its distance from A, and $R_B$ has to turn it back the other way with its lever arm $x_B - x_A$. Once $R_B$ is known, the vertical forces must add up to zero, and $R_A$ is the rest. A load right above a support goes entirely into that support; a load beyond a support, on an overhang, lifts the far support.<span class="sym">$P_i$ — the loads, including the resultant $w\ell$ of a distributed load (kN); $x_i$ — where each acts (m); $x_A, x_B$ — positions of the supports (m); $R_A, R_B$ — upward support reactions (kN)</span></span>
+<p>The answer can come out negative. That is not a mistake: it means the support has to pull down instead of push up. A beam with a heavy load on a long overhang, a cantilevered balcony or a crane jib all need their back support anchored, or held down by a counterweight, or they tip over the front support. A roller resting loosely on a wall cannot pull down at all, so a negative reaction there means the beam lifts off.</p>
+<div class="callout"><b>Pitfalls</b>Mixing sign conventions (pick one: anticlockwise moments positive, upward forces positive, and stick to it); forgetting the member's own weight; measuring the lever arm along a slanted member instead of at right angles to the force; and assuming equilibrium is enough when there are more unknowns than equations: such structures are statically indeterminate and also need the stiffness of their members.</div>
+<p><b>About the model.</b> The lab is a rigid beam on a pin and a roller with vertical loads only: the textbook simplification. It finds the forces that keep the beam still, not whether the beam is strong enough; sizing it is the job of bending and shear checks, and real structures are designed by a licensed engineer to the local code. In guess mode the tilted, shifted ghost beam only indicates which way an unbalanced beam would start to move; its size is not to scale.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With the starting set-up (loads 20, 30 and 10 kN, self-weight 1 kN/m over 10 m, supports at 0 and 8 m) the reactions are 28.1 kN and 41.9 kN. Drag the moment point O anywhere along the beam: the sum of moments stays at 0.</li>
+  <li>Drag P2 (30 kN) until it sits right above support B at 8 m: R_A drops to 16.9 kN and R_B rises to 53.1 kN. Now slide P2 between 0 and 30 kN: only R_B changes, by exactly as much as P2, because a load above a support goes straight into it.</li>
+  <li>Set P1 and P2 to 0 and P3 to 50 kN, and drag P3 to the tip of the overhang (10 m): R_A becomes −8.75 kN, a downward arrow. Support A now has to hold the beam down.</li>
+  <li>Switch to guess mode and set both guesses to 35 kN: the forces balance (the sum is 0), but the moments do not: −55 kNm, and the same −55 kNm wherever you drag O. Balanced forces are not enough; the beam would rotate.</li>
+</ul></div>
+<div class="refs">References: Archimedes, "On the Equilibrium of Planes" (c. 250 BCE), in T. L. Heath (ed.), "The Works of Archimedes" (Cambridge University Press, 1897); S. Stevin, "De Beghinselen der Weeghconst" (Leiden, 1586); R. C. Hibbeler, "Engineering Mechanics: Statics" (Pearson), chapters on equilibrium of a rigid body; J. L. Meriam and L. G. Kraige, "Engineering Mechanics: Statics" (Wiley); M. Salvadori, "Why Buildings Stand Up" (W. W. Norton, 1980).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- rigid beam 0..10 m on a pin (A) and a roller (B), up to three point loads and its own weight ----
+const LEN = 10, KS = 1 / 18;   // arrow length in drawing units per kN
+const P = new L.Plot("#c", { height: 320, xlim: [-0.9, 10.9], ylim: [-4.6, 3.9], pad: { l: 10, r: 10, t: 10, b: 30 } });
+const st = { xa: 0, xb: 8, xs: [2, 5, 9.5], xo: 4 };
+const ui = L.controls("#ctl", {
+  p1: { label: "load P1", min: 0, max: 50, step: 1, value: 20, fmt: (v) => v + " kN" },
+  p2: { label: "load P2", min: 0, max: 50, step: 1, value: 30, fmt: (v) => v + " kN" },
+  p3: { label: "load P3", min: 0, max: 50, step: 1, value: 10, fmt: (v) => v + " kN" },
+  w: { label: "self-weight w of the beam", min: 0, max: 5, step: 0.5, value: 1, fmt: (v) => v + " kN/m" },
+  mode: { type: "select", label: "reactions", options: { solve: "solve them from equilibrium", guess: "guess them yourself" }, value: "solve" },
+  ga: { label: "your guess for R_A (guess mode)", min: -20, max: 100, step: 1, value: 35, fmt: (v) => v + " kN" },
+  gb: { label: "your guess for R_B (guess mode)", min: -20, max: 100, step: 1, value: 35, fmt: (v) => v + " kN" },
+  btns: { type: "buttons", items: [{ label: "▶ Walk P2 along the beam", primary: true, id: "play" }, { label: "Reset", onClick: () => { reset(); draw(); } }] },
+}, () => draw());
+const loads = () => [ui.v.p1, ui.v.p2, ui.v.p3].map((p, i) => ({ p, x: st.xs[i], name: "P" + (i + 1) }));
+function solve() {
+  const W = ui.v.w * LEN, xw = LEN / 2, ls = loads();
+  const tot = ls.reduce((s, l) => s + l.p, 0) + W;
+  const mA = ls.reduce((s, l) => s + l.p * (l.x - st.xa), 0) + W * (xw - st.xa);
+  let RB = mA / (st.xb - st.xa), RA = tot - RB;
+  if (ui.v.mode === "guess") { RA = ui.v.ga; RB = ui.v.gb; }
+  // residuals: upward forces and anticlockwise moments about O positive
+  const sumF = RA + RB - tot;
+  const sumM = RA * (st.xa - st.xo) + RB * (st.xb - st.xo) - ls.reduce((s, l) => s + l.p * (l.x - st.xo), 0) - W * (xw - st.xo);
+  return { RA, RB, tot, W, xw, sumF, sumM, ls };
+}
+const fmtk = (v) => (Math.abs(v) < 0.005 ? "0" : L.fmt(v, Math.abs(v) < 100 ? 2 : 1));
+function reaction(x, R, name, col) {
+  const len = Math.min(3.4, Math.max(0.25, Math.abs(R) * KS));
+  if (R >= 0) P.arrow(x, -0.62 - len, x, -0.62, { color: col, width: 3, head: 11 });
+  else P.arrow(x, -0.62, x, -0.62 - len, { color: col, width: 3, head: 11, dash: [6, 4] });
+  P.text(name + " = " + L.fmt(R, 2) + " kN" + (R < 0 ? " (holds down)" : ""), x, -0.62 - len - 0.35, { size: 12, weight: 650, align: x > 8.5 ? "right" : x < 1.5 ? "left" : "center", color: col });
+}
+function draw() {
+  const S = solve(), guess = ui.v.mode === "guess";
+  P.clear();
+  // ghost beam: which way an unbalanced beam would start to move (indicative only)
+  if (guess && (Math.abs(S.sumF) > 0.05 || Math.abs(S.sumM) > 0.05)) {
+    const dy = L.clamp(S.sumF / 30, -1.2, 1.2), th = L.clamp(S.sumM / 300, -0.22, 0.22), cx = st.xo;
+    const ends = [0, LEN].map((x) => [x, dy + (x - cx) * Math.tan(th) * 3]);
+    P.polyline(ends, { color: L.col("s8"), width: 6, alpha: 0.35, dash: [8, 6] });
+    P.text("unbalanced: the beam would start to move this way", 5, 3.55, { size: 12, align: "center", color: L.col("s8") });
+  }
+  // supports, drawn faintly behind the free body
+  const tri = (x) => P.polyline([[x, -0.18], [x - 0.3, -0.6], [x + 0.3, -0.6], [x, -0.18]], { color: L.col("ink2"), width: 1.2, alpha: 0.5 });
+  tri(st.xa); P.line([st.xa - 0.4, st.xa + 0.4], [-0.62, -0.62], { color: L.col("ink2"), width: 1, alpha: 0.5 });
+  P.dot(st.xb, -0.38, { r: 6, color: L.col("surface"), stroke: L.col("ink2") }); P.marker(st.xb, -0.38, { r: 6, color: L.col("ink2"), width: 1.2 });
+  // beam and self-weight
+  P.rect(0, -0.15, LEN, 0.15, { color: L.col("ink2"), alpha: 0.25, stroke: L.col("ink") });
+  if (S.W > 0) {
+    for (let x = 0.25; x < LEN; x += 0.5) P.line([x, x], [0.18, 0.18 + ui.v.w * 0.08], { color: L.col("s4"), width: 1.5 });
+    P.arrow(S.xw, 0.25 + S.W * KS, S.xw, 0.2, { color: L.col("s4"), width: 2, dash: [5, 4], head: 9 });
+    P.text("wℓ = " + L.fmt(S.W, 1) + " kN", S.xw, 0.3 + S.W * KS * 0.6, { size: 11, align: "left", dx: 8, color: L.col("s4") });
+  }
+  // loads
+  S.ls.forEach((l, i) => {
+    if (l.p <= 0) { P.marker(l.x, 0.55, { r: 5, color: L.col("ink2"), width: 1 }); return; }
+    const len = Math.max(0.3, l.p * KS);
+    P.arrow(l.x, 0.2 + len, l.x, 0.2, { color: L.col("s2"), width: 3, head: 11 });
+    P.text(l.name + " = " + l.p + " kN", l.x, 0.45 + len, { size: 12, weight: 650, align: "center", color: L.col("s2") });
+    P.dot(l.x, 0.2 + len, { r: 5, color: L.col("s2") });
+  });
+  reaction(st.xa, S.RA, "R_A", L.col("s1"));
+  reaction(st.xb, S.RB, "R_B", L.col("s3"));
+  // moment point O
+  P.marker(st.xo, 0, { r: 7, color: L.col("s7"), width: 2.5 }); P.text("O", st.xo, 0, { size: 11, weight: 650, align: "center", color: L.col("s7"), dy: 16 });
+  // scale along the bottom
+  for (let x = 0; x <= LEN; x++) P.text(x + " m", x, -4.35, { size: 10.5, align: "center", color: L.col("ink2") });
+  L.readout("#ro", {
+    "R_A": L.fmt(S.RA, 2) + " kN", "R_B": L.fmt(S.RB, 2) + " kN",
+    "Σ F (up +)": fmtk(S.sumF) + " kN", ["Σ M about O at " + L.fmt(st.xo, 1) + " m"]: fmtk(S.sumM) + " kNm",
+  });
+}
+P.ondraw = draw;
+// drag the loads, the supports and the moment point
+let drag = null;
+const handles = () => { const S = solve(); return [
+  ...st.xs.map((x, i) => ({ k: "load", i, pt: [x, 0.2 + Math.max(0.3, [ui.v.p1, ui.v.p2, ui.v.p3][i] * KS) / 2] })),
+  { k: "xa", pt: [st.xa, -0.4] }, { k: "xb", pt: [st.xb, -0.4] }, { k: "xo", pt: [st.xo, 0] }]; };
+P.interact({
+  down(x, y) { const H = handles(); const i = P.nearest(H.map((h) => h.pt), x, y, 26); if (i < 0) return false; drag = H[i]; return true; },
+  drag(x) {
+    const v = L.clamp(Math.round(x * 4) / 4, 0, LEN);
+    if (drag.k === "load") st.xs[drag.i] = v;
+    else if (drag.k === "xo") st.xo = v;
+    else { const other = drag.k === "xa" ? st.xb : st.xa; if (Math.abs(v - other) >= 1) { st[drag.k] = v; } }
+    draw();
+  },
+  up() { drag = null; },
+});
+L.legend("#leg", [{ label: "loads", color: L.col("s2"), kind: "line" }, { label: "self-weight and its resultant", color: L.col("s4"), kind: "dash" },
+  { label: "reaction R_A (pin)", color: L.col("s1"), kind: "line" }, { label: "reaction R_B (roller)", color: L.col("s3"), kind: "line" }, { label: "moment point O (drag)", color: L.col("s7"), kind: "dot" }]);
+let walk = 0;
+const loop = L.loop((dt) => { walk = Math.min(1, walk + dt / 6); st.xs[1] = Math.round(walk * LEN * 4) / 4; draw(); if (walk >= 1) { walk = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Walk P2 along the beam", "⏸ Pause"]);
+function reset() { Object.assign(st, { xa: 0, xb: 8, xs: [2, 5, 9.5], xo: 4 }); walk = 0; }
+function init() { reset(); }
+
+// ---- mechanism flow: solving the starting beam by hand ----
+(() => {
+  const loadsF = [{ x: 2, p: 20, n: "20 kN" }, { x: 5, p: 30, n: "30 kN" }, { x: 9.5, p: 10, n: "10 kN" }, { x: 5, p: 10, n: "wℓ = 10 kN", sw: true }];
+  const mA = 20 * 2 + 30 * 5 + 10 * 9.5 + 10 * 5, RB = mA / 8, RA = 70 - RB;
+  const T = (g) => { const x0 = g.W * 0.1, x1 = g.W * 0.9, sc = (x1 - x0) / 10, yb = g.H * 0.5; return { X: (x) => x0 + x * sc, yb, sc }; };
+  const beam = (g, t, o = {}) => {
+    g.box(t.X(0), t.yb - 6, t.X(10) - t.X(0), 12, { fill: "surface", stroke: "ink", r: 2, lw: 2 });
+    if (o.supports) { const a = o.supports;
+      g.line([[t.X(0), t.yb + 6], [t.X(0) - 12, t.yb + 28], [t.X(0) + 12, t.yb + 28]], { color: "ink2", close: true, alpha: a });
+      g.ring(t.X(8), t.yb + 17, 10, { tone: "ink2", alpha: a, lw: 1.5 }); }
+  };
+  const loadArrows = (g, t, p, hl, alpha = 1) => loadsF.forEach((l, k) => {
+    const len = l.p * 2.2 + 12, x = t.X(l.x) + (l.sw ? 0 : 0), on = hl === undefined || hl === k;
+    g.arrow(x + (l.sw ? 14 : 0), t.yb - 8 - len, x + (l.sw ? 14 : 0), t.yb - 8, { color: l.sw ? "s4" : "s2", lw: 2.5, p, alpha: alpha * (on ? 1 : 0.3), dash: l.sw ? [5, 4] : null, head: 8 });
+    g.text(x + (l.sw ? 18 : 0), t.yb - 18 - len, l.n, { size: 11.5, bold: true, color: l.sw ? "s4" : "s2", alpha: alpha * (on ? 1 : 0.3), align: l.sw ? "left" : "center" });
+  });
+  const react = (g, t, x, R, lbl, tone, p) => { const len = R * 2.2 + 12;
+    g.arrow(t.X(x), t.yb + 8 + len, t.X(x), t.yb + 8, { color: tone, lw: 3, p, head: 9 });
+    g.text(t.X(x), t.yb + 22 + len, lbl, { size: 12, bold: true, color: tone }); };
+  const axis = (g, t) => [0, 2, 5, 8, 10].forEach((x) => g.text(t.X(x), g.H - 12, x + " m", { size: 10.5, color: "ink2" }));
+  const steps = [
+    { how: 0, title: "Cut the beam free", dur: 3.5,
+      text: "Draw the beam on its own. The pin at A and the roller at B are taken away; each will be replaced by the force it exerts on the beam.",
+      draw(g, p) { const t = T(g); beam(g, t, { supports: 1 - 0.8 * g.seg(p, 0.3, 0.9) }); axis(g, t);
+        g.text(g.W / 2, g.H * 0.18, "free-body diagram: the beam alone", { size: 12.5, color: "ink2", alpha: g.seg(p, 0.5, 1) }); } },
+    { how: 1, title: "Draw every force", dur: 4,
+      text: "Three loads, 20 kN at 2 m, 30 kN at 5 m and 10 kN at 9.5 m, and the beam's own weight, 1 kN/m × 10 m = 10 kN acting at its middle. At A and B: unknown upward reactions.",
+      draw(g, p) { const t = T(g); beam(g, t); axis(g, t); loadArrows(g, t, g.seg(p, 0, 0.6));
+        [[0, "R_A = ?"], [8, "R_B = ?"]].forEach(([x, s]) => { g.arrow(t.X(x), t.yb + 60, t.X(x), t.yb + 8, { color: "ink2", lw: 2.5, dash: [4, 4], p: g.seg(p, 0.5, 1) }); g.text(t.X(x), t.yb + 74, s, { size: 12, bold: true, color: "ink2", alpha: g.seg(p, 0.6, 1) }); }); } },
+    { how: 2, title: "Take moments about A", dur: 5,
+      text: "About A, $R_A$ has no lever arm. The loads turn the beam clockwise by $20{\\times}2 + 30{\\times}5 + 10{\\times}5 + 10{\\times}9.5 = 335$ kNm, so $R_B \\times 8 = 335$ and $R_B = 41.9$ kN.",
+      draw(g, p) { const t = T(g); beam(g, t); axis(g, t); loadArrows(g, t, 1);
+        g.dot(t.X(0), t.yb, 6, { tone: "s7" });
+        loadsF.forEach((l, k) => { const u = g.seg(p, k * 0.12, k * 0.12 + 0.3); const yy = t.yb + 24 + k * 13;
+          g.line([[t.X(0), yy], [t.X(0) + u * (t.X(l.x) - t.X(0)) + (l.sw ? 14 : 0) * u, yy]], { color: l.sw ? "s4" : "s2", lw: 2, alpha: 0.8 }); });
+        react(g, t, 8, RB, "R_B = 41.9 kN", "s3", g.seg(p, 0.6, 1)); } },
+    { how: 3, title: "Add up the vertical forces", dur: 4,
+      text: "The total load is $20 + 30 + 10 + 10 = 70$ kN. The two reactions must carry all of it: $R_A = 70 - 41.9 = 28.1$ kN.",
+      draw(g, p) { const t = T(g); beam(g, t); axis(g, t); loadArrows(g, t, 1, undefined, 0.6);
+        react(g, t, 8, RB, "R_B = 41.9 kN", "s3", 1); react(g, t, 0, RA, "R_A = 28.1 kN", "s1", g.seg(p, 0.2, 0.8));
+        g.chip(g.W / 2, g.H * 0.12, "70 kN down = 28.1 + 41.9 kN up", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "Check about another point", dur: 4.5,
+      text: "About B: $R_A$ turns the beam by $28.1 \\times 8 = 225$ kNm one way; the loads by $20{\\times}6 + 30{\\times}3 + 10{\\times}3 - 10{\\times}1.5 = 225$ kNm the other way. The sum is zero, so the answer is right.",
+      draw(g, p) { const t = T(g); beam(g, t); axis(g, t); loadArrows(g, t, 1, undefined, 0.6);
+        react(g, t, 8, RB, "R_B", "s3", 1); react(g, t, 0, RA, "R_A", "s1", 1);
+        g.dot(t.X(8), t.yb, 6, { tone: "s7" });
+        g.chip(g.W / 2, g.H * 0.12, "Σ M about B: 225 − 225 = 0 ✓", { tone: "s3", alpha: g.seg(p, 0.4, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch a free-body diagram being solved", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

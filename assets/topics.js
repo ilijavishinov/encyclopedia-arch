@@ -38,6 +38,21 @@ window.CATS = /*CATS*/{
 // Area `dir` = its folder: topics/<dir>/<slug>/ holds the page (index.html) and, on sites with Python, its script.
 // `year` (or null) places the page on the timeline; `who` and `paper` are the historical anchors (may be empty).
 window.TOPICS = [
+  { slug: "load-paths", cat: "loads", year: null, title: "How a building stands up: load paths",
+    who: "", paper: "",
+    blurb: "Every load travels from where it lands through slab, beam, column and wall down to the soil; break one link of that chain and the part above has to find another way down, or fall." },
+  { slug: "equilibrium", cat: "loads", year: -250, title: "Equilibrium & free-body diagrams",
+    who: "Archimedes (c. 250 BCE); Simon Stevin (1586)", paper: "On the Equilibrium of Planes (c. 250 BCE); De Beghinselen der Weeghconst (1586)",
+    blurb: "A structure at rest has forces that add up to zero and moments that add up to zero, so cutting a piece free and balancing it gives every unknown support force." },
+  { slug: "tributary-load-takedown", cat: "loads", year: null, title: "Tributary areas & load takedown",
+    who: "", paper: "",
+    blurb: "Each column carries the patch of floor nearest to it, and its load piles up floor by floor on the way down, so the footing carries the sum of every floor above." },
+  { slug: "stress-strain", cat: "mat", year: 1678, title: "Stress, strain & stiffness",
+    who: "Robert Hooke (1678); Thomas Young (1807)", paper: "Lectures de Potentia Restitutiva, or of Spring (1678)",
+    blurb: "Stress is force per area, strain is stretch per length, and Young's modulus links them, so how stiff a material is and how strong it is are two different questions." },
+  { slug: "stress-strain-curves", cat: "mat", year: 1862, title: "Stress–strain curves: ductile and brittle",
+    who: "David Kirkaldy (1862)", paper: "Results of an Experimental Inquiry into the Tensile Strength and other Properties of various kinds of Wrought-Iron and Steel (1862)",
+    blurb: "Every material starts out springy, but then mild steel yields and stretches a quarter of its length before it breaks, while glass, concrete and timber in tension snap with no warning; that difference is ductility." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.
