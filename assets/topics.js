@@ -17,6 +17,21 @@ window.SITE = /*SITE*/{
 // Areas in learning order: written by tools/import_curriculum.py from research/curriculum.md (JSON between the CATS markers).
 //   key: { name, short (timeline lanes and buttons), dir (folder under topics/), color (theme series slot "s1".."s8") }
 window.CATS = /*CATS*/{
+  "loads": {"name": "Forces, loads & load paths", "short": "Forces, loads", "dir": "01-forces-loads", "color": "s1"},
+  "mat": {"name": "Materials & how they behave", "short": "Materials", "dir": "02-materials", "color": "s2"},
+  "elem": {"name": "Beams, columns & trusses", "short": "Beams, columns", "dir": "03-beams-columns-trusses", "color": "s3"},
+  "form": {"name": "Arches, cables, shells & domes", "short": "Arches", "dir": "04-arches-cables-shells", "color": "s4"},
+  "geo": {"name": "Foundations & soils", "short": "Foundations", "dir": "05-foundations-soils", "color": "s5"},
+  "dyn": {"name": "Earthquakes & wind", "short": "Earthquakes & wind", "dir": "06-earthquakes-wind", "color": "s6"},
+  "phys": {"name": "Heat, air & moisture", "short": "Heat, air", "dir": "07-heat-air-moisture", "color": "s7"},
+  "lux": {"name": "Light & sound", "short": "Light & sound", "dir": "08-light-sound", "color": "s8"},
+  "env": {"name": "Building envelope & roofs", "short": "Building envelope", "dir": "09-envelope-roofs", "color": "s1"},
+  "mep": {"name": "Building services & fire safety", "short": "Building services", "dir": "10-services-fire", "color": "s2"},
+  "build": {"name": "Construction methods & management", "short": "Construction", "dir": "11-construction", "color": "s3"},
+  "sust": {"name": "Sustainability & climate design", "short": "Sustainability", "dir": "12-sustainability", "color": "s4"},
+  "design": {"name": "Architectural design concepts", "short": "Architectural", "dir": "13-design-concepts", "color": "s5"},
+  "hist": {"name": "History & styles as design ideas", "short": "History", "dir": "14-history-styles", "color": "s6"},
+  "urban": {"name": "Urban design basics", "short": "Urban design", "dir": "15-urban-design", "color": "s7"}
 }/*CATS*/;
 
 // Registry of every topic page, appended by tools/newpage.py. Array order = the learning path (prev/next links).
