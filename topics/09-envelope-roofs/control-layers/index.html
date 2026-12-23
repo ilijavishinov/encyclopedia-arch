@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control layers: water, air, vapour &amp; heat</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="control-layers">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a winter coat. The shell keeps the rain off, a windproof layer stops the wind from blowing through, and the fleece keeps you warm. Each job is done by its own layer, and each only works if it is continuous: a coat with a broken zip lets the wind straight in, however thick the fleece. An external wall works the same way with four jobs, ranked by how much damage they prevent: keep the rain out, keep the air from leaking through, slow the water vapour, and slow the heat. Most wet, mouldy or draughty walls are not made of bad materials; they have a layer that stops short at a window, a joint or a pipe.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Rain: the cladding sheds most of it; the little that gets behind runs down the rain control layer (a water-resistive barrier) and drains out at the bottom.</li>
+    <li>Air: wind and the warm indoor air push air through every hole; the air control layer stops it, and with it the heat and moisture the air would carry.</li>
+    <li>Vapour: water vapour also creeps through solid materials by diffusion; the vapour control layer on the warm side slows it so little reaches the cold outer parts.</li>
+    <li>Heat: the insulation, the thermal control layer, slows the heat flow and decides the U-value of the wall.</li>
+    <li>Joints: every layer must run unbroken across joints, windows and penetrations; a gap of a millimetre lets through more water and heat than the whole wall around it.</li>
+  </ol>
+</div>
+<h2>From rocks to layers</h2>
+<p>A thick stone wall did everything at once: it soaked up rain and dried out again, was more or less airtight and was heavy enough to even out the day's temperature. Thin modern walls of studs, boards and insulation cannot do that, so each job has to be given to a layer. The rules were worked out largely at the National Research Council of Canada, where a cold climate made the failures visible. In 1961 A. G. Wilson showed that warm, moist indoor air leaking outward through cracks was a major cause of hidden condensation in walls, alongside the vapour diffusion engineers already knew about. In 1963 G. K. Garden explained that rain gets through a wall only when three things meet: water on the surface, an opening, and a force to drive it in (raindrop momentum, capillary suction, gravity or air pressure); remove any one and the wall stays dry, which led to the drained, pressure-equalised rain screen. In 1964 N. B. Hutcheon put insulation outside the structure and the barriers on its warm side. Joseph Lstiburek's "perfect wall" (Building Science Corporation, 2010) sums it up: four control layers, in order of importance rain, air, vapour, heat, ideally all outside the structure so it stays warm and dry, and joined continuously to the layers of the roof and the floor.</p>
+$$ Q = C_d\,A\,\sqrt{\frac{2\,\Delta P}{\rho}} $$
+<span class="fx"><b>In words:</b> air pushed through a hole behaves like water through a nozzle: the flow grows with the area of the hole and with the square root of the pressure difference. A typical winter pressure difference of 10 Pa, from wind and the warm-air stack effect, drives air at about 4 m/s through the opening; a gap only 1 mm wide along 1 m of a window joint (10 cm²) passes about 9 m³ of air an hour.<span class="sym">$Q$ — air flow (m³/s); $C_d$ — discharge coefficient, about 0.6 for a sharp-edged opening; $A$ — area of the opening (m²); $\Delta P$ — pressure difference across the wall (Pa); $\rho$ — air density, 1.2 kg/m³</span></span>
+$$ \dot m_{air} = \rho\,Q\,(x_{in} - x_{s}), \qquad \dot m_{diff} = \delta_0\,A_w\,\frac{p_{in} - p_{s}}{\sum s_d} $$
+<span class="fx"><b>In words:</b> leaking air carries its water vapour with it; when it cools on its way out to the temperature of the cold sheathing, it can drop the difference between what it holds and what air at that temperature can hold. Diffusion moves vapour through the solid materials themselves, driven by the vapour pressure difference and held back by their vapour resistance (see <a href="../../07-heat-air-moisture/glaser-condensation/index.html">condensation in walls: the Glaser method</a>). The first term usually wins by a wide margin: a hole matters more than the material.<span class="sym">$\dot m$ — moisture flow (kg/s); $x_{in}$ — water content of indoor air (kg per kg dry air); $x_s$ — water content of saturated air at the sheathing temperature; $\delta_0$ — vapour permeability of still air, 2 × 10⁻¹⁰ kg/(m·s·Pa); $A_w$ — wall area (m²); $p_{in}$, $p_s$ — indoor vapour pressure and saturation pressure at the sheathing (Pa); $s_d$ — equivalent air-layer thickness of each layer on the warm side (m)</span></span>
+$$ \Phi = U\,A_w\,\Delta T + \rho\,c_p\,Q\,\Delta T $$
+<span class="fx"><b>In words:</b> heat leaves by conduction through the layers, set by the wall's <a href="../../07-heat-air-moisture/u-values/index.html">U-value</a>, and by the warm air that leaks out and is replaced by cold air. A well-insulated 10 m² wall loses about 50 W at a 20 °C difference; the air through a 1 mm gap along 1 m of window joint takes away about as much again.<span class="sym">$\Phi$ — heat flow (W); $U$ — thermal transmittance (W/(m²·K)); $\Delta T$ — indoor minus outdoor temperature (K); $c_p$ — specific heat of air, 1005 J/(kg·K)</span></span>
+<h2>Where walls fail</h2>
+<p>The layers themselves are cheap and simple: a membrane or taped sheathing board, a plastic or paper sheet, a mat of insulation. The difficulty is at the edges. Every window, door, beam end, pipe, cable, vent and corner interrupts at least one layer, and a sealant bead or tape that is missing or fails after a few winters reopens the path. Builders draw a "pen test" on the drawings: it should be possible to trace each control layer all the way round the building without lifting the pen. Windows are the classic weak point: they need a sloped sill pan or flashing that sends water back out, an airtight seal between the frame and the air control layer, and insulation packed into the gap around the frame. Airtightness is checked with a blower-door test, which pressurises the whole building and measures how much air it leaks.</p>
+<div class="callout"><b>Pitfalls</b>A vapour control layer on the cold side traps moisture in the wall instead of keeping it out. Two vapour-tight layers on both sides leave the wall no way to dry. Sealing a wall more tightly also seals the house: it then needs planned <a href="../../10-services-fire/ventilation-co2/index.html">ventilation</a>. Insulation makes the outer layers colder: in the lab, removing it warms the sheathing from 1.1 °C to 7.6 °C, so insulating an old wall makes its air and vapour layers more important, not less. And the order matters: perfect insulation does not help a wall that lets the rain in, which is why the rain layer comes first.</div>
+<p><b>About the model.</b> A 10 m² timber-frame wall around one 1.2 × 1.2 m window, in a winter steady state: inside 20 °C and 50 % relative humidity, outside 0 °C and 80 %. Layers from outside: ventilated cladding, a water-resistive barrier (rain), 12 mm plywood sheathing (λ 0.13 W/(m·K), μ 200), its taped seams (air), 140 mm mineral wool (λ 0.04, μ 1; studs ignored), a vapour control membrane (sd 2 m) and 12.5 mm gypsum board (μ 10). Saturation pressures from the ISO 13788 formula; diffusion is a one-plane Glaser estimate at the sheathing. The air layer leaks 0.02 L/(s·m²) at 75 Pa, the most the US energy code allows for an air-barrier material, scaled with ΔP to the power 0.65; without it the wall is assumed to leak like a 1 cm² opening per m². A gap is 1 m long at the window sill and is treated as a sharp-edged opening. Rain is a toy model: a storm drives 1 L/(m²·h) onto the wall, an assumed 1 % gets behind the cladding, and an unflashed sill joint takes in between 10 % (gravity alone) and 50 % (at 50 Pa) of the water running off the window. Real walls need measured data and hygrothermal simulation.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>With all four layers continuous (the start), the wall loses 51 W by conduction and the air layer lets through only 0.19 m³ of air an hour, carrying 18 g of water a day. Diffusion through the vapour layer wets the sheathing by 26 g a day.</li>
+  <li>Choose "break in: the air layer" with a 1 mm gap: 9.0 m³ of air now leaks per hour, the water it can drop jumps to 820 g a day, more than 30 times the diffusion through the whole wall, and the heat carried by the air (60 W) is more than the conduction.</li>
+  <li>Choose "break in: the vapour layer" instead: the diffusion stays at 26 g a day, and even a 6 mm tear adds less than 1 g. A 1 mm unfilled gap in the insulation adds less than 0.1 W. A torn vapour layer or a thin gap in the insulation matters little; a torn air layer a lot.</li>
+  <li>Switch the rain layer off: 0.36 L of water per storm hour now reaches the sheathing and the frame, 0.10 L through the cladding and 0.26 L at the unflashed sill. Switch it back on and break it only at the window: 0.26 L an hour still enters at the sill at 10 Pa, and 0.72 L at 50 Pa.</li>
+</ul></div>
+<div class="refs">References: A. G. Wilson, "Air leakage in buildings", Canadian Building Digest CBD-23 (National Research Council Canada, 1961); G. K. Garden, "Rain penetration and its control", Canadian Building Digest CBD-40 (National Research Council Canada, 1963); N. B. Hutcheon, "Principles applied to an insulated masonry wall", Canadian Building Digest CBD-50 (National Research Council Canada, 1964); J. W. Lstiburek, "The perfect wall", Building Science Insight BSI-001 (Building Science Corporation, revised July 2010), pages 1–4; International Energy Conservation Code 2021, air-barrier material limit of 0.02 L/(s·m²) at 75 Pa (ICC, 2021); ISO 13788 "Hygrothermal performance of building components and building elements" (ISO, 2012).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- four control layers in a timber-frame wall with a window: simple steady-state flow models ----
+const AW = 10, AWIN = 1.44, LGAP = 1, TI = 20, TE = 0, RHI = 0.5, RHE = 0.8, RHO = 1.2, CP = 1005, CD = 0.6, D0 = 2e-10, PATM = 101325, RAIN = 1;
+const psat = (t) => (t >= 0 ? 610.5 * Math.exp(17.269 * t / (237.3 + t)) : 610.5 * Math.exp(21.875 * t / (265.5 + t)));
+const xw = (pv) => 0.622 * pv / (PATM - pv);
+const RL = { si: 0.13, gyp: 0.0125 / 0.25, ins: 0.14 / 0.04, cav: 0.18, ply: 0.012 / 0.13, se: 0.13 };
+const SD = { gyp: 0.0125 * 10, ins: 0.14, vcl: 2, ply: 0.012 * 200 };
+const BRK = { none: "nothing (all continuous)", rain: "the rain layer (no sill flashing)", air: "the air layer (unsealed joint)", vap: "the vapour layer (torn at the corner)", ins: "the insulation (unfilled gap)", all: "all four (a failed joint)" };
+function model(st) {
+  const b = (k) => st.brk === k || st.brk === "all", ag = st.gap / 1000 * LGAP, dT = TI - TE;
+  const Rins = st.ins ? RL.ins : RL.cav, Rt = RL.si + RL.gyp + Rins + RL.ply + RL.se, Rt0 = RL.si + RL.gyp + RL.cav + RL.ply + RL.se, U = 1 / Rt;
+  const Tsh = TE + dT * (RL.se + RL.ply) / Rt, ps = psat(Tsh), pin = RHI * psat(TI), pe = RHE * psat(TE);
+  const aIns = st.ins && b("ins") ? ag : 0, cond = dT * (U * (AW - aIns) + aIns / Rt0);
+  // air
+  const v = Math.sqrt(2 * st.dP / RHO), Qc = st.air ? 0.02e-3 * AW * Math.pow(st.dP / 75, 0.65) : CD * AW * 1e-4 * v;
+  const Qg = (!st.air || b("air")) ? CD * ag * v : 0, Q = Qc + Qg;
+  const dx = Math.max(0, xw(pin) - xw(ps)), mAir = RHO * Q * dx * 86400 * 1000, hAir = RHO * CP * Q * dT;
+  // vapour diffusion to the sheathing (one condensation plane), with a possible tear in the vapour layer
+  const sdIn = SD.gyp + SD.ins + (st.vap ? SD.vcl : 0), sdNo = SD.gyp + SD.ins, aV = st.vap && b("vap") ? ag : 0;
+  const gIn = D0 * Math.max(0, pin - ps) * ((AW - aV) / sdIn + aV / sdNo), gOut = D0 * Math.max(0, ps - pe) / SD.ply * AW;
+  const g0 = D0 * (pin - pe) / (sdIn + SD.ply), psh = pin - g0 * sdIn / D0;   // vapour pressure at the sheathing without condensation
+  const mDiff = psh > ps ? Math.max(0, gIn - gOut) * 86400 * 1000 : 0;
+  // rain (toy model)
+  const behind = RAIN * AW * 0.01, share = 0.1 + 0.4 * Math.min(1, st.dP / 50), sill = (!st.rain || b("rain")) ? AWIN * RAIN * share : 0;
+  const wet = (st.rain ? 0 : behind) + sill;
+  return { U, Tsh, ps, pin, cond, Q, Qg, Qc, mAir, hAir, mDiff, behind, sill, wet, dew: Tsh };
+}
+const S = () => ({ rain: ui.v.rain, air: ui.v.air, vap: ui.v.vap, ins: ui.v.ins, brk: ui.v.brk, gap: ui.v.gap, dP: ui.v.dP });
+const PS = new L.Plot("#c", { height: 330, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PB = new L.Plot("#c2", { height: 190, xlim: [0, 10], ylim: [0, 1], pad: { l: 10, r: 10, t: 22, b: 34 } });
+const ui = L.controls("#ctl", {
+  rain: { type: "check", label: "rain control layer (water-resistive barrier)", value: true },
+  air: { type: "check", label: "air control layer (taped sheathing)", value: true },
+  vap: { type: "check", label: "vapour control layer (membrane, sd 2 m)", value: true },
+  ins: { type: "check", label: "thermal control layer (140 mm insulation)", value: true },
+  brk: { type: "select", label: "break at the window joint in", options: BRK, value: "none" },
+  gap: { label: "gap width (along 1 m of the joint)", min: 0.5, max: 6, step: 0.5, value: 1, fmt: (v) => v.toFixed(1) + " mm" },
+  dP: { label: "air pressure difference (wind and stack)", min: 1, max: 50, step: 1, value: 10, fmt: (v) => v + " Pa" },
+  btns: { type: "buttons", items: [{ label: "▶ Run the weather", primary: true, id: "play" }] },
+}, () => draw());
+// ---- the section drawing, shared by the lab and the flow ----
+const XL = { clad0: 0.15, clad1: 0.2, wrb: 0.245, sh0: 0.255, sh1: 0.285, airL: 0.293, ins0: 0.3, ins1: 0.56, vcl: 0.568, gy0: 0.575, gy1: 0.605 }, YW = { sill: 0.4, head: 0.72 };
+const hsh = (k) => { const s = Math.sin(k * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function section(c, X, Y, st, t, show) {
+  const b = (k) => st.brk === k || st.brk === "all", col = L.col, fillR = (x0, y0, x1, y1, f, a) => { c.globalAlpha = a; c.fillStyle = f; c.fillRect(X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); c.globalAlpha = 1; };
+  const vline = (x, y0, y1, color, w, dash) => { c.beginPath(); c.setLineDash(dash || []); c.moveTo(X(x), Y(y0)); c.lineTo(X(x), Y(y1)); c.strokeStyle = color; c.lineWidth = w; c.stroke(); c.setLineDash([]); };
+  const hline = (x0, x1, y, color, w) => { c.beginPath(); c.moveTo(X(x0), Y(y)); c.lineTo(X(x1), Y(y)); c.strokeStyle = color; c.lineWidth = w; c.stroke(); };
+  const dot = (x, y, r, color, a) => { c.globalAlpha = a; c.beginPath(); c.arc(X(x), Y(y), r, 0, 2 * Math.PI); c.fillStyle = color; c.fill(); c.globalAlpha = 1; };
+  fillR(0, 0, XL.clad0, 1, col("s1"), 0.07); fillR(XL.gy1, 0, 1, 1, col("s2"), 0.07);
+  const parts = [[0, YW.sill - 0.012], [YW.head + 0.012, 1]];
+  parts.forEach(([y0, y1]) => {
+    fillR(XL.clad0, y0, XL.clad1, y1, col("ink2"), 0.45); fillR(XL.sh0, y0, XL.sh1, y1, col("s2"), 0.5);
+    if (st.ins) fillR(XL.ins0, y0, XL.ins1, y1, col("s4"), 0.22);
+    fillR(XL.gy0, y0, XL.gy1, y1, col("ink2"), 0.3);
+  });
+  // window: frame and glass in the opening, the sill joint below it
+  fillR(XL.clad1, YW.sill + 0.012, XL.gy1, YW.head - 0.012, col("ink2"), 0.1); fillR(XL.clad1, YW.sill + 0.012, XL.clad1 + 0.1, YW.head - 0.012, col("ink2"), 0.3); fillR(XL.clad1 + 0.02, YW.sill + 0.03, XL.clad1 + 0.035, YW.head - 0.03, col("s1"), 0.5);
+  c.globalAlpha = 1; c.font = "10.5px system-ui, sans-serif"; c.fillStyle = col("ink2");
+  // layer lines, with a gap at the sill where broken
+  const gapY0 = YW.sill - 0.03, gapY1 = YW.sill + 0.03;
+  const layer = (on, x, color, key) => { if (!on) return; if (b(key)) { vline(x, 0, gapY0, color, 3); vline(x, gapY1, YW.sill + 0.012, color, 3); } else vline(x, 0, YW.sill + 0.012, color, 3);
+    vline(x, YW.head - 0.012, 1, color, 3); if (b(key)) { c.beginPath(); c.arc(X(x), Y(YW.sill), 9, 0, 2 * Math.PI); c.strokeStyle = col("s8"); c.lineWidth = 1.5; c.stroke(); } };
+  if (st.rain) { const bk = b("rain"); hline(XL.clad1 - 0.03, bk ? XL.clad1 + 0.04 : XL.wrb, YW.sill - 0.012, col("s1"), 3); }   // sill flashing
+  layer(st.rain, XL.wrb, col("s1"), "rain"); layer(st.air, XL.airL, col("s3"), "air"); layer(st.vap, XL.vcl, col("s7"), "vap");
+  if (st.ins && b("ins")) fillR(XL.ins0, YW.sill - 0.012, XL.ins1, YW.sill + 0.012, col("s8"), 0.18); else if (st.ins) fillR(XL.ins0, YW.sill - 0.012, XL.ins1, YW.sill + 0.012, col("s4"), 0.22);
+  const pass = { rain: !st.rain || b("rain"), air: !st.air || b("air"), vap: !st.vap || b("vap") }, m = model(st), cold = m.mDiff > 0 || m.mAir > 0;
+  // heat arrows: thickness ~ heat flux density
+  if (show.heat) { const q = m.cond / AW, w = L.clamp(q / 6, 1.2, 9);
+    [0.18, 0.88].forEach((y) => { c.globalAlpha = 0.8; c.beginPath(); c.moveTo(X(0.97), Y(y)); c.lineTo(X(0.04), Y(y)); c.strokeStyle = col("s8"); c.lineWidth = w; c.stroke();
+      c.beginPath(); c.moveTo(X(0.04) - 2, Y(y)); c.lineTo(X(0.04) + 4 + w * 1.6, Y(y) - 4 - w); c.lineTo(X(0.04) + 4 + w * 1.6, Y(y) + 4 + w); c.closePath(); c.fillStyle = col("s8"); c.fill(); c.globalAlpha = 1; });
+    if (m.Qg > 0 || (st.ins && b("ins"))) { const wg = L.clamp((m.hAir * m.Qg / Math.max(1e-9, m.Q) + (st.ins && b("ins") ? 4 : 0)) / 6, 1.2, 9); c.globalAlpha = 0.3; c.beginPath(); c.moveTo(X(0.97), Y(YW.sill)); c.lineTo(X(0.06), Y(YW.sill)); c.strokeStyle = col("s8"); c.lineWidth = wg; c.stroke(); c.globalAlpha = 1; } }
+  // rain drops
+  if (show.rain) for (let k = 0; k < 40; k++) {
+    const u = (t * 0.22 + hsh(k)) % 1, y0 = 0.06 + 0.9 * hsh(k + 99), win = y0 > YW.sill + 0.02 && y0 < YW.head - 0.02, behind = !win && k % 9 === 0;
+    const xf = win ? XL.clad1 + 0.02 : XL.clad0;
+    if (u < 0.25) { const a = u / 0.25; dot(L.lerp(0.0, xf, a), y0 + 0.08 * (1 - a), 2.6, col("s1"), 0.9); continue; }
+    const a = (u - 0.25) / 0.75;
+    if (win) { const ys = L.lerp(y0, YW.sill + 0.02, Math.min(1, a * 1.6)); if (a < 0.62) dot(xf, ys, 2.6, col("s1"), 0.9);
+      else { const a2 = (a - 0.62) / 0.38; if (pass.rain) dot(L.lerp(xf, XL.ins0 + 0.08, a2), YW.sill, 2.8, col("s1"), 0.95); else dot(L.lerp(xf, XL.clad0 - 0.05, a2), YW.sill - 0.02 - 0.2 * a2 * a2, 2.6, col("s1"), 0.9 - 0.6 * a2); } }
+    else if (behind) { if (a < 0.2) dot(L.lerp(XL.clad0, XL.wrb - 0.02, a / 0.2), y0, 2.6, col("s1"), 0.9);
+      else if (st.rain) { const yy = L.lerp(y0, 0.02, (a - 0.2) / 0.8); dot(XL.wrb - 0.015, yy, 2.6, col("s1"), 0.9); }
+      else dot(L.lerp(XL.wrb - 0.02, XL.sh0 + 0.015, Math.min(1, (a - 0.2) / 0.2)), y0 - 0.05 * Math.min(1, (a - 0.2) / 0.8), 3, col("s1"), 0.95); }
+    else dot(XL.clad0 - 0.008, L.lerp(y0, 0, a), 2.4, col("s1"), 0.7 * (1 - a));
+  }
+  if (show.rain && (!st.rain || b("rain"))) { c.globalAlpha = 0.28; c.fillStyle = col("s1"); if (!st.rain) c.fillRect(X(XL.sh0), Y(0.9), X(XL.sh1) - X(XL.sh0), Y(0.05) - Y(0.9)); c.beginPath(); c.ellipse(X(XL.ins0 + 0.08), Y(YW.sill - 0.03), 26, 12, 0, 0, 2 * Math.PI); c.fill(); c.globalAlpha = 1; }
+  // air: from the room towards the outside
+  if (show.air) for (let k = 0; k < 26; k++) {
+    const u = (t * 0.3 + hsh(k + 7)) % 1, toGap = k % 3 === 0, y0 = toGap ? YW.sill : 0.05 + 0.9 * hsh(k + 51);
+    if (!toGap && y0 > YW.sill - 0.03 && y0 < YW.head + 0.02) continue;
+    if (toGap && pass.air) { dot(L.lerp(0.98, 0.02, u), YW.sill + 0.01 * Math.sin(20 * u + k), 3, col("s3"), 0.95); continue; }
+    if (!st.air) { dot(L.lerp(0.98, 0.02, u), y0, 2.6, col("s3"), 0.75); continue; }
+    const xs = L.lerp(0.98, XL.airL + 0.012, Math.min(1, u * 1.4)); dot(xs, y0, 2.6, col("s3"), u * 1.4 < 1 ? 0.8 : 0.8 * (1 - (u * 1.4 - 1) / 0.4));
+  }
+  // vapour: slow diffusion from the room, condensing at the cold sheathing
+  if (show.vap) for (let k = 0; k < 30; k++) {
+    const u = (t * 0.12 + hsh(k + 13)) % 1, y0 = 0.05 + 0.9 * hsh(k + 77); if (y0 > YW.sill - 0.03 && y0 < YW.head + 0.02) continue;
+    const through = !st.vap || k % 7 === 0, xEnd = through ? XL.sh1 + 0.006 : XL.vcl + 0.012, xs = L.lerp(0.98, xEnd, Math.min(1, u * 1.3)), wob = 0.012 * Math.sin(9 * u + k * 1.7);
+    if (u * 1.3 < 1) dot(xs, y0 + wob, 2.4, col("s7"), 0.8); else if (through && cold) dot(xEnd, y0, 3.4, col("s1"), 0.9); else dot(xEnd, y0, 2.4, col("s7"), 0.8 * (1 - (u * 1.3 - 1) / 0.3));
+  }
+  // labels
+  const lab = (x, y, s, color, al) => { c.font = "10.5px system-ui, sans-serif"; c.fillStyle = color; c.textAlign = al || "center"; c.fillText(s, X(x), Y(y)); };
+  lab(0.075, 0.965, "outside 0 °C", col("ink2")); lab(0.8, 0.965, "inside 20 °C, 50 % RH", col("ink2"));
+  lab((XL.clad0 + XL.clad1) / 2, 0.015, "cladding", col("ink2")); lab((XL.ins0 + XL.ins1) / 2, 0.015, st.ins ? "insulation" : "empty cavity", col("ink2")); lab(XL.gy1 + 0.005, 0.015, "gypsum", col("ink2"), "left");
+  lab((XL.clad1 + XL.gy1) / 2 + 0.05, (YW.sill + YW.head) / 2, "window frame and reveal", col("ink2"));
+}
+function bars() {
+  const m = model(S()), base = model({ rain: true, air: true, vap: true, ins: true, brk: "none", gap: 1, dP: ui.v.dP });
+  PB.clear(); const c = PB.ctx;
+  const groups = [{ title: "moisture into the wall (g/day, log scale)", x: 0.2, items: [["by leaking air", m.mAir, "s3"], ["by diffusion", m.mDiff, "s7"]], log: true, max: 10000 },
+    { title: "heat loss (W)", x: 3.7, items: [["conduction", m.cond, "s8"], ["leaking air", m.hAir, "s3"]], log: false, max: Math.max(400, m.cond + 20, m.hAir + 20) },
+    { title: "rain to the frame (L/h)", x: 7.6, items: [["", m.wet, "s1"]], log: false, max: 1 }];
+  groups.forEach((gp) => { PB.text(gp.title, gp.x + (gp.items.length * 1.15 - 0.2) / 2, 1, { size: 10.5, color: L.col("ink2"), dy: -10 });
+    PB.line([gp.x - 0.1, gp.x + 2.3], [0, 0], { color: L.col("axis"), width: 1 });
+    gp.items.forEach(([name, val, tone], i) => { const h = gp.log ? (val > 1 ? Math.log10(val) / Math.log10(gp.max) : 0) : val / gp.max, x0 = gp.x + i * 1.15;
+      PB.rect(x0, 0, x0 + 0.95, Math.min(1, h * 0.86), { color: L.col(tone), alpha: 0.75, width: 0 });
+      PB.text((gp.log || val >= 10 ? L.fmt(val, 0) : L.fmt(val, 2)), x0 + 0.47, Math.min(1, h * 0.86), { size: 11, weight: 700, color: L.col("ink"), dy: -8 });
+      if (name) PB.text(name, x0 + 0.47, 0, { size: 10.5, color: L.col("ink2"), dy: 14 }); }); });
+  return { m, base };
+}
+let tt = 0;
+function draw() {
+  const st = S(), m = model(st);
+  PS.clear(); section(PS.ctx, PS.X.bind(PS), PS.Y.bind(PS), st, tt, { rain: true, air: true, vap: true, heat: true });
+  bars();
+  L.readout("#ro", {
+    "rain reaching sheathing and frame": L.fmt(m.wet, 2) + " L per storm hour", "air leaking through the wall": L.fmt(m.Q * 3600, 2) + " m³/h",
+    "water the leaking air can drop": L.fmt(m.mAir, 0) + " g/day", "vapour diffusing to the sheathing (net)": L.fmt(m.mDiff, 0) + " g/day",
+    "heat: conduction + leaking air": L.fmt(m.cond, 0) + " + " + L.fmt(m.hAir, 0) + " W", "U-value of the wall": L.fmt(m.U, 2) + " W/(m²·K)",
+    "sheathing temperature (dew point of room air 9.3 °C)": L.fmt(m.Tsh, 1) + " °C",
+  });
+}
+PS.ondraw = draw; PB.ondraw = draw;
+L.legend("#leg", [{ label: "rain", color: L.col("s1"), kind: "dot" }, { label: "leaking air", color: L.col("s3"), kind: "dot" }, { label: "water vapour", color: L.col("s7"), kind: "dot" }, { label: "heat flow", color: L.col("s8"), kind: "line" },
+  { label: "rain layer", color: L.col("s1"), kind: "line" }, { label: "air layer", color: L.col("s3"), kind: "line" }, { label: "vapour layer", color: L.col("s7"), kind: "line" }, { label: "insulation", color: L.rgba(L.col("s4"), 0.5), kind: "box" }]);
+const loop = L.loop((dt) => { tt += dt; draw(); if (tt > 600) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run the weather", "⏸ Pause"]);
+function init() { tt = 2.2; }
+
+// ---- mechanism flow: the start wall, one layer at a time, then a failed window joint ----
+(() => {
+  const all = { rain: true, air: true, vap: true, ins: true, brk: "none", gap: 1, dP: 10 }, bad = Object.assign({}, all, { brk: "all" }), m0 = model(all), m1 = model(bad);
+  const frame = (g) => { const x0 = g.W * 0.03, x1 = g.W * 0.97, y0 = g.H * 0.04, y1 = g.H * 0.96; return { X: (x) => x0 + (x1 - x0) * x, Y: (y) => y1 - (y1 - y0) * y }; };
+  const mk = (st, show) => (g, p) => { const k = frame(g); section(g.ctx, k.X, k.Y, st, 1 + p * 4, show); };
+  const steps = [
+    { how: 0, title: "Rain: shed, then drained", dur: 4.5,
+      text: "The cladding sheds most of the storm. The few drops that get behind it (about 0.1 L an hour on this 10 m² wall) run down the rain control layer and out at the bottom; the flashing under the window throws the window's run-off back out.",
+      draw: mk(all, { rain: true }) },
+    { how: 1, title: "Air: stopped at the air layer", dur: 4.5,
+      text: "At 10 Pa the warm room air pushes outward. The taped sheathing stops it: only " + (m0.Q * 3600).toFixed(2) + " m³ an hour seeps through the whole wall, carrying " + m0.mAir.toFixed(0) + " g of water a day.",
+      draw: mk(all, { air: true }) },
+    { how: 2, title: "Vapour: slowed on the warm side", dur: 4.5,
+      text: "Vapour diffuses through the gypsum and insulation. The membrane (sd 2 m) slows it, but some still reaches the sheathing, which is at " + m0.Tsh.toFixed(1) + " °C, below the room air's 9.3 °C dew point: about " + m0.mDiff.toFixed(0) + " g a day condenses there, to dry out again in spring.",
+      draw: mk(all, { vap: true }) },
+    { how: 3, title: "Heat: slowed by the insulation", dur: 4,
+      text: "140 mm of mineral wool gives a U-value of " + m0.U.toFixed(2) + " W/(m²·K): at 20 °C difference the 10 m² wall loses " + m0.cond.toFixed(0) + " W. Without it the U-value would be about 1.7 and the loss " + model(Object.assign({}, all, { ins: false })).cond.toFixed(0) + " W.",
+      draw: mk(all, { heat: true }) },
+    { how: 4, title: "A failed joint at the window", dur: 5.5,
+      text: "A 1 mm gap along 1 m of the sill breaks all four layers. Air now leaks " + (m1.Q * 3600).toFixed(1) + " m³ an hour and can drop " + m1.mAir.toFixed(0) + " g of water a day in the wall, 30 times the diffusion; it carries " + m1.hAir.toFixed(0) + " W of heat, and " + m1.sill.toFixed(2) + " L of storm water an hour runs in at the sill.",
+      draw: mk(bad, { rain: true, air: true, vap: true, heat: true }) },
+  ];
+  L.flow({ title: "Watch the four layers at work", steps, height: (w) => Math.max(300, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

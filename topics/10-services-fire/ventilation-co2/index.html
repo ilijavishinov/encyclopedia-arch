@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventilation: air changes &amp; CO2</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="ventilation-co2">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Never block, cover or tape over the air vents that supply a gas, oil or solid-fuel boiler, fire or stove: without that air the appliance burns badly and can make carbon monoxide, an odourless gas that kills. Fit a carbon monoxide alarm near such appliances. The carbon dioxide this page is about is different: at room levels it is not poisonous, but it shows how stale the air has become. Altering the ventilation of a fuel-burning appliance is a job for a registered gas or heating engineer.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Picture a bath with the tap running and the plug pulled out. The tap is the people in a room, each breathing out a steady trickle of carbon dioxide (CO2) and water vapour. The plughole is the ventilation: it takes away room air, and the higher the level of CO2 in that air, the more CO2 leaves with it. So the level rises quickly at first, then more slowly, and settles where what goes out equals what comes in. A bigger flow of fresh air lowers that level; a bigger room only makes it take longer to get there. CO2 is easy to measure, and because it comes from people, it is a good marker for everything else people put into the air: smells, moisture and germs.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each person breathes out a steady stream of CO2, about 0.004 litres a second for a teenager sitting at a desk, and water vapour with it.</li>
+    <li>The CO2 mixes through the room air, and its concentration starts to climb above the outdoor level of about 425 parts per million (ppm).</li>
+    <li>Fresh outdoor air comes in and the same amount of room air goes out, carrying CO2 away; the higher the indoor level, the more each litre removes.</li>
+    <li>The level climbs until removal equals production, at the steady level $C_o + NG/Q$; it gets most of the way there in a few time constants $V/Q$.</li>
+    <li>When people leave, or windows are opened wide, the level falls back towards the outdoor value along the same kind of curve.</li>
+  </ol>
+</div>
+<h2>Why rooms need fresh air, and how much</h2>
+<p>Breathing turns some of the oxygen in the air into CO2; oxygen is never what runs short in a room, but the exhaled CO2, moisture and smells build up. In 1858 the hygienist Max von Pettenkofer proposed CO2 as the measure of stale indoor air, with 1000 ppm as the limit, a figure still quoted today. Ventilation rules are written as fresh air per person: English guidance asks for 8 litres per second per person in classrooms and 10 in offices. The English schools guidance BB101 (2018) asks a naturally ventilated classroom to keep CO2 below a daily average of 1500 ppm and never above 2000 ppm for more than 20 minutes in a row; a mechanically ventilated one below 1000 and 1500 ppm. It notes that 8–9 L/s per person keeps a typical class near 1000 ppm, 5 L/s near 1500 ppm. Because the air people breathe out also carries airborne germs, a CO2 monitor is a cheap everyday check of whether a room is ventilated enough.</p>
+$$ V\,\frac{dC}{dt} = Q\,(C_o - C) + N\,G $$
+<span class="fx"><b>In words:</b> the change of CO2 in the room each second equals what the people add, $N G$, plus what the ventilation brings in minus what it takes out, $Q(C_o - C)$. When the room is above the outdoor level, that second term is negative: the more CO2 the room holds, the faster ventilation removes it. This is the "well-mixed room" model used in standards.<span class="sym">$V$ — room volume (m³); $C$ — indoor CO2 concentration (as a volume fraction; 1 ppm = 10⁻⁶); $C_o$ — outdoor concentration, about 425 ppm today; $Q$ — outdoor-air flow (m³/s); $N$ — number of people; $G$ — CO2 each person breathes out (m³/s per person)</span></span>
+$$ C_{ss} = C_o + \frac{N\,G}{Q}, \qquad C(t) = C_{ss} + \bigl(C(0) - C_{ss}\bigr)\,e^{-t/\tau}, \qquad \tau = \frac{V}{Q} $$
+<span class="fx"><b>In words:</b> the steady level is the outdoor level plus production divided by fresh-air flow; the room volume does not appear in it. The volume sets only the time constant: after one time constant the level has made 63 % of its way to the steady value, after three 95 %. Large rooms buy time, which is why a hall can stay fresh through a short meeting that would make a small room stuffy.<span class="sym">$C_{ss}$ — steady-state concentration (ppm); $\tau$ — time constant (s); $C(0)$ — the level at the start (ppm)</span></span>
+$$ n = \frac{3600\,Q}{V}, \qquad q_p = \frac{1000\,Q}{N} $$
+<span class="fx"><b>In words:</b> two ways of stating the same flow. The air change rate says how many times per hour a volume of air equal to the room passes through it; the rate per person in litres per second is what decides the CO2 level. A classroom with 3 air changes per hour may be fine with 10 people and stuffy with 30.<span class="sym">$n$ — air changes per hour (1/h); $q_p$ — outdoor air per person (L/s per person)</span></span>
+<p>The same balance holds for the water vapour people breathe out, about 80 grams an hour each by BB101's design value: too little fresh air in winter and the humidity climbs until it condenses on cold windows and walls. This is why an airtight building, with all its <a href="../../09-envelope-roofs/control-layers/index.html">control layers</a> sealed, needs planned ventilation, and why moisture that cannot get out ends up in the wall, as in <a href="../../07-heat-air-moisture/glaser-condensation/index.html">the Glaser method</a>.</p>
+<div class="callout"><b>Pitfalls</b>The well-mixed model assumes the air is stirred evenly; a monitor next to an open window or high on a wall can read far below what pupils at the back breathe. A CO2 level says nothing about pollutants from other sources, such as cooking, traffic fumes or a gas cooker, and an air purifier cleans the air of particles but does not lower CO2. Rates "per person" only work if the design number of people is right: the same room is fine for a meeting of six and stuffy for a class of thirty.</div>
+<p><b>About the model.</b> One well-mixed room, outdoor air at 425 ppm (the global mean of 2026; city air is often higher; BB101 calculations take 400 ppm), steps of one minute. CO2 per person from Persily and de Jonge's tables (2017) at 20 °C: 0.0031 L/s for pupils aged 6–11 and 0.0041 L/s for ages 11–16 (both sitting, 1.2 met, mean of boys and girls), 0.0050 L/s for adults at office work (1.4 met). The day follows BB101's modelling default, occupied from 09:00 to 16:00 with the room empty over lunch from 12:00 to 13:00, plus a 15-minute break at 10:30. "Open windows at breaks" adds an assumed 6 air changes per hour while the room is empty. The humidity readout uses BB101's 55 W of latent heat per person (about 81 g of water an hour) and winter outdoor air at 5 °C and 80 % relative humidity, and ignores the moisture that furniture and walls absorb, which slows the rise in reality.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 30 pupils aged 11–16 in a 168 m³ classroom with 120 L/s of fresh air (4 L/s per person). The steady level is 1450 ppm, the time constant 23 minutes, and the level reaches 1428 ppm by the morning break. The daily average is 1282 ppm: under the 1500 ppm limit for natural ventilation, but well above the 1000 ppm asked of a mechanical system. The steady humidity would be 62 %.</li>
+  <li>Double the fresh air to 240 L/s (8 L/s per person): the steady level falls to 938 ppm, the daily average to 888 ppm and the humidity to 46 %.</li>
+  <li>Back at 120 L/s, halve the room to 84 m³: the steady level stays at 1450 ppm, but the time constant halves to 12 minutes, so the level climbs back faster after every break and the daily average rises to 1352 ppm.</li>
+  <li>Set the fresh air to 40 L/s, like a closed room with only small trickle vents: the level heads for 3500 ppm, spends 275 minutes above 2000 ppm, and the humidity readout reaches 100 %: water would condense on the windows. Tick "open windows wide at breaks and lunch": still 202 minutes above 2000 ppm. Airing only at breaks is no substitute for enough fresh air during lessons.</li>
+</ul></div>
+<div class="refs">References: A. Persily and L. de Jonge, "Carbon dioxide generation rates for building occupants", Indoor Air 27(5) (2017), and the conference version "Carbon dioxide generation rates from building occupants", Healthy Buildings 2017 Europe, paper 0242, table 2; Department for Education and Education and Skills Funding Agency, "BB 101: Guidelines on ventilation, thermal comfort and indoor air quality in schools", version 1 (August 2018); T. Dwyer, "Module 138: Ventilation, thermal comfort and indoor air quality in schools", CIBSE Journal (November 2018); NOAA Global Monitoring Laboratory, "Trends in globally-averaged CO2" (2026).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- CO2 in a well-mixed room over a school day ----
+const CO = 425, T0 = 8, T1 = 17, DT = 1 / 60, PURGE = 6, LAT = 55, HFG = 2450, XO = 0.622 * 0.8 * 872 / (101325 - 0.8 * 872);
+const GEN = { y6: ["pupils aged 6–11", 0.0031], y11: ["pupils aged 11–16", 0.0041], ad: ["adults at office work", 0.0050] };
+const psat = (t) => 610.5 * Math.exp(17.269 * t / (237.3 + t));
+const occ = (h) => (h >= 9 && h < 16 && !(h >= 10.5 && h < 10.75) && !(h >= 12 && h < 13)) ? 1 : 0;
+function simulate(o) {   // o: N, type, V (m³), Q (L/s), purge
+  const G = GEN[o.type][1] / 1000, Q = o.Q / 1000, ts = [], cs = [], css = [];
+  let C = CO, sum = 0, cnt = 0, peak = CO, over2 = 0, over15 = 0, run = 0, maxRun = 0, atBreak = null;
+  for (let h = T0; h <= T1 + 1e-9; h += DT) {
+    const n = occ(h) * o.N, q = Q + (o.purge && occ(h) === 0 && h > 9 && h < 16 ? PURGE * o.V / 3600 : 0), Css = CO + n * G / q * 1e6;
+    ts.push(h); cs.push(C); css.push(Css);
+    if (occ(h)) { sum += C; cnt++; peak = Math.max(peak, C); if (C > 2000) over2++; if (C > 1500) { over15++; run++; maxRun = Math.max(maxRun, run); } else run = 0; }
+    if (atBreak === null && h >= 10.5 - 1e-9) atBreak = C;
+    C = Css + (C - Css) * Math.exp(-q * DT * 3600 / o.V);
+  }
+  const Css = CO + o.N * G / Q * 1e6, tau = o.V / Q / 60, ach = 3600 * Q / o.V, qp = o.N > 0 ? o.Q / o.N : Infinity;
+  const xin = XO + o.N * LAT / HFG / 1000 / (1.2 * Q), rh = Math.min(1, xin * 101325 / (0.622 + xin) / psat(20));
+  return { ts, cs, css, avg: cnt ? sum / cnt : CO, peak, over2, over15, maxRun, Css, tau, ach, qp, rh, atBreak };
+}
+const opts = () => ({ N: ui.v.N, type: ui.v.type, V: ui.v.V, Q: ui.v.Q, purge: ui.v.purge });
+const PC = new L.Plot("#c", { height: 270, xlim: [T0, T1], ylim: [0, 3000], pad: { l: 56, b: 36, r: 14, t: 12 } });
+const PR = new L.Plot("#c2", { height: 170, xlim: [0, 10], ylim: [0, 5], equal: false, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const ui = L.controls("#ctl", {
+  N: { label: "people in the room", min: 0, max: 60, step: 1, value: 30, fmt: (v) => v },
+  type: { type: "select", label: "who", options: Object.fromEntries(Object.entries(GEN).map(([k, v]) => [k, v[0] + " (" + v[1] + " L/s CO2)"])), value: "y11" },
+  V: { label: "room volume", min: 40, max: 1000, step: 1, value: 168, fmt: (v) => v + " m³" },
+  Q: { label: "fresh outdoor air", min: 10, max: 600, step: 5, value: 120, fmt: (v) => v + " L/s" },
+  purge: { type: "check", label: "open windows wide at breaks and lunch", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Play the school day", primary: true, id: "play" }] },
+}, () => { hnow = -1; draw(); });
+let hnow = -1;
+const hm = (h) => { const H = Math.floor(h + 1e-9), M = Math.round((h - H) * 60); return String(H).padStart(2, "0") + ":" + String(M === 60 ? 0 : M).padStart(2, "0"); };
+function drawRoom(o, h, C) {
+  PR.clear(); const c = PR.ctx, t = L.clamp((C - CO) / 2500, 0, 1), rgb = L.seq(t);
+  PR.rect(1.2, 0.5, 8.8, 4.5, { color: L.rgbStr(rgb), alpha: 0.18 + 0.5 * t, width: 0 });
+  PR.line([1.2, 8.8, 8.8, 1.2, 1.2], [0.5, 0.5, 4.5, 4.5, 0.5], { color: L.col("ink"), width: 2.5 });
+  const n = occ(h) * o.N, R = L.Random(7);
+  for (let i = 0; i < o.N; i++) { const x = 1.7 + 6.6 * R.u(), y = 0.9 + 3.2 * R.u(); if (i < n) PR.dot(x, y, { r: 4, color: L.col("s2") }); }
+  const q = o.Q / 1000 + (o.purge && occ(h) === 0 && h > 9 && h < 16 ? PURGE * o.V / 3600 : 0), w = L.clamp(q * 8, 1, 7);
+  const ph = ((h - T0) * 12) % 1;
+  PR.arrow(-0.1, 2.5, 1.15, 2.5, { color: L.col("s1"), width: w, head: 8 + w }); PR.arrow(8.85, 2.5, 10.1, 2.5, { color: L.col("s7"), width: w, head: 8 + w });
+  PR.text("fresh air in, " + L.fmt(q * 1000, 0) + " L/s", 0.1, 3.0, { size: 10.5, color: L.col("s1"), align: "left" });
+  PR.text("room air out", 9.9, 3.0, { size: 10.5, color: L.col("s7"), align: "right" });
+  PR.text(hm(h) + "  ·  " + L.fmt(C, 0) + " ppm CO2", 5, 4.15, { size: 13, weight: 700, color: L.col("ink") });
+  PR.text(n > 0 ? n + " people breathing" : "room empty", 5, 0.75, { size: 10.5, color: L.col("ink2") });
+}
+function draw() {
+  const o = opts(), s = simulate(o), k = hnow < 0 ? s.ts.length - 1 : Math.min(s.ts.length - 1, Math.round((hnow - T0) / DT));
+  const ymax = Math.max(2500, Math.ceil(Math.max(s.peak, s.Css > 6000 ? 0 : s.Css) / 500) * 500 + 300);
+  PC.setLimits([T0, T1], [0, Math.min(ymax, 6000)]);
+  PC.clear().axes({ xlabel: "time of day (h)", ylabel: "CO2 concentration (ppm)", grid: true });
+  [[9, 10.5], [10.75, 12], [13, 16]].forEach(([a, b]) => PC.rect(a, 0, b, Math.min(ymax, 6000), { color: L.col("s2"), alpha: 0.06, width: 0 }));
+  PC.hline(CO, { color: L.col("ink2"), dash: [2, 3] }); PC.text("outdoors " + CO + " ppm", T1, CO, { size: 10.5, color: L.col("ink2"), align: "right", dy: -8 });
+  [[1000, "1000: mech. daily average"], [1500, "1500: natural daily average"], [2000, "2000: never > 20 min"]].forEach(([v, tx]) => { PC.hline(v, { color: L.col("s8"), dash: [5, 4], width: 1.2, alpha: 0.7 }); PC.text(tx, T0 + 0.05, v, { size: 10.5, color: L.col("s8"), align: "left", dy: -8 }); });
+  PC.clip(true);
+  PC.line(s.ts.slice(0, k + 1), s.css.slice(0, k + 1).map((v) => (v > 9000 ? 9000 : v)), { color: L.col("s7"), width: 1.5, dash: [6, 4] });
+  PC.line(s.ts.slice(0, k + 1), s.cs.slice(0, k + 1), { color: L.col("s1"), width: 3 });
+  PC.clip(false);
+  PC.dot(s.ts[k], s.cs[k], { r: 5, color: L.col("s1") });
+  drawRoom(o, s.ts[k], s.cs[k]);
+  L.readout("#ro", {
+    "steady level while occupied": L.fmt(s.Css, 0) + " ppm", "time constant V/Q": L.fmt(s.tau, 0) + " min", "air changes · per person": L.fmt(s.ach, 1) + " /h · " + L.fmt(s.qp, 1) + " L/s",
+    "daily average (occupied)": L.fmt(s.avg, 0) + " ppm", "peak": L.fmt(s.peak, 0) + " ppm", "time above 1500 · 2000 ppm": s.over15 + " · " + s.over2 + " min",
+    "steady humidity (no buffering)": s.rh >= 1 ? "100 %: condensation" : L.pct(s.rh, 0),
+  });
+}
+PC.ondraw = draw; PR.ondraw = draw;
+L.legend("#leg", [{ label: "indoor CO2", color: L.col("s1"), kind: "line" }, { label: "level it is heading for", color: L.col("s7"), kind: "dash" }, { label: "limits (BB101)", color: L.col("s8"), kind: "dash" }, { label: "lessons", color: L.rgba(L.col("s2"), 0.3), kind: "box" }]);
+const loop = L.loop((dt) => { if (hnow < 0) hnow = T0; hnow += dt * 0.9; if (hnow >= T1) { hnow = -1; draw(); return false; } draw(); });
+ui.els.play.addEventListener("click", () => { if (hnow < 0) hnow = T0; }, true);
+L.playButton(ui.els.play, loop, ["▶ Play the school day", "⏸ Pause"]);
+function init() { hnow = -1; }
+
+// ---- mechanism flow: the start classroom over its first lesson and the break ----
+(() => {
+  const o = { N: 30, type: "y11", V: 168, Q: 120, purge: false }, s = simulate(o), G = GEN.y11[1], at = (h) => s.cs[Math.round((h - T0) / DT)];
+  const room = (g, C, n, qin, hl) => { const x0 = g.W * 0.2, x1 = g.W * 0.8, y0 = g.H * 0.18, y1 = g.H * 0.78, t = L.clamp((C - CO) / 2500, 0, 1);
+    g.box(x0, y0, x1 - x0, y1 - y0, { fill: L.rgbStr(L.seq(t), 0.15 + 0.5 * t), stroke: "ink", lw: 2.5, r: 4 });
+    const R = L.Random(3); for (let i = 0; i < 30; i++) { const x = x0 + 20 + (x1 - x0 - 40) * R.u(), y = y0 + 18 + (y1 - y0 - 36) * R.u(); if (i < n) g.dot(x, y, 4.5, { tone: "s2" }); }
+    if (qin) { g.arrow(g.W * 0.04, (y0 + y1) / 2, x0 - 4, (y0 + y1) / 2, { color: "s1", lw: 3 }); g.arrow(x1 + 4, (y0 + y1) / 2, g.W * 0.96, (y0 + y1) / 2, { color: "s7", lw: 3 }); }
+    g.chip(g.W / 2, y0 - 16, L.fmt(C, 0) + " ppm", { tone: hl || "s1" }); return { x0, x1, y0, y1 }; };
+  const steps = [
+    { how: 0, title: "Thirty pupils breathe out", dur: 4,
+      text: "At 09:00 the class sits down. Each pupil breathes out about " + G + " L of CO2 a second; together " + (30 * G * 3600).toFixed(0) + " litres an hour, plus about 2.4 kg of water vapour.",
+      draw(g, p) { const b = room(g, CO, 30, false); for (let k = 0; k < 14; k++) { const R = L.Random(30 + k), x = b.x0 + 30 + (b.x1 - b.x0 - 60) * R.u(), y = b.y0 + 25 + (b.y1 - b.y0 - 50) * R.u(), u = (p * 2 + k / 14) % 1; g.dot(x + 14 * u, y - 18 * u, 2.5 + 3 * u, { tone: "s7", alpha: 0.8 * (1 - u) }); } } },
+    { how: 1, title: "The room air takes it up", dur: 4,
+      text: "Mixed into 168 m³ of air, that production alone would raise the level by " + (30 * G / 1000 / 168 * 60 * 1e6).toFixed(0) + " ppm every minute. After 10 minutes the room is at " + at(9 + 10 / 60).toFixed(0) + " ppm.",
+      draw(g, p) { room(g, L.lerp(CO, at(9 + 10 / 60), g.seg(p, 0, 0.8)), 30, false); } },
+    { how: 2, title: "Fresh air dilutes it", dur: 4.5,
+      text: "120 L/s of outdoor air at 425 ppm comes in and the same amount of room air leaves. At " + at(9.5).toFixed(0) + " ppm, each second takes away " + (120 * (at(9.5) - CO) / 1e6).toFixed(3) + " L of CO2, and that removal grows as the level rises.",
+      draw(g, p) { const b = room(g, at(9.5), 30, true); const u = g.seg(p, 0, 1); for (let k = 0; k < 6; k++) { const f = (u + k / 6) % 1; g.dot(L.lerp(g.W * 0.04, b.x0, f), (b.y0 + b.y1) / 2 + 12, 3.5, { tone: "s1", alpha: 0.9 }); g.dot(L.lerp(b.x1, g.W * 0.96, f), (b.y0 + b.y1) / 2 + 12, 3.5, { tone: "s7", alpha: 0.9 }); } } },
+    { how: 3, title: "Heading for the steady level", dur: 5,
+      text: "Production and removal balance at $C_o + NG/Q$ = 425 + " + (30 * G / 1000 / 0.12 * 1e6).toFixed(0) + " = " + s.Css.toFixed(0) + " ppm. With $\\tau = V/Q$ = " + s.tau.toFixed(0) + " min, the level is at " + at(10.5).toFixed(0) + " ppm when the break bell rings at 10:30.",
+      draw(g, p) { const x0 = g.W * 0.1, x1 = g.W * 0.94, y0 = g.H * 0.12, y1 = g.H * 0.86, X = (h) => x0 + (x1 - x0) * (h - 9) / 1.5, Y = (c) => y1 - (y1 - y0) * (c - 300) / 1300;
+        g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1.5 }); g.line([[x0, Y(s.Css)], [x1, Y(s.Css)]], { color: "s7", lw: 1.5, dash: [6, 4] }); g.text(x1, Y(s.Css) - 8, "steady level " + s.Css.toFixed(0) + " ppm", { size: 11, color: "s7", align: "right" });
+        g.line([[x0, Y(CO)], [x1, Y(CO)]], { color: "ink2", lw: 1, dash: [2, 3] }); g.text(x1, Y(CO) - 8, "outdoors 425 ppm", { size: 10.5, color: "ink2", align: "right" });
+        const n = Math.max(2, Math.round(90 * g.seg(p, 0, 0.85))), pts = []; for (let i = 0; i <= n; i++) { const h = 9 + i / 60; pts.push([X(h), Y(at(h))]); } g.line(pts, { color: "s1", lw: 3 });
+        const t1 = 9 + s.tau / 60; g.line([[X(t1), y1], [X(t1), Y(at(t1))]], { color: "s4", lw: 1.5, dash: [3, 3], alpha: g.seg(p, 0.4, 0.6) }); g.chip(X(t1), y1 - 14, "τ = " + s.tau.toFixed(0) + " min: 63 %", { tone: "s4", alpha: g.seg(p, 0.4, 0.6) });
+        g.text(x0, y1 + 16, "09:00", { size: 10.5, color: "ink2" }); g.text(x1, y1 + 16, "10:30", { size: 10.5, color: "ink2", align: "right" }); } },
+    { how: 4, title: "Break: the level falls back", dur: 4.5,
+      text: "The pupils leave for 15 minutes. With no production the level decays towards 425 ppm with the same 23-minute time constant: by 10:45 it is down to " + at(10.75).toFixed(0) + " ppm, and the next lesson starts from there.",
+      draw(g, p) { room(g, L.lerp(at(10.5), at(10.75), g.seg(p, 0, 0.9)), 0, true, "s3"); } },
+  ];
+  L.flow({ title: "Watch CO2 build up in a classroom", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

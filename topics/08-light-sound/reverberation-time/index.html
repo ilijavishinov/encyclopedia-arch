@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverberation time</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="reverberation-time">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Clap your hands in an empty stairwell and the sound hangs on; clap in a furnished bedroom and it is gone almost at once. A sound does not stop when its source stops: it keeps bouncing between the walls, floor and ceiling, and every surface it hits swallows a little of it. A hard concrete wall swallows two percent and throws back the rest; a soft acoustic ceiling swallows more than half. How long the sound lingers depends on two things: how often it meets a surface, which a big room makes rare, and how much each meeting takes away. The reverberation time is the time it takes for the sound to fall to a millionth of its energy, 60 decibels below where it started.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A source sends sound out in all directions; the direct sound reaches a listener first, a few thousandths of a second later.</li>
+    <li>Every surface the sound strikes absorbs a fraction $\alpha$ of its energy and reflects the rest, like a mirror for sound.</li>
+    <li>Reflections multiply fast: in a classroom sound meets a surface about a hundred times a second and soon arrives from every direction at once.</li>
+    <li>Each bounce removes about the same share, so the level falls by the same number of decibels every second: a straight line on a decibel scale.</li>
+    <li>The time to fall 60 dB is the reverberation time $T$: a larger volume means fewer bounces per second and a longer $T$, more absorption a shorter one.</li>
+  </ol>
+</div>
+<h2>Sabine and the lecture room nobody could hear in</h2>
+<p>In 1895 the new lecture room of Harvard's Fogg Art Museum turned out to be almost useless: words ran into each other. The young physics professor Wallace Clement Sabine was asked to fix it. He had no instruments for sound intensity, so he used an organ pipe at 512 Hz, a chronograph and his own ears, and timed how long the sound stayed audible after the pipe stopped. Working after midnight to avoid street noise, he and two assistants carried hundreds of seat cushions across the street from Sanders Theatre and brought them in a few at a time, then did the same with curtains, carpets and rugs. In October 1898 he saw the pattern in his data: the duration of the sound against the amount of absorbing material was a hyperbola, with a parameter proportional to the room's volume. That is the Sabine formula. He published it in 1900 and used it for the design of Boston's Symphony Hall, which opened that October and is still counted among the best concert halls in the world.</p>
+<p>Today the reverberation time is the first number an acoustician gives for a room, and building codes and standards set limits for it. Classrooms need a short one so that speech stays clear; concert halls need a long one so that music sounds full. The unit of absorption, one square metre of perfectly absorbing surface (an open window), is called a sabin in his honour.</p>
+$$ n = \frac{c\,S}{4V}, \qquad \bar{\ell} = \frac{4V}{S} $$
+<span class="fx"><b>In words:</b> in a room where sound travels in all directions equally, a sound path meets a surface $n$ times per second on average; the average distance between two hits, the mean free path, is four times the volume divided by the surface area. Big rooms have few hits per second, small rooms many. A 9 × 7 × 3 m classroom has a mean free path of 3.4 m and about 100 hits per second.<span class="sym">$n$ — reflections per second (1/s); $c$ — speed of sound, 343 m/s at 20 °C; $S$ — total area of all room surfaces (m²); $V$ — room volume (m³); $\bar{\ell}$ — mean free path (m)</span></span>
+$$ A = \sum_i S_i\,\alpha_i + N\,A_p, \qquad T = \frac{4\ln(10^6)}{c}\,\frac{V}{A} \approx 0.161\,\frac{V}{A} $$
+<span class="fx"><b>In words:</b> each surface counts as its area times its absorption coefficient, and each person adds an absorption area of their own; the sum $A$ is the room's total absorption in square-metre sabins. Every second the sound loses the share $\alpha$ at $n$ hits, so its energy falls as $e^{-cAt/4V}$; a fall to one millionth (60 dB) takes $T = 55.3\,V/(cA)$, which is 0.161 V/A at 343 m/s. Double the volume and $T$ doubles; double the absorption and it halves.<span class="sym">$A$ — total absorption (m² sabins); $S_i$ — area of surface $i$ (m²); $\alpha_i$ — its absorption coefficient (0 = perfect mirror, 1 = open window); $N$ — number of people; $A_p$ — absorption area per person (m²); $T$ — reverberation time (s); 0.161 — in s/m</span></span>
+<p>Sabine's formula has a flaw at the extremes: if every surface absorbed everything ($\alpha = 1$), it would still predict a reverberation time, although the sound would vanish at the first hit. In 1930 Carl Eyring of Bell Laboratories derived a version from mirror images of the source that behaves correctly in such "dead" rooms. The two agree within about 5 % when the average coefficient is below 0.1; at 0.3, Eyring's time is about 16 % shorter.</p>
+$$ T_{Eyring} = \frac{0.161\,V}{-S\,\ln(1 - \bar{\alpha})}, \qquad \bar{\alpha} = \frac{A}{S} $$
+<span class="fx"><b>In words:</b> at each hit the energy is multiplied by $(1-\bar{\alpha})$; taking the logarithm turns many multiplications into a steady fall. For small $\bar{\alpha}$, $-\ln(1-\bar{\alpha})$ is almost $\bar{\alpha}$ and Eyring's formula becomes Sabine's; for highly absorbent rooms it gives a shorter, more realistic time.<span class="sym">$\bar{\alpha}$ — area-weighted mean absorption coefficient of the room, people included</span></span>
+<h2>What the targets are, and why</h2>
+<p>Speech needs a short reverberation time: each syllable must fade before the next one arrives, or the words smear together, as in Sabine's lecture room. The American school standard ANSI/ASA S12.60 asks for at most 0.6 s in an unoccupied, furnished classroom under 283 m³ and 0.7 s up to 566 m³ (averaged over the 500, 1000 and 2000 Hz bands); the English school guidance BB93 sets similar values. Halls for speech or amplified sound aim for about 1 s. Music wants more: around 1.5–1.8 s in churches and theatres used for music, and Boston's Symphony Hall measures 1.8 s with its audience in place. Like the <a href="../../06-earthquakes-wind/natural-period/index.html">vibration of a building that dies away with damping</a>, a room's sound fades exponentially; what changes is how much each cycle loses.</p>
+<div class="callout"><b>Pitfalls</b>Absorption coefficients depend strongly on frequency: carpet absorbs little at 125 Hz, thin panels absorb most at low frequency, so designers check several octave bands, not only 500 Hz as this lab does. People are large absorbers, and counting them wrongly is a classic error: Sabine predicted 2.3 s for Symphony Hall but measured 1.8 s, because he had counted the audience per person rather than per area of seating, and the seats there were more spacious than in his test room. Sabine's formula also assumes the sound is spread evenly in all directions (a diffuse field); a room with all its absorption on the ceiling and bare parallel walls rings longer than it predicts.</div>
+<p><b>About the model.</b> A rectangular room at one frequency band (500 Hz), with typical textbook absorption coefficients (Hall's table, as given by HyperPhysics); real products vary, and manufacturers publish measured values. Each person adds 0.45 m² of absorption, close to Sabine's own 4.7 square-foot sabins per person; children, clothing and seats change this, and modern tables give up to about 0.85 m² for a person in an upholstered seat. People are counted as extra absorption on the floor. Air absorption, which matters in large halls at high frequencies, is left out. The dots are a true image-source calculation (Allen and Berkley's method) for a perfectly smooth box with specular reflections, summed in 10 ms bins up to about 150,000 images; the lines are Sabine's and Eyring's predictions for the same bins. Real rooms scatter sound off furniture and people, which brings them closer to the diffuse field the formulas assume.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>The start room is a 9 × 7 × 3 m classroom with plaster walls and ceiling, a vinyl floor and 30 people: Sabine gives 0.97 s, far above the 0.6 s a classroom should have. Press ▶ and watch the mirror images light up as the listening horizon grows.</li>
+  <li>Change the ceiling to suspended acoustic tile: the total absorption rises from 31.3 to 62.8 m² and the reverberation time halves to 0.48 s. Empty the room (0 people): it rises again to 0.62 s, just above the 0.6 s limit for an unoccupied classroom.</li>
+  <li>With the tile ceiling, look at the dots: by 0.2 s they lie 9 dB above the Sabine line and the gap keeps growing. Sound skimming between the bare, parallel walls hardly ever meets the absorbing ceiling. Put the plaster ceiling back and hang medium velour drapes on the walls instead: the dots run parallel to the Sabine line again.</li>
+  <li>Press "concert hall" (40 × 24 × 18 m, 2,000 people): 1.96 s by Sabine, 1.61 s by Eyring. Now set 0 people: the empty hall with its bare wooden floor rings for 5.37 s. This is why halls use upholstered seats that absorb nearly as much as a seated listener, so that a rehearsal sounds like the concert.</li>
+</ul></div>
+<div class="refs">References: L. L. Beranek, "Wallace Clement Sabine and acoustics", Physics Today 38(2), pages 44–51 (February 1985); W. C. Sabine, "Collected Papers on Acoustics", ed. T. Lyman (Harvard University Press, 1922; Dover reprint 1964); C. F. Eyring, "Reverberation time in 'dead' rooms", Journal of the Acoustical Society of America 1(2A), pages 217–241 (1930); J. B. Allen and D. A. Berkley, "Image method for efficiently simulating small-room acoustics", Journal of the Acoustical Society of America 65(4), pages 943–950 (1979); R. Nave, "HyperPhysics: Reverberation time and absorption coefficients" (Georgia State University; table from D. E. Hall, Musical Acoustics, 2nd ed., table 15.1); "Classroom acoustics" special issue, Acoustics Today (Acoustical Society of America, spring 2020), on ANSI/ASA S12.60-2010 Part 1 and BB93.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- reverberation in a rectangular room: Sabine, Eyring and a specular image-source echogram (500 Hz) ----
+const C = 343, BW = 0.01, PA = 0.45, CAP = 150000;
+const FLOORS = { conc: ["poured concrete", 0.02], vinyl: ["vinyl tile on concrete", 0.03], carpet: ["heavy carpet on concrete", 0.15], wood: ["wooden platform floor", 0.2], carpetF: ["heavy carpet on felt", 0.4] };
+const WALLS = { conc: ["poured concrete", 0.02], brick: ["brick", 0.03], gyp: ["gypsum board on studs", 0.05], plaster: ["plaster on lath", 0.1], block: ["unpainted concrete block", 0.3], drape: ["medium velour drapes", 0.5] };
+const CEILS = { conc: ["poured concrete", 0.02], gyp: ["gypsum board", 0.05], plaster: ["plaster on lath", 0.1], acpl: ["acoustical plaster", 0.5], tile: ["acoustic tile, suspended", 0.6], tileR: ["acoustic tile, rigid mount", 0.7] };
+const opts = () => ({ Lx: ui.v.Lx, Ly: ui.v.Ly, Lz: ui.v.Lz, f: FLOORS[ui.v.fl][1], w: WALLS[ui.v.wl][1], c: CEILS[ui.v.cl][1], N: ui.v.N });
+function room(o) {
+  const V = o.Lx * o.Ly * o.Lz, Sf = o.Lx * o.Ly, Sw = 2 * (o.Lx + o.Ly) * o.Lz, S = 2 * Sf + Sw, N = Math.min(o.N, Math.floor(3 * Sf));
+  const parts = { floor: Sf * o.f, ceiling: Sf * o.c, walls: Sw * o.w, people: N * PA };
+  const A = parts.floor + parts.ceiling + parts.walls + parts.people, ab = A / S;
+  return { V, S, Sf, Sw, N, parts, A, ab, Ts: 0.161 * V / A, Te: 0.161 * V / (-S * Math.log(1 - ab)), nps: C * S / (4 * V), mfp: 4 * V / S, afe: Math.min(0.95, o.f + N * PA / Sf) };
+}
+const posS = (o) => [o.Lx * 0.25, o.Ly * 0.4, Math.min(1.5, o.Lz - 0.3)], posR = (o) => [o.Lx * 0.7, o.Ly * 0.6, Math.min(1.2, o.Lz - 0.3)];
+let ecache = { key: "", e: null };
+function echogram(o, T) {   // energy of specular image sources per 10 ms bin, relative to the direct sound
+  const key = JSON.stringify(o) + "|" + T; if (ecache.key === key) return ecache.e;
+  const rm = room(o), s = posS(o), r = posR(o), d0 = Math.hypot(s[0] - r[0], s[1] - r[1], s[2] - r[2]);
+  const Tc = Math.cbrt(CAP * rm.V / 4.19) / C, Tm = Math.min(T, Tc), R = C * Tm, R2 = R * R, nb = Math.ceil(Tm / BW);
+  const E = new Float64Array(nb), cnt = new Int32Array(nb), bwl = 1 - o.w, bf = 1 - rm.afe, bc = 1 - o.c;
+  const nx = Math.ceil(R / (2 * o.Lx)) + 1, ny = Math.ceil(R / (2 * o.Ly)) + 1, nz = Math.ceil(R / (2 * o.Lz)) + 1;
+  for (let i = -nx; i <= nx; i++) for (let p = 0; p < 2; p++) {
+    const x = (1 - 2 * p) * s[0] + 2 * i * o.Lx - r[0]; if (Math.abs(x) > R) continue; const gx = Math.pow(bwl, Math.abs(i - p) + Math.abs(i));
+    for (let j = -ny; j <= ny; j++) for (let q = 0; q < 2; q++) {
+      const y = (1 - 2 * q) * s[1] + 2 * j * o.Ly - r[1], xy = x * x + y * y; if (xy > R2) continue; const gxy = gx * Math.pow(bwl, Math.abs(j - q) + Math.abs(j));
+      for (let k = -nz; k <= nz; k++) for (let u = 0; u < 2; u++) {
+        if (i === 0 && j === 0 && k === 0 && p === 0 && q === 0 && u === 0) continue;   // the direct sound, drawn separately
+        const z = (1 - 2 * u) * s[2] + 2 * k * o.Lz - r[2], d2 = xy + z * z; if (d2 > R2) continue;
+        const b = Math.floor(Math.sqrt(d2) / C / BW); if (b >= nb) continue;
+        E[b] += gxy * Math.pow(bf, Math.abs(k - u)) * Math.pow(bc, Math.abs(k)) * d0 * d0 / d2; cnt[b]++;
+      } } }
+  const e = { E, cnt, nb, Tm, d0, base: 10 * Math.log10(4 * Math.PI * C * BW * d0 * d0 / rm.V) };
+  ecache = { key, e }; return e;
+}
+const PP = new L.Plot("#c", { height: 250, xlim: [-20, 30], ylim: [-15, 22], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PE = new L.Plot("#c2", { height: 240, xlim: [0, 1.2], ylim: [-65, 12], pad: { l: 52, b: 34, r: 14, t: 12 } });
+const PT = new L.Plot("#c3", { height: 104, xlim: [0, 4], ylim: [0, 1], pad: { l: 52, b: 32, r: 14, t: 8 } });
+const sel = (M) => Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v[0] + " (α " + v[1] + ")"]));
+const PRESETS = { classroom: [9, 7, 3, "vinyl", "plaster", "plaster", 30], lecture: [20, 15, 6, "vinyl", "plaster", "acpl", 200], hall: [40, 24, 18, "wood", "plaster", "plaster", 2000] };
+const ui = L.controls("#ctl", {
+  Lx: { label: "room length", min: 4, max: 50, step: 0.5, value: 9, fmt: (v) => v + " m" },
+  Ly: { label: "room width", min: 3, max: 35, step: 0.5, value: 7, fmt: (v) => v + " m" },
+  Lz: { label: "ceiling height", min: 2.4, max: 20, step: 0.1, value: 3, fmt: (v) => v.toFixed(1) + " m" },
+  fl: { type: "select", label: "floor", options: sel(FLOORS), value: "vinyl" },
+  wl: { type: "select", label: "walls", options: sel(WALLS), value: "plaster" },
+  cl: { type: "select", label: "ceiling", options: sel(CEILS), value: "plaster" },
+  N: { label: "people in the room", min: 0, max: 2500, step: 1, value: 30, fmt: (v) => v },
+  btns: { type: "buttons", items: [{ label: "▶ Play the reflections", primary: true, id: "play" },
+    { label: "classroom", onClick: () => preset("classroom") }, { label: "lecture hall", onClick: () => preset("lecture") }, { label: "concert hall", onClick: () => preset("hall") }] },
+}, () => { tnow = -1; draw(); });
+function preset(k) { const p = PRESETS[k]; ["Lx", "Ly", "Lz", "fl", "wl", "cl", "N"].forEach((n, i) => ui.set(n, p[i], false)); tnow = -1; setTimeout(draw, 0); }
+let tnow = -1;   // animation time (s); -1 = show everything
+const tview = (rm) => L.clamp(1.15 * Math.max(rm.Ts, rm.Te), 0.4, 4.5);
+function drawPlan(o, rm, t, live) {
+  const s = posS(o), r = posR(o), M = Math.max(o.Lx, o.Ly), Rv = L.clamp(1.15 * C * t, 1.6 * M, 6 * M);
+  PP.setLimits([r[0] - Rv, r[0] + Rv], [r[1] - Rv * 0.6, r[1] + Rv * 0.6]); PP.clear();
+  const c = PP.ctx, x0 = r[0] - 1.8 * Rv, x1 = r[0] + 1.8 * Rv, y0 = r[1] - 1.2 * Rv, y1 = r[1] + 1.2 * Rv;
+  PP.clip(true);
+  for (let m = Math.floor(x0 / o.Lx); m <= Math.ceil(x1 / o.Lx); m++) PP.line([m * o.Lx, m * o.Lx], [y0, y1], { color: L.col("ink2"), width: 0.6, alpha: 0.5 });
+  for (let m = Math.floor(y0 / o.Ly); m <= Math.ceil(y1 / o.Ly); m++) PP.line([x0, x1], [m * o.Ly, m * o.Ly], { color: L.col("ink2"), width: 0.6, alpha: 0.5 });
+  PP.rect(0, 0, o.Lx, o.Ly, { color: L.col("s4"), alpha: 0.18, width: 0 });
+  PP.line([0, o.Lx, o.Lx, 0, 0], [0, 0, o.Ly, o.Ly, 0], { color: L.col("ink"), width: 2.5 });
+  const I = Math.ceil(1.8 * Rv / (2 * o.Lx)) + 1, J = Math.ceil(1.2 * Rv / (2 * o.Ly)) + 1, reach = C * t, dz = s[2] - r[2];
+  for (let i = -I; i <= I; i++) for (let p = 0; p < 2; p++) for (let j = -J; j <= J; j++) for (let q = 0; q < 2; q++) {
+    if (i === 0 && j === 0 && p === 0 && q === 0) continue;
+    const x = (1 - 2 * p) * s[0] + 2 * i * o.Lx, y = (1 - 2 * q) * s[1] + 2 * j * o.Ly, d = Math.hypot(x - r[0], y - r[1], dz);
+    const ord = Math.abs(i - p) + Math.abs(i) + Math.abs(j - q) + Math.abs(j), g = Math.pow(1 - o.w, ord), heard = d <= reach;
+    if (live && heard && d > reach - C * 0.006) PP.line([x, r[0]], [y, r[1]], { color: L.col("s2"), width: 1.2, alpha: 0.7 });
+    PP.dot(x, y, { r: 3.2, color: heard ? L.col("s2") : L.col("ink2"), alpha: heard ? 0.3 + 0.7 * g : 0.35 });
+  }
+  if (t > 0) { c.beginPath(); c.arc(PP.X(r[0]), PP.Y(r[1]), PP.sx(reach), 0, 2 * Math.PI); c.strokeStyle = L.col("s1"); c.lineWidth = 2; c.stroke(); }
+  PP.clip(false);
+  PP.dot(s[0], s[1], { r: 6, color: L.col("s8") }); PP.dot(r[0], r[1], { r: 6, color: L.col("s3") });
+  PP.text("source", s[0], s[1], { size: 11, color: L.col("s8"), dy: -12 }); PP.text("listener", r[0], r[1], { size: 11, color: L.col("s3"), dy: 16 });
+  PP.text("plan: the room (outlined) and its mirror images in the walls", r[0] - Rv * 0.98, r[1] + Rv * 0.6, { size: 10.5, color: L.col("ink2"), align: "left", dy: 12, px: false });
+  PP.text("t = " + (t * 1000).toFixed(0) + " ms", r[0] + Rv * 0.98, r[1] - Rv * 0.6, { size: 12, weight: 700, color: L.col("s1"), align: "right", dy: -10 });
+}
+function draw() {
+  const o = opts(), rm = room(o), tv = tview(rm), e = echogram(o, tv), tend = e.Tm, t = tnow < 0 ? tend : tnow;
+  drawPlan(o, rm, Math.min(t, 6 * Math.max(o.Lx, o.Ly) / C + 0.2), tnow >= 0);
+  // ---- echogram and decay lines ----
+  PE.setLimits([0, tv], [-65, 12]);
+  PE.clear().axes({ xlabel: "time after the sound starts (s)", ylabel: "level per 10 ms, re direct (dB)", grid: true });
+  PE.clip(true);
+  const xs = [], ys = [];
+  for (let b = 0; b < e.nb; b++) { const tb = (b + 0.5) * BW; if (e.E[b] > 0 && tb <= t) { xs.push(tb); ys.push(10 * Math.log10(e.E[b])); } }
+  PE.points(xs.map((x, i) => [x, ys[i]]), { r: 2.6, color: L.col("s2"), ring: false, alpha: 0.8 });
+  const t0 = e.d0 / C;
+  if (t >= t0) PE.line([t0, t0], [-65, 0], { color: L.col("s8"), width: 2.5 });
+  PE.fn((x) => e.base - 60 * x / rm.Ts, { from: 0, to: tv, color: L.col("s1"), width: 2.5 });
+  PE.fn((x) => e.base - 60 * x / rm.Te, { from: 0, to: tv, color: L.col("s7"), width: 2, dash: [6, 4] });
+  PE.hline(e.base - 60, { color: L.col("ink2"), dash: [3, 4] });
+  if (rm.Ts <= tv) { PE.vline(rm.Ts, { color: L.col("s1"), dash: [3, 3] }); PE.text("T = " + rm.Ts.toFixed(2) + " s", rm.Ts, e.base - 60, { size: 11.5, weight: 700, color: L.col("s1"), align: "left", dx: 5, dy: -8 }); }
+  if (tnow >= 0) PE.vline(t, { color: L.col("ink2"), width: 1 });
+  if (e.Tm < tv - 0.01) PE.text("images computed up to " + e.Tm.toFixed(2) + " s", tv, 8, { size: 10.5, color: L.col("ink2"), align: "right" });
+  PE.text("60 dB below the start", tv, e.base - 60, { size: 10.5, color: L.col("ink2"), align: "right", dy: 10 });
+  PE.clip(false);
+  // ---- reverberation time against targets ----
+  const tmax = Math.max(4, Math.ceil(Math.max(rm.Ts, rm.Te) + 0.3));
+  PT.setLimits([0, tmax], [0, 1]); PT.clear().axes({ xlabel: "reverberation time T (s)", yticks: [], grid: false });
+  PT.rect(0, 0.08, 0.6, 0.92, { color: L.col("s3"), alpha: 0.22, width: 0 }); PT.text("classroom ≤ 0.6 s", 0.03, 0.75, { size: 10.5, color: L.col("ink"), align: "left" });
+  PT.rect(0.9, 0.08, 1.1, 0.92, { color: L.col("s4"), alpha: 0.25, width: 0 }); PT.text("speech hall ≈ 1 s", 1.0, 0.25, { size: 10.5, color: L.col("ink") });
+  PT.rect(1.5, 0.08, 1.8, 0.92, { color: L.col("s7"), alpha: 0.22, width: 0 }); PT.text("music 1.5–1.8 s", 1.65, 0.75, { size: 10.5, color: L.col("ink") });
+  PT.line([rm.Ts, rm.Ts], [0, 1], { color: L.col("s1"), width: 3 }); PT.marker(rm.Te, 0.5, { r: 6, color: L.col("s7") });
+  PT.text("Sabine", rm.Ts, 0.5, { size: 11, weight: 700, color: L.col("s1"), align: "left", dx: 6 });
+  const verdict = rm.Ts <= 0.6 ? "short: good for speech" : rm.Ts <= 1.2 ? "medium: speech halls" : rm.Ts <= 2.2 ? "long: music" : "very long: hard to understand speech";
+  L.readout("#ro", {
+    "reverberation time (Sabine)": rm.Ts.toFixed(2) + " s", "reverberation time (Eyring)": rm.Te.toFixed(2) + " s",
+    "volume · surface": L.fmt(rm.V, 0) + " m³ · " + L.fmt(rm.S, 0) + " m²", "total absorption A": rm.A.toFixed(1) + " m² sabins",
+    "= floor + ceiling + walls + people": rm.parts.floor.toFixed(1) + " + " + rm.parts.ceiling.toFixed(1) + " + " + rm.parts.walls.toFixed(1) + " + " + rm.parts.people.toFixed(1),
+    "mean absorption coefficient": rm.ab.toFixed(3), "reflections per second · mean free path": L.fmt(rm.nps, 0) + " /s · " + rm.mfp.toFixed(1) + " m",
+    "verdict": verdict + (rm.N < o.N ? " (people capped at " + rm.N + ")" : ""),
+  });
+}
+PP.ondraw = draw; PE.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "image-source reflections", color: L.col("s2"), kind: "dot" }, { label: "direct sound", color: L.col("s8"), kind: "line" },
+  { label: "Sabine decay", color: L.col("s1"), kind: "line" }, { label: "Eyring decay", color: L.col("s7"), kind: "dash" }]);
+const loop = L.loop((dt) => { const e = echogram(opts(), tview(room(opts()))); if (tnow < 0) tnow = 0; tnow += dt * e.Tm / 9; if (tnow >= e.Tm) { tnow = -1; draw(); return false; } draw(); });
+ui.els.play.addEventListener("click", () => { if (tnow < 0) tnow = 0; }, true);
+L.playButton(ui.els.play, loop, ["▶ Play the reflections", "⏸ Pause"]);
+function init() { tnow = -1; }
+
+// ---- mechanism flow: the start classroom ----
+(() => {
+  const ex = { Lx: 9, Ly: 7, Lz: 3, f: 0.03, w: 0.1, c: 0.1, N: 30 }, rm = room(ex), s = posS(ex), r = posR(ex), d0 = Math.hypot(s[0] - r[0], s[1] - r[1], s[2] - r[2]);
+  const rmT = room(Object.assign({}, ex, { c: 0.6 }));
+  // count 3-D image sources (reflections) arriving by 50 ms and by 250 ms
+  const count = (T) => { let n = 0; const R = C * T; for (let i = -12; i <= 12; i++) for (let p = 0; p < 2; p++) for (let j = -12; j <= 12; j++) for (let q = 0; q < 2; q++) for (let k = -16; k <= 16; k++) for (let u = 0; u < 2; u++) {
+    const x = (1 - 2 * p) * s[0] + 2 * i * ex.Lx - r[0], y = (1 - 2 * q) * s[1] + 2 * j * ex.Ly - r[1], z = (1 - 2 * u) * s[2] + 2 * k * ex.Lz - r[2]; if (x * x + y * y + z * z <= R * R) n++; } return n - 1; };
+  const n50 = count(0.05), n250 = count(0.25), lossDb = 10 * Math.log10(Math.E) * rm.ab, rateDb = 60 / rm.Ts;
+  const plan = (g, x0, x1, y0, y1) => { const sc = Math.min((x1 - x0) / ex.Lx, (y1 - y0) / ex.Ly), ox = (x0 + x1 - sc * ex.Lx) / 2, oy = (y0 + y1 + sc * ex.Ly) / 2; return { X: (x) => ox + x * sc, Y: (y) => oy - y * sc, sc }; };
+  const roomBox = (g, k, hl) => { g.line([[k.X(0), k.Y(0)], [k.X(ex.Lx), k.Y(0)], [k.X(ex.Lx), k.Y(ex.Ly)], [k.X(0), k.Y(ex.Ly)], [k.X(0), k.Y(0)]], { color: hl ? "s4" : "ink", lw: 3 }); };
+  const ends = (g, k) => { g.dot(k.X(s[0]), k.Y(s[1]), 6, { tone: "s8" }); g.dot(k.X(r[0]), k.Y(r[1]), 6, { tone: "s3" }); g.text(k.X(s[0]), k.Y(s[1]) + 18, "source", { size: 11, color: "s8", align: "center" }); g.text(k.X(r[0]), k.Y(r[1]) + 18, "listener", { size: 11, color: "s3", align: "center" }); };
+  const steps = [
+    { how: 0, title: "The sound sets out", dur: 4,
+      text: "A source in the 9 × 7 × 3 m classroom makes a short sound. It spreads in all directions at 343 m/s; the direct sound covers the " + d0.toFixed(1) + " m to the listener in " + (1000 * d0 / C).toFixed(1) + " ms.",
+      draw(g, p) { const k = plan(g, g.W * 0.08, g.W * 0.92, g.H * 0.12, g.H * 0.9); roomBox(g, k); ends(g, k);
+        for (let m = 0; m < 3; m++) { const rr = (p * 1.4 - m * 0.25) * d0 * k.sc; if (rr > 4) g.ring(k.X(s[0]), k.Y(s[1]), rr, { tone: "s1", lw: 1.5 }); }
+        g.arrow(k.X(s[0]), k.Y(s[1]), k.X(r[0]), k.Y(r[1]), { p: g.seg(p, 0, 0.6), color: "s8", lw: 2.5 });
+        g.chip(g.W / 2, g.H * 0.06, "direct sound after " + (1000 * d0 / C).toFixed(1) + " ms", { tone: "s8", alpha: g.seg(p, 0.55, 0.8) }); } },
+    { how: 1, title: "A wall reflects 90 %, absorbs 10 %", dur: 4.5,
+      text: "Plaster absorbs 10 % of the sound that hits it ($\\alpha = 0.1$) and reflects 90 %. The reflection reaches the listener as if it came from a mirror-image source behind the wall: this is the image-source idea.",
+      draw(g, p) { const k = plan(g, g.W * 0.2, g.W * 0.8, g.H * 0.42, g.H * 0.94); roomBox(g, k); ends(g, k);
+        const im = [s[0], 2 * ex.Ly - s[1]], xh = s[0] + (r[0] - s[0]) * (ex.Ly - s[1]) / ((ex.Ly - s[1]) + (ex.Ly - r[1]));
+        g.line([[k.X(0), k.Y(2 * ex.Ly)], [k.X(ex.Lx), k.Y(2 * ex.Ly)], [k.X(ex.Lx), k.Y(ex.Ly)]], { color: "ink2", lw: 1, dash: [4, 4], alpha: g.seg(p, 0.5, 0.8) });
+        const pts = [[k.X(s[0]), k.Y(s[1])], [k.X(xh), k.Y(ex.Ly)], [k.X(r[0]), k.Y(r[1])]], u = g.seg(p, 0, 0.55);
+        g.line(u < 0.5 ? [pts[0], [g.lerp(pts[0][0], pts[1][0], u * 2), g.lerp(pts[0][1], pts[1][1], u * 2)]] : [pts[0], pts[1], [g.lerp(pts[1][0], pts[2][0], u * 2 - 1), g.lerp(pts[1][1], pts[2][1], u * 2 - 1)]], { color: "s2", lw: 2.5 });
+        g.dot(k.X(im[0]), k.Y(im[1]), 6, { tone: "s2", alpha: g.seg(p, 0.5, 0.8) }); g.text(k.X(im[0]), k.Y(im[1]) - 12, "image source", { size: 11, color: "s2", align: "center", alpha: g.seg(p, 0.5, 0.8) });
+        g.line([[k.X(im[0]), k.Y(im[1])], [k.X(xh), k.Y(ex.Ly)]], { color: "s2", lw: 1.5, dash: [5, 4], alpha: g.seg(p, 0.6, 0.9) });
+        g.chip(k.X(xh) + 8, k.Y(ex.Ly) + 14, "10 % absorbed, 90 % reflected", { tone: "s4", align: "left", alpha: g.seg(p, 0.3, 0.6) }); } },
+    { how: 2, title: "Reflections multiply", dur: 5,
+      text: "Each mirror room holds another image source. The circle is how far sound has travelled: by 50 ms " + n50 + " reflections have reached the listener, by 250 ms " + n250.toLocaleString("en") + ". About " + rm.nps.toFixed(0) + " hits per second per sound path: soon sound comes from every direction.",
+      draw(g, p) { const cell = Math.min(g.W / 11, g.H / 7.5), sc = cell / ex.Lx, cx = g.W / 2 - (r[0] - ex.Lx / 2) * sc, cy = g.H / 2 + (r[1] - ex.Ly / 2) * sc, X = (x) => cx + (x - ex.Lx / 2) * sc, Y = (y) => cy - (y - ex.Ly / 2) * sc;
+        for (let m = -6; m <= 7; m++) g.line([[X(m * ex.Lx), 0], [X(m * ex.Lx), g.H]], { color: "grid", lw: 1 }); for (let m = -5; m <= 6; m++) g.line([[0, Y(m * ex.Ly)], [g.W, Y(m * ex.Ly)]], { color: "grid", lw: 1 });
+        g.line([[X(0), Y(0)], [X(ex.Lx), Y(0)], [X(ex.Lx), Y(ex.Ly)], [X(0), Y(ex.Ly)], [X(0), Y(0)]], { color: "ink", lw: 2.5 });
+        const reach = C * 0.12 * p;
+        for (let i = -6; i <= 6; i++) for (let pp = 0; pp < 2; pp++) for (let j = -5; j <= 5; j++) for (let q = 0; q < 2; q++) { const x = (1 - 2 * pp) * s[0] + 2 * i * ex.Lx, y = (1 - 2 * q) * s[1] + 2 * j * ex.Ly; if (X(x) < 0 || X(x) > g.W || Y(y) < 0 || Y(y) > g.H) continue;
+          const h = Math.hypot(x - r[0], y - r[1]) <= reach; g.dot(X(x), Y(y), 3.5, { tone: h ? "s2" : "ink2", alpha: h ? 0.95 : 0.35 }); }
+        g.ring(X(r[0]), Y(r[1]), reach * sc, { tone: "s1", lw: 2 }); g.dot(X(r[0]), Y(r[1]), 5, { tone: "s3" }); g.text(X(r[0]), Y(r[1]) + 16, "listener", { size: 11, color: "s3", align: "center" });
+        g.chip(g.W * 0.03, g.H * 0.08, "t = " + (120 * p).toFixed(0) + " ms (plan view, floor and ceiling images not shown)", { tone: "s1", align: "left" }); } },
+    { how: 3, title: "Each bounce takes the same share", dur: 4.5,
+      text: "With 30 people, the room absorbs $A$ = " + rm.A.toFixed(1) + " m² of its " + rm.S.toFixed(0) + " m² of surface: on average " + (100 * rm.ab).toFixed(0) + " % per hit, " + lossDb.toFixed(2) + " dB. At about " + rm.nps.toFixed(0) + " hits a second the level falls by about " + rateDb.toFixed(0) + " dB per second, the same every second.",
+      draw(g, p) { const x0 = g.W * 0.1, x1 = g.W * 0.92, yb = g.H * 0.84, yt = g.H * 0.16, n = 12, bw = (x1 - x0) / n;
+        for (let i = 0; i < n; i++) { const a = g.seg(p, i / n * 0.8, i / n * 0.8 + 0.15); if (a <= 0) continue; const db = -lossDb * i * 8, h = (yb - yt) * Math.max(0, 1 + db / 70);
+          g.box(x0 + i * bw + 3, yb - h, bw - 6, h, { fill: g.a("s1", 0.25 + 0.5 * a), stroke: "s1", alpha: a }); g.text(x0 + (i + 0.5) * bw, yb + 14, String(8 * i), { size: 10.5, color: "ink2", align: "center", alpha: a }); }
+        g.text((x0 + x1) / 2, yb + 30, "number of hits (each bar: 8 more hits, " + (8 * lossDb).toFixed(1) + " dB less)", { size: 11, color: "ink2", align: "center" });
+        g.line([[x0, yt], [x1, yt + (yb - yt) * (lossDb * 8 * (n - 1) / 70)]], { color: "s4", lw: 2, dash: [5, 4], alpha: g.seg(p, 0.8, 1) }); g.chip(x1, yt - 6, "a straight line in decibels", { tone: "s4", align: "right", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 4, title: "60 dB down: the reverberation time", dur: 5,
+      text: "$T = 0.161 \\times " + rm.V.toFixed(0) + " / " + rm.A.toFixed(1) + " = " + rm.Ts.toFixed(2) + "$ s: far too long for a classroom (≤ 0.6 s). An acoustic tile ceiling doubles the absorption to " + rmT.A.toFixed(1) + " m² and halves $T$ to " + rmT.Ts.toFixed(2) + " s.",
+      draw(g, p) { const x0 = g.W * 0.12, x1 = g.W * 0.94, yt = g.H * 0.12, yb = g.H * 0.82, tm = 1.2, X = (t) => x0 + (x1 - x0) * t / tm, Y = (d) => yt + (yb - yt) * (-d / 65);
+        g.line([[x0, yt], [x0, yb], [x1, yb]], { color: "axis", lw: 1.5 }); g.text(x0 - 6, Y(-60), "−60 dB", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, Y(0), "0 dB", { size: 10.5, color: "ink2", align: "right" });
+        g.text(x1, yb + 16, "time (s)", { size: 10.5, color: "ink2", align: "right" });
+        const u = g.seg(p, 0, 0.6); g.line([[X(0), Y(0)], [X(rm.Ts * u), Y(-60 * u)]], { color: "s1", lw: 3 });
+        g.line([[X(0), Y(-60)], [x1, Y(-60)]], { color: "ink2", lw: 1, dash: [3, 4] });
+        g.chip(X(rm.Ts), Y(-60) + 16, "T = " + rm.Ts.toFixed(2) + " s", { tone: "s1", alpha: g.seg(p, 0.5, 0.7) });
+        const v = g.seg(p, 0.65, 1); if (v > 0) { g.line([[X(0), Y(0)], [X(rmT.Ts * v), Y(-60 * v)]], { color: "s3", lw: 3 }); g.chip(X(rmT.Ts), Y(-60) - 16, "tile ceiling: " + rmT.Ts.toFixed(2) + " s", { tone: "s3", alpha: v }); }
+        g.box(X(0), yt, X(0.6) - X(0), yb - yt, { fill: g.a("s3", 0.1), stroke: "s3", dash: [3, 3], alpha: 0.6 }); g.text(X(0.3), yt + 12, "classroom target", { size: 10.5, color: "s3", align: "center" }); } },
+  ];
+  L.flow({ title: "Watch a sound die away in a classroom", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

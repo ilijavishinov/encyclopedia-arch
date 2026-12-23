@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical path method</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="critical-path">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Cooking a dinner: the roast needs two hours, the vegetables twenty minutes, the sauce ten. However fast you chop, dinner is not ready before the roast is, so the roast is critical and the vegetables are not: they can start late, or take a little longer, and nobody waits. A building project is the same, with hundreds of tasks. Each needs a certain time and some cannot start before others are finished: no roof before the walls, no plaster before the wiring. Some chain of tasks, one after another, is the longest. That chain, the critical path, sets the earliest possible finish. Every other task has some spare time, its float. A project manager watches the critical tasks hardest, and knows that speeding up anything else will not finish the job a day sooner.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>List the activities, how long each takes and which must finish before each can start, and draw them as a network.</li>
+    <li>Forward pass: from the start, give each activity the earliest start it can have, the latest of its predecessors' earliest finishes.</li>
+    <li>The largest earliest finish is the shortest possible length of the whole project.</li>
+    <li>Backward pass: from that end date, give each activity the latest finish it can have without delaying the end, the earliest of its successors' latest starts.</li>
+    <li>Float is latest start minus earliest start; the activities with zero float form the critical path, and delaying any of them delays the finish.</li>
+  </ol>
+</div>
+<h2>From a chemical plant to every building site</h2>
+<p>In the 1950s the chemical company DuPont wanted a better way to plan the construction of its plants and their shutdowns for maintenance. Morgan Walker of DuPont's engineering department and James Kelley of Remington Rand, the maker of the UNIVAC computer, worked out the method early in 1957, and it was demonstrated on DuPont's UNIVAC I in September 1957. In its first real test, maintenance shutdowns at DuPont's Louisville plant were cut from an average of 125 hours to 93. Kelley and Walker published the method in 1959. At about the same time the US Navy developed PERT (1958) for its Polaris missile programme, a related method that also treats durations as uncertain. Today construction programmes, from a spreadsheet Gantt chart to professional scheduling software, are built on the critical path: contractors use it to plan, to show where a delay hurts, and to argue about who caused one.</p>
+$$ ES_j = \max_{i \to j} EF_i, \qquad EF_j = ES_j + d_j, \qquad T = \max_j EF_j $$
+<span class="fx"><b>In words:</b> the forward pass. An activity can start only when all the activities it depends on have finished, so its earliest start is the latest of their earliest finishes; adding its duration gives its earliest finish. The largest earliest finish of all is the project's length. Activities without predecessors start at day 0.<span class="sym">$ES_j$, $EF_j$ — earliest start and finish of activity $j$ (days); $d_j$ — its duration (days); $i \to j$ — $i$ must finish before $j$ can start; $T$ — project duration (days)</span></span>
+$$ LF_i = \min_{i \to j} LS_j, \qquad LS_i = LF_i - d_i $$
+<span class="fx"><b>In words:</b> the backward pass, from the finish date $T$ back to the start. An activity must finish before the earliest of the latest starts of the activities that wait for it; subtracting its duration gives its latest start. The last activities get $LF = T$.<span class="sym">$LS_i$, $LF_i$ — latest start and finish of activity $i$ that do not delay the project (days)</span></span>
+$$ TF_i = LS_i - ES_i = LF_i - EF_i, \qquad FF_i = \min_{i \to j} ES_j - EF_i $$
+<span class="fx"><b>In words:</b> total float is how many days an activity can slip before the project end slips; activities with zero total float are critical. Free float is how many days it can slip before it delays even the next activity's earliest start. Total float is shared along a chain: if one activity on a side chain uses it, the others on that chain have less.<span class="sym">$TF$ — total float (days); $FF$ — free float (days)</span></span>
+<p>The critical path is not fixed. Make a task with little float take longer than its float allows, and a new chain becomes the longest; shorten the critical path and another may take over, which is why compressing a programme gets steadily more expensive. Kelley and Walker's original method traded time against money: each task had a normal duration and a faster, dearer "crash" duration, and the computer found the cheapest way to shorten the whole project.</p>
+<div class="callout"><b>Pitfalls</b>The method assumes the durations are known; in reality they are estimates, and when several chains of similar length merge, the chance that all of them finish on time is lower than for any one of them (the subject of PERT and Monte Carlo schedule risk). It also assumes unlimited crews and equipment: if two tasks need the same crane, they cannot overlap, and levelling the resources lengthens the schedule. Float is a shared reserve: using it on early tasks leaves nothing for later surprises.</div>
+<p><b>About the model.</b> A small, made-up house project of ten activities with finish-to-start links only (the next activity may start when the previous one finishes), durations in working days and no limits on crews. Real programmes have hundreds of activities, overlaps, lags, calendars and resource limits, and are run in scheduling software.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: the project takes 55 days. The critical path runs A–B–C–D–E–G–H–J (site works to handover, through the roof and windows). Services rough-in (F) has 3 days of total float, landscaping (I) 34.</li>
+  <li>Select F and raise its duration from 7 to 10 days: the finish stays at 55 days and F becomes critical, with zero float. At 11 days the project grows to 56 days, and the critical path switches to run through F instead of the roof and windows (D and E now have 1 day of total float between them: D shows 1 day of total float but no free float, because using it would delay E).</li>
+  <li>Back to 7 days for F. Select the frame and floors (C) and shorten it from 12 to 8 days: the project ends 4 days earlier, on day 51, because C is critical. Shortening landscaping (I) instead saves nothing.</li>
+  <li>Press ▶ to watch the forward pass fill in the earliest dates from left to right, then the backward pass the latest dates from right to left.</li>
+</ul></div>
+<div class="refs">References: J. E. Kelley Jr. and M. R. Walker, "Critical-path planning and scheduling", Proceedings of the Eastern Joint Computer Conference (1959), pages 160–173.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- critical path method on a small activity-on-node network ----
+const ACTS = [
+  { id: "A", name: "site works", d: 5, pre: [], x: 0, y: 0 }, { id: "B", name: "foundations", d: 8, pre: ["A"], x: 1, y: 0 },
+  { id: "C", name: "frame, floors", d: 12, pre: ["B"], x: 2, y: 0 }, { id: "D", name: "roof", d: 6, pre: ["C"], x: 3, y: 0 },
+  { id: "E", name: "windows", d: 4, pre: ["D"], x: 4, y: 0 }, { id: "F", name: "services", d: 7, pre: ["C"], x: 3.5, y: -1.15 },
+  { id: "G", name: "insul., boards", d: 8, pre: ["E", "F"], x: 5, y: 0 }, { id: "H", name: "finishes", d: 10, pre: ["G"], x: 6, y: 0 },
+  { id: "I", name: "landscaping", d: 6, pre: ["B"], x: 4, y: 1.15 }, { id: "J", name: "handover", d: 2, pre: ["H", "I"], x: 7, y: 0 },
+];
+const IDX = Object.fromEntries(ACTS.map((a, i) => [a.id, i]));
+let dur = ACTS.map((a) => a.d), selId = "F", reveal = null;   // reveal: null = show all; else { f: n forward nodes shown, b: n backward nodes shown }
+function cpm(d) {   // activities are listed in a topological order
+  const n = ACTS.length, ES = new Array(n).fill(0), EF = new Array(n).fill(0), LS = new Array(n), LF = new Array(n), succ = ACTS.map(() => []);
+  ACTS.forEach((a, j) => a.pre.forEach((p) => succ[IDX[p]].push(j)));
+  for (let j = 0; j < n; j++) { ES[j] = Math.max(0, ...ACTS[j].pre.map((p) => EF[IDX[p]])); EF[j] = ES[j] + d[j]; }
+  const T = Math.max(...EF);
+  for (let i = n - 1; i >= 0; i--) { LF[i] = succ[i].length ? Math.min(...succ[i].map((j) => LS[j])) : T; LS[i] = LF[i] - d[i]; }
+  const TF = LS.map((v, i) => v - ES[i]), FF = EF.map((v, i) => (succ[i].length ? Math.min(...succ[i].map((j) => ES[j])) : T) - v);
+  return { ES, EF, LS, LF, TF, FF, T, succ, crit: TF.map((v) => v === 0) };
+}
+const PN = new L.Plot("#c", { height: 290, xlim: [-0.6, 7.6], ylim: [-1.75, 1.75], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PG = new L.Plot("#c2", { height: 280, xlim: [0, 60], ylim: [0, 10], pad: { l: 104, b: 36, r: 14, t: 10 } });
+const ui = L.controls("#ctl", {
+  act: { type: "select", label: "activity (or click a box)", options: Object.fromEntries(ACTS.map((a) => [a.id, a.id + ": " + a.name])), value: "F" },
+  d: { label: "its duration", min: 1, max: 30, step: 1, value: 7, fmt: (v) => v + " days" },
+  btns: { type: "buttons", items: [{ label: "▶ Run the two passes", primary: true, id: "play" }, { label: "Reset durations", onClick: () => { dur = ACTS.map((a) => a.d); ui.set("d", dur[IDX[selId]], false); reveal = null; draw(); } }] },
+}, (k, v) => { if (k === "act") { selId = v; ui.set("d", dur[IDX[selId]], false); } if (k === "d") dur[IDX[selId]] = v; reveal = null; draw(); });
+const BW = 0.84, BH = 0.78;
+function drawNet(r) {
+  PN.clear(); const c = PN.ctx, n = ACTS.length;
+  const showF = (j) => !reveal || j < reveal.f, showB = (j) => !reveal || n - 1 - j < reveal.b, critShown = !reveal || reveal.b >= n;
+  ACTS.forEach((a, j) => a.pre.forEach((p) => { const i = IDX[p], A = ACTS[i], cr = critShown && r.crit[i] && r.crit[j] && r.EF[i] === r.ES[j];
+    const x0 = A.x + BW / 2, y0 = A.y, x1 = a.x - BW / 2, y1 = a.y; PN.arrow(x0, y0, x1, y1, { color: cr ? L.col("s8") : L.col("ink2"), width: cr ? 2.5 : 1.3, head: 8 }); }));
+  ACTS.forEach((a, j) => {
+    const cr = critShown && r.crit[j], sel = a.id === selId, x0 = a.x - BW / 2, x1 = a.x + BW / 2, y0 = a.y - BH / 2, y1 = a.y + BH / 2;
+    PN.rect(x0, y0, x1, y1, { color: cr ? L.col("s8") : L.col("s1"), alpha: cr ? 0.16 : 0.07, width: 0 });
+    PN.line([x0, x1, x1, x0, x0], [y0, y0, y1, y1, y0], { color: sel ? L.col("s4") : cr ? L.col("s8") : L.col("ink2"), width: sel ? 3.5 : cr ? 2.2 : 1.2 });
+    PN.line([x0, x1], [y0 + BH / 3, y0 + BH / 3], { color: L.col("ink2"), width: 0.6 }); PN.line([x0, x1], [y1 - BH / 3, y1 - BH / 3], { color: L.col("ink2"), width: 0.6 });
+    const f = showF(j), b = showB(j), q = (v, on) => (on ? String(v) : "·");
+    const c3 = [x0 + BW / 6, a.x, x1 - BW / 6];
+    PN.text(q(r.ES[j], f), c3[0], y1 - BH / 6, { size: 11, color: L.col("s1"), weight: 700 });
+    PN.text(String(dur[j]), c3[1], y1 - BH / 6, { size: 11, color: L.col("ink") });
+    PN.text(q(r.EF[j], f), c3[2], y1 - BH / 6, { size: 11, color: L.col("s1"), weight: 700 });
+    PN.text(a.id, a.x, a.y, { size: 13, weight: 700, color: L.col("ink") });
+    PN.text(q(r.LS[j], b), c3[0], y0 + BH / 6, { size: 11, color: L.col("s7"), weight: 700 });
+    PN.text(b ? String(r.TF[j]) : "·", c3[1], y0 + BH / 6, { size: 11, color: cr ? L.col("s8") : L.col("s3"), weight: 700 });
+    PN.text(q(r.LF[j], b), c3[2], y0 + BH / 6, { size: 11, color: L.col("s7"), weight: 700 });
+    [1, 2].forEach((m) => PN.line([x0 + m * BW / 3, x0 + m * BW / 3], [y1 - BH / 3, y1], { color: L.col("ink2"), width: 0.5 }));
+    [1, 2].forEach((m) => PN.line([x0 + m * BW / 3, x0 + m * BW / 3], [y0, y0 + BH / 3], { color: L.col("ink2"), width: 0.5 }));
+  });
+  PN.text("each box: earliest start | duration | earliest finish (top), activity, latest start | total float | latest finish (bottom), in days", -0.55, -1.68, { size: 10.5, color: L.col("ink2"), align: "left" });
+}
+function drawGantt(r) {
+  const n = ACTS.length, T = r.T, xm = Math.max(40, Math.ceil((T + 4) / 5) * 5);
+  PG.setLimits([0, xm], [0, n]); PG.clear().axes({ xlabel: "working days from the start", yticks: [], grid: true });
+  const c = PG.ctx;
+  ACTS.forEach((a, j) => { const y = n - j - 0.5, cr = r.crit[j];
+    if (r.TF[j] > 0) PG.rect(r.EF[j], y - 0.18, r.LF[j], y + 0.18, { color: L.col("s3"), alpha: 0.25, width: 0 });
+    PG.rect(r.ES[j], y - 0.32, r.EF[j], y + 0.32, { color: cr ? L.col("s8") : L.col("s1"), alpha: a.id === selId ? 0.95 : 0.7, width: 0 });
+    c.font = "10.5px system-ui, sans-serif"; c.fillStyle = a.id === selId ? L.col("s4") : L.col("ink"); c.textAlign = "right"; c.textBaseline = "middle"; c.fillText(a.id + " " + a.name, PG.X(0) - 6, PG.Y(y));
+    if (r.TF[j] > 0) PG.text("+" + r.TF[j], r.LF[j], y, { size: 10.5, color: L.col("s3"), align: "left", dx: 4 }); });
+  PG.vline(T, { color: L.col("s8"), width: 1.5, dash: [5, 4] }); PG.text("finish: day " + T, T, n - 0.2, { size: 11, weight: 700, color: L.col("s8"), align: "right", dx: -4 });
+}
+function draw() {
+  const r = cpm(dur), j = IDX[selId];
+  drawNet(r); drawGantt(r);
+  L.readout("#ro", {
+    "project duration": r.T + " working days", "critical path": ACTS.filter((a, i) => r.crit[i]).map((a) => a.id).join("–"),
+    ["selected " + selId + ": early start–finish"]: "day " + r.ES[j] + " – " + r.EF[j], "late start–finish": "day " + r.LS[j] + " – " + r.LF[j],
+    "total float · free float": r.TF[j] + " · " + r.FF[j] + " days", "status": r.crit[j] ? "critical: any delay delays the finish" : "can slip " + r.TF[j] + " days",
+  });
+}
+PN.ondraw = draw; PG.ondraw = draw;
+PN.interact({ click(x, y) { const k = ACTS.findIndex((a) => Math.abs(x - a.x) <= BW / 2 && Math.abs(y - a.y) <= BH / 2); if (k >= 0) { selId = ACTS[k].id; ui.set("act", selId, false); ui.set("d", dur[k], false); draw(); } } });
+L.legend("#leg", [{ label: "critical activity", color: L.col("s8"), kind: "box" }, { label: "activity with float", color: L.col("s1"), kind: "box" }, { label: "float", color: L.rgba(L.col("s3"), 0.4), kind: "box" }, { label: "selected", color: L.col("s4"), kind: "line" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt; if (acc < 0.45) return; acc = 0; const n = ACTS.length; if (reveal.f < n) reveal.f++; else if (reveal.b < n) reveal.b++; else { draw(); reveal = null; draw(); return false; } draw(); });
+ui.els.play.addEventListener("click", () => { if (!reveal) { reveal = { f: 0, b: 0 }; acc = 0; draw(); } }, true);
+L.playButton(ui.els.play, loop, ["▶ Run the two passes", "⏸ Pause"]);
+function init() { dur = ACTS.map((a) => a.d); reveal = null; }
+
+// ---- mechanism flow: the two passes on the start network, then a delay that moves the critical path ----
+(() => {
+  const r = cpm(ACTS.map((a) => a.d)), d2 = ACTS.map((a) => a.d); d2[IDX.F] = 11; const r2 = cpm(d2), n = ACTS.length;
+  const net = (g, R, opt) => { const sx = g.W / 8.4, sy = g.H / 3.9, X = (x) => (x + 0.65) * sx, Y = (y) => g.H / 2 - y * sy, bw = BW * sx, bh = BH * sy * 0.92;
+    ACTS.forEach((a, j) => a.pre.forEach((p) => { const i = IDX[p], A = ACTS[i], cr = opt.crit && R.crit[i] && R.crit[j] && R.EF[i] === R.ES[j];
+      g.arrow(X(A.x) + bw / 2, Y(A.y), X(a.x) - bw / 2, Y(a.y), { color: cr ? "s8" : "ink2", lw: cr ? 2.5 : 1.2, head: 7 }); }));
+    ACTS.forEach((a, j) => { const cr = opt.crit && R.crit[j], hl = opt.hl === j, x0 = X(a.x) - bw / 2, y0 = Y(a.y) - bh / 2;
+      g.box(x0, y0, bw, bh, { fill: g.a(cr ? "s8" : "s1", cr ? 0.16 : 0.07), stroke: hl ? "s4" : cr ? "s8" : "ink2", lw: hl ? 3 : 1.2, r: 3, glow: hl ? 1 : 0 });
+      g.text(X(a.x), Y(a.y) + 4, a.id, { size: 12, bold: true, color: "ink", align: "center" });
+      if (j < opt.f) { g.text(x0 + 3, y0 + 12, String(R.ES[j]), { size: 10.5, bold: true, color: "s1" }); g.text(x0 + bw - 3, y0 + 12, String(R.EF[j]), { size: 10.5, bold: true, color: "s1", align: "right" }); }
+      if (n - 1 - j < opt.b) { g.text(x0 + 3, y0 + bh - 4, String(R.LS[j]), { size: 10.5, bold: true, color: "s7" }); g.text(x0 + bw - 3, y0 + bh - 4, String(R.LF[j]), { size: 10.5, bold: true, color: "s7", align: "right" }); }
+      if (opt.tf) g.text(X(a.x), y0 + bh + 12, "TF " + R.TF[j], { size: 10.5, bold: true, color: R.TF[j] === 0 ? "s8" : "s3", align: "center" }); }); };
+  const steps = [
+    { how: 0, title: "Activities and their order", dur: 4, text: "Ten activities of a small house, with durations from 2 to 12 working days. Arrows say what must finish first: no roof (D) before the frame (C), no boards (G) before both the windows (E) and the services (F).",
+      draw(g, p) { net(g, r, { f: 0, b: 0, hl: Math.min(n - 1, Math.floor(p * n)) }); } },
+    { how: 1, title: "Forward pass: earliest dates", dur: 5, text: "From day 0, each activity starts when its last predecessor finishes. The boards (G) wait for the windows, which finish on day " + r.EF[IDX.E] + ", not for the services, which finish on day " + r.EF[IDX.F] + ".",
+      draw(g, p) { const k = Math.min(n, Math.floor(p * (n + 0.99))); net(g, r, { f: k, b: 0, hl: Math.min(n - 1, k) }); } },
+    { how: 2, title: "The project length", dur: 3.5, text: "The handover (J) has the largest earliest finish: the project cannot take less than " + r.T + " working days.",
+      draw(g, p) { net(g, r, { f: n, b: 0, hl: IDX.J }); g.chip(g.W / 2, g.H * 0.08, "T = " + r.T + " days", { tone: "s8", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 3, title: "Backward pass: latest dates", dur: 5, text: "From day " + r.T + " back: each activity must finish by the earliest latest start of what follows. Landscaping (I) need only finish by day " + r.LF[IDX.I] + "; the services (F) by day " + r.LF[IDX.F] + ".",
+      draw(g, p) { const k = Math.min(n, Math.floor(p * (n + 0.99))); net(g, r, { f: n, b: k, hl: Math.max(0, n - 1 - k) }); } },
+    { how: 4, title: "Float and the critical path", dur: 5, text: "Total float = latest minus earliest start. Zero for A, B, C, D, E, G, H and J: the critical path. F has " + r.TF[IDX.F] + " days, I " + r.TF[IDX.I] + ". Let the services take 11 days instead of 7 and the critical path jumps to F, and the finish moves to day " + r2.T + ".",
+      draw(g, p) { const R = p < 0.55 ? r : r2; net(g, R, { f: n, b: n, crit: true, tf: true, hl: p < 0.55 ? -1 : IDX.F }); g.chip(g.W / 2, g.H * 0.08, p < 0.55 ? "critical path: 55 days" : "F + 4 days → " + r2.T + " days, new critical path", { tone: "s8" }); } },
+  ];
+  L.flow({ title: "Watch the forward and backward passes", steps, height: (w) => Math.max(280, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

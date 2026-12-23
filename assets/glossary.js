@@ -149,5 +149,52 @@
   G("light transmittance|visible transmittance", "The fraction of visible light a pane of glazing lets through, about 0.7 to 0.8 for clear double glazing.", "daylight-factor");
   G("solid angle", "The size of a patch as seen from a point, measured on a sphere around the point, in steradians; the whole sky is 2π.", "daylight-factor");
 
+  G("reverberation time|RT60|T60", "The time it takes for sound in a room to die away by 60 decibels (to a millionth of its energy) after the source stops; short for speech rooms, long for concert halls.", "reverberation-time");
+  G("absorption coefficient|sound absorption coefficient", "The fraction of sound energy a surface absorbs instead of reflecting: about 0.02 for bare concrete, 0.6 or more for acoustic ceiling tile; it changes with frequency.", "reverberation-time");
+  G("sabin|sabins", "The unit of sound absorption: one square metre (or, in US units, one square foot) of perfectly absorbing surface, like an open window.", "reverberation-time");
+  G("Sabine formula|Sabine equation", "Wallace Sabine's rule (1898–1900) that a room's reverberation time is 0.161 times its volume divided by its total absorption (SI units).", "reverberation-time");
+  G("Eyring formula|Eyring equation", "Carl Eyring's 1930 refinement of the Sabine formula that stays correct in highly absorbent rooms, using the logarithm of the share reflected at each hit.", "reverberation-time");
+  G("mean free path", "The average distance a sound path travels between two hits on the room's surfaces, four times the volume divided by the surface area.", "reverberation-time");
+  G("image source|image-source method|mirror-image source", "A reflection treated as sound coming straight from a mirror image of the source behind the wall; images of images give the higher-order reflections.", "reverberation-time");
+  G("diffuse field|diffuse sound field", "A sound field in which sound arrives equally from all directions with the same energy everywhere, the assumption behind the Sabine and Eyring formulas.", "reverberation-time");
+  G("decibel|dB", "A logarithmic unit for ratios of sound energy: every 10 dB is a factor of ten, so 60 dB is a factor of a million.", "reverberation-time");
+
+  G("control layer|control layers", "One continuous layer of a building envelope that does one job: stopping rain, air, vapour or heat. Each must run unbroken around the whole building.", "control-layers");
+  G("water-resistive barrier|rain control layer|WRB", "The membrane or board behind the cladding that stops water which gets past the cladding and leads it down and out.", "control-layers");
+  G("air barrier|air control layer", "The continuous layer that stops air leaking through the envelope, and with it most of the heat and moisture that leaking air would carry.", "control-layers");
+  G("rain screen|rainscreen", "A cladding held off the wall by a drained, vented cavity, so that wind pressure does not push water through its joints (G. K. Garden, 1963).", "control-layers");
+  G("flashing|sill pan", "A formed strip or tray of metal or membrane that turns water out of a joint, for example under a window sill, and laps over the layer below it.", "control-layers");
+  G("stack effect", "The pressure difference from warm indoor air being lighter than cold outdoor air: in winter it pushes air out at the top of a building and draws it in at the bottom.", "control-layers");
+  G("exfiltration|infiltration", "Air leaking out of (exfiltration) or into (infiltration) a building through gaps in its envelope, driven by wind, the stack effect or fans.", "control-layers");
+  G("blower-door test|blower door", "An airtightness test in which a fan in a doorway pressurises or depressurises the building (often to 50 Pa) and measures how much air it leaks.", "control-layers");
+  G("discharge coefficient", "A factor, about 0.6 for a sharp-edged hole, that says how much less air passes an opening than an ideal frictionless jet would.", "control-layers");
+
+  G("air change rate|air changes per hour|ACH", "How many times per hour a volume of outdoor air equal to the room's volume passes through it: the fresh-air flow divided by the room volume.", "ventilation-co2");
+  G("parts per million|ppm", "A concentration unit: one part in a million by volume. Outdoor air holds about 425 ppm of carbon dioxide.", "ventilation-co2");
+  G("steady-state concentration|steady level", "The level a pollutant settles at when what the ventilation removes equals what the sources add: outdoor level plus production divided by fresh-air flow.", "ventilation-co2");
+  G("time constant", "The time a first-order system takes to cover 63 % of the way to its new steady value; for a ventilated room it is the volume divided by the fresh-air flow.", "ventilation-co2");
+  G("well-mixed room|well-mixed model", "The simplifying assumption that the air in a room is stirred so well that the concentration is the same everywhere.", "ventilation-co2");
+  G("purge ventilation", "A short burst of very high ventilation, for example opening windows wide, to clear a room of stale air, smells or fumes quickly.", "ventilation-co2");
+  G("carbon monoxide", "A poisonous, odourless gas made when fuel burns without enough air; it is the reason the air vents of boilers, fires and stoves must never be blocked.", "ventilation-co2");
+  G("metabolic rate", "How fast the body uses energy, given in met: 1 met is a person resting quietly; sitting at a desk is about 1.2 met.", "ventilation-co2");
+
+  G("means of escape|escape route|egress", "The protected path people use to leave a building in a fire, from any point to a place of safety outside or in a protected stair.", "egress");
+  G("available safe escape time|ASET", "The time from ignition until smoke, heat or toxic gases make the escape routes untenable; it comes from fire and smoke modelling.", "egress");
+  G("required safe escape time|RSET", "The time from ignition until the last person reaches safety: detection, alarm, pre-movement and movement added up. It must be clearly shorter than ASET.", "egress");
+  G("pre-movement time", "The delay between hearing the alarm and starting to move towards an exit, spent recognising the danger and deciding what to do; often the longest part of an escape.", "egress");
+  G("effective width", "The width of a door, corridor or stair that a crowd actually uses: the clear width minus a boundary layer (150 mm per side for doors) that people keep from walls and frames.", "egress");
+  G("specific flow", "The number of people passing a door or corridor each second per metre of effective width; about 1.3 at most in the SFPE hydraulic model.", "egress");
+  G("travel distance", "The walking distance from any point in a room or storey to the nearest exit; building codes limit it, for example 18 m (one direction) or 45 m (more than one) in English offices.", "egress");
+  G("fire door", "A door that resists fire and smoke for a rated time, closes by itself and keeps escape routes and stairs usable; it must never be wedged open or locked.", "egress");
+
+  G("critical path|critical path method|CPM", "The longest chain of dependent activities through a project network; it sets the shortest possible project duration, and any delay on it delays the finish.", "critical-path");
+  G("total float|total slack", "How many days an activity can slip before the whole project finishes later: its latest start minus its earliest start.", "critical-path");
+  G("free float|free slack", "How many days an activity can slip before it delays even the earliest start of the next activity.", "critical-path");
+  G("forward pass", "The first sweep through a project network, from start to finish, that gives every activity its earliest start and earliest finish.", "critical-path");
+  G("backward pass", "The second sweep, from the finish date back to the start, that gives every activity its latest finish and latest start.", "critical-path");
+  G("Gantt chart", "A bar chart of a schedule: one bar per activity along a time axis, often with its float shown as a lighter bar behind it.", "critical-path");
+  G("activity-on-node|precedence diagram", "A project network in which each activity is a box and the arrows between boxes show which must finish before the next can start.", "critical-path");
+  G("PERT", "Program Evaluation and Review Technique (US Navy, 1958): a scheduling method like the critical path that treats durations as uncertain, with optimistic, likely and pessimistic estimates.", "critical-path");
+
   window.GLOSSARY = out;
 })();

@@ -98,6 +98,21 @@ window.TOPICS = [
   { slug: "daylight-factor", cat: "lux", year: null, title: "Daylight factor & room depth",
     who: "", paper: "",
     blurb: "Daylight inside is a small fraction of the light outdoors under an overcast sky, and it falls fast with distance from the window, so deep rooms are dark at the back." },
+  { slug: "reverberation-time", cat: "lux", year: 1900, title: "Reverberation time",
+    who: "Wallace Clement Sabine (1895–1900)", paper: "Architectural Acoustics: Reverberation (1900)",
+    blurb: "Sound in a room dies away as its surfaces absorb it: the time to fall 60 decibels grows with the room's volume and falls with its total absorption." },
+  { slug: "control-layers", cat: "env", year: null, title: "Control layers: water, air, vapour & heat",
+    who: "N. B. Hutcheon, G. K. Garden, A. G. Wilson (NRC Canada, 1961–1964); J. Lstiburek", paper: "The Perfect Wall (Building Science Insight 001, 2010)",
+    blurb: "A good envelope has four continuous control layers, for rain, air, vapour and heat; most failures happen where one of them is broken at a joint, a window or a penetration." },
+  { slug: "ventilation-co2", cat: "mep", year: null, title: "Ventilation: air changes & CO2",
+    who: "", paper: "",
+    blurb: "People breathe out carbon dioxide and water vapour, and the rate of fresh outdoor air decides how high their concentration climbs in a room." },
+  { slug: "egress", cat: "mep", year: null, title: "Means of escape & egress",
+    who: "", paper: "",
+    blurb: "Escape routes are sized so that everyone can get out before conditions become untenable: travel distance, exit width and the flow of people through doors set the time it takes." },
+  { slug: "critical-path", cat: "build", year: 1957, title: "Critical path method",
+    who: "James E. Kelley Jr. (Remington Rand) and Morgan R. Walker (DuPont), 1957", paper: "Critical-Path Planning and Scheduling (1959)",
+    blurb: "The longest chain of dependent tasks sets a project's length; tasks off that chain have float, time they can slip without delaying the finish." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

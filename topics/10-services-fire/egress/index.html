@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Means of escape &amp; egress</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="egress">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Never lock, block or wedge open fire doors, and never stack goods in corridors, stairs or in front of exits: escape routes only work if they are clear and their doors close by themselves to hold back smoke. If you find a blocked exit or a fire door propped open at work, report it. Designing escape routes and fire safety strategies is a job for fire engineers and building control; this page explains the ideas behind them.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a stadium emptying after a match: the walk to the gate takes a couple of minutes, the wait at the gate much longer. The same is true in a fire. People do not move the moment the alarm sounds; once they do, the walk to an exit is usually short, but a door lets only so many people through each second, so a queue builds. Escape design is a race between two clocks: the time the fire takes to make the routes too smoky or hot to use, and the time the last person needs to get out. Building rules turn that race into simple limits: how far anyone may have to walk, how many exits a room needs, and how wide each must be for the number of people it serves.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The fire is detected and the alarm sounds; in this example 30 seconds after ignition.</li>
+    <li>People do not move at once: they finish a sentence, look around, save work, collect a bag. This pre-movement time is often the longest part.</li>
+    <li>Then they walk to the nearest exit at about 1.2 m/s; the travel distance sets how long that takes.</li>
+    <li>At each door a queue builds: a door passes at most about 1.3 people a second for every metre of effective width (its width minus 150 mm at each side).</li>
+    <li>The escape is safe if the last person is out (the required time) well before the routes become untenable (the available time).</li>
+  </ol>
+</div>
+<h2>Two clocks: available and required safe escape time</h2>
+<p>Fire engineers compare the available safe escape time (ASET), the time until smoke, heat or toxic gases make the escape routes untenable, with the required safe escape time (RSET), the time from ignition until the last person reaches a place of safety. RSET adds up detection, the alarm, the pre-movement time and the movement itself, and the design needs a clear margin between the two. Most of the time the rules of a building code stand in for this calculation. In England, Approved Document B limits the travel distance in an office to 18 m where escape is possible in only one direction and 45 m where it is possible in more than one; a room or storey for more than 60 people needs at least two exits and for more than 600 at least three; an exit for up to 60 people must be at least 750 mm wide, up to 110 people 850 mm, up to 220 people 1050 mm, and above that 5 mm per person. Because a fire may block one exit, the largest exit is discounted and the others must take everyone.</p>
+$$ W_e = W - 2 \times 0.15\ \text{m}, \qquad F = F_s\,W_e, \qquad F_s \le 1.32\ \text{persons/(s·m)} $$
+<span class="fx"><b>In words:</b> people keep a little away from door frames and walls, so a doorway behaves as if it were 150 mm narrower at each side. The flow through it is the specific flow times this effective width; even in a dense, orderly crowd the specific flow tops out at about 1.3 people per second per metre. A 1.0 m door thus passes at most 0.92 people a second, 55 a minute. These are the empirical values of the hydraulic model in the SFPE Handbook, as implemented in the Pathfinder evacuation software; measured flows in real buildings are often lower.<span class="sym">$W$ — clear width of the door (m); $W_e$ — effective width (m); $F_s$ — specific flow (persons per second per metre of effective width); $F$ — flow through the door (persons/s)</span></span>
+$$ S = k\,(1 - 0.266\,D), \qquad k = 1.40\ \text{m/s}, \quad D \ge 0.55\ \text{persons/m}^2 $$
+<span class="fx"><b>In words:</b> in a thin crowd people walk at their own pace, about 1.19 m/s; once there is more than about one person per two square metres they slow down, and at 3.8 persons per square metre the crowd stops. This empirical speed–density line is why packing more people into a corridor does not get more of them through it.<span class="sym">$S$ — walking speed (m/s); $D$ — crowd density (persons/m²); $k$ — constant for level corridors and doors (m/s)</span></span>
+$$ t_{RSET} = t_{det} + t_{alarm} + t_{pre} + \max\!\left(\frac{d}{S},\ \frac{N_e}{F_s\,W_e}\right) \;<\; t_{ASET} $$
+<span class="fx"><b>In words:</b> a hand estimate of the required time: detection and alarm, then the pre-movement time, then either the walk or the queue at the door, whichever is longer. In most crowded rooms the queue wins, which is why exit width matters more than distance. The available time comes from fire and smoke modelling, and the gap between the two is the safety margin.<span class="sym">$t$ — times in seconds; $d$ — travel distance to the exit (m); $N_e$ — people using that exit</span></span>
+<p>Exits are spread out so that one fire cannot cut off all of them; corridors and stairs that lead to them are enclosed by fire-resisting walls and self-closing fire doors, which keep smoke out long enough for people to pass. Emergency lighting and signs mark the way when the power fails. People tend to leave the way they came in, so a second exit nobody knows about is used less than the drawings assume, and pre-movement times grow when people are asleep, unfamiliar with the building or waiting for someone to tell them what to do.</p>
+<div class="callout"><b>Pitfalls</b>Simple flow models assume people move like water, all at once and in an orderly way. Real crowds hesitate, look for friends, go back for belongings and choose familiar exits, and very dense crowds become dangerous in themselves. Wider doors do not help if the stair or corridor behind them is narrower. And a building that is fine for its design occupancy can fail when far more people are let in.</div>
+<p><b>About the model.</b> One open floor (its width is 0.6 times its length) with exits in the middle of its walls; a blocked exit stands for one cut off by fire. The alarm sounds at 30 s; each person then waits a pre-movement time drawn evenly between half and one and a half times the chosen value, walks straight to the nearest open exit at 1.19 m/s and joins its queue. Each door lets people through at 1.32 persons/(s·m) of effective width (SFPE hydraulic model values); queuing people stand in a half-disc at about 2 persons/m², and nobody walks around furniture or slows in the crowd. Seeded positions, steps of 0.1 s. ASET is a number you choose, standing in for a fire and smoke calculation. A teaching model: real escape designs are made by fire engineers to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: 300 people on a 40 × 24 m floor with two 1.0 m exits, 60 s pre-movement. Press ▶: queues build at both doors, and the agent model gets the last person out at 231 s, inside the 300 s available. The hand estimate gives 256 s; Approved Document B would still ask for 1.5 m exits, because it discounts one of them.</li>
+  <li>Tick "one exit blocked by the fire": all 300 now queue at one door and the last leaves at 391 s, well after the routes have become untenable.</li>
+  <li>With one exit blocked, widen the exits to 1.5 m: the effective width rises from 0.7 to 1.2 m, and the last person is out at 257 s, inside the 300 s again; this is the width Approved Document B asks for.</li>
+  <li>Back to two 1.0 m exits, unblocked, and raise the pre-movement time from 60 to 150 s: the last person now leaves at 281 s instead of 231 s, and the margin shrinks to 19 s. The hand estimate says 346 s: it adds the whole pre-movement time to the whole queue, while in the agent model late starters find shorter queues.</li>
+</ul></div>
+<div class="refs">References: Ministry of Housing, Communities and Local Government, "Approved Document B: Fire safety, volume 2: buildings other than dwellings", 2019 edition incorporating 2020 and 2022 amendments, Table 2.1 (page 13), Table 2.2 (page 14), Table 2.3 and paragraphs 2.21–2.22 (page 18); Thunderhead Engineering, "Pathfinder Technical Reference Manual", version 2023-2, chapter 5 "SFPE mode" (pages 24–25) and the SFPE parameters on page 65; E. D. Kuligowski and R. D. Peacock, "A Review of Building Evacuation Models", NIST Technical Note 1471 (National Institute of Standards and Technology, July 2005).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- agent-based evacuation of one open floor with SFPE door flows ----
+const TA = 30, V0 = 1.19, FS = 1.32, BL = 0.15, DQ = 2.0, SDT = 0.1, TMAX = 1500;
+let sim = null;
+const opts = () => ({ N: ui.v.N, ne: +ui.v.ne, w: ui.v.w, Lf: ui.v.Lf, tp: ui.v.tp, aset: ui.v.aset, blk: ui.v.blk });
+function exitList(o) {
+  const Lx = o.Lf, Ly = 0.6 * o.Lf, all = [{ x: Lx, y: Ly / 2, nx: -1, ny: 0, name: "east" }, { x: 0, y: Ly / 2, nx: 1, ny: 0, name: "west" }, { x: Lx / 2, y: 0, nx: 0, ny: 1, name: "south" }, { x: Lx / 2, y: Ly, nx: 0, ny: -1, name: "north" }];
+  return all.slice(0, o.ne).map((e, i) => Object.assign(e, { w: o.w, open: !(o.blk && o.ne > 1 && i === 0), q: [], acc: 1, n: 0, cap: FS * Math.max(0.05, o.w - 2 * BL) }));
+}
+function setup(o) {
+  const R = L.Random(11), Lx = o.Lf, Ly = 0.6 * o.Lf, ex = exitList(o), open = ex.filter((e) => e.open), ag = [];
+  for (let i = 0; i < o.N; i++) {
+    const x = 0.6 + (Lx - 1.2) * R.u(), y = 0.6 + (Ly - 1.2) * R.u(), pre = TA + o.tp * (0.5 + R.u());
+    let best = null, bd = Infinity; open.forEach((e) => { const d = Math.hypot(x - e.x, y - e.y); if (d < bd) { bd = d; best = e; } });
+    best.n++; ag.push({ x, y, x0: x, y0: y, pre, e: best, d0: bd, st: 0, tout: 0 });
+  }
+  return { o, Lx, Ly, ex, open, ag, t: 0, out: 0, outs: [], done: false, tlast: 0, snaps: [] };
+}
+const slot = (e, k) => { const r = Math.sqrt(2 * (k + 1) / (Math.PI * DQ)) + 0.25, th = ((k * 2.39996) % Math.PI) - Math.PI / 2, tx = -e.ny, ty = e.nx;
+  return [e.x + e.nx * r * Math.cos(th) + tx * r * Math.sin(th), e.y + e.ny * r * Math.cos(th) + ty * r * Math.sin(th)]; };
+function step(s) {
+  if (s.done) return; s.t += SDT; const t = s.t;
+  for (const a of s.ag) {
+    if (a.st === 0 && t >= a.pre) a.st = 1;
+    if (a.st === 1) { const e = a.e, dx = e.x - a.x, dy = e.y - a.y, d = Math.hypot(dx, dy), rq = Math.sqrt(2 * (e.q.length + 1) / (Math.PI * DQ)) + 0.25;
+      if (d <= Math.max(0.5, rq)) { a.st = 2; e.q.push(a); } else { const m = Math.min(d, V0 * SDT); a.x += dx / d * m; a.y += dy / d * m; } }
+  }
+  for (const e of s.open) {
+    if (e.q.length) { e.acc += e.cap * SDT; while (e.acc >= 1 && e.q.length) { const a = e.q.shift(); a.st = 3; a.tout = t; s.out++; s.outs.push(t); e.acc -= 1; } }
+    else e.acc = Math.min(1, e.acc + e.cap * SDT);
+  }
+  if (s.out >= s.ag.length || t >= TMAX) { s.done = true; s.tlast = t; }
+}
+function hand(o) {   // hydraulic hand estimate with the mean pre-movement time
+  const s = setup(o); let tf = 0, dmax = 0; s.open.forEach((e) => { tf = Math.max(tf, e.n / e.cap); }); s.ag.forEach((a) => { dmax = Math.max(dmax, a.d0); });
+  return { t: TA + o.tp + Math.max(dmax / V0, tf), tflow: tf, dmax, s };
+}
+function adb(o) {   // Approved Document B checks: number of exits, widths with the largest exit discounted
+  const need = o.N <= 60 ? 1 : o.N <= 600 ? 2 : 3, per = o.ne > 1 ? o.N / (o.ne - 1) : o.N;
+  const wmin = per <= 60 ? 750 : per <= 110 ? 850 : per <= 220 ? 1050 : 5 * per;
+  return { need, wmin, okN: o.ne >= need, okW: o.w * 1000 >= wmin };
+}
+const PF = new L.Plot("#c", { height: 300, xlim: [-3, 43], ylim: [-3, 27], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PT = new L.Plot("#c2", { height: 220, xlim: [0, 500], ylim: [0, 320], pad: { l: 52, b: 36, r: 14, t: 26 } });
+const ui = L.controls("#ctl", {
+  N: { label: "people on the floor", min: 10, max: 800, step: 10, value: 300, fmt: (v) => v },
+  ne: { type: "select", label: "exits", options: { 1: "1 exit", 2: "2 exits", 3: "3 exits", 4: "4 exits" }, value: "2" },
+  w: { label: "clear width of each exit", min: 0.75, max: 2.4, step: 0.05, value: 1.0, fmt: (v) => v.toFixed(2) + " m" },
+  Lf: { label: "floor length (width = 0.6 × length)", min: 10, max: 70, step: 1, value: 40, fmt: (v) => v + " m" },
+  tp: { label: "mean pre-movement time", min: 0, max: 300, step: 5, value: 60, fmt: (v) => v + " s" },
+  aset: { label: "available safe escape time (ASET)", min: 60, max: 900, step: 10, value: 300, fmt: (v) => v + " s" },
+  blk: { type: "check", label: "one exit blocked by the fire", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Sound the alarm", primary: true, id: "play" }, { label: "Reset", onClick: () => { sim = setup(opts()); draw(); } }] },
+}, () => { sim = setup(opts()); draw(); });
+function drawPlan(s) {
+  const Lx = s.Lx, Ly = s.Ly; PF.setLimits([-0.08 * Lx, 1.08 * Lx], [-0.12 * Ly, 1.12 * Ly]); PF.clear();
+  PF.rect(0, 0, Lx, Ly, { color: L.col("s4"), alpha: 0.08, width: 0 });
+  PF.line([0, Lx, Lx, 0, 0], [0, 0, Ly, Ly, 0], { color: L.col("ink"), width: 3 });
+  s.ex.forEach((e) => { const hw = e.w / 2, tx = -e.ny, ty = e.nx;
+    PF.line([e.x - tx * hw, e.x + tx * hw], [e.y - ty * hw, e.y + ty * hw], { color: e.open ? L.col("s3") : L.col("s8"), width: 7 });
+    const al = e.nx > 0 ? "right" : e.nx < 0 ? "left" : "center", off = 0.012 * Lx; PF.text(e.open ? "exit " + e.w.toFixed(2) + " m" : "blocked by fire", e.x - e.nx * off, e.y - e.ny * 0.05 * Ly + (e.ny === 0 ? 0 : 0), { size: 10.5, weight: 700, color: e.open ? L.col("s3") : L.col("s8"), align: al, dy: e.ny > 0 ? 12 : e.ny < 0 ? -6 : 4 }); });
+  const pos = new Map(); s.open.forEach((e) => e.q.forEach((a, k) => pos.set(a, slot(e, k))));
+  const groups = { 0: [], 1: [], 2: [] };
+  s.ag.forEach((a) => { if (a.st === 3) return; const p = a.st === 2 ? pos.get(a) : [a.x, a.y]; groups[a.st].push(p); });
+  PF.points(groups[0], { r: 2.6, color: L.col("ink2"), ring: false, alpha: 0.8 }); PF.points(groups[1], { r: 2.8, color: L.col("s1"), ring: false }); PF.points(groups[2], { r: 2.8, color: L.col("s2"), ring: false });
+  PF.text("t = " + s.t.toFixed(0) + " s · " + s.out + "/" + s.ag.length + " out", 0, 1.06 * Ly, { size: 12, weight: 700, color: L.col("ink"), align: "left" });
+  if (s.t < TA) PF.text("fire starts; alarm at 30 s", Lx, 1.06 * Ly, { size: 11, color: L.col("s8"), align: "right" });
+  else if (s.t < TA + 5) PF.text("ALARM", Lx, 1.06 * Ly, { size: 12, weight: 700, color: L.col("s8"), align: "right" });
+}
+function draw() {
+  const o = opts(); if (!sim) sim = setup(o); const s = sim, h = hand(o), a = adb(o);
+  drawPlan(s);
+  const tmax = Math.max(o.aset * 1.15, h.t * 1.25, s.done ? s.tlast * 1.1 : 0, 120);
+  PT.setLimits([0, tmax], [0, o.N * 1.08]); PT.clear().axes({ xlabel: "time after ignition (s)", ylabel: "people out", grid: true });
+  const yb = o.N * 1.08, seg = (x0, x1, tone, lab) => { if (x1 <= x0) return; PT.rect(x0, yb * 0.93, Math.min(x1, tmax), yb, { color: L.col(tone), alpha: 0.35, width: 0 }); PT.text(lab, (x0 + Math.min(x1, tmax)) / 2, yb * 0.965, { size: 10.5, color: L.col("ink") }); };
+  seg(0, TA, "s8", "alarm"); seg(TA, TA + 1.5 * o.tp, "s4", "pre-movement"); 
+  PT.vline(o.aset, { color: L.col("s8"), width: 2, dash: [6, 4] }); PT.text("ASET " + o.aset + " s", o.aset, o.N * 0.5, { size: 11, weight: 700, color: L.col("s8"), align: "left", dx: 5 });
+  PT.vline(h.t, { color: L.col("s7"), width: 1.5, dash: [3, 3] }); PT.text("hand estimate " + h.t.toFixed(0) + " s", h.t, o.N * 0.3, { size: 10.5, color: L.col("s7"), align: "left", dx: 5 });
+  if (s.outs.length) { const xs = [0], ys = [0]; s.outs.forEach((t, i) => { xs.push(t); ys.push(i + 1); }); xs.push(s.t); ys.push(s.out); PT.line(xs, ys, { color: L.col("s1"), width: 2.5 }); }
+  if (s.done) { PT.vline(s.tlast, { color: L.col("s1"), width: 2 }); PT.text("last out " + s.tlast.toFixed(0) + " s", s.tlast, o.N * 0.75, { size: 11, weight: 700, color: L.col("s1"), align: "right", dx: -5 }); }
+  const caps = s.open.map((e) => e.cap.toFixed(2)).join(" + ");
+  L.readout("#ro", {
+    "last person out (agent model)": s.done ? s.tlast.toFixed(0) + " s" : (s.t > 0 ? "running… " + s.t.toFixed(0) + " s" : "press ▶"),
+    "hand estimate (RSET)": h.t.toFixed(0) + " s", "margin to ASET": s.done ? (o.aset - s.tlast).toFixed(0) + " s" + (s.tlast > o.aset ? " (too late)" : "") : (o.aset - h.t).toFixed(0) + " s (hand)",
+    "door flows (persons/s)": caps + (s.open.length ? "" : " none open"), "queue time at the busiest door": h.tflow.toFixed(0) + " s",
+    "longest direct distance to an exit": h.dmax.toFixed(1) + " m (ADB office: 45 m travel ≈ 30 m direct)",
+    "ADB check (largest exit discounted)": (a.okN ? "" : "needs " + a.need + " exits; ") + (o.ne > 1 ? (a.okW ? "width ok" : "needs " + (a.wmin / 1000).toFixed(2) + " m exits") : (a.okW ? "width ok" : "needs " + (a.wmin / 1000).toFixed(2) + " m")),
+  });
+}
+PF.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "waiting (pre-movement)", color: L.col("ink2"), kind: "dot" }, { label: "walking", color: L.col("s1"), kind: "dot" }, { label: "queuing", color: L.col("s2"), kind: "dot" }, { label: "open exit", color: L.col("s3"), kind: "line" }, { label: "blocked exit", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { for (let i = 0; i < Math.round(Math.min(0.05, dt) * 25 / SDT); i++) step(sim); draw(); if (sim.done) return false; });
+ui.els.play.addEventListener("click", () => { if (sim && sim.done) sim = setup(opts()); }, true);
+L.playButton(ui.els.play, loop, ["▶ Sound the alarm", "⏸ Pause"]);
+function init() { sim = setup(opts()); }
+
+// ---- mechanism flow: the start floor, snapshots of one run ----
+(() => {
+  const o = { N: 300, ne: 2, w: 1.0, Lf: 40, tp: 60, aset: 300, blk: false }, s = setup(o), snaps = [], every = 20;
+  let k = 0; const snap = () => snaps.push({ t: s.t, out: s.out, ag: s.ag.map((a) => { if (a.st === 2) { const e = a.e, i = e.q.indexOf(a), p = slot(e, i); return [p[0], p[1], 2]; } return [a.x, a.y, a.st]; }) });
+  snap(); while (!s.done) { step(s); if (++k % every === 0) snap(); } snap();
+  const at = (t) => snaps[Math.min(snaps.length - 1, Math.max(0, Math.round(t / (every * SDT))))], cap = s.open[0].cap, tl = s.tlast;
+  const plan = (g, sn, hlDoor) => { const sc = Math.min(g.W * 0.9 / s.Lx, g.H * 0.74 / s.Ly), ox = (g.W - sc * s.Lx) / 2, oy = g.H * 0.12, X = (x) => ox + x * sc, Y = (y) => oy + (s.Ly - y) * sc;
+    g.box(X(0), Y(s.Ly), s.Lx * sc, s.Ly * sc, { fill: g.a("s4", 0.08), stroke: "ink", lw: 3, r: 0 });
+    s.ex.forEach((e) => { const hw = e.w / 2 * sc; g.line([[X(e.x), Y(e.y) - hw], [X(e.x), Y(e.y) + hw]], { color: "s3", lw: 8 }); if (hlDoor) g.ring(X(e.x), Y(e.y), 22, { tone: "s2", lw: 2 }); });
+    sn.ag.forEach(([x, y, st]) => { if (st === 3) return; g.dot(X(x), Y(y), 2.6, { tone: st === 0 ? "ink2" : st === 1 ? "s1" : "s2" }); });
+    g.text(X(0), Y(s.Ly) - 8, "t = " + sn.t.toFixed(0) + " s · out " + sn.out + " of 300", { size: 11.5, bold: true, color: "ink" }); return { X, Y, sc }; };
+  const steps = [
+    { how: 0, title: "Fire, detection, alarm", dur: 3.5, text: "300 people work on an open 40 × 24 m floor with two 1.0 m exits. A fire starts; it is detected and the alarm sounds at 30 s. Nobody has moved yet.",
+      draw(g, p) { plan(g, at(30 * p)); g.chip(g.W * 0.92, g.H * 0.07, p < 0.9 ? "fire" : "ALARM at 30 s", { tone: "s8", align: "right" }); } },
+    { how: 1, title: "Pre-movement: people hesitate", dur: 4.5, text: "Each person waits between 30 and 90 s after the alarm (60 s on average) before setting off: grey dots still waiting, blue ones walking.",
+      draw(g, p) { plan(g, at(30 + 45 * p)); } },
+    { how: 2, title: "Walking to the nearest exit", dur: 4, text: "At 1.19 m/s the furthest person needs only about " + (hand(o).dmax / V0).toFixed(0) + " s to reach a door: the walk is short compared with the wait that follows.",
+      draw(g, p) { plan(g, at(60 + 40 * p)); } },
+    { how: 3, title: "Queues at the doors", dur: 5, text: "Each 1.0 m door has an effective width of 0.7 m and passes " + cap.toFixed(2) + " people a second. 150 people per door need " + (150 / cap).toFixed(0) + " s: orange dots wait in a crowd at each door.",
+      draw(g, p) { plan(g, at(100 + 100 * p), true); } },
+    { how: 4, title: "Last person out vs available time", dur: 4.5, text: "The last person leaves at " + tl.toFixed(0) + " s. The fire was assumed to make the routes untenable at 300 s: a margin of " + (300 - tl).toFixed(0) + " s. Block one exit and the same floor needs 391 s.",
+      draw(g, p) { plan(g, at(200 + (tl - 200) * p)); g.chip(g.W / 2, g.H * 0.95, "RSET " + tl.toFixed(0) + " s  <  ASET 300 s", { tone: "s3", alpha: g.seg(p, 0.6, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch a floor evacuate", steps, height: (w) => Math.max(300, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>
