@@ -83,6 +83,21 @@ window.TOPICS = [
   { slug: "consolidation", cat: "geo", year: 1925, title: "Settlement & consolidation",
     who: "Karl Terzaghi (1923–1925)", paper: "Erdbaumechanik auf bodenphysikalischer Grundlage (Vienna, 1925)",
     blurb: "Clay under a new load settles slowly as water squeezes out of its pores, and the time grows with the square of the drainage path." },
+  { slug: "natural-period", cat: "dyn", year: null, title: "Vibration: mass, stiffness & natural period",
+    who: "", paper: "",
+    blurb: "A building sways back and forth at its own natural period, set by its mass and stiffness: about a tenth of a second per storey." },
+  { slug: "lateral-systems", cat: "dyn", year: null, title: "Lateral systems: braces, shear walls & moment frames",
+    who: "", paper: "",
+    blurb: "Buildings stand up to wind and earthquakes with diagonal braces, solid shear walls or rigid-jointed frames, which differ hugely in stiffness and openness." },
+  { slug: "u-values", cat: "phys", year: 1822, title: "Insulation, R-values & U-values",
+    who: "Joseph Fourier (1822)", paper: "Théorie analytique de la chaleur (1822)",
+    blurb: "The thermal resistances of a wall's layers add up, the U-value is one over the total, and the temperature drops mostly across the insulation." },
+  { slug: "glaser-condensation", cat: "phys", year: 1959, title: "Condensation in walls: the Glaser method",
+    who: "Helmut Glaser (1959)", paper: "Graphisches Verfahren zur Untersuchung von Diffusionsvorgängen, Kältetechnik (1959)",
+    blurb: "Water vapour diffuses from the warm, humid inside towards the cold outside, and where its pressure reaches the saturation pressure inside a wall, it condenses." },
+  { slug: "daylight-factor", cat: "lux", year: null, title: "Daylight factor & room depth",
+    who: "", paper: "",
+    blurb: "Daylight inside is a small fraction of the light outdoors under an overcast sky, and it falls fast with distance from the window, so deep rooms are dark at the back." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

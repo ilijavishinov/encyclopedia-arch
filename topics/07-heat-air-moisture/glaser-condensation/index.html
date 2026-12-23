@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condensation in walls: the Glaser method</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="glaser-condensation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Warm indoor air carries invisible water vapour from cooking, washing and breathing, and in winter it carries much more than the cold outdoor air. Vapour drifts from where there is more of it to where there is less, so it slowly seeps outwards through the wall, layer by layer, even through plaster and brick. On its way it passes layers that get colder and colder, and cold air can hold less vapour. If the vapour meets a cold layer that it cannot pass quickly, like the cold window pane on a winter morning, it turns to water inside the wall. Whether that happens depends on two things you can draw: how fast each layer lets vapour through, and how cold each layer is.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Inside air at 20 °C and 50 % humidity has a vapour pressure of about 1170 Pa; winter air outside has about 500 Pa: vapour is pushed outwards.</li>
+    <li>Each layer resists vapour by its vapour-equivalent air thickness $s_d = \mu\,d$; the vapour pressure falls across the layers in proportion to their $s_d$.</li>
+    <li>The temperature falls through the wall as on the U-value page, and with it the saturation pressure, the most vapour the air can hold.</li>
+    <li>Where the vapour pressure would rise above the saturation pressure, the vapour condenses: the line is pulled down to touch the saturation curve at that interface.</li>
+    <li>More vapour arrives at the condensation plane than can leave it; the difference collects as water, month by month.</li>
+    <li>In spring and summer the plane is warm, the water evaporates to both sides; the wall is safe if it dries out every year and never holds too much.</li>
+  </ol>
+</div>
+<h2>Glaser (1959): a drawing on squared paper</h2>
+<p>Helmut Glaser, an engineer working on cold stores, published in 1959 a graphical method for vapour diffusion in layered walls: draw the wall with each layer as wide as its vapour resistance, plot the saturation pressure that its temperatures allow, and stretch a straight line from the inside vapour pressure to the outside one. Where the line would cross the curve, pull it down like a string onto the curve: that is where water collects. The method became the basis of the German standard DIN 4108-3 and of the international standard ISO 13788, which runs the same calculation month by month with a year of climate data and checks that the water collected in winter dries out again in summer. It is simple and conservative, and it is still the first check of every new wall build-up, though designers now also use hygrothermal simulations (EN 15026) that include moisture stored in materials and carried as liquid.</p>
+$$ s_d = \mu\, d, \qquad g = \delta_0\,\frac{\Delta p}{\sum s_d} $$
+<span class="fx"><b>In words:</b> a layer's resistance to vapour is written as the thickness of still air that would resist the same: its own thickness times its vapour resistance factor $\mu$. Mineral wool barely resists ($\mu$ = 1, so 160 mm is 0.16 m of air), plywood strongly ($\mu$ about 200, so 12 mm is 2.4 m of air), and a polythene sheet of a fraction of a millimetre is worth 50 m of air. The vapour flow through the wall is the pressure difference divided by the total $s_d$, times the permeability of still air.<span class="sym">$s_d$ — vapour-equivalent air layer thickness (m); $\mu$ — vapour resistance factor (dimensionless, 1 for air); $d$ — thickness (m); $g$ — vapour flow (kg/(m²s)); $\delta_0$ — vapour permeability of still air, 2 × 10⁻¹⁰ kg/(m·s·Pa) in ISO 13788; $\Delta p$ — vapour pressure difference (Pa)</span></span>
+$$ p_{sat}(\theta) = 610.5\, \exp\!\left(\frac{17.269\,\theta}{237.3+\theta}\right), \qquad p = \varphi\, p_{sat} $$
+<span class="fx"><b>In words:</b> the saturation pressure, the most vapour air can hold before it condenses, roughly doubles for every 11 °C warmer: 611 Pa at 0 °C, 2337 Pa at 20 °C. The relative humidity is the actual vapour pressure as a fraction of that maximum. Below 0 °C ISO 13788 uses the version over ice, $610.5 \exp(21.875\,\theta / (265.5+\theta))$.<span class="sym">$p_{sat}$ — saturation vapour pressure (Pa); $\theta$ — temperature (°C); $p$ — vapour pressure (Pa); $\varphi$ — relative humidity (0 to 1)</span></span>
+$$ g_c = \delta_0\left(\frac{p_i - p_{sat,c}}{s_{d,i \to c}} - \frac{p_{sat,c} - p_e}{s_{d,c \to e}}\right) $$
+<span class="fx"><b>In words:</b> at a condensation plane the vapour pressure is held at the saturation pressure. Vapour arrives from the inside down a steep slope and leaves to the outside down a shallow one; the difference stays behind as water. Multiply by the seconds in a month for the kilograms per square metre. A negative value means the plane is drying. With several planes the same rule applies between neighbouring ones.<span class="sym">$g_c$ — condensation rate (kg/(m²s), negative when drying); $p_i$, $p_e$ — vapour pressures inside and outside (Pa); $p_{sat,c}$ — saturation pressure at the plane (Pa); $s_{d,i \to c}$, $s_{d,c \to e}$ — vapour-equivalent thickness between the inside and the plane and between the plane and the outside (m)</span></span>
+<p>This is why the rule for cold climates is "tight on the warm side, open on the cold side": a vapour control layer just behind the inner lining stops most vapour before it reaches the cold layers, and an outer sheathing that lets vapour out keeps it from piling up. A common rule of thumb asks for the inner side to be about five times more vapour-tight than the outer side. The temperatures come from the layer resistances on the page on <a href="../../07-heat-air-moisture/u-values/index.html">U-values</a>.</p>
+<div class="callout"><b>Pitfalls</b>A vapour control layer on the cold side is worse than none: it traps the vapour where it is coldest. Holes matter more than diffusion: warm air leaking through a gap at a socket or a badly taped joint can carry a hundred times more moisture into a wall than diffusion does, which the Glaser method does not see. Internal insulation on old solid walls is the classic risky case. And in hot humid climates with air-conditioning the vapour drive reverses: then the outside is the warm side.</div>
+<p><b>About the model.</b> Steady vapour diffusion month by month after ISO 13788: temperatures from the layer resistances (surface resistances 0.13 and 0.04 m²K/W), saturation pressures with the ISO formulas, condensation only at interfaces between layers, no moisture storage in the materials and no liquid flow or air leakage. The climate is an idealised one, not measured data: indoor 20 °C at a constant humidity; outdoor temperature following a smooth yearly wave from the January value up to 18 °C warmer in July, outdoor humidity from 85 % in January to 70 % in July. Material values are typical ones from ISO 10456 tables (real products vary): plasterboard λ 0.25 W/(m·K), μ 10; mineral wool 0.035, μ 1; plywood 0.13, μ 200; wood-fibre board 0.045, μ 5; clay brick 0.77, μ 10; gypsum plaster 0.57, μ 10; concrete 2.3, μ 100; EPS 0.038, μ 60. The accumulation is the water that would collect at the condensation planes over the year after a few years of the same climate; the limit of 1.0 kg/m² shown is a design-code criterion of the German DIN 4108-3 (0.5 kg/m² where the layer cannot absorb water), used here for comparison. Real assessments use the local climate data and the product data sheets.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a timber-frame wall with plywood sheathing and no vapour control layer, 50 % indoor humidity, 0 °C in January. In January the vapour line is pulled down onto the saturation curve at the inner face of the plywood: 0.96 kg/m² of water collects that month, and by the end of March 3.7 kg/m², almost four times the DIN limit. It dries out only in July.</li>
+  <li>Add the PE vapour control layer on the warm side: no condensation in any month. Use the vapour-open membrane (sd 2 m) instead: the peak falls to 0.32 kg/m², within the limit, and the wall is dry again by June.</li>
+  <li>Put the PE layer on the cold side, outside the insulation: the peak rises to 3.9 kg/m², even more than without any layer.</li>
+  <li>Choose "timber frame, wood-fibre sheathing": without any vapour control layer only 0.04 kg/m² collects, in January alone, because the vapour-open outside lets it escape. Raise the indoor humidity to 70 % and the peak jumps to 3.2 kg/m²: a vapour-open wall still relies on a sensibly ventilated room.</li>
+</ul></div>
+<div class="refs">References: H. Glaser, "Graphisches Verfahren zur Untersuchung von Diffusionsvorgängen", Kältetechnik 11 (1959), pages 345–349; ISO 13788:2012 "Hygrothermal performance of building components and building elements: internal surface temperature to avoid critical surface humidity and interstitial condensation, calculation methods" (ISO, 2012); ISO 10456:2007 "Building materials and products: hygrothermal properties, tabulated design values" (ISO, 2007); DIN 4108-3:2018 "Thermal protection and energy economy in buildings, part 3: protection against moisture" (DIN, 2018); EN 15026:2007 "Hygrothermal performance of building components: assessment of moisture transfer by numerical simulation" (CEN, 2007); J. Straube, "Moisture and materials", Building Science Digest 138 (Building Science Corporation, 2006).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Glaser / ISO 13788 monthly method: steady diffusion, condensation at interfaces ----
+const RSI = 0.13, RSE = 0.04, TI = 20, D0 = 2e-10, MONTH = 365.25 / 12 * 86400;
+const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MATS = {
+  board: { name: "plasterboard", lam: 0.25, mu: 10, tone: "ink2" }, plaster: { name: "gypsum plaster", lam: 0.57, mu: 10, tone: "ink2" },
+  mw: { name: "mineral wool", lam: 0.035, mu: 1, tone: "s4" }, ply: { name: "plywood sheathing", lam: 0.13, mu: 200, tone: "s6" },
+  wf: { name: "wood-fibre board", lam: 0.045, mu: 5, tone: "s3" }, brick: { name: "clay brick", lam: 0.77, mu: 10, tone: "s8" },
+  conc: { name: "concrete", lam: 2.3, mu: 100, tone: "s1" }, eps: { name: "EPS", lam: 0.038, mu: 60, tone: "s5" },
+  vcl: { name: "vapour control layer", lam: 0.2, mu: 1, tone: "s7" },
+};
+const PRESETS = {
+  tf: { name: "timber frame, plywood sheathing", L: [["board", 12.5], ["mw", 160], ["ply", 12]], warm: 1, cold: 2 },
+  tfw: { name: "timber frame, wood-fibre sheathing", L: [["board", 12.5], ["mw", 160], ["wf", 60]], warm: 1, cold: 2 },
+  ii: { name: "solid brick with internal insulation", L: [["board", 12.5], ["mw", 60], ["brick", 225]], warm: 1, cold: 2 },
+  etics: { name: "concrete with external insulation (ETICS)", L: [["plaster", 10], ["conc", 200], ["eps", 160]], warm: 1, cold: 2 },
+};
+const VCL = { none: { name: "none", sd: 0 }, pe: { name: "PE foil, sd 50 m, warm side", sd: 50, side: "warm" }, mem: { name: "vapour-open membrane, sd 2 m, warm side", sd: 2, side: "warm" },
+  pec: { name: "PE foil, sd 50 m, cold side (wrong)", sd: 50, side: "cold" } };
+let base = [], sel = 1, month = 0;
+const psat = (t) => (t >= 0 ? 610.5 * Math.exp(17.269 * t / (237.3 + t)) : 610.5 * Math.exp(21.875 * t / (265.5 + t)));
+const clim = (m, Tjan) => ({ Te: Tjan + 9 * (1 - Math.cos(2 * Math.PI * m / 12)), RHe: 0.775 + 0.075 * Math.cos(2 * Math.PI * m / 12) });
+function wall() {   // the layer list with the vapour control layer inserted (0.2 mm thick)
+  const v = VCL[ui.v.vcl], P = PRESETS[ui.v.preset], out = base.map((l) => ({ ...l }));
+  if (v.sd > 0) { const at = v.side === "warm" ? P.warm : P.cold; out.splice(at, 0, { m: "vcl", d: 0.2, mu: v.sd / 0.0002, lam: 0.2, isV: true }); }
+  return out;
+}
+function profile(Ls, Te, RHi, RHe) {   // interface temperatures, saturation pressures and cumulative sd
+  const R = Ls.map((l) => l.d / 1000 / l.lam), RT = RSI + L.sum(R) + RSE, q = (TI - Te) / RT, T = [TI - q * RSI], S = [0], X = [0];
+  Ls.forEach((l, i) => { T.push(T[i] - q * R[i]); S.push(S[i] + l.mu * l.d / 1000); X.push(X[i] + l.d); });
+  return { T, S, X, ps: T.map(psat), pi: RHi * psat(TI), pe: RHe * psat(Te), R, RT };
+}
+function hull(pts) {   // lower convex hull from left to right (pts sorted by x)
+  const h = [];
+  for (const p of pts) { while (h.length >= 2) { const a = h[h.length - 2], b = h[h.length - 1]; if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) <= 0) h.pop(); else break; } h.push(p); }
+  return h;
+}
+function vapour(pr, forced) {   // vapour pressure at each interface; forced interfaces held at saturation
+  const n = pr.S.length - 1, anchors = [0, ...forced.filter((k) => k > 0 && k < n).sort((a, b) => a - b), n], pv = new Array(n + 1), val = (k) => (k === 0 ? pr.pi : k === n ? pr.pe : pr.ps[k]);
+  const verts = new Set(anchors);
+  for (let a = 0; a < anchors.length - 1; a++) {
+    const i0 = anchors[a], i1 = anchors[a + 1], pts = [];
+    for (let k = i0; k <= i1; k++) pts.push([pr.S[k], k === i0 || k === i1 ? val(k) : pr.ps[k], k]);
+    const h = hull(pts); h.forEach((p) => verts.add(p[2]));
+    for (let j = 0; j < h.length - 1; j++) { const [x0, y0, k0] = h[j], [x1, y1, k1] = h[j + 1]; for (let k = k0; k <= k1; k++) pv[k] = x1 > x0 ? y0 + (y1 - y0) * (pr.S[k] - x0) / (x1 - x0) : y0; }
+  }
+  const vs = [...verts].sort((a, b) => a - b), rate = {};
+  for (let j = 1; j < vs.length - 1; j++) { const a = vs[j - 1], c = vs[j], b = vs[j + 1];
+    rate[c] = D0 * ((pv[a] - pv[c]) / Math.max(1e-9, pr.S[c] - pr.S[a]) - (pv[c] - pv[b]) / Math.max(1e-9, pr.S[b] - pr.S[c])); }
+  return { pv, rate };
+}
+function year(Ls, Tjan, RHi) {   // ISO 13788-style monthly balance, repeated until the yearly cycle settles
+  const n = Ls.length, M = new Array(n + 1).fill(0), hist = [];
+  let grew = false;
+  for (let y = 0; y < 6; y++) {
+    const start = L.sum(M);
+    for (let m = 0; m < 12; m++) {
+      const c = clim(m, Tjan), pr = profile(Ls, c.Te, RHi, c.RHe), forced = L.range(n + 1).filter((k) => M[k] > 1e-9), v = vapour(pr, forced);
+      for (const k in v.rate) M[k] = Math.max(0, M[k] + v.rate[k] * MONTH);
+      if (y === 5) hist.push({ m, tot: L.sum(M), M: M.slice(), rate: { ...v.rate } });
+    }
+    if (y === 5) grew = L.sum(M) > start + 1e-6;
+  }
+  return { hist, max: Math.max(...hist.map((h) => h.tot)), end: hist[11].tot, grew, dry: hist.some((h) => h.tot < 1e-6) };
+}
+const PP = new L.Plot("#c", { height: 270, xlim: [0, 1], ylim: [0, 2500], pad: { l: 56, b: 34, r: 12, t: 12 } });
+const PT = new L.Plot("#c3", { height: 120, xlim: [0, 1], ylim: [-5, 22], pad: { l: 56, b: 14, r: 12, t: 8 } });
+const PM = new L.Plot("#c2", { height: 170, xlim: [-0.5, 11.5], ylim: [0, 1], pad: { l: 56, b: 30, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  preset: { type: "select", label: "wall (inside → outside)", options: Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.name])), value: "tf" },
+  vcl: { type: "select", label: "vapour control layer", options: Object.fromEntries(Object.entries(VCL).map(([k, v]) => [k, v.name])), value: "none" },
+  RHi: { label: "indoor humidity (20 °C)", min: 30, max: 70, step: 1, value: 50, fmt: (v) => v + " %" },
+  Tjan: { label: "outdoor temperature in January", min: -15, max: 8, step: 1, value: 0, fmt: (v) => v + " °C" },
+  d: { label: "selected layer (click the plot): thickness", min: 5, max: 300, step: 0.5, value: 160, fmt: (v) => v + " mm" },
+  lmu: { label: "selected layer: vapour resistance factor μ", min: 0, max: 3.5, step: 0.05, value: 0, fmt: (v) => "μ = " + L.fmt(Math.round(Math.pow(10, v)), 0) },
+  sdx: { type: "check", label: "draw against sd (the Glaser diagram)", value: false },
+}, (key, v) => {
+  if (key === "preset") loadPreset(v);
+  if (key === "d") base[sel].d = v;
+  if (key === "lmu") base[sel].mu = Math.round(Math.pow(10, v));
+  Y = null; draw();
+});
+function loadPreset(k) { base = PRESETS[k].L.map(([m, d]) => ({ m, d, mu: MATS[m].mu, lam: MATS[m].lam })); sel = 1; syncSel(); }
+function syncSel() { ui.set("d", base[sel].d, false); ui.set("lmu", Math.log10(base[sel].mu), false); }
+let Y = null, W = null;
+function draw() {
+  W = wall(); if (!Y) Y = year(W, ui.v.Tjan, ui.v.RHi / 100);
+  const c = clim(month, ui.v.Tjan), pr = profile(W, c.Te, ui.v.RHi / 100, c.RHe);
+  const v = vapour(pr, L.range(W.length + 1).filter((k) => Y.hist[(month + 11) % 12].M[k] > 1e-9));
+  const sdx = ui.v.sdx, XV = sdx ? pr.S : pr.X.map((x, i) => x + (W.slice(0, i).filter((l) => l.isV).length) * 4), XT = XV[XV.length - 1];   // the 0.2 mm layer is drawn 4 mm wide
+  const ymax = Math.max(2500, pr.pi * 1.1);
+  PP.setLimits([0, XT], [0, ymax]); PT.setLimits([0, XT], [Math.min(-5, c.Te - 2), 22]);
+  PP.clear(); PT.clear();
+  W.forEach((l, i) => { const t = MATS[l.m].tone, bi = l.isV ? -1 : i - W.slice(0, i).filter((q) => q.isV).length;
+    [PP, PT].forEach((P) => { P.clip(true); P.rect(XV[i], -1e5, XV[i + 1], 1e5, { color: L.col(t), alpha: l.isV ? 0.4 : (!l.isV && bi === sel ? 0.36 : 0.16), stroke: !l.isV && bi === sel ? L.col("ink") : null, width: !l.isV && bi === sel ? 1.5 : 0 }); P.clip(false); });
+    const w = PP.sx(XV[i + 1] - XV[i]); if (w > 40) PP.text(MATS[l.m].name, (XV[i] + XV[i + 1]) / 2, ymax * 0.96, { size: 10.5, color: L.col("ink"), }); });
+  PP.axes({ xlabel: sdx ? "vapour-equivalent thickness sd from the inside (m)" : "position through the wall, inside → outside (mm)", ylabel: "vapour pressure (Pa)", grid: true });
+  // saturation curve: fine steps inside each layer (temperature is linear in position)
+  const sx = [], sy = [];
+  W.forEach((l, i) => { for (let u = 0; u <= 1.0001; u += 0.1) { sx.push(XV[i] + (XV[i + 1] - XV[i]) * u); sy.push(psat(pr.T[i] + (pr.T[i + 1] - pr.T[i]) * u)); } });
+  PP.line(sx, sy, { color: L.col("s8"), width: 2.5 });
+  const straight = XV.map((x, k) => pr.pi + (pr.pe - pr.pi) * pr.S[k] / pr.S[pr.S.length - 1]);
+  PP.line(XV, straight, { color: L.col("ink2"), width: 1.2, dash: [5, 4] });
+  PP.line(XV, v.pv, { color: L.col("s1"), width: 3 });
+  Object.keys(v.rate).forEach((k) => { const g = v.rate[k] * MONTH; PP.dot(XV[k], v.pv[k], { r: 7, color: g >= 0 ? L.col("s1") : L.col("s3") });
+    PP.text((g >= 0 ? "+" : "−") + L.fmt(Math.abs(g), 2) + " kg/m² this month", XV[k], v.pv[k], { size: 11, weight: 700, color: g >= 0 ? L.col("s1") : L.col("s3"), align: XV[k] > XT * 0.6 ? "right" : "left", dx: XV[k] > XT * 0.6 ? -10 : 10, dy: -14 }); });
+  PP.text(MN[month] + ": outside " + L.fmt(c.Te, 1) + " °C, " + L.pct(c.RHe, 0), XT, ymax * 0.86, { size: 11, color: L.col("ink2"), align: "right", dx: -4 });
+  // temperature strip
+  PT.line(XV, pr.T, { color: L.col("s2"), width: 2 }); PT.hline(0, { color: L.col("ink2"), width: 1, dash: [3, 3] });
+  PT.text("temperature (°C)", XT, 19, { size: 10.5, color: L.col("s2"), align: "right", dx: -4 });
+  PT.ctx.fillStyle = L.col("ink2"); PT.ctx.font = "10.5px sans-serif"; PT.ctx.textAlign = "right"; [0, 20].forEach((t) => PT.ctx.fillText(t + "", PT.X(0) - 4, PT.Y(t) + 4));
+  // monthly accumulation
+  const mx = Math.max(1.2, Y.max * 1.15);
+  PM.setLimits([-0.5, 11.5], [0, mx]);
+  PM.clear().axes({ ylabel: "water (kg/m²)", xticks: L.range(12), xfmt: (i) => MN[i], grid: true });
+  Y.hist.forEach((hh, i) => PM.rect(i - 0.36, 0, i + 0.36, hh.tot, { color: L.col(i === month ? "s1" : "s7"), alpha: i === month ? 0.9 : 0.55 }));
+  PM.hline(1.0, { color: L.col("s8"), dash: [5, 4] }); PM.text("1.0 kg/m² (DIN 4108-3 limit)", 11.4, 1.0, { size: 10.5, color: L.col("s8"), align: "right", dy: -9 });
+  PM.text("water held at the end of each month (click a month)", -0.4, mx * 0.93, { size: 10.5, color: L.col("ink2"), align: "left" });
+  L.readout("#ro", {
+    ["vapour pressure inside / outside (" + MN[month] + ")"]: L.fmt(pr.pi, 0) + " / " + L.fmt(pr.pe, 0) + " Pa",
+    "total sd of the wall": L.fmt(pr.S[pr.S.length - 1], 2) + " m",
+    "condensation this month": Object.keys(v.rate).length ? Object.entries(v.rate).map(([k, g]) => (g >= 0 ? "+" : "−") + L.fmt(Math.abs(g * MONTH), 2) + " kg/m²").join(", ") : "none",
+    "most water in the year": L.fmt(Y.max, 2) + " kg/m²" + (Y.max > 1 ? " (above 1.0)" : ""),
+    "dries out each year?": Y.max < 1e-6 ? "no condensation" : Y.grew ? "no: water builds up year after year" : Y.dry ? "yes" : "no",
+  });
+}
+PP.ondraw = draw; PT.ondraw = draw; PM.ondraw = draw;
+const pick = (x) => { const Wl = wall(), sdx = ui.v.sdx; let a = 0, bi = 0; for (const l of Wl) { const w = sdx ? l.mu * l.d / 1000 : (l.isV ? 4 + l.d : l.d); if (x >= a && x < a + w && !l.isV) { sel = bi; syncSel(); draw(); return; } a += w; if (!l.isV) bi++; } };
+PP.interact({ click(x) { pick(x); } }); PT.interact({ click(x) { pick(x); } });
+PM.interact({ click(x) { month = L.clamp(Math.round(x), 0, 11); draw(); } });
+L.legend("#leg", [{ label: "saturation pressure (most vapour the air can hold)", color: L.col("s8"), kind: "line" }, { label: "vapour pressure", color: L.col("s1"), kind: "line" },
+  { label: "without condensation (straight line)", color: L.col("ink2"), kind: "dash" }, { label: "condensing / drying plane", color: L.col("s1"), kind: "dot" }]);
+function init() { loadPreset(ui.v.preset); month = 0; Y = null; }
+
+// ---- mechanism flow: the timber-frame wall without a vapour control layer, January ----
+(() => {
+  const Ls = PRESETS.tf.L.map(([m, d]) => ({ m, d, mu: MATS[m].mu, lam: MATS[m].lam })), c = clim(0, 0), pr = profile(Ls, c.Te, 0.5, c.RHe), v = vapour(pr, []);
+  const Yr = year(Ls, 0, 0.5), gJan = v.rate[2] * MONTH, n = Ls.length;
+  const frame = (g, o = {}) => {   // Glaser diagram against sd, drawn by hand
+    const x0 = g.W * 0.12, x1 = g.W * 0.9, y0 = g.H * 0.1, y1 = g.H * 0.82, ST = pr.S[n], X = (s) => x0 + (x1 - x0) * s / ST, Yp = (p) => y1 - (y1 - y0) * p / 2400;
+    Ls.forEach((l, i) => g.box(X(pr.S[i]), y0, X(pr.S[i + 1]) - X(pr.S[i]), y1 - y0, { tone: MATS[l.m].tone, r: 0, lw: 1, alpha: 0.6 }));
+    g.line([[x0, y1], [x1, y1]], { color: "axis" }); g.line([[x0, y0], [x0, y1]], { color: "axis" });
+    g.text(x0 - 6, Yp(0), "0", { size: 10.5, color: "ink2", align: "right" }); g.text(x0 - 6, Yp(2000), "2000 Pa", { size: 10.5, color: "ink2", align: "right" });
+    g.text((X(pr.S[0]) + X(pr.S[1])) / 2, y1 + 14, "board", { size: 10.5, color: "ink2" }); g.text((X(pr.S[1]) + X(pr.S[2])) / 2 + 8, y1 + 14, "wool", { size: 10.5, color: "ink2" });
+    g.text((X(pr.S[2]) + X(pr.S[3])) / 2, y1 + 14, "plywood, sd 2.4 m", { size: 10.5, color: "ink2" });
+    return { X, Yp, x0, x1, y0, y1 };
+  };
+  const satPts = (k) => { const pts = []; Ls.forEach((l, i) => { for (let u = 0; u <= 1.0001; u += 0.1) { const t = pr.T[i] + (pr.T[i + 1] - pr.T[i]) * u; pts.push([k.X(pr.S[i] + (pr.S[i + 1] - pr.S[i]) * u), k.Yp(psat(t))]); } }); return pts; };
+  const straight = (k) => [[k.X(0), k.Yp(pr.pi)], [k.X(pr.S[n]), k.Yp(pr.pe)]];
+  const steps = [
+    { how: 0, title: "Warm, humid inside; cold, dry outside", dur: 4,
+      text: "Indoors 20 °C at 50 %: a vapour pressure of " + pr.pi.toFixed(0) + " Pa. Outdoors in January 0 °C at 85 %: only " + pr.pe.toFixed(0) + " Pa. The difference pushes vapour outwards through the wall.",
+      draw(g, p) { const k = frame(g); g.chip(k.x0 + 8, k.Yp(pr.pi) - 16, "inside " + pr.pi.toFixed(0) + " Pa", { tone: "s1", align: "left" }); g.chip(k.x1, k.Yp(pr.pe) - 16, "outside " + pr.pe.toFixed(0) + " Pa", { tone: "s1", align: "right" });
+        for (let j = 0; j < 6; j++) { const u = (p + j / 6) % 1; g.dot(g.lerp(k.x0 + 10, k.x1 - 10, u), k.Yp(pr.pi + (pr.pe - pr.pi) * u) + 22, 4, { tone: "s1", alpha: 0.7 }); } } },
+    { how: 1, title: "Drawn by vapour resistance", dur: 4.5,
+      text: "Each layer is drawn as wide as its $s_d = \\mu d$: board 0.13 m, 160 mm of wool only 0.16 m, but 12 mm of plywood 2.4 m. Without condensation the vapour pressure would fall along the straight dashed line.",
+      draw(g, p) { const k = frame(g); const s = straight(k); g.line([s[0], [g.lerp(s[0][0], s[1][0], g.seg(p, 0.2, 0.9)), g.lerp(s[0][1], s[1][1], g.seg(p, 0.2, 0.9))]], { color: "ink2", lw: 2, dash: [6, 4] }); } },
+    { how: 2, title: "The saturation curve follows the cold", dur: 4.5,
+      text: "The temperatures fall through the wall, mostly in the wool: the plywood is at " + pr.T[2].toFixed(1) + " °C, where air can hold only " + pr.ps[2].toFixed(0) + " Pa of vapour. The red curve is that limit.",
+      draw(g, p) { const k = frame(g); g.line(straight(k), { color: "ink2", lw: 1.5, dash: [6, 4] }); const sp = satPts(k), m = Math.max(2, Math.ceil(sp.length * g.seg(p, 0, 0.8))); g.line(sp.slice(0, m), { color: "s8", lw: 2.5 });
+        g.chip(k.X(pr.S[2]) - 6, k.Yp(pr.ps[2]) + 18, pr.T[2].toFixed(1) + " °C → " + pr.ps[2].toFixed(0) + " Pa", { tone: "s8", align: "right", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "The line is pulled down onto the curve", dur: 4.5,
+      text: "The straight line would pass " + (pr.pi + (pr.pe - pr.pi) * pr.S[2] / pr.S[n]).toFixed(0) + " Pa at the plywood, far above the " + pr.ps[2].toFixed(0) + " Pa allowed. Like a string pulled tight under a peg, the vapour line bends down to touch the curve there: that interface is the condensation plane.",
+      draw(g, p) { const k = frame(g); g.line(satPts(k), { color: "s8", lw: 2.5 }); const a = g.seg(p, 0.1, 0.8), ystr = k.Yp(pr.pi + (pr.pe - pr.pi) * pr.S[2] / pr.S[n]), yk = g.lerp(ystr, k.Yp(pr.ps[2]), a);
+        g.line(straight(k), { color: "ink2", lw: 1.2, dash: [6, 4], alpha: 0.6 }); g.line([[k.X(0), k.Yp(pr.pi)], [k.X(pr.S[2]), yk], [k.X(pr.S[n]), k.Yp(pr.pe)]], { color: "s1", lw: 3 }); g.dot(k.X(pr.S[2]), yk, 6, { tone: "s1", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 4, title: "In minus out stays as water", dur: 5,
+      text: "Vapour arrives down the steep slope from the inside and leaves down the shallow slope through the plywood. The difference, " + gJan.toFixed(2) + " kg/m² in January, collects as water on the inner face of the plywood.",
+      draw(g, p) { const k = frame(g); g.line(satPts(k), { color: "s8", lw: 2.5 }); const P2 = [k.X(pr.S[2]), k.Yp(pr.ps[2])]; g.line([[k.X(0), k.Yp(pr.pi)], P2, [k.X(pr.S[n]), k.Yp(pr.pe)]], { color: "s1", lw: 3 });
+        for (let j = 0; j < 8; j++) { const u = (p * 1.5 + j / 8) % 1; g.dot(g.lerp(k.X(0), P2[0], u), g.lerp(k.Yp(pr.pi), P2[1], u), 4, { tone: "s1" }); }
+        for (let j = 0; j < 2; j++) { const u = (p * 1.5 + j / 2) % 1; g.dot(g.lerp(P2[0], k.X(pr.S[n]), u), g.lerp(P2[1], k.Yp(pr.pe), u), 4, { tone: "s1" }); }
+        g.dot(P2[0], P2[1], 6 + 6 * p, { tone: "s1" }); g.chip(P2[0] + 12, P2[1] - 22, "+" + gJan.toFixed(2) + " kg/m²", { tone: "s1", align: "left", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 5, title: "A year: collect in winter, dry in summer", dur: 5,
+      text: "Month by month the water at the plywood grows through the winter to " + Yr.max.toFixed(1) + " kg/m² at the end of March, far above the 1.0 kg/m² limit of DIN 4108-3, then evaporates in spring and early summer. It dries out, but the peak is far too wet for plywood: this wall needs a vapour control layer.",
+      draw(g, p) { const x0 = g.W * 0.12, w = g.W * 0.8, y0 = g.H * 0.12, h = g.H * 0.66, mx = Math.max(Yr.max * 1.15, 1.2), Yv = (v) => y0 + h - h * v / mx, nm = Math.ceil(12 * g.seg(p, 0, 0.85));
+        g.line([[x0, y0 + h], [x0 + w, y0 + h]], { color: "axis" });
+        g.line([[x0, Yv(1)], [x0 + w, Yv(1)]], { color: "s8", lw: 1.5, dash: [5, 4] }); g.text(x0 + w * 8.5 / 12, Yv(1) - 10, "1.0 kg/m² limit", { size: 10.5, color: "s8" });
+        Yr.hist.slice(0, nm).forEach((hh, i) => { const bx = x0 + w * (i + 0.15) / 12, bw = w * 0.7 / 12; g.box(bx, Yv(hh.tot), bw, y0 + h - Yv(hh.tot), { fill: g.a("s7", 0.7), stroke: "s7", r: 2, lw: 1 }); });
+        MN.forEach((m, i) => g.text(x0 + w * (i + 0.5) / 12, y0 + h + 12, m, { size: 10.5, color: "ink2" })); } },
+  ];
+  L.flow({ title: "Watch vapour condense in a wall", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

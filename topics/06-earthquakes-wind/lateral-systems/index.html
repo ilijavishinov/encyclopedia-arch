@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lateral systems: braces, shear walls &amp; moment frames</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="lateral-systems">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Take a flat-pack bookcase before you nail on its thin back panel: give it a shove at the top and the whole box leans over into a parallelogram, because its corners are hinges. Gravity loads it does not mind; a sideways push it cannot resist at all. There are three classic cures. Nail a diagonal stick across it, and the rectangle becomes two triangles, which cannot change shape without stretching the stick. Nail on the back panel, and the solid sheet resists the shove in its own plane. Or glue the corners so stiffly that they cannot turn, and the sides have to bend before the box can lean. Buildings use exactly these three: braces, shear walls and moment frames.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Wind or an earthquake pushes every floor sideways; each storey must carry the sum of the pushes on all the floors above it, the storey shear.</li>
+    <li>A frame whose beams are simply bolted to the columns (pinned joints) has no resistance: each storey leans over like a parallelogram.</li>
+    <li>A diagonal brace makes triangles: the storey shear becomes a pull in one diagonal and a push in the other, a very stiff path.</li>
+    <li>A shear wall carries the shear in its own plane, like the back of the bookcase: stiffest of all, but it closes the bay.</li>
+    <li>A moment frame keeps the bay open: rigid beam-to-column joints force columns and beams to bend, which is far more flexible.</li>
+    <li>The push also tries to overturn the building: that moment ends as a pull in the columns on one side and a push on the other, down to the foundations.</li>
+  </ol>
+</div>
+<h2>From half-timbering to the braced tube</h2>
+<p>Carpenters have braced timber frames with diagonals for many centuries: the crossing timbers of medieval half-timbered houses and barns are there to stop the frame racking. When iron and steel skeletons arrived in the 1880s, the first tall buildings in Chicago and New York relied on their heavy masonry walls and on stiff riveted joints and knee braces against the wind. In the 20th century reinforced-concrete shear walls around stairs and lift shafts became the cheapest way to stiffen a building. The engineer Fazlur Khan of Skidmore, Owings &amp; Merrill classified these systems by the height they suit, and his 100-storey John Hancock Center in Chicago (1969) carries the wind with giant X-braces across its whole facade. Earthquakes taught the hard lessons: buildings with an open ground floor above stiff upper storeys (a soft storey) collapsed in the 1971 San Fernando and 1994 Northridge earthquakes, and Northridge also showed that welded steel moment joints could crack, which changed how they are detailed.</p>
+$$ V_s = \sum_{j \ge s} F_j, \qquad N_{brace} = \frac{V_s}{n\cos\theta} $$
+<span class="fx"><b>In words:</b> the shear a storey has to carry is the sum of the sideways forces on its own floor and all the floors above, so the bottom storey carries the most. In a braced bay that shear is shared by the diagonals: each one carries the shear divided by the number of diagonals and by the cosine of its angle, because only the horizontal part of a brace's force resists the push. In an X-brace one diagonal is pulled, the other pushed.<span class="sym">$V_s$ — storey shear of storey $s$ (kN); $F_j$ — lateral force at floor $j$ (kN); $N_{brace}$ — axial force in one diagonal (kN); $n$ — number of active diagonals in the storey; $\theta$ — angle of the diagonal from the horizontal</span></span>
+$$ k_{brace} = \frac{n\,E A}{L_d}\cos^2\theta, \qquad k_{wall} \approx \frac{G\,t\,b}{h}, \qquad k_{frame} \le \sum \frac{12\,E I_c}{h^3} $$
+<span class="fx"><b>In words:</b> three storey stiffnesses, the sideways force per millimetre of storey drift. A brace works by stretching along its length, which is very stiff; the angle enters twice (once to turn the drift into stretch, once to turn the brace force back into a horizontal push). A wall works by shearing its whole cross-section, which is stiffer still. A moment frame works by bending its columns, which is far softer, and $12EI/h^3$ per column is only the upper limit reached when the beams are infinitely stiff; real beams bend too and the frame is softer still. For the lab's members: one X-braced bay 182 kN/mm, one 200 mm concrete wall about 4300 kN/mm in shear, one column at most 15 kN/mm.<span class="sym">$E$ — Young's modulus (210 000 MPa for steel); $A$ — brace area (mm²); $L_d$ — brace length (mm); $G$ — shear modulus (about 12 500 MPa for concrete); $t$ — wall thickness (mm); $b$ — wall length (mm); $h$ — storey height (mm); $I_c$ — second moment of area of a column (mm⁴)</span></span>
+<p>The overturning moment of the lateral forces, as on the page on <a href="../../01-forces-loads/load-paths/index.html">load paths</a>, reaches the ground as a couple of axial forces in the columns at the two ends of the stiff system: the narrower the braced bay or wall, the larger these forces, and the more the columns stretch and shorten, which adds to the sway. Diagonals and the columns and beams around them form a vertical <a href="../../03-beams-columns-trusses/truss-method-of-joints/index.html">truss</a>; the bending of moment-frame members follows the rules on <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress</a> and <a href="../../03-beams-columns-trusses/beam-deflection/index.html">deflection</a>. The stiffer the system, the shorter the building's <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a>.</p>
+<h2>Drift: how far a storey may lean</h2>
+<p>The design check for stiffness is the storey drift, the sideways movement of one floor relative to the one below, as a fraction of the storey height. Under wind, cladding, partitions and lifts work well when drift stays within about $h/400$ to $h/500$, a common serviceability rule rather than a law. Under the design earthquake ASCE 7 allows a storey drift of 2 % of the storey height for most buildings (a design-code limit), which is about 70 mm in a 3.5 m storey: the frame is expected to yield and the limit protects people from collapse, not the finishes from cracking.</p>
+<div class="callout"><b>Pitfalls</b>Braces and walls only help if every storey has them, all the way down to the foundations: a missing system in one storey leaves a soft or weak storey where all the drift concentrates. Systems must also be spread in plan, or the building twists. Slender X-braces buckle in compression, so in a real building often only the tension diagonal works; the lab keeps both working. And "rigid joints" in a drawing are only rigid if they are detailed for it: a few bolts through the web make a pin.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing or cutting a brace, a cross-bracing strap or rod, a shear wall or a piece of one (a new door or window in a wall, a chase for pipes), or changing how beams are connected to columns. Any of these can remove a building's only resistance to wind or earthquakes in one storey. This page explains how lateral systems work so you can recognise them; changing one needs a structural engineer's design and, in most places, a permit.</div>
+<p><b>About the model.</b> The lab solves a 2D frame of 3 bays of 6 m and 4 storeys of 3.5 m with a linear-elastic stiffness solver (direct stiffness method, 96 degrees of freedom). Columns are steel HEB 300 sections, continuous over the height and pinned at the base; beams are IPE 400 sections, pinned to the columns unless the panel below them is set to "rigid joints"; braces are steel tubes 168.3 × 8 mm (4030 mm²) working in tension and in compression without buckling; chevron braces meet at a node in the middle of the beam above. A shear wall (200 mm concrete) is modelled as an equivalent X-brace with the same shear stiffness plus extra vertical area at its two edges for the bending stiffness of the concrete; cracking of the concrete would make it softer. Lateral loads act at each floor, the floors do not stretch, and there are no safety factors, no P-delta and no gravity loads. Real lateral systems are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: the middle bay is X-braced in all four storeys, 50 kN per floor. The roof moves 4.4 mm, a lateral stiffness of 45 kN/mm, and the ground-storey diagonals carry +113 kN and −119 kN, close to the 116 kN each of the simple formula.</li>
+  <li>Choose the preset "pinned frame, no lateral system": the readout says the frame is a mechanism; it would fold over. Now choose "moment frame, all joints rigid": it stands, but the roof sways 46 mm, about ten times more than with one braced bay, and the columns now carry bending moments of up to 198 kNm.</li>
+  <li>Choose "shear wall in the middle bay": the roof moves only 0.7 mm. Then "soft storey: walls above an open ground floor": the roof sways 28 mm, and the storey-drift chart shows 26 mm of it in the open ground storey.</li>
+  <li>Compare "chevron braces, middle bay" with the X-braces: about the same stiffness (4.6 mm of roof drift), with room for a door under the point of the chevron; its steeper diagonals carry ±153 kN in the ground storey.</li>
+</ul></div>
+<div class="refs">References: E. Allen and W. Zalewski, "Form and Forces: Designing Efficient, Expressive Structures" (Wiley, 2010); M. Salvadori, "Why Buildings Stand Up" (W. W. Norton, 1980); B. S. Taranath, "Structural Analysis and Design of Tall Buildings" (CRC Press, 2011); FEMA P-749 "Earthquake-Resistant Design Concepts" (FEMA, 2010); ASCE/SEI 7-22 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures", section 12.12 and table 12.12-1 (ASCE, 2022); W. McGuire, R. H. Gallagher and R. D. Ziemian, "Matrix Structural Analysis" (Wiley, 2nd ed. 2000); F. R. Khan, "Recent structural systems in steel for high-rise buildings", BCSA conference on steel in architecture (1969).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- 2D frame, direct stiffness method; units N and mm ----
+const NB = 3, NS = 4, BW = 6000, SH = 3500, ES = 210000;
+const COL = { A: 14900, I: 2.517e8 }, BEAM = { A: 8450, I: 2.313e8 }, BR = { A: 4030 };
+const KWALL = 12500 * 200 * BW / SH;                                    // shear stiffness of a 200 mm concrete wall panel (N/mm)
+const LD = Math.hypot(BW, SH), CS = BW / LD;
+const AWALL = KWALL * LD / (2 * ES * CS * CS);                          // area of each diagonal of the equivalent X
+const AFL = (200 * BW ** 3 / 12) * (30000 / ES) / (2 * (BW / 2) ** 2);  // extra edge area for the wall's own bending stiffness
+const TYPES = { open: "open (pinned joints)", x: "X-brace", chev: "chevron brace", wall: "shear wall", rigid: "rigid joints (moment frame)" };
+const PRESETS = {
+  core: { name: "X-braces, middle bay", f: (b, s) => (b === 1 ? "x" : "open") },
+  chev: { name: "chevron braces, middle bay", f: (b, s) => (b === 1 ? "chev" : "open") },
+  wall: { name: "shear wall in the middle bay", f: (b, s) => (b === 1 ? "wall" : "open") },
+  mf: { name: "moment frame, all joints rigid", f: () => "rigid" },
+  soft: { name: "soft storey: walls above an open ground floor", f: (b, s) => (b === 1 && s > 0 ? "wall" : "open") },
+  none: { name: "pinned frame, no lateral system", f: () => "open" },
+  edge: { name: "X-braces in both end bays", f: (b, s) => (b !== 1 ? "x" : "open") },
+};
+let panel = [];   // panel[b][s]
+const nodeC = (i, j) => j * (NB + 1) + i;                    // column-line nodes
+const nodeM = (b, j) => (NS + 1) * (NB + 1) + (j - 1) * NB + b;   // beam mid-nodes, j >= 1
+const NN = (NS + 1) * (NB + 1) + NS * NB;
+const XY = (n) => { if (n < (NS + 1) * (NB + 1)) return [(n % (NB + 1)) * BW, Math.floor(n / (NB + 1)) * SH]; const r = n - (NS + 1) * (NB + 1); return [((r % NB) + 0.5) * BW, (Math.floor(r / NB) + 1) * SH]; };
+function localK(E, A, I, Lm, rel) {   // 6x6 frame stiffness, rel = released local dofs (2 and/or 5), condensed out
+  const a = E * A / Lm, b = 12 * E * I / Lm ** 3, c = 6 * E * I / Lm ** 2, d = 4 * E * I / Lm, e = 2 * E * I / Lm;
+  let k = [[a, 0, 0, -a, 0, 0], [0, b, c, 0, -b, c], [0, c, d, 0, -c, e], [-a, 0, 0, a, 0, 0], [0, -b, -c, 0, b, -c], [0, c, e, 0, -c, d]];
+  if (I > 0 && rel.length) {
+    const r = rel, keep = L.range(6).filter((q) => !r.includes(q)), Krr = r.map((p) => r.map((q) => k[p][q]));
+    const inv = r.length === 1 ? [[1 / Krr[0][0]]] : (() => { const det = Krr[0][0] * Krr[1][1] - Krr[0][1] * Krr[1][0]; return [[Krr[1][1] / det, -Krr[0][1] / det], [-Krr[1][0] / det, Krr[0][0] / det]]; })();
+    const k2 = L.zeros(6, 6);
+    for (const p of keep) for (const q of keep) { let s = k[p][q]; for (let u = 0; u < r.length; u++) for (let v = 0; v < r.length; v++) s -= k[p][r[u]] * inv[u][v] * k[r[v]][q]; k2[p][q] = s; }
+    k = k2;
+  }
+  return k;
+}
+function buildElems() {
+  const el = [];
+  const add = (n1, n2, A, I, kind, rel = [], tag = null) => el.push({ n1, n2, A, I, kind, rel, tag });
+  for (let i = 0; i <= NB; i++) for (let j = 0; j < NS; j++) add(nodeC(i, j), nodeC(i, j + 1), COL.A, COL.I, "col");
+  for (let j = 1; j <= NS; j++) for (let b = 0; b < NB; b++) {
+    const rig = panel[b][j - 1] === "rigid";
+    add(nodeC(b, j), nodeM(b, j), BEAM.A, BEAM.I, "beam", rig ? [] : [2]);
+    add(nodeM(b, j), nodeC(b + 1, j), BEAM.A, BEAM.I, "beam", rig ? [] : [5]);
+  }
+  for (let b = 0; b < NB; b++) for (let s = 0; s < NS; s++) {
+    const t = panel[b][s];
+    if (t === "x") { add(nodeC(b, s), nodeC(b + 1, s + 1), BR.A, 0, "brace", [], [b, s]); add(nodeC(b + 1, s), nodeC(b, s + 1), BR.A, 0, "brace", [], [b, s]); }
+    if (t === "chev") { add(nodeC(b, s), nodeM(b, s + 1), BR.A, 0, "brace", [], [b, s]); add(nodeC(b + 1, s), nodeM(b, s + 1), BR.A, 0, "brace", [], [b, s]); }
+    if (t === "wall") { add(nodeC(b, s), nodeC(b + 1, s + 1), AWALL, 0, "wall", [], [b, s]); add(nodeC(b + 1, s), nodeC(b, s + 1), AWALL, 0, "wall", [], [b, s]);
+      add(nodeC(b, s), nodeC(b, s + 1), AFL, 0, "flange"); add(nodeC(b + 1, s), nodeC(b + 1, s + 1), AFL, 0, "flange"); }
+  }
+  el.forEach((e) => { const [x1, y1] = XY(e.n1), [x2, y2] = XY(e.n2); e.L = Math.hypot(x2 - x1, y2 - y1); e.c = (x2 - x1) / e.L; e.s = (y2 - y1) / e.L; e.k = localK(ES, e.A, e.I, e.L, e.rel); });
+  return el;
+}
+const glob = (e) => [3 * e.n1, 3 * e.n1 + 1, 3 * e.n1 + 2, 3 * e.n2, 3 * e.n2 + 1, 3 * e.n2 + 2];
+const Tm = (e) => { const c = e.c, s = e.s; return [[c, s, 0, 0, 0, 0], [-s, c, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, c, s, 0], [0, 0, 0, -s, c, 0], [0, 0, 0, 0, 0, 1]]; };
+function solve(F, kbase) {   // F: lateral force per floor (N); returns displacements and member forces
+  const el = buildElems(), nd = 3 * NN, K = L.zeros(nd, nd), P = new Array(nd).fill(0);
+  for (const e of el) { const T = Tm(e), kg = L.matmul(L.T(T), L.matmul(e.k, T)), g = glob(e); for (let p = 0; p < 6; p++) for (let q = 0; q < 6; q++) K[g[p]][g[q]] += kg[p][q]; }
+  for (let i = 0; i <= NB; i++) K[3 * nodeC(i, 0) + 2][3 * nodeC(i, 0) + 2] += kbase;   // tiny base rotation spring (pinned bases)
+  for (let j = 1; j <= NS; j++) P[3 * nodeC(0, j)] = F;
+  const fixed = new Set(); for (let i = 0; i <= NB; i++) { fixed.add(3 * nodeC(i, 0)); fixed.add(3 * nodeC(i, 0) + 1); }
+  const free = L.range(nd).filter((d) => !fixed.has(d)), Kf = free.map((p) => free.map((q) => K[p][q])), uf = L.solve(Kf, free.map((p) => P[p]));
+  const u = new Array(nd).fill(0); free.forEach((d, i) => (u[d] = uf[i]));
+  for (const e of el) { const ue = glob(e).map((d) => u[d]), f = L.matvec(e.k, L.matvec(Tm(e), ue)); e.N = f[3]; e.M1 = f[2]; e.M2 = f[5]; }
+  return { u, el };
+}
+function analyse(Fk) {
+  const F = Fk * 1000, A = solve(F, 1e6), B = solve(F, 1e7);
+  const roof = (u) => L.mean(L.range(NB + 1).map((i) => u[3 * nodeC(i, NS)]));
+  const lvl = (u, j) => L.mean(L.range(NB + 1).map((i) => u[3 * nodeC(i, j)]));
+  const mech = Fk > 0 && Math.abs(roof(A.u) - roof(B.u)) > 0.05 * Math.abs(roof(B.u));   // drift depends on the tiny base springs: a mechanism
+  const drifts = L.range(NS).map((s) => lvl(A.u, s + 1) - lvl(A.u, s));
+  const br = A.el.filter((e) => e.kind === "brace"), cols = A.el.filter((e) => e.kind === "col"), mom = A.el.filter((e) => e.kind === "col" || e.kind === "beam");
+  return { ...A, roof: roof(A.u), drifts, mech, K: Fk * NS / Math.max(1e-9, roof(A.u)),
+    brMax: br.length ? br.reduce((m, e) => (Math.abs(e.N) > Math.abs(m) ? e.N : m), 0) / 1000 : null,
+    colMax: Math.max(...cols.map((e) => Math.abs(e.N))) / 1000, Mmax: Math.max(...mom.map((e) => Math.max(Math.abs(e.M1), Math.abs(e.M2)))) / 1e6 };
+}
+const PF = new L.Plot("#c", { height: 340, xlim: [-2600, 20600], ylim: [-1300, 15600], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PD = new L.Plot("#c2", { height: 170, xlim: [0, 10], ylim: [0.5, NS + 0.5], pad: { l: 70, b: 32, r: 16, t: 10 } });
+const ui = L.controls("#ctl", {
+  preset: { type: "select", label: "layout", options: Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.name])), value: "core" },
+  paint: { type: "select", label: "click a panel to make it", options: TYPES, value: "x" },
+  F: { label: "lateral force per floor", min: 0, max: 200, step: 5, value: 50, fmt: (v) => v + " kN" },
+  forces: { type: "check", label: "show member forces (kN)", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Ramp up the wind", primary: true, id: "play" }] },
+}, (key) => { if (key === "preset") setPreset(ui.v.preset); R = null; draw(); });
+function setPreset(k) { panel = L.range(NB).map((b) => L.range(NS).map((s) => PRESETS[k].f(b, s))); }
+let R = null, ramp = 1;
+function draw() {
+  if (!R) R = analyse(ui.v.F);
+  const Fk = ui.v.F * ramp, lin = ui.v.F > 0 ? ramp : 0;   // linear: the ramp scales the full-load solution
+  const amp = R.mech || !(Math.abs(R.roof) > 1e-9) ? 0 : 1600 / Math.abs(R.roof);   // drawn sway: 1.6 m on the drawing at full load
+  const D = (n) => { const [x, y] = XY(n); return [x + amp * lin * R.u[3 * n], y + amp * lin * R.u[3 * n + 1]]; };
+  PF.clear(); const c = PF.ctx;
+  // panels
+  for (let b = 0; b < NB; b++) for (let s = 0; s < NS; s++) {
+    const t = panel[b][s], p = [nodeC(b, s), nodeC(b + 1, s), nodeC(b + 1, s + 1), nodeC(b, s + 1)].map(D);
+    if (t === "wall") { c.fillStyle = L.rgba(L.col("ink2"), 0.28); c.beginPath(); p.forEach(([x, y], k) => (k ? c.lineTo(PF.X(x), PF.Y(y)) : c.moveTo(PF.X(x), PF.Y(y)))); c.closePath(); c.fill(); }
+    if (t === "rigid") [[b, s + 1], [b + 1, s + 1]].forEach(([i, j]) => { const [x, y] = D(nodeC(i, j)); c.fillStyle = L.col("s7"); c.fillRect(PF.X(x) - 5, PF.Y(y) - 5, 10, 10); });
+    if (t === "open") { const [x, y] = [(b + 0.5) * BW, (s + 0.45) * SH]; PF.text("open", x, y, { size: 10.5, color: L.col("ink2") }); }
+  }
+  // members
+  const fmax = Math.max(1, ...R.el.filter((e) => e.kind === "brace" || e.kind === "wall").map((e) => Math.abs(e.N)));
+  for (const e of R.el) {
+    if (e.kind === "flange") continue;
+    const [x1, y1] = D(e.n1), [x2, y2] = D(e.n2);
+    let col = L.col("ink2"), w = 2;
+    if (e.kind === "col") { col = L.col("ink"); w = 3; }
+    if (e.kind === "brace" || e.kind === "wall") { col = e.N >= 0 ? L.col("s1") : L.col("s2"); w = e.kind === "wall" ? 1 : 1.5 + 3 * Math.abs(e.N) / fmax; }
+    PF.line([x1, x2], [y1, y2], { color: col, width: w, dash: e.kind === "wall" ? [4, 4] : null });
+    if (ui.v.forces && e.kind === "brace" && Fk > 0) { const xm = x1 + (x2 - x1) * 0.3, ym = y1 + (y2 - y1) * 0.3; PF.text((e.N >= 0 ? "+" : "−") + L.fmt(Math.abs(e.N * lin) / 1000, 0), xm, ym, { size: 10.5, color: col, weight: 700 }); }
+  }
+  // pinned bases and loads
+  for (let i = 0; i <= NB; i++) { const [x, y] = D(nodeC(i, 0)); PF.text("▲", x, y - 380, { size: 12, color: L.col("ink2") }); }
+  if (Fk > 0) for (let j = 1; j <= NS; j++) { const [x, y] = D(nodeC(0, j)); PF.arrow(x - 2300, y, x - 120, y, { color: L.col("s8"), width: 2.5, head: 9 }); }
+  PF.text(L.fmt(Fk, 0) + " kN per floor", -2500, NS * SH + 900, { size: 11.5, color: L.col("s8"), align: "left", weight: 700 });
+  PF.text(R.mech ? "MECHANISM: no lateral resistance" : "sway drawn " + L.fmt(amp, 0) + " × larger", 20400, NS * SH + 900, { size: R.mech ? 13 : 11, color: R.mech ? L.col("s8") : L.col("ink2"), align: "right", weight: R.mech ? 800 : 400 });
+  // storey drift chart
+  const dr = R.drifts.map((d) => Math.abs(d * lin)), dm = R.mech ? 10 : Math.max(SH / 500 * 1.25, ...dr) * 1.15;
+  PD.setLimits([0, dm], [0.5, NS + 0.5]);
+  PD.clear().axes({ xlabel: "storey drift (mm)", ylabel: "storey", yticks: L.range(1, NS + 1), yfmt: (v) => String(v) });
+  if (!R.mech) { dr.forEach((d, s) => PD.rect(0, s + 1 - 0.32, d, s + 1 + 0.32, { color: L.col("s1"), alpha: 0.75 })); dr.forEach((d, s) => PD.text(L.fmt(d, 1) + " mm", d, s + 1, { size: 11, align: "left", dx: 6, color: L.col("ink") })); }
+  else PD.text("no stable solution: the frame folds over", dm / 2, (NS + 1) / 2, { size: 12, color: L.col("s8") });
+  PD.vline(SH / 500, { color: L.col("s3"), dash: [5, 4] }); PD.text("h/500", SH / 500, NS + 0.4, { size: 10.5, color: L.col("s3"), align: "left", dx: 4 });
+  const open = panel.flat().filter((t) => t === "open" || t === "rigid").length;
+  L.readout("#ro", R.mech ? { "lateral stiffness": "none (mechanism)", "open panels": open + " of " + NB * NS } : {
+    "roof drift": L.fmt(Math.abs(R.roof * lin), 1) + " mm" + (Math.abs(R.roof * lin) > 0.05 ? " (H/" + L.fmt(NS * SH / Math.abs(R.roof * lin), 0) + ")" : ""),
+    "lateral stiffness (total force ÷ roof drift)": L.fmt(R.K, 1) + " kN/mm",
+    "largest storey drift": L.fmt(Math.max(...dr), 1) + " mm" + (Math.max(...dr) > 0.05 ? " = h/" + L.fmt(SH / Math.max(...dr), 0) : ""),
+    "largest brace force": R.brMax == null ? "no braces" : (R.brMax >= 0 ? "+" : "−") + L.fmt(Math.abs(R.brMax * lin), 0) + " kN",
+    "largest column axial force": L.fmt(R.colMax * lin, 0) + " kN", "largest bending moment": L.fmt(R.Mmax * lin, 0) + " kNm", "open panels (windows, doors)": open + " of " + NB * NS,
+  });
+}
+PF.ondraw = draw; PD.ondraw = draw;
+PF.interact({ click(x, y) { const b = Math.floor(x / BW), s = Math.floor(y / SH); if (b >= 0 && b < NB && s >= 0 && s < NS) { panel[b][s] = ui.v.paint; R = null; draw(); } } });
+L.legend("#leg", [{ label: "tension", color: L.col("s1"), kind: "line" }, { label: "compression", color: L.col("s2"), kind: "line" }, { label: "shear wall", color: L.rgba(L.col("ink2"), 0.4), kind: "box" }, { label: "rigid joint", color: L.col("s7"), kind: "box" }, { label: "wind load", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { ramp = Math.min(1, ramp + dt / 3); draw(); if (ramp >= 1) return false; });
+ui.els.play.addEventListener("click", () => { if (ramp >= 1) ramp = 0; }, true);
+L.playButton(ui.els.play, loop, ["▶ Ramp up the wind", "⏸ Pause"]);
+function init() { setPreset(ui.v.preset); R = null; ramp = 1; }
+
+// ---- mechanism flow: one storey of the frame, 200 kN of storey shear ----
+(() => {
+  const V = 200, ang = Math.atan(SH / BW), Nb = V / (2 * Math.cos(ang)), kX = 2 * ES * BR.A * CS * CS / LD / 1000, kC = 12 * ES * COL.I / SH ** 3 / 1000;
+  const bay = (g, lean, o = {}) => {   // one bay, lean in px at the top
+    const x0 = g.W * 0.1, x1 = g.W * 0.46, yb = g.H * 0.86, yt = g.H * 0.3;
+    const A = [x0, yb], B = [x1, yb], C = [x1 + lean, yt], D = [x0 + lean, yt];
+    if (o.wall) g.line([A, B, C, D], { color: "ink2", fill: g.a("ink2", 0.25), close: true, lw: 1 });
+    const colShape = (xb) => o.rigid ? L.linspace(0, 1, 12).map((s) => [xb + lean * (3 * s * s - 2 * s * s * s), yb + (yt - yb) * s]) : [[xb, yb], [xb + lean, yt]];
+    g.line(colShape(x0), { color: "ink", lw: 3 }); g.line(colShape(x1), { color: "ink", lw: 3 });
+    g.line([D, C], { color: "ink2", lw: 4 });
+    if (o.brace) { g.line([A, C], { color: "s1", lw: 3 }); g.line([B, D], { color: "s2", lw: 3 }); }
+    [A, B].forEach(([x, y]) => g.text(x, y + 12, "▲", { size: 13, color: "ink2" }));
+    if (o.rigid) [C, D].forEach(([x, y]) => g.box(x - 6, y - 6, 12, 12, { fill: "s7", stroke: "s7", r: 2 }));
+    else [C, D].forEach(([x, y]) => g.dot(x, y, 4, { tone: "surface", stroke: "ink", lw: 1.5 }));
+    if (o.F) { g.arrow(D[0] - 64, yt, D[0] - 8, yt, { color: "s8", lw: 3, head: 10 }); g.chip(D[0] - 36, yt - 20, o.F, { tone: "s8" }); }
+    return { A, B, C, D };
+  };
+  const rx = (g) => g.W * 0.56, tw = (g) => g.W * 0.4;
+  const steps = [
+    { how: 0, title: "The wind adds up storey by storey", dur: 4,
+      text: "Four floors, 50 kN of wind on each. The top storey carries 50 kN of shear, the next 100 kN, then 150 kN, and the ground storey 200 kN: everything above has to pass through it.",
+      draw(g, p) { const x0 = g.W * 0.12, w = g.W * 0.3, yb = g.H * 0.9, sh = g.H * 0.19;
+        for (let s = 0; s < 4; s++) { const y = yb - (s + 1) * sh, a = g.seg(p, 0.15 * (3 - s), 0.15 * (3 - s) + 0.3);
+          g.box(x0, y, w, sh, { tone: "s1", alpha: 0.3 + 0.7 * a }); g.arrow(x0 - 50, y, x0 - 6, y, { color: "s8", lw: 2.5, head: 8 });
+          g.chip(x0 + w + 16, y + sh / 2, "storey " + (s + 1) + ": V = " + 50 * (4 - s) + " kN", { tone: "s1", align: "left", alpha: a }); }
+        g.text(x0 - 28, yb - 4 * sh - 14, "50 kN each", { size: 11, color: "s8" }); } },
+    { how: 1, title: "Pinned joints: the bay just leans", dur: 4,
+      text: "With hinges at the corners the bay is a parallelogram: the smallest push tilts it and nothing pushes back. The lab calls this a mechanism; such a frame needs a separate lateral system.",
+      draw(g, p) { bay(g, g.W * 0.07 * g.seg(p, 0.1, 0.9), { F: "200 kN" }); g.wrap(rx(g), g.H * 0.3, "corners are hinges: four bars and four hinges can fold", tw(g), { size: 12 });
+        g.chip(rx(g), g.H * 0.55, "stiffness: zero", { tone: "s8", align: "left", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "A diagonal makes triangles", dur: 4.5,
+      text: "An X-brace: one diagonal is pulled, the other pushed, each with $V/(2\\cos\\theta) = 200/(2 \\times 0.864) = " + Nb.toFixed(0) + "$ kN. The storey stiffness is " + kX.toFixed(0) + " kN/mm, so the storey drifts only about 1.1 mm.",
+      draw(g, p) { const k = bay(g, 3 * g.seg(p, 0.2, 0.8), { F: "200 kN", brace: true });
+        g.chip(rx(g), g.H * 0.3, "tension +" + Nb.toFixed(0) + " kN", { tone: "s1", align: "left", alpha: g.seg(p, 0.3, 0.6) });
+        g.chip(rx(g), g.H * 0.42, "compression −" + Nb.toFixed(0) + " kN", { tone: "s2", align: "left", alpha: g.seg(p, 0.4, 0.7) });
+        g.chip(rx(g), g.H * 0.56, "k ≈ " + kX.toFixed(0) + " kN/mm", { tone: "s3", align: "left", alpha: g.seg(p, 0.6, 0.9) });
+        const u = (p * 2) % 1; const [tx, ty] = g.along([k.A, k.C], 1 - u); g.dot(tx, ty, 5, { tone: "s1", alpha: g.seg(p, 0.2, 0.4) }); } },
+    { how: 3, title: "A shear wall: the solid panel", dur: 4,
+      text: "Fill the bay with 200 mm of concrete and it resists the push by shearing its whole cross-section: about " + (KWALL / 1000).toFixed(0) + " kN/mm in shear, more than twenty times the X-brace. The price: no window or door in that bay.",
+      draw(g, p) { bay(g, 0.4 * g.seg(p, 0.2, 0.8), { F: "200 kN", wall: true });
+        g.chip(rx(g), g.H * 0.36, "k ≈ G t b / h ≈ " + (KWALL / 1000).toFixed(0) + " kN/mm", { tone: "s3", align: "left", alpha: g.seg(p, 0.3, 0.7) });
+        g.wrap(rx(g), g.H * 0.48, "the stiffest system, and the one that closes the bay", tw(g), { size: 12, alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "Rigid joints: the frame bends", dur: 4.5,
+      text: "Make the corners rigid and keep the bay open: now the columns must bend in an S-shape before the bay can lean. Even with perfectly stiff beams one HEB 300 column gives only $12EI/h^3 = " + kC.toFixed(0) + "$ kN/mm; real moment frames are softer still.",
+      draw(g, p) { bay(g, g.W * 0.05 * g.seg(p, 0.1, 0.8), { F: "200 kN", rigid: true });
+        g.chip(rx(g), g.H * 0.36, "per column ≤ " + kC.toFixed(0) + " kN/mm", { tone: "s7", align: "left", alpha: g.seg(p, 0.3, 0.7) });
+        g.wrap(rx(g), g.H * 0.48, "open for windows and doors, but far more flexible: columns and beams bend", tw(g), { size: 12, alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 5, title: "Overturning ends in the columns", dur: 4.5,
+      text: "The 50 kN at each of the four floors give an overturning moment of $50 \\times (3.5 + 7 + 10.5 + 14) = 1750$ kNm at the base. Across the 6 m braced bay that is a pull of $1750 / 6 \\approx 290$ kN at the foot of one side and a push of 290 kN at the other, carried by the columns and the diagonals together.",
+      draw(g, p) { const x0 = g.W * 0.26, w = g.W * 0.16, yb = g.H * 0.9, sh = g.H * 0.19;
+        for (let s = 0; s < 4; s++) { const y = yb - (s + 1) * sh; g.box(x0, y, w, sh, { fill: "surface", stroke: "ink2" }); g.line([[x0, y + sh], [x0 + w, y]], { color: "s1", lw: 1.5 }); g.line([[x0 + w, y + sh], [x0, y]], { color: "s2", lw: 1.5 }); g.arrow(x0 - 44, y, x0 - 4, y, { color: "s8", lw: 2, head: 7 }); }
+        const a = g.seg(p, 0.3, 0.8);
+        g.arrow(x0, yb - 30, x0, yb - 30 - 50 * a, { color: "s1", lw: 4, head: 10, alpha: a }); g.arrow(x0 + w, yb - 80, x0 + w, yb - 80 + 50 * a, { color: "s2", lw: 4, head: 10, alpha: a });
+        g.chip(x0 + w + 22, yb - 80, "push −290 kN", { tone: "s2", align: "left", alpha: a }); g.chip(x0 - 12, yb - 40, "pull +290 kN", { tone: "s1", align: "right", alpha: a });
+        g.chip(x0 + w + 22, g.H * 0.2, "M = 1750 kNm", { tone: "s8", align: "left", alpha: g.seg(p, 0, 0.3) }); } },
+  ];
+  L.flow({ title: "Watch a storey resist the wind", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

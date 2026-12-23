@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insulation, R-values &amp; U-values</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="u-values">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Heat leaks out of a warm house the way water leaks through a row of sponges in a pipe: it has to get through every layer of the wall in turn, and each layer holds it back a little. A brick holds heat back only a little, a few centimetres of still air in mineral wool or foam hold it back a lot. The holding-back of each layer is its thermal resistance, and because the heat must pass all of them one after the other, the resistances simply add up. The total tells you how fast the wall loses heat, and where the temperature falls inside it: mostly across the layer that resists most, the insulation.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Heat flows from the warm room to the cold outside; once things have settled, the same heat flow $q$ passes every layer.</li>
+    <li>Each layer resists the flow with $R = d/\lambda$: thick layers of poorly conducting material resist the most.</li>
+    <li>Thin films of still air on the inner and outer faces add the surface resistances $R_{si}$ and $R_{se}$.</li>
+    <li>The resistances add up to $R_T$, and the U-value is its inverse: $U = 1/R_T$.</li>
+    <li>The temperature falls across each layer in proportion to its resistance, $\Delta T_i = q R_i$: most of the fall happens in the insulation.</li>
+    <li>The heat lost is $U$ times the wall area times the temperature difference, added up over the heating season.</li>
+  </ol>
+</div>
+<h2>Fourier's law and the building regulations</h2>
+<p>Joseph Fourier set out the law of heat conduction in 1822: heat flows through a material in proportion to the temperature gradient, and the constant of proportion is the material's thermal conductivity $\lambda$. Engineers turned it into the arithmetic of layers used here, and from the 1960s it became law. England's first national Building Regulations of 1965 limited a house wall to a U-value of 1.7 W/m²K; after the oil crises the limits fell step by step, to 0.6 in 1985, 0.45 in 1990 and 0.35 in 1995, and new walls today are around 0.2 W/m²K or better, while a Passive House wall aims for about 0.1 to 0.15. The calculation rules are in the international standard ISO 6946, which gives the surface resistances, the resistance of air layers and corrections for wall ties and fixings.</p>
+$$ R = \frac{d}{\lambda} $$
+<span class="fx"><b>In words:</b> a layer's thermal resistance grows with its thickness and falls with its conductivity. 100 mm of mineral wool ($\lambda$ = 0.035) has an R of 2.86 m²K/W; the same 100 mm of dense concrete block ($\lambda$ = 1.13) only 0.09, thirty-two times less. An unventilated air cavity counts as a fixed 0.18 m²K/W whatever its width, because air in a wide gap starts to circulate.<span class="sym">$R$ — thermal resistance of the layer (m²K/W); $d$ — thickness (m); $\lambda$ — thermal conductivity (W/(m·K))</span></span>
+$$ R_T = R_{si} + \sum_i R_i + R_{se}, \qquad U = \frac{1}{R_T} $$
+<span class="fx"><b>In words:</b> resistances in series add, like resistors in a chain; the U-value is the heat that flows through one square metre for each degree of temperature difference. Because $U$ is one over a sum, the first centimetres of insulation help enormously and each further layer helps less. For walls with horizontal heat flow ISO 6946 sets $R_{si}$ = 0.13 and $R_{se}$ = 0.04 m²K/W.<span class="sym">$R_T$ — total resistance, air to air (m²K/W); $R_{si}$, $R_{se}$ — inner and outer surface resistances (m²K/W); $U$ — thermal transmittance (W/(m²K)); also written as an R-value in the US, in ft²·°F·h/Btu (1 m²K/W = R-5.68)</span></span>
+$$ q = U\,(T_i - T_e), \qquad \Delta T_i = q\,R_i, \qquad Q_{year} \approx U\,A\cdot HDD \cdot 24\ \text{h} $$
+<span class="fx"><b>In words:</b> the heat flux is the U-value times the temperature difference, and that same flux passing a layer of resistance $R_i$ drops the temperature by $q R_i$, so the profile through a wall is a chain of straight lines whose steepness follows the layers. Over a winter the loss adds up with the heating degree-days: the sum over the days of how many degrees the outside is colder than the indoor base temperature. That last formula is a planning estimate (it ignores sun, internal heat and the boiler's efficiency).<span class="sym">$q$ — heat flux density (W/m²); $T_i$, $T_e$ — inside and outside air temperatures (°C); $\Delta T_i$ — temperature drop across layer $i$ (K); $Q_{year}$ — heat lost in a year (Wh, divide by 1000 for kWh); $A$ — wall area (m²); $HDD$ — heating degree-days (K·day)</span></span>
+<p>The inner surface temperature matters as much as the heat loss: a poorly insulated wall has a cold inner face, which feels chilly and on which moist room air can condense and grow mould. Where the water vapour goes inside the wall is the subject of the next page, <a href="../../07-heat-air-moisture/glaser-condensation/index.html">condensation in walls: the Glaser method</a>.</p>
+<div class="callout"><b>Pitfalls</b>A U-value from layers alone is the best case: steel wall ties, timber studs, window reveals and floor edges are thermal bridges that let heat bypass the insulation, and ISO 6946 adds corrections for them. Insulation only works if it is dry, continuous and tight against the wall: an air gap behind a board through which cold air can circulate can wipe out most of its effect. Conductivities of real products vary: use the declared value of the product.</div>
+<p><b>About the model.</b> One-dimensional, steady heat flow through flat, uniform layers, with the ISO 6946 surface resistances for walls (0.13 and 0.04 m²K/W) and 0.18 m²K/W for an unventilated cavity. Conductivities are typical design values from CIBSE Guide A and ISO 10456 tables (real products vary): gypsum plaster 0.57, plasterboard 0.25, dense concrete block 1.13, aerated concrete block 0.15, clay brick outer leaf 0.77, reinforced concrete 2.3, softwood 0.13, mineral wool 0.035, EPS 0.038, PIR board 0.022 W/(m·K). No thermal bridges, no wall-tie corrections, no moisture. The annual loss is the degree-day estimate above for 100 m² of wall, with heat priced per kWh delivered to the room.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, a filled cavity wall: U = 0.29 W/m²K. The 100 mm of mineral wool is 83 % of the total resistance, and with 20 °C inside and 0 °C outside the temperature falls 16.6 °C across it, more than across everything else together.</li>
+  <li>Choose the uninsulated cavity wall: U = 1.56, more than five times as much heat lost (about 11 300 kWh a year instead of 2 100 through 100 m² at 3000 degree-days). Its inner surface is at 15.9 °C instead of 19.2 °C.</li>
+  <li>Back at the filled cavity, click the mineral wool and make it 200 mm: U falls from 0.29 to 0.16. Doubling it again to 400 mm only reaches 0.08: each extra 100 mm saves less.</li>
+  <li>Change the 100 mm of mineral wool to PIR board: U falls to 0.19, as good as 160 mm of mineral wool.</li>
+</ul></div>
+<div class="refs">References: J. Fourier, "Théorie analytique de la chaleur" (Paris, 1822); ISO 6946:2017 "Building components and building elements: thermal resistance and thermal transmittance, calculation methods" (ISO, 2017); ISO 10456:2007 "Building materials and products: hygrothermal properties, tabulated design values" (ISO, 2007); CIBSE Guide A "Environmental design", chapter 3 (CIBSE, 2015); F. D. K. Ching, "Building Construction Illustrated" (Wiley, 7th ed. 2025); The Building Regulations 1965 and later Approved Documents L (UK government).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- steady 1D conduction through layers in series (ISO 6946 surface resistances) ----
+const RSI = 0.13, RSE = 0.04, TI = 20, AREA = 100;
+const MATS = {
+  plaster: { name: "gypsum plaster", lam: 0.57, tone: "ink2" }, board: { name: "plasterboard", lam: 0.25, tone: "ink2" },
+  block: { name: "dense concrete block", lam: 1.13, tone: "s1" }, aircrete: { name: "aerated concrete block", lam: 0.15, tone: "s7" },
+  brick: { name: "clay brick", lam: 0.77, tone: "s8" }, concrete: { name: "reinforced concrete", lam: 2.3, tone: "s1" },
+  cavity: { name: "air cavity (unventilated)", R: 0.18, tone: "neutral" }, timber: { name: "softwood timber", lam: 0.13, tone: "s6" },
+  mw: { name: "mineral wool", lam: 0.035, tone: "s4" }, eps: { name: "EPS polystyrene", lam: 0.038, tone: "s5" }, pir: { name: "PIR foam board", lam: 0.022, tone: "s2" },
+};
+const PRESETS = {
+  filled: { name: "cavity wall, insulated", L: [["plaster", 13], ["block", 100], ["mw", 100], ["cavity", 50], ["brick", 102.5]] },
+  empty: { name: "cavity wall, uninsulated (1930s–1970s)", L: [["plaster", 13], ["brick", 102.5], ["cavity", 50], ["brick", 102.5]] },
+  solid: { name: "solid brick wall, 225 mm", L: [["plaster", 13], ["brick", 225]] },
+  etics: { name: "concrete with external insulation (ETICS)", L: [["plaster", 13], ["concrete", 200], ["eps", 160]] },
+  passive: { name: "Passive-House-style wall", L: [["plaster", 13], ["aircrete", 175], ["mw", 300]] },
+};
+let layers = [], sel = 0;
+const Rof = (l) => (MATS[l.m].R != null ? MATS[l.m].R : l.d / 1000 / MATS[l.m].lam);
+const PS = new L.Plot("#c", { height: 300, xlim: [0, 1], ylim: [-12, 24], pad: { l: 46, b: 34, r: 12, t: 12 } });
+const PR = new L.Plot("#c2", { height: 200, xlim: [0, 1], ylim: [0, 1], pad: { l: 185, b: 32, r: 70, t: 8 } });
+const ui = L.controls("#ctl", {
+  preset: { type: "select", label: "wall", options: Object.fromEntries(Object.entries(PRESETS).map(([k, p]) => [k, p.name])), value: "filled" },
+  mat: { type: "select", label: "selected layer (click the section): material", options: Object.fromEntries(Object.entries(MATS).map(([k, m]) => [k, m.name + (m.lam ? " (λ " + m.lam + ")" : " (R 0.18)")])), value: "mw" },
+  d: { label: "selected layer: thickness", min: 5, max: 400, step: 1, value: 100, fmt: (v) => v + " mm" },
+  Te: { label: "outside temperature", min: -15, max: 15, step: 1, value: 0, fmt: (v) => v + " °C" },
+  hdd: { label: "heating degree-days", min: 1000, max: 5000, step: 100, value: 3000, fmt: (v) => v + " K·d" },
+  price: { label: "price of heat", min: 0.05, max: 0.4, step: 0.01, value: 0.12, fmt: (v) => v.toFixed(2) + " EUR/kWh" },
+  btns: { type: "buttons", items: [{ label: "+ add 50 mm mineral wool", onClick: () => { if (layers.length < 8) { layers.splice(sel + 1, 0, { m: "mw", d: 50 }); sel++; syncSel(); draw(); } } },
+    { label: "− remove selected", onClick: () => { if (layers.length > 1) { layers.splice(sel, 1); sel = Math.min(sel, layers.length - 1); syncSel(); draw(); } } }] },
+}, (key, v) => {
+  if (key === "preset") { loadPreset(v); }
+  if (key === "mat") layers[sel].m = v;
+  if (key === "d") layers[sel].d = v;
+  draw();
+});
+function loadPreset(k) { layers = PRESETS[k].L.map(([m, d]) => ({ m, d })); sel = layers.findIndex((l) => l.m === "mw" || l.m === "eps" || l.m === "pir"); if (sel < 0) sel = layers.length - 1; syncSel(); }
+function syncSel() { ui.set("mat", layers[sel].m, false); ui.set("d", layers[sel].d, false); }
+function calc(Te = ui.v.Te) {
+  const Rs = layers.map(Rof), RT = RSI + L.sum(Rs) + RSE, U = 1 / RT, q = U * (TI - Te);
+  const T = [TI - q * RSI]; Rs.forEach((r) => T.push(T[T.length - 1] - q * r));   // interface temperatures, inside face first
+  return { Rs, RT, U, q, T, Tsi: T[0], drops: Rs.map((r) => q * r), Q: U * AREA * ui.v.hdd * 24 / 1000 };
+}
+let C = null, film = 0;
+function draw() {
+  C = calc(); const D = L.sum(layers.map((l) => l.d)); film = Math.max(25, D * 0.09);
+  const x0 = -film, x1 = D + film, Te = ui.v.Te;
+  PS.setLimits([x0, x1], [Math.min(-12, Te - 3), 24]);
+  PS.clear();
+  let x = 0; const xs = [0];
+  layers.forEach((l, i) => { const m = MATS[l.m], c = L.col(m.tone);
+    PS.clip(true); PS.rect(x, -100, x + l.d, 100, { color: c, alpha: i === sel ? 0.42 : 0.2, stroke: i === sel ? L.col("ink") : null, width: i === sel ? 2 : 0 });
+    PS.clip(false); x += l.d; xs.push(x); });
+  PS.axes({ xlabel: "position through the wall, inside → outside (mm)", ylabel: "temperature (°C)", grid: true });
+  // labels inside the layers
+  layers.forEach((l, i) => { const w = PS.sx(l.d), xc = (xs[i] + xs[i + 1]) / 2; if (w > 34) { const ctx = PS.ctx; ctx.save(); ctx.translate(PS.X(xc), PS.Y(Math.min(-12, Te - 3)) - 8); ctx.rotate(-Math.PI / 2); ctx.fillStyle = L.col("ink"); ctx.font = "11px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(MATS[l.m].name + " " + l.d + " mm", 0, 0); ctx.restore(); } });
+  PS.text("room air", x0, 22.5, { size: 10.5, color: L.col("ink2"), align: "left", dx: 4 }); PS.text("outside", x1, 22.5, { size: 10.5, color: L.col("ink2"), align: "right", dx: -4 });
+  // temperature profile
+  PS.line([x0, 0], [TI, C.T[0]], { color: L.col("s8"), width: 2, dash: [4, 3] });
+  PS.line(xs, C.T, { color: L.col("s8"), width: 3 });
+  PS.line([D, x1], [C.T[C.T.length - 1], Te], { color: L.col("s8"), width: 2, dash: [4, 3] });
+  PS.dot(0, C.Tsi, { r: 5, color: L.col("s8") }); PS.text(L.fmt(C.Tsi, 1) + " °C", 0, C.Tsi, { size: 11, dx: 6, dy: -12, align: "left", weight: 700, color: L.col("s8") });
+  PS.hline(0, { color: L.col("ink2"), width: 1 });
+  // R shares
+  const names = ["inside surface", ...layers.map((l) => MATS[l.m].name + " " + l.d + " mm"), "outside surface"], Rall = [RSI, ...C.Rs, RSE], n = Rall.length, Rmax = Math.max(...Rall);
+  PR.setLimits([0, Rmax * 1.08], [0.4, n + 0.6]);
+  PR.clear().axes({ xlabel: "thermal resistance R (m²K/W)", yticks: [], grid: true });
+  Rall.forEach((r, k) => { const y = n - k, t0 = k === 0 || k === n - 1 ? "ink2" : MATS[layers[k - 1].m].tone, tone = t0 === "neutral" ? "ink2" : t0;
+    PR.rect(0, y - 0.34, r, y + 0.34, { color: L.col(tone), alpha: k - 1 === sel ? 0.85 : 0.55 });
+    PR.text(names[k], PR.X(0) - 6, PR.Y(y), { size: 10.5, align: "right", color: L.col("ink"), px: true });
+    PR.text(L.pct(r / C.RT, 0) + ", ΔT " + L.fmt(r * C.q, 1) + " K", r, y, { size: 10.5, align: "left", dx: 5, color: L.col("ink2") }); });
+  L.readout("#ro", {
+    "total resistance R_T": L.fmt(C.RT, 2) + " m²K/W (US: R-" + L.fmt(C.RT * 5.678, 0) + ")", "U-value": L.fmt(C.U, 2) + " W/m²K",
+    "heat flux now": L.fmt(C.q, 1) + " W/m²", "inner surface temperature": L.fmt(C.Tsi, 1) + " °C",
+    "heat lost per year (100 m²)": L.fmt(C.Q, 0) + " kWh", "cost per year": L.fmt(C.Q * ui.v.price, 0) + " EUR", "wall thickness": L.fmt(D, 0) + " mm",
+  });
+}
+PS.ondraw = draw; PR.ondraw = draw;
+PS.interact({ click(x) { let a = 0; layers.forEach((l, i) => { if (x >= a && x < a + l.d) sel = i; a += l.d; }); syncSel(); draw(); } });
+L.legend("#leg", [{ label: "temperature in the wall", color: L.col("s8"), kind: "line" }, { label: "across the surface air films", color: L.col("s8"), kind: "dash" }, { label: "selected layer", color: L.col("ink"), kind: "box" }]);
+function init() { loadPreset(ui.v.preset); }
+
+// ---- mechanism flow: the insulated cavity wall, 20 °C inside, 0 °C outside ----
+(() => {
+  const LY = PRESETS.filled.L.map(([m, d]) => ({ m, d })), Rs = LY.map(Rof), RT = RSI + L.sum(Rs) + RSE, U = 1 / RT, q = U * 20;
+  const T = [20 - q * RSI]; Rs.forEach((r) => T.push(T[T.length - 1] - q * r));
+  const Ue = 1 / (RSI + RSE + L.sum(PRESETS.empty.L.map(([m, d]) => Rof({ m, d }))));
+  const lay = (g, o = {}) => {   // wall drawn with exaggerated thin layers so all are readable
+    const x0 = g.W * 0.16, x1 = g.W * 0.84, y0 = g.H * 0.14, y1 = g.H * 0.78, wts = LY.map((l) => Math.max(0.1, Math.sqrt(l.d))), sw = L.sum(wts), xs = [x0];
+    wts.forEach((w) => xs.push(xs[xs.length - 1] + (x1 - x0) * w / sw));
+    LY.forEach((l, i) => g.box(xs[i], y0, xs[i + 1] - xs[i], y1 - y0, { tone: MATS[l.m].tone, r: 0, lw: 1, alpha: o.hl == null || o.hl === i ? 1 : 0.45, glow: o.hl === i ? 1 : 0 }));
+    LY.forEach((l, i) => g.text((xs[i] + xs[i + 1]) / 2, y1 + 14, l.m === "mw" ? "wool" : l.m === "cavity" ? "cavity" : l.m === "plaster" ? "plaster" : l.m, { size: 10.5, color: "ink2" }));
+    g.text(x0 - 8, y0 - 8, "inside 20 °C", { size: 11, align: "right", color: "s8" }); g.text(x1 + 8, y0 - 8, "outside 0 °C", { size: 11, align: "left", color: "s1" });
+    return { xs, x0, x1, y0, y1 };
+  };
+  const Y = (k, t) => k.y0 + (k.y1 - k.y0) * (1 - (t + 2) / 24);
+  const steps = [
+    { how: 0, title: "Heat flows out through every layer", dur: 4,
+      text: "20 °C inside, 0 °C outside. Once the wall has settled, the same heat flow passes every layer, like water through pipes in a row: here " + q.toFixed(1) + " W for each square metre.",
+      draw(g, p) { const k = lay(g); for (let j = 0; j < 7; j++) { const u = (p * 1.2 + j / 7) % 1, x = g.lerp(k.x0 - 30, k.x1 + 30, u), y = k.y0 + (k.y1 - k.y0) * (j + 0.5) / 7; g.dot(x, y, 5, { tone: "s2" }); }
+        g.chip((k.x0 + k.x1) / 2, k.y0 - 8, "q = " + q.toFixed(1) + " W/m² through each layer", { tone: "s2", alpha: g.seg(p, 0.3, 0.6) }); } },
+    { how: 1, title: "Each layer resists: R = d / λ", dur: 5,
+      text: "The resistances of the layers: plaster 0.02, block 0.09, mineral wool " + Rs[2].toFixed(2) + ", cavity 0.18, brick " + Rs[4].toFixed(2) + " m²K/W. The 100 mm of wool resists thirty times more than the 100 mm of block.",
+      draw(g, p) { const k = lay(g, { hl: Math.min(4, Math.floor(p * 5)) }); LY.forEach((l, i) => g.chip((k.xs[i] + k.xs[i + 1]) / 2, (k.y0 + k.y1) / 2 + (i % 2 ? 22 : -22), Rs[i].toFixed(2), { tone: MATS[l.m].tone === "neutral" ? "ink2" : MATS[l.m].tone, alpha: g.seg(p, i * 0.18, i * 0.18 + 0.15) })); } },
+    { how: 2, title: "Air films on both faces", dur: 3.5,
+      text: "A thin layer of slow-moving air clings to each face of the wall. ISO 6946 counts it as $R_{si}$ = 0.13 m²K/W inside and $R_{se}$ = 0.04 outside, where the wind scrubs the film away.",
+      draw(g, p) { const k = lay(g); const a = g.seg(p, 0, 0.6);
+        g.box(k.x0 - 22, k.y0, 18, k.y1 - k.y0, { tone: "s8", alpha: a, r: 3, lw: 1 }); g.box(k.x1 + 4, k.y0, 10, k.y1 - k.y0, { tone: "s1", alpha: a, r: 3, lw: 1 });
+        g.chip(k.x0 - 14, k.y1 + 34, "Rsi 0.13", { tone: "s8", alpha: a }); g.chip(k.x1 + 10, k.y1 + 34, "Rse 0.04", { tone: "s1", alpha: a }); } },
+    { how: 3, title: "Add them up; U is one over the total", dur: 4.5,
+      text: "$R_T = 0.13 + 0.02 + 0.09 + " + Rs[2].toFixed(2) + " + 0.18 + " + Rs[4].toFixed(2) + " + 0.04 = " + RT.toFixed(2) + "$ m²K/W, so $U = 1/R_T = " + U.toFixed(2) + "$ W/m²K: each square metre loses " + U.toFixed(2) + " W per degree of difference.",
+      draw(g, p) { const vals = [RSI, ...Rs, RSE], tones = ["s8", ...LY.map((l) => (MATS[l.m].tone === "neutral" ? "ink2" : MATS[l.m].tone)), "s1"], x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.4, h = 34;
+        let acc = 0; vals.forEach((v, i) => { const a = g.seg(p, i * 0.1, i * 0.1 + 0.12); if (a <= 0) return; const ww = w * v / RT * a; g.box(x0 + w * acc / RT, y, ww, h, { fill: g.a(tones[i], 0.7), stroke: "surface", r: 2, lw: 1 }); acc += v * a; });
+        g.text(x0, y - 14, "total resistance, air to air", { size: 11.5, align: "left", color: "ink2" });
+        g.chip(g.W / 2, y + h + 30, "R_T = " + RT.toFixed(2) + " m²K/W  →  U = " + U.toFixed(2) + " W/m²K", { tone: "s3", alpha: g.seg(p, 0.75, 1) }); } },
+    { how: 4, title: "The temperature falls mostly in the wool", dur: 5,
+      text: "Each layer takes a temperature drop $q R$: the inner face is still at " + T[0].toFixed(1) + " °C, then " + (T[2] - T[3]).toFixed(1) + " °C of the 20 °C fall happen across the mineral wool alone. Outside the insulation the wall is almost as cold as the air.",
+      draw(g, p) { const k = lay(g); const pts = [[k.x0 - 22, Y(k, 20)], ...k.xs.map((x, i) => [x, Y(k, T[i])]), [k.x1 + 14, Y(k, 0)]], n = Math.max(2, Math.ceil(pts.length * g.seg(p, 0, 0.8)));
+        g.line(pts.slice(0, n), { color: "s8", lw: 3 }); pts.slice(1, n).forEach(([x, y], i) => { if (i < T.length) g.dot(x, y, 4, { tone: "s8" }); });
+        g.chip(k.xs[2] - 4, Y(k, T[2]) - 18, T[2].toFixed(1) + " °C", { tone: "s8", align: "right", alpha: g.seg(p, 0.5, 0.8) }); g.chip(k.xs[3] + 4, Y(k, T[3]) - 18, T[3].toFixed(1) + " °C", { tone: "s1", align: "left", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 5, title: "Over a winter: degree-days", dur: 4.5,
+      text: "At 3000 degree-days 100 m² of this wall lose about $0.29 \\times 100 \\times 3000 \\times 24 / 1000 \\approx 2100$ kWh a year. The same wall without the wool ($U$ = " + Ue.toFixed(2) + " for the old brick cavity wall) loses about " + (Math.round(Ue * 72) * 100).toLocaleString("en").replace(",", " ") + " kWh.",
+      draw(g, p) { const x0 = g.W * 0.2, w = g.W * 0.6, y = g.H * 0.2, h = g.H * 0.55, a = g.seg(p, 0, 0.7), vals = [U * 7200, Ue * 7200], mx = vals[1];
+        vals.forEach((v, i) => { const bh = h * v / mx * a, bx = x0 + w * (0.15 + i * 0.45), bw = w * 0.3; g.box(bx, y + h - bh, bw, bh, { fill: g.a(i ? "s8" : "s3", 0.75), stroke: i ? "s8" : "s3", r: 3 });
+          g.text(bx + bw / 2, y + h + 14, i ? "uninsulated cavity" : "insulated cavity", { size: 11.5, color: "ink" }); g.text(bx + bw / 2, y + h - bh - 12, Math.round(v * a / 100) * 100 + " kWh", { size: 12, bold: true, color: "ink" }); }); } },
+  ];
+  L.flow({ title: "Watch heat cross a wall", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

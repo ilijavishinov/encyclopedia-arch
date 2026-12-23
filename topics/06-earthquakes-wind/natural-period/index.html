@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibration: mass, stiffness &amp; natural period</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="natural-period">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push the top of a tall building sideways and let go: it swings back, overshoots, swings the other way and keeps rocking for a while, like a ruler clamped to a table and twanged. Each building has its own rhythm, the natural period: the time for one full swing there and back. The floors are the heavy part, the columns and walls are springs, and the period is a contest between the two. More mass makes the swing slower; stiffer columns make it faster. A one-storey house swings back and forth several times a second; a 40-storey tower takes about four seconds per swing.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A sideways push at the top bends the columns of every storey; like springs they store energy and pull back with a force $k\,x$.</li>
+    <li>Let go: the bent columns push the floors back towards the middle, and the floors pick up speed.</li>
+    <li>The heavy floors overshoot the middle (inertia) and bend the columns the other way, where they stop and turn back.</li>
+    <li>One full swing takes the natural period $T = 2\pi\sqrt{m/k}$: heavier floors swing slower, stiffer columns faster.</li>
+    <li>Damping (friction in joints, cladding, cracks) takes a few percent of the energy each swing, so the motion dies out.</li>
+    <li>A taller building has more floors on a softer stack of storeys, so its period grows: roughly a tenth of a second per storey.</li>
+  </ol>
+</div>
+<h2>From the pendulum clock to earthquake design</h2>
+<p>The mathematics is three centuries old: Christiaan Huygens worked out in 1673 that a pendulum's period depends on its length and gravity but not on how far it swings, and Robert Hooke's law of springs (1678) gives the same behaviour for any mass held by a spring. A building is such a mass–spring system: its floors and everything on them are the mass, the bending stiffness of its columns and walls is the spring. Engineers began to measure the natural periods of real buildings in the 1930s, when the US Coast and Geodetic Survey shook and recorded hundreds of Californian buildings after the 1933 Long Beach earthquake. The period matters because the ground and the wind push buildings at their own rhythms: an earthquake shakes hardest at periods of about 0.1 to 1 second, so stiff low buildings take the strongest shaking, while tall slender towers can be set swaying by gusts and the vortices the wind sheds. Every seismic code therefore starts by estimating the period, and the pages that follow on response spectra and resonance build on it.</p>
+$$ T = 2\pi \sqrt{\frac{m}{k}}, \qquad f = \frac{1}{T} $$
+<span class="fx"><b>In words:</b> a single mass on a spring swings with a period that grows with the square root of the mass and falls with the square root of the stiffness. Four times the mass doubles the period; four times the stiffness halves it. The size of the swing does not appear: a small and a large sway take the same time, as long as the columns stay elastic. The frequency $f$ is the number of swings per second.<span class="sym">$T$ — natural period (s); $m$ — mass that sways, here the floor mass (kg); $k$ — lateral stiffness, the sideways force per unit of sway (N/m); $f$ — natural frequency (Hz)</span></span>
+<p>A storey's lateral stiffness comes from its columns bending, as on the page on <a href="../../03-beams-columns-trusses/beam-deflection/index.html">beam deflection</a>: a column fixed at both ends between two rigid floors has a sideways stiffness of $12EI/h^3$, so halving the storey height makes it eight times stiffer. A building of $N$ equal storeys is a chain of masses and springs. It can sway in several patterns, the modes; the slowest one, with all floors moving the same way and the roof the most, is the fundamental mode, and its period is the one quoted for a building.</p>
+$$ T_1 = \frac{2\pi\sqrt{m/k}}{2\sin\!\left(\dfrac{\pi}{2(2N+1)}\right)} \;\approx\; (4N+2)\sqrt{m/k} $$
+<span class="fx"><b>In words:</b> for a stack of $N$ identical storeys, each with floor mass $m$ and storey stiffness $k$, the fundamental period is the one-storey period divided by a small number that shrinks as the stack grows: for many storeys the period grows almost in proportion to $N$ (it is close to $(4N+2)\sqrt{m/k}$). That is the reason behind the rule of thumb of a tenth of a second per storey. Real buildings have stiffer columns at the bottom than at the top, which the lab leaves out.<span class="sym">$T_1$ — fundamental period of the stack (s); $N$ — number of storeys; $m$ — mass of one floor (kg); $k$ — lateral stiffness of one storey (N/m)</span></span>
+$$ T_a = 0.1\,N \quad\text{(ASCE 7)}, \qquad T_1 = C_t\,H^{3/4} \quad\text{(EN 1998-1)} $$
+<span class="fx"><b>In words:</b> before any structure is designed, the codes give empirical estimates of the period fitted to measured buildings. The American ASCE 7 allows $0.1$ second per storey for moment frames of up to 12 storeys with storeys at least 3 m high; Eurocode 8 uses the height to the power three quarters, with a coefficient $C_t$ of 0.085 for steel moment frames, 0.075 for concrete moment frames and 0.050 for most other structures, for buildings up to 40 m tall. These are design-code coefficients, fitted to data, not physics.<span class="sym">$T_a$ — approximate period (s); $N$ — number of storeys; $C_t$ — code coefficient for the structural type (s/m<sup>3/4</sup>); $H$ — height above the foundation (m)</span></span>
+<div class="callout"><b>Pitfalls</b>The period is not the same as how far the building sways: the amplitude depends on how hard it is pushed, the period does not. A heavier building is not automatically safer in an earthquake: the earthquake force grows with the mass. Stiffening a building shortens its period, which can move it into the range where earthquakes shake hardest. And measured periods of real buildings are often shorter than the bare frame suggests, because walls, stairs and cladding add stiffness, until they crack.</div>
+<p><b>About the model.</b> The lab is the textbook "shear building": rigid floors, each of the same mass, joined by massless columns whose storey stiffness is the same in every storey, columns elastic, the foundation rigid. The push at the roof gives every storey the same drift (a straight-line sway of 100 mm at the top); the motion is computed exactly from the building's modes with the same viscous damping ratio in every mode, and the measured period is the average time between upward zero crossings of the roof. Default values: 400 t per floor (about 1 t/m² on a 20 × 20 m floor) and 700 MN/m per storey (= 700 kN/mm), chosen so that a 10-storey building swings at about one second, like real ones. The empirical code formulas use a storey height of 3.5 m. Real buildings are analysed by a licensed engineer with a model of the actual structure, to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ with the start values (10 storeys, 400 t, 700 MN/m): the roof swings with a measured period of 1.00 s, close to the rule of thumb of 0.1 s per storey; one storey alone would swing in 0.150 s.</li>
+  <li>Cut the floor mass to a quarter, 100 t: the period halves to 0.50 s. Back at 400 t, quadruple the stiffness to 2800 MN/m: it halves again, to 0.50 s.</li>
+  <li>Set 1 storey: the measured period is 0.150 s, exactly $2\pi\sqrt{m/k}$. Set 20 storeys: 1.96 s, nearly twice the 10-storey value.</li>
+  <li>With 2 % damping the swing loses about 12 % of its size every cycle; at 5 % it loses 27 %, and after five swings barely a fifth is left. At 0 % it never stops.</li>
+</ul></div>
+<div class="refs">References: A. K. Chopra, "Dynamics of Structures: Theory and Applications to Earthquake Engineering" (Pearson, 5th ed. 2017), chapters 2 and 12; R. W. Clough and J. Penzien, "Dynamics of Structures" (McGraw-Hill, 2nd ed. 1993); ASCE/SEI 7-22 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures", section 12.8.2.1 (ASCE, 2022); EN 1998-1 "Eurocode 8: Design of structures for earthquake resistance", clause 4.3.3.2.2 (CEN, 2004); FEMA P-749 "Earthquake-Resistant Design Concepts" (FEMA, 2010); C. Huygens, "Horologium Oscillatorium" (1673).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- shear building: N equal floors of mass m, N equal storeys of stiffness k; exact modal free vibration ----
+const PB = new L.Plot("#c", { height: 330, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const PT = new L.Plot("#c2", { height: 220, xlim: [0, 5], ylim: [-110, 110], pad: { l: 52, b: 32, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  m: { label: "floor mass m", min: 50, max: 1000, step: 10, value: 400, fmt: (v) => v + " t" },
+  k: { label: "storey stiffness k", min: 50, max: 3000, step: 10, value: 700, fmt: (v) => v + " MN/m" },
+  N: { label: "storeys N", min: 1, max: 20, step: 1, value: 10, fmt: (v) => v },
+  z: { label: "damping ratio ζ", min: 0, max: 10, step: 0.5, value: 2, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Push and release", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { model = null; init(); draw(); });
+const X0 = 100;            // roof push (mm)
+const HS = 3.5;            // storey height (m) for the code estimates
+function modes(N, m, k) {   // m in t, k in MN/m
+  const K = L.zeros(N, N), r = k * 1e6 / (m * 1e3);
+  for (let i = 0; i < N; i++) { K[i][i] = (i < N - 1 ? 2 : 1) * r; if (i < N - 1) { K[i][i + 1] = -r; K[i + 1][i] = -r; } }
+  const E = L.eigSym(K), out = [];
+  for (let j = 0; j < N; j++) out.push({ w: Math.sqrt(Math.max(E.values[j], 1e-12)), phi: L.range(N).map((i) => E.vectors[i][j]) });
+  out.sort((a, b) => a.w - b.w);
+  return out;
+}
+function makeModel(N, m, k, zeta) {
+  const md = modes(N, m, k), x0 = L.range(N).map((i) => X0 * (i + 1) / N);   // straight-line push: equal storey drifts
+  md.forEach((q) => { q.q0 = L.dot(q.phi, x0); q.wd = q.w * Math.sqrt(1 - zeta * zeta); });
+  const disp = (t) => { const x = new Array(N).fill(0);
+    for (const q of md) { const e = Math.exp(-zeta * q.w * t), a = q.q0 * e * (Math.cos(q.wd * t) + zeta * q.w / q.wd * Math.sin(q.wd * t)); for (let i = 0; i < N; i++) x[i] += a * q.phi[i]; }
+    return x; };
+  const T1 = 2 * Math.PI / md[0].w, tmax = Math.max(3, 6 * T1), dt = Math.min(T1 / 200, tmax / 1500), ts = [], roof = [];
+  for (let t = 0; t <= tmax + 1e-9; t += dt) { ts.push(t); roof.push(disp(t)[N - 1]); }
+  const up = [];   // upward zero crossings of the roof trace
+  for (let i = 1; i < roof.length; i++) if (roof[i - 1] < 0 && roof[i] >= 0) up.push(ts[i - 1] + dt * (-roof[i - 1]) / (roof[i] - roof[i - 1]));
+  const Tm = up.length >= 2 ? (up[up.length - 1] - up[0]) / (up.length - 1) : NaN;
+  return { N, m, k, zeta, md, disp, T1, Tsdof: 2 * Math.PI * Math.sqrt(m * 1e3 / (k * 1e6)), tmax, ts, roof, up, Tm };
+}
+let model = null, t = 0;
+function cur() { if (!model) model = makeModel(ui.v.N, ui.v.m, ui.v.k, ui.v.z / 100); return model; }
+function drawBuilding(P, x, N, scalePx) {
+  const c = P.ctx, W = P.W, H = P.H, gy = H - 22, top = 34, sh = (gy - top) / N, bw = Math.min(W * 0.3, 170), cx = W * 0.3;
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.25; c.fillRect(cx - bw, gy, 2 * bw, 10); c.globalAlpha = 1;
+  const dx = [0, ...x].map((v) => v * scalePx);
+  for (let i = 0; i < N; i++) {   // columns of storey i: fixed-fixed cubic between floor i and i+1
+    const a = dx[i], b = dx[i + 1], y0 = gy - i * sh, y1 = gy - (i + 1) * sh;
+    c.strokeStyle = L.col("s1"); c.lineWidth = N > 12 ? 1.5 : 2.2;
+    [-bw / 2, 0, bw / 2].forEach((ox) => { c.beginPath(); for (let s = 0; s <= 1.0001; s += 0.1) { const xx = cx + ox + a + (b - a) * (3 * s * s - 2 * s * s * s), yy = y0 + (y1 - y0) * s; s ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); });
+    c.fillStyle = L.col("s2"); c.fillRect(cx - bw / 2 - 6 + b, y1 - 3, bw + 12, Math.max(4, Math.min(8, sh * 0.25)));
+  }
+  c.setLineDash([4, 4]); c.strokeStyle = L.col("ink2"); c.lineWidth = 1; c.beginPath(); c.moveTo(cx + bw / 2 + 6, gy); c.lineTo(cx + bw / 2 + 6, top - 10); c.stroke(); c.setLineDash([]);
+  return { cx, bw, gy, top, sh };
+}
+function draw() {
+  const M = cur(), N = M.N, x = M.disp(t), sc = PB.W * 0.13 / X0;
+  PB.clear();
+  const g = drawBuilding(PB, x, N, sc);
+  PB.text("roof " + (x[N - 1] >= 0 ? "+" : "") + L.fmt(x[N - 1], 0) + " mm", g.cx + g.bw / 2 + 14 + x[N - 1] * sc, g.top - 14, { px: true, size: 12, weight: 700, color: L.col("s2"), align: "left" });
+  PB.text("sway drawn about " + L.fmt(sc * 1000 / ((g.gy - g.top) / (N * HS)), 0) + " × larger", PB.W - 10, PB.H - 8, { px: true, size: 11, color: L.col("ink2"), align: "right" });
+  PB.text("t = " + t.toFixed(2) + " s", PB.W - 10, 18, { px: true, size: 12, color: L.col("ink"), align: "right" });
+  // time trace
+  PT.setLimits([0, M.tmax], [-110, 110]);
+  PT.clear().axes({ xlabel: "time t (s)", ylabel: "roof sway (mm)" });
+  if (M.zeta > 0) { PT.fn((s) => X0 * Math.exp(-M.zeta * M.md[0].w * s), { from: 0, to: M.tmax, color: L.col("ink2"), dash: [5, 4], width: 1.2 }); PT.fn((s) => -X0 * Math.exp(-M.zeta * M.md[0].w * s), { from: 0, to: M.tmax, color: L.col("ink2"), dash: [5, 4], width: 1.2 }); }
+  const n = M.ts.findIndex((s) => s > t); const upto = n < 0 ? M.ts.length : Math.max(2, n);
+  PT.line(M.ts.slice(0, upto), M.roof.slice(0, upto), { color: L.col("s1"), width: 2 });
+  M.up.filter((u) => u <= t + 1e-9).forEach((u) => PT.vline(u, { color: L.col("s3"), width: 1.2, dash: [2, 3] }));
+  PT.dot(Math.min(t, M.tmax), M.disp(Math.min(t, M.tmax))[N - 1], { r: 5, color: L.col("s2") });
+  L.readout("#ro", {
+    "measured period (trace)": isNaN(M.Tm) ? "–" : M.Tm.toFixed(3) + " s", "first-mode period T₁ (modes)": M.T1.toFixed(3) + " s, f = " + (1 / M.T1).toFixed(2) + " Hz",
+    "one storey alone 2π√(m/k)": M.Tsdof.toFixed(3) + " s", "rule of thumb 0.1 N (ASCE 7, code)": (0.1 * N).toFixed(1) + " s",
+    "EC8 estimate 0.075 H^¾ (RC frame, code)": (0.075 * Math.pow(N * HS, 0.75)).toFixed(2) + " s (H = " + (N * HS).toFixed(1) + " m)",
+  });
+}
+PB.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "roof sway", color: L.col("s1"), kind: "line" }, { label: "decay envelope", color: L.col("ink2"), kind: "dash" }, { label: "upward zero crossings", color: L.col("s3"), kind: "dash" }, { label: "floors", color: L.col("s2"), kind: "box" }]);
+const loop = L.loop((dt) => { const M = cur(); t = Math.min(M.tmax, t + dt); draw(); if (t >= M.tmax) return false; });
+L.playButton(ui.els.play, loop, ["▶ Push and release", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: one storey (400 t, 700 MN/m), then the 10-storey stack ----
+(() => {
+  const m = 400, k = 700, Ts = 2 * Math.PI * Math.sqrt(m * 1e3 / (k * 1e6)), w = 2 * Math.PI / Ts, z = 0.05;
+  const B10 = makeModel(10, m, k, 0.02);
+  const storey = (g, xs, o = {}) => {   // xs: sway in px of the floor
+    const cx = g.W * 0.3, gy = g.H * 0.86, y1 = g.H * 0.34, bw = Math.min(g.W * 0.26, 150);
+    g.line([[cx - bw * 0.8, gy], [cx + bw * 0.8, gy]], { color: "ink2", lw: 6, alpha: 0.4 });
+    [-bw / 2, bw / 2].forEach((ox) => g.line(L.linspace(0, 1, 12).map((s) => [cx + ox + xs * (3 * s * s - 2 * s * s * s), gy + (y1 - gy) * s]), { color: o.colTone || "s1", lw: 3 }));
+    g.box(cx - bw / 2 - 12 + xs, y1 - 16, bw + 24, 16, { tone: "s2", fill: "s2" });
+    g.line([[cx, gy + 4], [cx, y1 - 26]], { color: "ink2", lw: 1, dash: [4, 4] });
+    return { cx, gy, y1, bw };
+  };
+  const rx = (g) => g.W * 0.58;
+  const steps = [
+    { how: 0, title: "Push the floor sideways", dur: 4,
+      text: "One storey: a 400 t floor on columns with a storey stiffness of 700 MN/m. Pushing it 10 mm sideways takes $k\\,x = 700 \\times 0.01 = 7$ MN, and the bent columns now pull back with that force.",
+      draw(g, p) { const a = g.seg(p, 0, 0.7), s = storey(g, 40 * a, { colTone: a > 0.1 ? "s4" : "s1" });
+        g.arrow(s.cx - s.bw / 2 - 70 + 40 * a, s.y1 - 8, s.cx - s.bw / 2 - 16 + 40 * a, s.y1 - 8, { color: "s7", lw: 3, head: 10 });
+        g.chip(rx(g), g.H * 0.3, "sway x = " + (10 * a).toFixed(0) + " mm", { tone: "s2", align: "left" });
+        g.chip(rx(g), g.H * 0.42, "spring force k·x = " + (7 * a).toFixed(1) + " MN", { tone: "s4", align: "left", alpha: g.seg(p, 0.3, 0.8) });
+        g.wrap(rx(g), g.H * 0.52, "the columns bend like springs (drawn exaggerated)", g.W * 0.38, { size: 11.5 }); } },
+    { how: 1, title: "Let go: the columns push it back", dur: 3.5,
+      text: "Released, the bent columns accelerate the floor towards the middle at $a = kx/m = 7\\,000\\,000 / 400\\,000 = 17.5$ m/s², almost twice gravity. The floor gains speed while the columns straighten.",
+      draw(g, p) { const x = 40 * Math.cos(Math.PI / 2 * p), s = storey(g, x, { colTone: "s4" });
+        g.arrow(s.cx + x + s.bw / 2 + 20, s.y1 - 8, s.cx + x + s.bw / 2 - 10, s.y1 - 8, { color: "s4", lw: 3, head: 10, alpha: 1 - p * 0.6 });
+        g.chip(rx(g), g.H * 0.3, "sway " + (x / 4).toFixed(1) + " mm", { tone: "s2", align: "left" });
+        g.chip(rx(g), g.H * 0.42, "speed " + (10 * w * Math.sin(Math.PI / 2 * p)).toFixed(0) + " mm/s", { tone: "s1", align: "left" }); } },
+    { how: 2, title: "Inertia carries it past the middle", dur: 3.5,
+      text: "At the middle the columns are straight but the floor is moving at its fastest, about 420 mm/s. Its inertia carries it on until the columns, bent the other way, stop it at −10 mm.",
+      draw(g, p) { const x = -40 * Math.sin(Math.PI / 2 * p), s = storey(g, x, { colTone: p > 0.3 ? "s4" : "s1" });
+        g.chip(rx(g), g.H * 0.3, "sway " + (x / 4).toFixed(1) + " mm", { tone: "s2", align: "left" });
+        g.chip(rx(g), g.H * 0.42, "speed " + (10 * w * Math.cos(Math.PI / 2 * p)).toFixed(0) + " mm/s", { tone: "s1", align: "left" });
+        g.wrap(rx(g), g.H * 0.52, "energy moves from the bent columns into motion of the floor and back", g.W * 0.38, { size: 11.5 }); } },
+    { how: 3, title: "One full swing: the natural period", dur: 4.5,
+      text: "There and back takes $T = 2\\pi\\sqrt{m/k} = 2\\pi\\sqrt{400\\,000 / 700\\,000\\,000} = 0.150$ s, whatever the size of the push. Four times the mass would double it; four times the stiffness would halve it.",
+      draw(g, p) { const ph = 2 * Math.PI * 2 * p, x = 40 * Math.cos(ph); storey(g, x);
+        const x0 = rx(g), x1 = g.W - 16, ym = g.H * 0.55, amp = g.H * 0.16;
+        g.line([[x0, ym], [x1, ym]], { color: "axis" });
+        g.line(L.linspace(0, p, 80).map((u) => [x0 + (x1 - x0) * u, ym - amp * Math.cos(2 * Math.PI * 2 * u)]), { color: "s1", lw: 2 });
+        g.line([[x0, ym - amp - 14], [x0 + (x1 - x0) / 2, ym - amp - 14]], { color: "s3", lw: 2, alpha: g.seg(p, 0.5, 0.6) });
+        g.chip(x0 + (x1 - x0) / 4, ym - amp - 30, "T = 0.150 s", { tone: "s3", alpha: g.seg(p, 0.5, 0.7) });
+        g.text(x1, ym + amp + 18, "time", { size: 11, color: "ink2", align: "right" }); } },
+    { how: 4, title: "Damping makes it die out", dur: 4.5,
+      text: "With 5 % damping each swing is $e^{-2\\pi \\cdot 0.05} = 0.73$ times the one before: after five swings about a fifth of the sway is left. Steel and concrete buildings have roughly 1 to 5 %.",
+      draw(g, p) { const ph = 2 * Math.PI * 5 * p, x = 40 * Math.exp(-z * ph) * Math.cos(ph); storey(g, x);
+        const x0 = rx(g), x1 = g.W - 16, ym = g.H * 0.55, amp = g.H * 0.16;
+        g.line([[x0, ym], [x1, ym]], { color: "axis" });
+        g.line(L.linspace(0, 1, 60).map((u) => [x0 + (x1 - x0) * u, ym - amp * Math.exp(-z * 2 * Math.PI * 5 * u)]), { color: "ink2", lw: 1, dash: [4, 4] });
+        g.line(L.linspace(0, p, 160).map((u) => [x0 + (x1 - x0) * u, ym - amp * Math.exp(-z * 2 * Math.PI * 5 * u) * Math.cos(2 * Math.PI * 5 * u)]), { color: "s1", lw: 2 });
+        g.chip(x1, ym - amp - 16, "five swings: " + (100 * Math.exp(-z * 2 * Math.PI * 5)).toFixed(0) + " % left", { tone: "s8", align: "right", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 5, title: "Ten storeys: a slower swing", dur: 5,
+      text: "Stack ten such storeys: the roof now swings with a period of " + B10.T1.toFixed(2) + " s, about 0.1 s per storey, because ten floors of mass ride on ten springs in a row. The lower storeys bend the most, since they carry the sway of all the floors above.",
+      draw(g, p) { const tt = p * 2 * B10.T1, x = B10.disp(tt), cx = g.W * 0.28, gy = g.H * 0.92, top = g.H * 0.08, sh = (gy - top) / 10, bw = Math.min(g.W * 0.18, 110), sc = g.W * 0.1 / 100;
+        g.line([[cx - bw, gy], [cx + bw, gy]], { color: "ink2", lw: 6, alpha: 0.4 });
+        const dx = [0, ...x].map((v) => v * sc);
+        for (let i = 0; i < 10; i++) { const a = dx[i], b = dx[i + 1], y0 = gy - i * sh, y1 = gy - (i + 1) * sh;
+          [-bw / 2, bw / 2].forEach((ox) => g.line(L.linspace(0, 1, 8).map((s) => [cx + ox + a + (b - a) * (3 * s * s - 2 * s * s * s), y0 + (y1 - y0) * s]), { color: "s1", lw: 2 }));
+          g.box(cx - bw / 2 - 6 + b, y1 - 3, bw + 12, 6, { tone: "s2", fill: "s2" }); }
+        g.chip(g.W * 0.56, g.H * 0.3, "T₁ = " + B10.T1.toFixed(2) + " s", { tone: "s3", align: "left" });
+        g.chip(g.W * 0.56, g.H * 0.42, "one storey: 0.150 s", { tone: "s1", align: "left" });
+        g.chip(g.W * 0.56, g.H * 0.54, "t = " + tt.toFixed(2) + " s", { tone: "s2", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch a building sway", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight factor &amp; room depth</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="daylight-factor">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Sit by a window on a grey day and you can read easily; walk to the back of a deep room and you reach for the light switch, although the sky outside has not changed. What lights a desk indoors is the patch of sky it can see through the window. Close to the window that patch is big and high overhead, where an overcast sky is brightest, and its light falls steeply onto the desk. A few metres back the patch is small and low, near the dim horizon, and its light grazes the desk at a shallow angle. What is left at the back is light that has bounced off the walls and ceiling. The daylight factor measures all of this as a percentage of the light outdoors, so it does not depend on the weather of the day.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>An overcast sky glows evenly around the compass but is about three times brighter overhead than at the horizon.</li>
+    <li>A point on the desk sees only the patch of sky framed by the window; further back, the patch is smaller and lower.</li>
+    <li>Light from high sky falls steeply and counts fully; low sky light grazes the desk and counts little: this is the sky component.</li>
+    <li>The glass passes about 70 % of it; buildings opposite hide the low sky and reflect back only about a tenth of its light.</li>
+    <li>Light bouncing off floor, walls and ceiling adds a roughly even share everywhere, larger in rooms with light surfaces.</li>
+    <li>Added up, the daylight factor falls steeply from several percent near the window to a fraction of a percent at the back.</li>
+  </ol>
+</div>
+<h2>Measuring daylight without the weather</h2>
+<p>Daylight changes by the minute, so in the early 20th century British lighting engineers began to describe a room's daylight as a ratio: the light on the desk divided by the light on open, unobstructed ground under the same sky. Under a fully overcast sky that ratio stays the same all day. In 1942 Parry Moon and Domina Spencer measured how the brightness of such a sky varies with height above the horizon, and their formula became the standard overcast sky of the CIE (International Commission on Illumination) in 1955. At the Building Research Station Ralph Hopkinson and his colleagues added a simple formula for the light reflected inside the room (1954), and later BRE guidance by Paul Littlefair gave the average daylight factor formula that planners still use to judge new buildings and the loss of light to their neighbours. The European standard EN 17037 (2018) states its targets as illuminances that must be reached for half of the daylight hours; in much of Europe they work out at a daylight factor of roughly 2 % over half of the room.</p>
+$$ DF = \frac{E_{in}}{E_{out}} \times 100\,\% = SC + ERC + IRC $$
+<span class="fx"><b>In words:</b> the daylight factor is the illuminance on the working plane indoors as a percentage of the illuminance on an unobstructed horizontal surface outdoors, at the same moment, under an overcast sky. It is split into three parts: the sky component, light straight from the sky; the externally reflected component, light from buildings and ground opposite; and the internally reflected component, light that has bounced inside the room.<span class="sym">$DF$ — daylight factor (%); $E_{in}$ — illuminance at the point indoors (lux); $E_{out}$ — illuminance outdoors on open ground (lux); $SC$, $ERC$, $IRC$ — sky, externally reflected and internally reflected components (%)</span></span>
+$$ L(\gamma) = L_z\,\frac{1 + 2\sin\gamma}{3}, \qquad SC = \frac{\tau}{E_{out}}\int_{\text{window}} L(\gamma)\,\sin\gamma\; d\Omega $$
+<span class="fx"><b>In words:</b> the CIE overcast sky is three times brighter at the zenith ($\gamma$ = 90°) than at the horizon. The sky component adds up the light from every bit of sky seen through the window: its brightness, times $\sin\gamma$ because light falling steeply counts more on a horizontal desk than grazing light, times the small solid angle it fills, all reduced by the glass. Moving back from the window shrinks the solid angle and lowers $\gamma$, two losses at once. Outdoors the whole sky gives $E_{out} = 7\pi L_z / 9$.<span class="sym">$L(\gamma)$ — sky luminance at altitude $\gamma$ above the horizon (cd/m²); $L_z$ — luminance at the zenith (cd/m²); $\tau$ — light transmittance of the glazing, 0.7 in the lab; $d\Omega$ — solid angle of a patch of sky (sr)</span></span>
+$$ IRC = \frac{\tau\,A_w}{A\,(1 - R)}\,\bigl(C\,R_{fw} + 5\,R_{cw}\bigr), \qquad \overline{DF} = \frac{\tau\,A_w\,\theta}{A\,(1 - R^2)} $$
+<span class="fx"><b>In words:</b> two empirical design formulas from the British Building Research Establishment. The first (Hopkinson's split-flux formula) estimates the reflected light from the window area, the room's total surface area and how light its surfaces are: light from the sky reaches the floor and lower walls, light from the ground reaches the ceiling, and $1/(1 - R)$ counts the many further bounces. The second is a quick estimate of the average daylight factor of the whole room. Both are code-style rules of thumb, not physics from first principles.<span class="sym">$A_w$ — glazed area (m²); $A$ — total area of floor, ceiling and walls including windows (m²); $R$ — their area-weighted average reflectance; $R_{fw}$ — average reflectance of floor and walls below the window's mid-height; $R_{cw}$ — of ceiling and walls above it; $C$ — 39 without obstruction, 31 at 20°, 14 at 50°; $\theta$ — angle of visible sky seen from the window centre, 90° minus the obstruction angle (degrees)</span></span>
+<p>Rules of thumb follow directly. A room is lit usefully by daylight to a depth of about twice the window head height, which is why tall windows do more than wide ones and why deep open-plan offices need roof lights or light wells. The no-sky line marks where the desk can no longer see any sky at all over the building opposite: behind it only reflected light arrives, and BRE guidance warns when much of a room lies beyond it. British guidance has long asked for average daylight factors of about 1 % in bedrooms, 1.5 % in living rooms and 2 % in kitchens; an average of 5 % or more feels brightly daylit, under 2 % gloomy enough that lights stay on.</p>
+<div class="callout"><b>Pitfalls</b>The daylight factor describes an overcast sky only: it says nothing about sunlight, glare or the direction a window faces. A large daylight factor near the window can come with glare and overheating in summer. Dark carpets, furniture and dirty glass cut the reflected light more than people expect, and window frames and bars take away a fifth or more of the glass area.</div>
+<p><b>About the model.</b> A side-lit room 5 m wide with a 3.0 m ceiling, one window centred in the end wall with its sill at 0.9 m, the working plane at 0.85 m. The sky component is integrated numerically over the window for points on the room's centre line under the CIE overcast sky. The obstruction is a long, distant building opposite, so a ray sees sky only if its angle in the room's section is above the obstruction angle; the obstruction reflects one tenth of the sky light it hides (a common rule of thumb). Glazing transmittance 0.7 including dirt; the window opening counts fully as glass. The reflected component is the BRE split-flux formula, spread evenly over the room; floor reflectance 0.2, the slider sets walls and ceiling. A teaching model: real daylight studies use measured reflectances, frames, furniture and simulation software.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (window 3 m wide with its head at 2.4 m, room 6 m deep, walls and ceiling of reflectance 0.6, obstruction 15°): the daylight factor is 12.4 % at 1 m from the window and only 0.8 % at the back wall. Drag the point back and watch the patch of sky shrink and sink.</li>
+  <li>Make the room 10 m deep: the back now gets 0.5 %, all of it reflected light, and the no-sky line at 5.8 m cuts the room in two.</li>
+  <li>Back at 6 m, raise the window head from 2.4 to 3.0 m: at 4 m from the window the daylight factor rises from 1.2 % to 2.0 %. Making the window 1.5 m wider instead (head back at 2.4 m) adds more glass but raises it only to 1.7 %.</li>
+  <li>Lower the wall and ceiling reflectance from 0.6 to 0.3: the reflected component falls from 0.78 % to 0.33 %, and the back of the room drops to 0.35 %.</li>
+</ul></div>
+<div class="refs">References: P. Moon and D. E. Spencer, "Illumination from a non-uniform sky", Illuminating Engineering 37 (1942), pages 707–726; CIE S 011/E:2003 "Spatial distribution of daylight: CIE standard general sky" (CIE, 2003); R. G. Hopkinson, J. Longmore and P. Petherbridge, "An empirical formula for the computation of the indirect component of daylight factor", Transactions of the Illuminating Engineering Society 19 (1954); R. G. Hopkinson, P. Petherbridge and J. Longmore, "Daylighting" (Heinemann, 1966); P. J. Littlefair, "Site layout planning for daylight and sunlight: a guide to good practice", BR 209 (BRE, 3rd ed. 2022); EN 17037:2018 "Daylight in buildings" (CEN, 2018); CIBSE LG10 "Daylighting: a guide for designers" (CIBSE, 2014).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- daylight factor on the centre line of a side-lit room under the CIE overcast sky ----
+const WR = 5, HC = 3.0, SILL = 0.9, HWP = 0.85, TAU = 0.7, RHOF = 0.2, RHOWIN = 0.1;
+const CT = [[0, 39], [10, 35], [20, 31], [30, 25], [40, 20], [50, 14]];   // BRE coefficient C against obstruction angle
+const Cof = (a) => { for (let i = 1; i < CT.length; i++) if (a <= CT[i][0]) return L.lerp(CT[i - 1][1], CT[i][1], (a - CT[i - 1][0]) / 10); return 14; };
+const EOUT = 7 * Math.PI / 9;   // outdoor horizontal illuminance for zenith luminance 1
+function comps(d, o) {   // sky and externally reflected components (%) at distance d from the window, centre line
+  const w = o.ww, z0 = Math.max(SILL, HWP), z1 = o.head, ny = 24, nz = 24, ta = Math.tan(o.obs * Math.PI / 180);
+  let sky = 0, obs = 0; if (z1 <= z0) return { SC: 0, ERC: 0 };
+  const dy = w / ny, dz = (z1 - z0) / nz;
+  for (let i = 0; i < ny; i++) { const y = -w / 2 + (i + 0.5) * dy;
+    for (let j = 0; j < nz; j++) { const h = z0 + (j + 0.5) * dz - HWP, r = Math.hypot(d, y, h), sg = h / r, Lg = (1 + 2 * sg) / 3, e = Lg * sg * (d / r) * dy * dz / (r * r);
+      if (h / d >= ta) sky += e; else obs += e; } }
+  return { SC: 100 * TAU * sky / EOUT, ERC: 100 * TAU * 0.1 * obs / EOUT };
+}
+function room(o) {   // BRE split-flux IRC and average DF
+  const Af = WR * o.D, Ac = Af, Awall = 2 * (WR + o.D) * HC, Aw = o.ww * (o.head - SILL), A = Af + Ac + Awall;
+  const R = (RHOF * Af + o.rho * (Ac + Awall - Aw) + RHOWIN * Aw) / A, hm = (SILL + o.head) / 2, Alo = (WR + 2 * o.D) * hm;
+  const Rfw = (RHOF * Af + o.rho * Alo) / (Af + Alo), Rcw = o.rho, C = Cof(o.obs);
+  const IRC = TAU * Aw * (C * Rfw + 5 * Rcw) / (A * (1 - R)), avg = TAU * Aw * (90 - o.obs) / (A * (1 - R * R));
+  return { IRC, avg, R, Aw, A, C };
+}
+const opts = () => ({ head: ui.v.head, ww: ui.v.ww, D: ui.v.D, rho: ui.v.rho, obs: ui.v.obs });
+function profileDF(o) { const rm = room(o), xs = L.linspace(0.25, o.D - 0.05, 48); const c = xs.map((x) => comps(x, o)); return { xs, sc: c.map((q) => q.SC), erc: c.map((q) => q.ERC), df: c.map((q) => q.SC + q.ERC + rm.IRC), rm }; }
+const DFat = (x, o) => { const q = comps(x, o); return q.SC + q.ERC + room(o).IRC; };
+const noSky = (o) => (o.obs > 0 ? (o.head - HWP) / Math.tan(o.obs * Math.PI / 180) : Infinity);
+const PS = new L.Plot("#c", { height: 260, xlim: [-4.2, 12.4], ylim: [-0.3, 5.2], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const PD = new L.Plot("#c2", { height: 230, xlim: [0, 12], ylim: [0, 12], pad: { l: 50, b: 34, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  head: { label: "window head height", min: 1.8, max: 3.0, step: 0.05, value: 2.4, fmt: (v) => v.toFixed(2) + " m" },
+  ww: { label: "window width (room 5 m wide)", min: 0.5, max: 5, step: 0.1, value: 3, fmt: (v) => v.toFixed(1) + " m" },
+  D: { label: "room depth", min: 3, max: 12, step: 0.1, value: 6, fmt: (v) => v.toFixed(1) + " m" },
+  rho: { label: "wall and ceiling reflectance", min: 0.2, max: 0.85, step: 0.05, value: 0.6, fmt: (v) => v.toFixed(2) },
+  obs: { label: "obstruction angle (building opposite)", min: 0, max: 50, step: 1, value: 15, fmt: (v) => v + "°" },
+  btns: { type: "buttons", items: [{ label: "▶ Walk to the back", primary: true, id: "play" }] },
+}, () => { px = Math.min(px, ui.v.D - 0.1); draw(); });
+let px = 1.0;
+function draw() {
+  const o = opts(), P = profileDF(o), ns = noSky(o), c = PS.ctx, D = o.D;
+  // ---- section ----
+  PS.setLimits([-4.2, Math.max(8.2, D + 0.4)], [-0.3, 5.2]);
+  PS.clear();
+  // sky gradient (CIE: brighter overhead)
+  for (let k = 0; k < 20; k++) { const y0 = 0.25 * k, t = (1 + 2 * Math.min(1, y0 / 5)) / 3; PS.rect(-4.2, y0, 0, y0 + 0.25, { color: L.col("s1"), alpha: 0.08 + 0.16 * t, width: 0 }); }
+  // obstruction: a block whose top is at the obstruction angle from the window centre
+  const wc = (SILL + o.head) / 2, ox = -3.2, otop = wc + 3.2 * Math.tan(o.obs * Math.PI / 180);
+  if (o.obs > 0) PS.rect(-4.2, 0, ox, Math.min(5.2, otop), { color: L.col("ink2"), alpha: 0.45, width: 0 });
+  // room
+  PS.rect(0, 0, D, HC, { color: L.col("s4"), alpha: 0.06 + 0.12 * o.rho, width: 0 });
+  PS.line([0, D, D, 0, 0], [0, 0, HC, HC, o.head], { color: L.col("ink"), width: 2.5 }); PS.line([0, 0], [0, SILL], { color: L.col("ink"), width: 2.5 });
+  PS.line([0, 0], [SILL, o.head], { color: L.col("s1"), width: 4 });
+  PS.line([0, D], [HWP, HWP], { color: L.col("ink2"), width: 1, dash: [4, 4] });
+  // rays from the point through sill/working plane and head
+  const zlo = Math.max(SILL, HWP), ta = Math.tan(o.obs * Math.PI / 180);
+  const rayTo = (z, col, dash) => { const s = (z - HWP) / px; PS.line([px, -4.2], [HWP, HWP + s * (px + 4.2)], { color: col, width: 1.5, dash }); };
+  const zcut = HWP + ta * px;   // below this height of the window the point sees the obstruction
+  if (o.head > zlo) {
+    const zs = Math.max(zlo, Math.min(o.head, zcut));
+    PS.clip(true);
+    const poly = (za, zb, col, a) => { const sa = (za - HWP) / px, sb = (zb - HWP) / px; c.beginPath(); c.moveTo(PS.X(px), PS.Y(HWP)); c.lineTo(PS.X(-4.2), PS.Y(HWP + sb * (px + 4.2))); c.lineTo(PS.X(-4.2), PS.Y(HWP + sa * (px + 4.2))); c.closePath(); c.fillStyle = L.rgba(col, a); c.fill(); };
+    if (o.head > zs) poly(zs, o.head, L.col("s4"), 0.35);
+    if (zs > zlo) poly(zlo, zs, L.col("ink2"), 0.25);
+    PS.clip(false);
+    rayTo(o.head, L.col("s4"), null); rayTo(zlo, L.col("ink2"), [4, 3]);
+  }
+  if (isFinite(ns) && ns < D) { PS.line([ns, ns], [0, HWP], { color: L.col("s8"), width: 2, dash: [5, 3] }); PS.text("no-sky line", ns, -0.15, { size: 10.5, color: L.col("s8") }); }
+  PS.dot(px, HWP, { r: 6, color: L.col("s2") });
+  PS.text("DF " + L.fmt(DFat(px, o), 1) + " %", px, HWP + 0.35, { size: 12, weight: 700, color: L.col("s2") });
+  PS.text("overcast sky", -2.1, 4.9, { size: 11, color: L.col("ink2") });
+  PS.text("section through the room (drag the point)", D, 4.9, { size: 10.5, color: L.col("ink2"), align: "right" });
+  // ---- daylight factor along the room ----
+  const ymax = Math.max(6, Math.min(15, Math.max(...P.df) * 1.1));
+  PD.setLimits([0, D], [0, ymax]);
+  PD.clear().axes({ xlabel: "distance from the window (m)", ylabel: "daylight factor (%)", grid: true });
+  PD.clip(true); PD.area(P.xs, P.df, { color: L.col("s4"), alpha: 0.15 });
+  PD.line(P.xs, P.xs.map(() => P.rm.IRC), { color: L.col("s7"), width: 1.8, dash: [6, 4] });
+  PD.line(P.xs, P.sc, { color: L.col("s1"), width: 1.8 });
+  PD.line(P.xs, P.df, { color: L.col("s4"), width: 3 }); PD.clip(false);
+  [[2, "2 %"], [5, "5 %"]].forEach(([v, t]) => { if (v < ymax) { PD.hline(v, { color: L.col("ink2"), dash: [2, 4] }); PD.text(t, D, v, { size: 10.5, color: L.col("ink2"), align: "right", dy: -8 }); } });
+  if (isFinite(ns) && ns < D) PD.vline(ns, { color: L.col("s8"), dash: [5, 3], width: 1.5 });
+  PD.dot(px, DFat(px, o), { r: 6, color: L.col("s2") });
+  const q = comps(px, o), mean = L.mean(P.df);
+  L.readout("#ro", {
+    ["daylight factor at " + px.toFixed(1) + " m"]: L.fmt(q.SC + q.ERC + P.rm.IRC, 1) + " %", "= sky + outside refl. + inside refl.": L.fmt(q.SC, 2) + " + " + L.fmt(q.ERC, 2) + " + " + L.fmt(P.rm.IRC, 2) + " %",
+    "at the back wall": L.fmt(P.df[P.df.length - 1], 1) + " %", "average along the centre line": L.fmt(mean, 1) + " %",
+    "average DF (BRE formula, whole room)": L.fmt(P.rm.avg, 1) + " %", "no-sky line": isFinite(ns) ? (ns < D ? L.fmt(ns, 1) + " m from the window" : "beyond the back wall") : "none (no obstruction)",
+    "glass area · mean reflectance": L.fmt(P.rm.Aw, 1) + " m² · " + L.fmt(P.rm.R, 2),
+  });
+}
+PS.ondraw = draw; PD.ondraw = draw;
+const mv = (x) => { px = L.clamp(x, 0.25, ui.v.D - 0.05); draw(); };
+PS.interact({ down(x) { mv(x); return true; }, drag(x) { mv(x); } }); PD.interact({ down(x) { mv(x); return true; }, drag(x) { mv(x); } });
+L.legend("#leg", [{ label: "daylight factor", color: L.col("s4"), kind: "line" }, { label: "sky component", color: L.col("s1"), kind: "line" }, { label: "reflected inside (IRC)", color: L.col("s7"), kind: "dash" },
+  { label: "sky seen from the point", color: L.rgba(L.col("s4"), 0.5), kind: "box" }, { label: "no-sky line", color: L.col("s8"), kind: "dash" }]);
+const loop = L.loop((dt) => { px += 1.5 * dt; if (px >= ui.v.D - 0.05) { px = ui.v.D - 0.05; draw(); return false; } draw(); });
+ui.els.play.addEventListener("click", () => { if (px >= ui.v.D - 0.1) px = 0.25; }, true);
+L.playButton(ui.els.play, loop, ["▶ Walk to the back", "⏸ Pause"]);
+function init() { px = 1.0; }
+
+// ---- mechanism flow: the start room, a point at 1 m and one at 5 m ----
+(() => {
+  const o = { head: 2.4, ww: 3, D: 6, rho: 0.6, obs: 15 }, rm = room(o), A1 = comps(1, o), A5 = comps(5, o), ns = noSky(o);
+  const sec = (g) => {   // section drawing in its own frame
+    const x0 = g.W * 0.36, x1 = g.W * 0.94, yb = g.H * 0.86, sc = Math.min((x1 - x0) / 6, g.H * 0.7 / 3.2), X = (x) => x0 + x * sc, Y = (y) => yb - y * sc;
+    g.line([[X(0), Y(o.head)], [X(0), Y(HC)], [X(6), Y(HC)], [X(6), Y(0)], [X(0), Y(0)], [X(0), Y(SILL)]], { color: "ink", lw: 2.5 });
+    g.line([[X(0), Y(SILL)], [X(0), Y(o.head)]], { color: "s1", lw: 4 });
+    g.line([[X(0), Y(HWP)], [X(6), Y(HWP)]], { color: "ink2", lw: 1, dash: [4, 4] });
+    const wc = (SILL + o.head) / 2, bx = X(0) - 2.6 * sc; g.box(g.W * 0.02, Y(wc + 2.6 * Math.tan(o.obs * Math.PI / 180)), bx - g.W * 0.02, Y(0) - Y(wc + 2.6 * Math.tan(o.obs * Math.PI / 180)), { fill: g.a("ink2", 0.35), stroke: "ink2", r: 2, lw: 1 });
+    return { X, Y, sc, x0 };
+  };
+  const fan = (g, k, d, a = 1) => { const P = [k.X(d), k.Y(HWP)], far = k.X(-3.4), zc = HWP + Math.tan(o.obs * Math.PI / 180) * d, zs = Math.max(SILL, zc);
+    const at = (z) => [far, k.Y(HWP + (z - HWP) / d * (d + 3.4))];
+    g.line([P, at(o.head), at(zs), P], { color: "s4", fill: g.a("s4", 0.3 * a), close: true, lw: 1, alpha: a });
+    if (zs > SILL) g.line([P, at(zs), at(SILL), P], { color: "ink2", fill: g.a("ink2", 0.25 * a), close: true, lw: 1, alpha: a });
+    g.dot(P[0], P[1], 6, { tone: "s2", alpha: a }); };
+  const steps = [
+    { how: 0, title: "An overcast sky: brightest overhead", dur: 4,
+      text: "Under the CIE overcast sky the zenith is three times as bright as the horizon. Outdoors, a horizontal surface sees the whole sky; that illuminance is the 100 % every daylight factor is measured against.",
+      draw(g, p) { const cx = g.W * 0.5, cy = g.H * 0.86, R = Math.min(g.W * 0.4, g.H * 0.72);
+        for (let k = 0; k < 18; k++) { const a0 = Math.PI * k / 18, a1 = Math.PI * (k + 1) / 18, gm = Math.sin((a0 + a1) / 2), t = (1 + 2 * gm) / 3;
+          g.line([[cx, cy], [cx + R * Math.cos(a0), cy - R * Math.sin(a0)], [cx + R * Math.cos(a1), cy - R * Math.sin(a1)]], { color: "s1", fill: g.a("s1", 0.12 + 0.5 * t * g.seg(p, 0, 0.6)), close: true, lw: 0.5 }); }
+        g.line([[cx - R - 10, cy], [cx + R + 10, cy]], { color: "ink", lw: 2 });
+        g.chip(cx, cy - R - 12, "zenith: 3 × horizon", { tone: "s1", alpha: g.seg(p, 0.4, 0.8) }); g.chip(cx + R, cy - 16, "horizon: 1", { tone: "ink2", align: "right", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 1, title: "The desk sees a patch of sky", dur: 4.5,
+      text: "At 1 m from the window the desk sees sky from the window head almost down to the building opposite, high and wide. At 5 m the patch is a thin, low sliver near the top of the window.",
+      draw(g, p) { const k = sec(g); fan(g, k, 1, 1 - g.seg(p, 0.5, 0.8) * 0.6); fan(g, k, 5, g.seg(p, 0.4, 0.8));
+        g.chip(k.X(1), k.Y(HWP) + 18, "1 m", { tone: "s2" }); g.chip(k.X(5), k.Y(HWP) + 18, "5 m", { tone: "s2", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 2, title: "Steep light counts, grazing light hardly", dur: 4.5,
+      text: "Adding up sky brightness × $\\sin\\gamma$ × solid angle over the window gives the sky component: " + A1.SC.toFixed(1) + " % at 1 m, only " + A5.SC.toFixed(2) + " % at 5 m. Smaller patch, lower sky, shallower angle: three losses at once.",
+      draw(g, p) { const k = sec(g); fan(g, k, 1, 0.6); fan(g, k, 5, 0.6);
+        g.chip(k.X(1), k.Y(HWP) + 18, "SC " + A1.SC.toFixed(1) + " %", { tone: "s1", alpha: g.seg(p, 0.2, 0.5) }); g.chip(k.X(5), k.Y(HWP) + 18, "SC " + A5.SC.toFixed(2) + " %", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 3, title: "Glass and the building opposite", dur: 4.5,
+      text: "These numbers already include the glass, which passes 70 % of the light. The building opposite, 15° high, hides the lowest sky and sends back only a tenth of its light: " + A1.ERC.toFixed(2) + " % at 1 m, " + A5.ERC.toFixed(2) + " % at 5 m.",
+      draw(g, p) { const k = sec(g); fan(g, k, 1, 1); g.chip(k.X(0) + 6, k.Y(o.head) - 16, "τ = 0.7", { tone: "s1", align: "left", alpha: g.seg(p, 0, 0.4) });
+        g.chip(g.W * 0.03, k.Y(0) - 14, "15°: reflects 1/10", { tone: "ink2", align: "left", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 4, title: "Light bounces around the room", dur: 4.5,
+      text: "Floor, walls and ceiling reflect light again and again. With light walls (reflectance 0.6) the BRE formula gives an internally reflected component of " + rm.IRC.toFixed(1) + " %, about the same everywhere in the room.",
+      draw(g, p) { const k = sec(g); const pts = [[k.X(0.2), k.Y(2.0)], [k.X(2.5), k.Y(0.02)], [k.X(4.2), k.Y(HC - 0.02)], [k.X(5.98), k.Y(1.2)], [k.X(5), k.Y(HWP)]], u = g.seg(p, 0, 0.9);
+        g.line(pts.slice(0, Math.max(2, Math.ceil(u * pts.length))), { color: "s7", lw: 2, dash: [5, 4] }); const [tx, ty] = g.along(pts, u); g.dot(tx, ty, 5, { tone: "s7" });
+        g.chip(k.X(3), k.Y(1.8), "IRC " + rm.IRC.toFixed(1) + " %", { tone: "s7", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 5, title: "Add up: bright at the window, dim at the back", dur: 5,
+      text: "DF at 1 m: " + (A1.SC + A1.ERC + rm.IRC).toFixed(1) + " %; at 5 m: " + (A5.SC + A5.ERC + rm.IRC).toFixed(1) + " %. The no-sky line is at " + ns.toFixed(1) + " m: behind it the desk sees no sky over the building opposite, only reflected light.",
+      draw(g, p) { const k = sec(g), xs = L.linspace(0.9, 5.95, 40), vals = xs.map((x) => DFat(x, o)), top = k.Y(HC), Yv = (v) => k.Y(0) - (k.Y(0) - top) * Math.min(1, v / 15);
+        const n = Math.max(2, Math.ceil(xs.length * g.seg(p, 0, 0.8))); g.line(xs.slice(0, n).map((x, i) => [k.X(x), Yv(vals[i])]), { color: "s4", lw: 3 });
+        g.line([[k.X(ns), k.Y(0)], [k.X(ns), k.Y(HC)]], { color: "s8", lw: 2, dash: [5, 3], alpha: g.seg(p, 0.6, 0.9) }); g.chip(k.X(ns), k.Y(HC) - 12, "no-sky line", { tone: "s8", alpha: g.seg(p, 0.6, 0.9) });
+        g.chip(k.X(1) + 8, Yv(DFat(1, o)) - 4, (A1.SC + A1.ERC + rm.IRC).toFixed(1) + " %", { tone: "s4", align: "left", alpha: g.seg(p, 0.2, 0.5) }); } },
+  ];
+  L.flow({ title: "Watch daylight reach into a room", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

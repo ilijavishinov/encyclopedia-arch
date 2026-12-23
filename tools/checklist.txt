@@ -72,12 +72,12 @@ Retaining walls: sliding, overturning & bearing | a retaining wall must not slid
 Slope stability | a slope fails when the driving weight along a curved slip surface exceeds the soil's resistance, and rising groundwater lowers that resistance
 
 ## Earthquakes & wind
-Vibration: mass, stiffness & natural period | a building sways back and forth at a natural period set by its mass and stiffness, about a tenth of a second per storey
+Vibration: mass, stiffness & natural period | a building sways back and forth at a natural period set by its mass and stiffness, about a tenth of a second per storey | natural-period
 Resonance & damping | shaking at a building's natural period makes the sway grow far beyond the static push, and damping limits that peak
 Earthquakes: waves, magnitude & intensity | a fault rupture sends fast P waves and slower S waves, magnitude measures energy released while intensity measures shaking at a place
 Response spectrum | running one ground motion through buildings of every natural period and plotting the peak response gives the response spectrum, which codes use to set design forces
 Modes & soft storeys | multi-storey buildings sway in several mode shapes, and a weak or flexible storey concentrates the drift and damage in that one level
-Lateral systems: braces, shear walls & moment frames | buildings resist sideways loads with diagonal bracing, solid shear walls or rigid frames, which differ greatly in stiffness, openness and cost
+Lateral systems: braces, shear walls & moment frames | buildings resist sideways loads with diagonal bracing, solid shear walls or rigid frames, which differ greatly in stiffness, openness and cost | lateral-systems
 Diaphragms & torsion | floors act as horizontal diaphragms that deliver lateral load to walls, and when the stiff walls sit off-centre the building twists
 Ductility & capacity design | a ductile structure survives a big earthquake by yielding in chosen places, so engineers make columns stronger than beams so hinges form in the beams
 Base isolation | rubber or sliding bearings under a building lengthen its period so the ground moves under it while the building above barely accelerates
@@ -88,13 +88,13 @@ Vortex shedding & across-wind sway | wind sheds alternating vortices from a buil
 
 ## Heat, air & moisture
 Heat transfer: conduction, convection & radiation | heat moves through solids by conduction, with moving air by convection and across space by radiation, and every building surface uses all three
-Insulation, R-values & U-values | thermal resistances of layers add up in series, and the U-value is one over the total, so the temperature drops mostly across the insulation
+Insulation, R-values & U-values | thermal resistances of layers add up in series, and the U-value is one over the total, so the temperature drops mostly across the insulation | u-values
 Thermal bridges | where a conductive element bypasses the insulation, heat flows in two dimensions, the inner surface gets cold and the loss is counted with a psi-value
 Heat loss & heating demand | a building's heat loss is fabric (U times area) plus air leakage and ventilation, multiplied by degree days to get the yearly heating energy
 Solar gain through glass | windows let sunlight in according to their g-value and lose heat according to their U-value, so orientation and glass type decide whether a window is a net gain
 Thermal mass, time lag & decrement | heavy walls absorb and release heat slowly, delaying and flattening the daily temperature swing, and insulation position decides which side benefits
 Humid air & the dew point | warm air can hold more water vapour, and cooling air to its dew point makes the excess condense, as on a cold glass
-Condensation in walls: the Glaser method | vapour diffuses from warm humid inside to cold outside, and where the actual vapour pressure reaches the saturation pressure inside a wall it condenses
+Condensation in walls: the Glaser method | vapour diffuses from warm humid inside to cold outside, and where the actual vapour pressure reaches the saturation pressure inside a wall it condenses | glaser-condensation
 Surface condensation & mould | cold inside surfaces, at corners and thermal bridges, raise the local humidity, and mould grows where surface humidity stays above about 80 percent
 Airtightness & blower-door testing | uncontrolled leaks waste heat and carry moisture into walls, and a blower door measures them by pressurising the house and recording the flow
 Stack effect | warm indoor air is lighter than cold outdoor air, so tall buildings suck air in at the bottom and push it out at the top around a neutral pressure plane
@@ -102,7 +102,7 @@ Thermal comfort | comfort depends on air and radiant temperature, air speed, hum
 
 ## Light & sound
 Light: lumens, lux & the inverse-square law | a lamp's light spreads out so the illuminance falls with distance squared and with the cosine of the angle it strikes the surface
-Daylight factor & room depth | daylight inside is a fraction of the outdoor overcast-sky light, falling fast with distance from the window, so deep rooms are dark at the back
+Daylight factor & room depth | daylight inside is a fraction of the outdoor overcast-sky light, falling fast with distance from the window, so deep rooms are dark at the back | daylight-factor
 Electric lighting: the lumen method | the number of luminaires for a room follows from target illuminance, room area and how much light reaches the work plane, and spacing sets uniformity
 Sound: decibels, frequency & adding sources | sound level is logarithmic, so two equal sources add only 3 decibels and doubling distance in the open loses 6
 Reverberation time | sound in a room dies away as surfaces absorb it, and the time to fall 60 decibels grows with volume and falls with total absorption
