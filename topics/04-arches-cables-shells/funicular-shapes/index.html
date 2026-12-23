@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funicular shapes: hanging chains &amp; inverted arches</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="funicular-shapes">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hold a necklace by its two ends and let it hang. It settles into a smooth curve, and if you hang a ring on it, the chain bends sharply at the ring and runs straight to either side. Nobody calculated that shape: the chain found it, because a chain can only pull along its links and has no other way to carry the weights. Now imagine freezing that shape and turning it upside down. Every link that was pulled is now pushed, by exactly the same amount, and the shape carries the same loads in pure compression: an arch with no bending at all. Stone and brick are strong when squeezed and weak when pulled, so this upside-down chain is the ideal shape for a masonry arch or vault. "Funicular" comes from the Latin funiculus, a little rope.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A chain cannot resist bending: each link can only pull along its own line.</li>
+    <li>Each weight pulls its point of the chain down, and the links on either side tilt until their two pulls balance it, which makes a kink.</li>
+    <li>With only vertical loads, the horizontal part of the pull, $H$, is the same all along the chain; only the vertical part changes, by each weight it passes.</li>
+    <li>Drawing the loads end to end and the link forces as rays from one point (the force polygon) shows the balance at every joint in one picture.</li>
+    <li>Turn the shape upside down: every pull becomes a push of the same size, and the curve is a pure-compression arch for the same loads.</li>
+  </ol>
+</div>
+<h2>Hooke's anagram (1675) and the hanging models</h2>
+<p>Robert Hooke found the idea while working with Christopher Wren on the rebuilding of London after the Great Fire. In 1675 he printed it as a Latin anagram at the end of his book on helioscopes, to claim priority without giving it away. Its solution, published after his death in 1705, reads "ut pendet continuum flexile, sic stabit contiguum rigidum inversum": as hangs the flexible line, so but inverted will stand the rigid arch. The exact curve of a chain hanging under its own weight, the catenary, was found in 1691 by Johann Bernoulli, Christiaan Huygens and Gottfried Leibniz, and in 1697 David Gregory wrote that only the inverted catenary is the true shape of an arch. In 1748 Giovanni Poleni used a chain loaded with weights in proportion to the segments of the dome to show that the cracked dome of St Peter's in Rome was still safe, because a line of thrust fitted within its thickness. Antoni Gaudí designed the church of the Colònia Güell from 1898 with a hanging model of strings and little bags of shot, photographed upside down; Frei Otto and Heinz Isler later used hanging nets and fabrics, and computer form finding does the same today.</p>
+$$ H\,(\tan\alpha_{k} - \tan\alpha_{k+1}) = W_k $$
+<span class="fx"><b>In words:</b> at a weight, the slope of the chain drops suddenly. The horizontal pull $H$ times that drop in slope is exactly the weight hanging there: a heavy weight makes a sharp kink, a light one a gentle bend. Between weights the links run straight.<span class="sym">$H$ — horizontal component of the chain force, the same in every link (kN); $\alpha_k, \alpha_{k+1}$ — angles of the links on either side of joint $k$, measured downwards from the horizontal; $W_k$ — weight hanging at joint $k$ (kN)</span></span>
+$$ H = \frac{w S^2}{8 f}, \qquad T_{max} = \sqrt{H^2 + V^2} $$
+<span class="fx"><b>In words:</b> for a load spread evenly across the span (like a bridge deck hanging from a cable), the funicular is a parabola, and the horizontal pull grows with the load and the square of the span and falls with the sag. A taut, flat chain must pull enormously hard; a deep one pulls gently. The largest force is at the supports, where the chain carries the horizontal pull and the whole vertical reaction. A chain loaded only by its own weight per length takes the catenary, very close to a parabola when the sag is small.<span class="sym">$w$ — load per metre of span (kN/m); $S$ — span between supports (m); $f$ — sag, the depth of the lowest point below the supports (m); $V$ — vertical reaction at a support (kN); $T_{max}$ — largest chain force (kN)</span></span>
+<p>The horizontal pull does not disappear at the supports. A hanging chain pulls its two anchors inwards with $H$; the inverted arch pushes its two abutments outwards with the same $H$, the horizontal thrust. Those outward pushes are why arches need heavy abutments, buttresses or a tie, as the page on <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches and the line of thrust</a> shows, and why a shallow arch, like a taut chain, pushes much harder than a tall one. Each load case has its own funicular: move a weight and the ideal shape changes. A real arch has one fixed shape, so it needs enough thickness for the line of thrust of every load case to stay inside it. The same balance holds in a cable-stayed or suspension bridge and in the bottom chord of a <a href="../../03-beams-columns-trusses/truss-method-of-joints/index.html">truss</a> with a curved top.</p>
+<div class="callout"><b>Pitfalls</b>A semicircle is not a funicular shape for a uniform arch: its line of thrust drifts towards the outside near the crown and haunches, which is why thin semicircular arches need fill or extra thickness. The catenary and the parabola look alike but are not the same curve (the parabola belongs to load spread evenly across the span, the catenary to load spread evenly along the chain). And the inverted arch is only stable while it keeps its shape: an ideally thin arch of the exact funicular shape is in balance, but any change of load pushes its thrust line out, so real arches need thickness.</div>
+<p><b>About the model.</b> The lab chain is 40 inextensible links weighing 1 kN per metre of chain, lumped at the link joints, hung between two supports 10 m apart, with two weights you can drag along it. The animation relaxes it numerically (position-based dynamics with damping) and then settles on the exact equilibrium shape, found by marching the link forces from the left support; the readouts and the force polygon come from that exact equilibrium. The flipped arch is the same shape mirrored, carrying the same loads in compression; it says nothing about buckling or the thickness a real arch needs. Real arches, vaults and cable structures are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 12 m chain over a 10 m span with a 10 kN weight 30 % along it. The horizontal pull is 9.9 kN, the sag 2.80 m, and the left support carries more (14.0 kN) than the right (8.0 kN) because the weight hangs nearer to it. Press ▶ to drop the chain from its arch shape and watch it swing into place.</li>
+  <li>Set weight A to 0: the bare chain takes the catenary, with a pull of 4.7 kN and a sag of 2.92 m, the values the catenary formula gives for this chain. Put the 10 kN back and lengthen the chain to 15 m: the sag deepens to 4.71 m and the pull halves to 5.0 kN. Shorten it to 10.5 m: the chain is nearly taut, the sag is 1.40 m and the pull jumps to 21.9 kN.</li>
+  <li>Back at 12 m, give weight B (at 70 %) 10 kN as well: the chain runs almost straight and level between the two weights, both supports carry 16.0 kN, and in the force polygon each weight is a long step of the load line with a sharp turn of the rays. Drag the weights along the chain and watch the shape follow.</li>
+  <li>Tick "flip into an arch": the shape turns upside down and every force keeps its size but changes sign; the pull on the supports becomes the outward thrust on the abutments, and the force polygon mirrors.</li>
+</ul></div>
+<div class="refs">References: R. Hooke, "A Description of Helioscopes, and Some Other Instruments" (London, 1675); R. Waller (ed.), "The Posthumous Works of Robert Hooke" (London, 1705); D. Gregory, "Catenaria", Philosophical Transactions of the Royal Society (1697); G. Poleni, "Memorie istoriche della gran cupola del Tempio Vaticano" (Padua, 1748); J. Heyman, "The Stone Skeleton" (Cambridge University Press, 1995); J. Ochsendorf and P. Block, "Exploring shell forms" and other papers on thrust network analysis (MIT); E. Allen and W. Zalewski, "Form and Forces: Designing Efficient, Expressive Structures" (Wiley, 2010); M. Huerta, "Arcos, bóvedas y cúpulas" (Instituto Juan de Herrera, Madrid, 2004).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a hanging chain of N inextensible links with two point weights: exact equilibrium + an animated relaxation ----
+const SPAN = 10, N = 40, Q = 1;   // span (m), links, chain weight (kN per m of chain)
+const PC = new L.Plot("#c", { height: 300, xlim: [-0.8, SPAN + 0.8], ylim: [-7.5, 1.2], pad: { l: 8, r: 8, t: 8, b: 8 }, equal: true });
+const PF = new L.Plot("#c2", { height: 230, xlim: [-6, 30], ylim: [-30, 30], pad: { l: 8, r: 8, t: 22, b: 8 }, equal: true });
+let fr = [0.3, 0.7], E = null, X = [], Y = [], XP = [], YP = [], phase = "settled", tMove = 0, blend = 0, dragK = -1;
+const ui = L.controls("#ctl", {
+  Lc: { label: "chain length (span 10 m)", min: 10.5, max: 16, step: 0.5, value: 12, fmt: (v) => v + " m" },
+  wA: { label: "weight A (drag it along the chain)", min: 0, max: 30, step: 1, value: 10, fmt: (v) => v + " kN" },
+  wB: { label: "weight B (drag it along the chain)", min: 0, max: 30, step: 1, value: 0, fmt: (v) => v + " kN" },
+  flip: { type: "check", label: "flip into an arch", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Drop the chain", primary: true, id: "play" }] },
+}, (k) => { if (k === "flip") { draw(); return; } E = solveChain(); startMove(); });
+const kOf = (f) => L.clamp(Math.round(f * N), 1, N - 1);
+// node loads (kN): the chain weight lumped at the inner joints, plus the two weights
+function nodeLoads(Lc, wA, kA, wB, kB) {
+  const w = new Array(N + 1).fill(Q * Lc / N); w[0] = 0; w[N] = 0; w[kA] += wA; if (kB !== kA) w[kB] += wB; else w[kA] += wB; return w;
+}
+// march from the left support: link k has horizontal force H and vertical force V_k = V0 - (loads at joints 1..k)
+function march(H, V0, w, l) {
+  const x = [0], y = [0], V = []; let v = V0;
+  for (let k = 0; k < N; k++) { if (k > 0) v -= w[k]; V.push(v); const T = Math.hypot(H, v); x.push(x[k] + l * H / T); y.push(y[k] - l * v / T); }
+  return { x, y, V };
+}
+function solveChain(Lc = ui.v.Lc, wA = ui.v.wA, wB = ui.v.wB, fA = fr[0], fB = fr[1]) {
+  const l = Lc / N, kA = kOf(fA), kB = kOf(fB), w = nodeLoads(Lc, wA, kA, wB, kB), W = L.sum(w);
+  let Mx = 0; w.forEach((wk, k) => (Mx += wk * (k / N)));
+  const f0 = Math.sqrt(3 * SPAN * (Lc - SPAN) / 8);
+  let H = W * SPAN / (8 * f0), V0 = W - Mx;                  // first guess: parabola, load positions along the chord
+  const res = (H, V0) => { const m = march(H, V0, w, l); return [m.x[N] - SPAN, m.y[N]]; };
+  for (let it = 0; it < 80; it++) {
+    const r = res(H, V0), e = Math.hypot(r[0], r[1]); if (e < 1e-10) break;
+    const dH = 1e-6 * Math.max(1, H), dV = 1e-6 * Math.max(1, Math.abs(V0));
+    const rH = res(H + dH, V0), rV = res(H, V0 + dV);
+    const a = (rH[0] - r[0]) / dH, b = (rV[0] - r[0]) / dV, c = (rH[1] - r[1]) / dH, d = (rV[1] - r[1]) / dV, det = a * d - b * c;
+    let sH = -(d * r[0] - b * r[1]) / det, sV = -(-c * r[0] + a * r[1]) / det, t = 1;
+    while (t > 1e-4) { const H2 = H + t * sH, V2 = V0 + t * sV; if (H2 > 1e-6) { const r2 = res(H2, V2); if (Math.hypot(r2[0], r2[1]) < e) { H = H2; V0 = V2; break; } } t /= 2; }
+    if (t <= 1e-4) break;
+  }
+  const m = march(H, V0, w, l), T = m.V.map((v) => Math.hypot(H, v));
+  const half = Q * l / 2;   // half a link at each end goes straight into the supports
+  return { Lc, l, w, W, kA, kB, wA, wB, H, V: m.V, T, x: m.x, y: m.y, sag: -Math.min(...m.y), RL: m.V[0] + half, RR: -m.V[N - 1] + half };
+}
+// ---- relaxation: position-based dynamics, inverse-mass weighted, then a short blend onto the exact shape ----
+function startMove() { if (phase === "settled") { phase = "moving"; tMove = 0; blend = 0; } loop.start(); ui.els.play.textContent = "⏸ Pause"; }
+function relaxStep(dt) {
+  const sub = 4, h = 1 / 120, l = E.l, im = E.w.map((wk, k) => (k === 0 || k === N ? 0 : 1 / wk));
+  let mv = 0;
+  for (let s = 0; s < sub; s++) {
+    for (let k = 1; k < N; k++) { const vx = (X[k] - XP[k]) * 0.985, vy = (Y[k] - YP[k]) * 0.985; XP[k] = X[k]; YP[k] = Y[k]; X[k] += vx; Y[k] += vy - 9.81 * h * h; }
+    for (let it = 0; it < 40; it++) for (let k = 0; k < N; k++) {
+      const dx = X[k + 1] - X[k], dy = Y[k + 1] - Y[k], d = Math.hypot(dx, dy) || 1e-9, wsum = im[k] + im[k + 1]; if (!wsum) continue;
+      const c = (d - l) / d / wsum; X[k] += im[k] * c * dx; Y[k] += im[k] * c * dy; X[k + 1] -= im[k + 1] * c * dx; Y[k + 1] -= im[k + 1] * c * dy;
+    }
+    for (let k = 1; k < N; k++) mv = Math.max(mv, Math.hypot(X[k] - XP[k], Y[k] - YP[k]));
+  }
+  tMove += dt;
+  return mv;
+}
+const loop = L.loop((dt) => {
+  if (phase === "settled") { phase = "moving"; tMove = 0; blend = 0; for (let k = 0; k <= N; k++) { X[k] = XP[k] = E.x[k]; Y[k] = YP[k] = -E.y[k]; } }
+  if (phase === "moving") { const mv = relaxStep(dt); if ((tMove > 1.5 && mv < 4e-4) || tMove > 12) phase = "blend"; }
+  else if (phase === "blend") { blend = Math.min(1, blend + dt / 0.4); for (let k = 0; k <= N; k++) { X[k] += (E.x[k] - X[k]) * blend; Y[k] += (E.y[k] - Y[k]) * blend; XP[k] = X[k]; YP[k] = Y[k]; } if (blend >= 1) { phase = "settled"; draw(); return false; } }
+  draw();
+});
+function snap() { for (let k = 0; k <= N; k++) { X[k] = XP[k] = E.x[k]; Y[k] = YP[k] = E.y[k]; } phase = "settled"; }
+function draw() {
+  const flip = ui.v.flip, sgn = flip ? -1 : 1, tone = flip ? L.col("s8") : L.col("s1"), ink2 = L.col("ink2");
+  const depth = E.sag + 0.6, up = phase === "settled" ? 0 : Math.max(0, ...Y) + 0.2;   // while the chain falls from the arch shape, show both
+  PC.setLimits([-0.8, SPAN + 0.8], flip ? [-up - 1.3, depth + 1.2] : [-depth - 1.4, up + 1.1]); PC.clear();
+  // supports
+  [0, SPAN].forEach((x) => { const c = PC.ctx, Xp = PC.X(x), Yp = PC.Y(0); c.save(); c.fillStyle = L.rgba(ink2, 0.25); c.strokeStyle = ink2; c.lineWidth = 1.5;
+    const dx = x === 0 ? -1 : 1; c.beginPath(); if (flip) { c.rect(Xp + (dx < 0 ? -18 : 0), Yp, 18, 16); } else { c.rect(Xp + (dx < 0 ? -18 : 0), Yp - 16, 18, 16); } c.fill(); c.stroke(); c.restore(); });
+  PC.line([-0.8, SPAN + 0.8], [0, 0], { color: ink2, width: 1, dash: [3, 4] });
+  // chain or arch
+  const xs = X, ys = Y.map((v) => sgn * v);
+  PC.line(xs, ys, { color: tone, width: flip ? 7 : 3.5 });
+  PC.points(xs.slice(1, N).map((x, i) => [x, ys[i + 1]]), { r: flip ? 1.8 : 2.2, color: L.col("surface"), ring: false });
+  // weights
+  [[E.kA, E.wA, "A"], [E.kB, E.wB, "B"]].forEach(([k, w, nm]) => {
+    if (w <= 0) return; const x = xs[k], y = ys[k], s = 0.18 + 0.32 * Math.sqrt(w / 30);
+    if (!flip) { PC.line([x, x], [y, y - 0.45], { color: ink2, width: 1.5 }); PC.rect(x - s, y - 0.45 - 2 * s, x + s, y - 0.45, { color: L.col("s2"), alpha: 0.85, stroke: L.col("s2") }); PC.text(nm + " " + w + " kN", x + s + 0.15, y - 0.45 - s, { size: 11.5, weight: 600, color: L.col("s2") }); }
+    else { PC.arrow(x, y + 1.3, x, y + 0.22, { color: L.col("s2"), width: 3, head: 10 }); PC.text(nm + " " + w + " kN", x + 0.15, y + 1.2, { size: 11.5, weight: 600, color: L.col("s2") }); }
+  });
+  // horizontal pull / thrust at the supports
+  if (phase === "settled") {
+    const yH = flip ? -0.55 : 0.55;   // the chain pulls its supports inwards, the arch pushes its abutments outwards
+    if (!flip) { PC.arrow(-0.6, yH, 0.6, yH, { color: L.col("s3"), width: 2.5, head: 9 }); PC.arrow(SPAN + 0.6, yH, SPAN - 0.6, yH, { color: L.col("s3"), width: 2.5, head: 9 }); }
+    else { PC.arrow(0.4, yH, -0.7, yH, { color: L.col("s3"), width: 2.5, head: 9 }); PC.arrow(SPAN - 0.4, yH, SPAN + 0.7, yH, { color: L.col("s3"), width: 2.5, head: 9 }); }
+    PC.text((flip ? "thrust H = " : "pull H = ") + E.H.toFixed(1) + " kN on each support", SPAN / 2, yH, { size: 11.5, weight: 600, color: L.col("s3"), align: "center" });
+  } else PC.text(phase === "moving" ? "relaxing…" : "settling on the exact shape", SPAN / 2, flip ? -0.55 : 0.55, { size: 11.5, color: ink2, align: "center" });
+  drawPolygon(flip);
+  L.readout("#ro", {
+    [flip ? "horizontal thrust on the abutments" : "horizontal pull H"]: E.H.toFixed(1) + " kN",
+    [flip ? "largest compression (at the base)" : "largest tension (at a support)"]: (flip ? "−" : "") + Math.max(...E.T).toFixed(1) + " kN",
+    [flip ? "rise" : "sag"]: E.sag.toFixed(2) + " m",
+    "vertical reactions left, right": E.RL.toFixed(1) + " kN, " + E.RR.toFixed(1) + " kN",
+  });
+}
+// force polygon: load line at x = 0 (loads end to end, downwards), pole at x = H; ray k is parallel to link k and as long as its force
+function drawPolygon(flip) {
+  const H = E.H, V = E.V, sg = flip ? -1 : 1, top = V[0], bot = V[N - 1], tone = flip ? L.col("s8") : L.col("s1");
+  const span = Math.max(top - bot, H) * 1.1;
+  PF.setLimits(flip ? [-H - span * 0.25, span * 0.45] : [-span * 0.45, H + span * 0.25], [bot - span * 0.08, top + span * 0.08]); PF.clear();
+  const pole = [sg * H, 0];
+  for (let k = 0; k < N; k++) { const big = k === 0 || k === N - 1 || k === E.kA || k === E.kA - 1 || k === E.kB || k === E.kB - 1;
+    if (!big && k % 4) continue; PF.line([0, pole[0]], [V[k], 0], { color: tone, width: big ? 2 : 0.8, alpha: big ? 1 : 0.5 }); }
+  PF.line([0, 0], [top, bot], { color: L.col("ink"), width: 2 });
+  // jumps of the load line at the two weights
+  [[E.kA, E.wA, "A"], [E.kB, E.wB, "B"]].forEach(([k, w, nm]) => { if (w <= 0) return; PF.line([0, 0], [V[k - 1], V[k]], { color: L.col("s2"), width: 5 }); PF.text(nm + " " + w + " kN", -sg * span * 0.03, (V[k - 1] + V[k]) / 2, { size: 11, weight: 600, color: L.col("s2"), align: flip ? "left" : "right" }); });
+  PF.dot(pole[0], 0, { r: 4.5, color: L.col("ink") });
+  PF.text("pole", pole[0] + sg * 0.3, 0, { size: 11, color: L.col("ink2"), align: flip ? "right" : "left", dx: sg * 6 });
+  PF.text("H = " + H.toFixed(1) + " kN", sg * H / 2, 0, { size: 11, color: L.col("s3"), align: "center", dy: 12, weight: 600 });
+  PF.line([0, sg * H], [0, 0], { color: L.col("s3"), width: 1.5, dash: [4, 3] });
+  PF.text("force polygon (kN): loads end to end, link forces as rays" + (flip ? " (now pushes)" : ""), 10, 11, { px: true, size: 11, color: L.col("ink2") });
+}
+PC.ondraw = draw; PF.ondraw = draw;
+PC.interact({
+  down(x, y) { const ys = Y.map((v) => (ui.v.flip ? -v : v)); const pts = [[X[E.kA], ys[E.kA]], [X[E.kB], ys[E.kB]]]; const k = PC.nearest(pts, x, y, 26); if (k < 0) return false; dragK = k; return true; },
+  drag(x, y) { if (dragK < 0) return; const ys = Y.map((v) => (ui.v.flip ? -v : v)); let best = 1, bd = 1e9;
+    for (let k = 1; k < N; k++) { const d = (X[k] - x) ** 2 + (ys[k] - y) ** 2; if (d < bd) { bd = d; best = k; } }
+    if (best === (dragK ? E.kA : E.kB)) return; if (best / N === fr[dragK]) return; fr[dragK] = best / N; E = solveChain(); startMove(); },
+  up() { dragK = -1; },
+});
+L.legend("#leg", [{ label: "chain in tension", color: L.col("s1"), kind: "line" }, { label: "arch in compression", color: L.col("s8"), kind: "line" }, { label: "weights", color: L.col("s2"), kind: "box" }, { label: "horizontal force H", color: L.col("s3"), kind: "line" }]);
+L.playButton(ui.els.play, loop, ["▶ Drop the chain", "⏸ Pause"]);
+function init() { fr = [0.3, 0.7]; E = solveChain(); snap(); }
+
+// mechanism flow: the lab's default chain, kinked by one weight, its force polygon, then flipped into an arch
+(() => {
+  const C0 = solveChain(12, 0, 0, 0.3, 0.7), C1 = solveChain(12, 10, 0, 0.3, 0.7);
+  const view = (g, x0, w, flipU = 0) => { const s = Math.min(w / 11, (g.H - 110) / 5.2), ox = x0 + (w - 10 * s) / 2, oy = 52 + flipU * 0;
+    return { X: (x) => ox + x * s, Y: (y) => oy - y * s, s, oy }; };
+  const chainPts = (C, v, u = 0) => C.x.map((x, k) => [v.X(x), v.Y(g0(C.y[k], u, v))]);
+  const g0 = (y, u) => y * (1 - 2 * u);    // u: 0 hanging, 1 flipped
+  const anchors = (g, v) => [0, 10].forEach((x) => g.box(v.X(x) - (x ? 0 : 14), v.oy - 12, 14, 12, { fill: "grid", stroke: "ink2", r: 2, lw: 1 }));
+  const weight = (g, C, v, al = 1) => { const k = C.kA, X = v.X(C.x[k]), Y = v.Y(C.y[k]); g.line([[X, Y], [X, Y + 14]], { color: "ink2", alpha: al }); g.box(X - 11, Y + 14, 22, 20, { tone: "s2", alpha: al, r: 3 }); g.text(X + 18, Y + 24, "10 kN", { size: 11, color: "s2", bold: true, align: "left", alpha: al }); };
+  const T0 = Math.max(...C0.T), f1 = (v) => v.toFixed(1);
+  const kA = C1.kA, aL = Math.atan2(C1.V[kA - 1], C1.H), aR = Math.atan2(C1.V[kA], C1.H);
+  const steps = [
+    { how: 0, title: "A chain only pulls", dur: 3.5,
+      text: "A 12 m chain weighing 1 kN per metre hangs between supports 10 m apart. Its links can only pull along their own line, so it sags into a smooth curve, the catenary, with " + f1(C0.H) + " kN of horizontal pull.",
+      draw(g, p) { const v = view(g, 0, g.W); anchors(g, v); const pts = chainPts(C0, v); g.line(pts, { color: "s1", lw: 3.5 });
+        [8, 20, 32].forEach((k) => { const [x1, y1] = pts[k], [x2, y2] = pts[k + 1], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+          g.arrow(x1, y1 - 12, x1 - ux * 26 * g.seg(p, 0.2, 0.7), y1 - 12 - uy * 26 * g.seg(p, 0.2, 0.7), { color: "s1", lw: 2, alpha: g.seg(p, 0.2, 0.4) }); g.arrow(x1, y1 - 12, x1 + ux * 26 * g.seg(p, 0.2, 0.7), y1 - 12 + uy * 26 * g.seg(p, 0.2, 0.7), { color: "s1", lw: 2, alpha: g.seg(p, 0.2, 0.4) }); });
+        g.chip(g.W / 2, 24, "pull along the links only", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 1, title: "A weight makes a kink", dur: 4,
+      text: "Hang 10 kN at 30 % of the chain. The chain bends sharply there: the links on either side tilt until their two pulls, " + f1(C1.T[kA - 1]) + " kN and " + f1(C1.T[kA]) + " kN, hold the weight up between them.",
+      draw(g, p) { const v = view(g, 0, g.W * 0.66), u = g.seg(p, 0, 0.5); anchors(g, v);
+        const pts = C0.x.map((x, k) => [v.X(g.lerp(x, C1.x[k], u)), v.Y(g.lerp(C0.y[k], C1.y[k], u))]); g.line(pts, { color: "s1", lw: 3.5 }); weight(g, { x: pts.map((q) => (q[0] - v.X(0)) / v.s), y: pts.map((q) => (v.oy - q[1]) / v.s), kA }, v, u);
+        // joint balance on the right: the weight and the two link pulls close a triangle
+        const cx = g.W * 0.83, cy = g.H * 0.4, sc = (g.H * 0.36) / 24, q = g.seg(p, 0.5, 1);
+        g.text(cx, 24, "balance at the kink", { size: 12, bold: true, alpha: q });
+        g.arrow(cx, cy, cx - C1.H * sc, cy - C1.V[kA - 1] * sc, { color: "s1", lw: 2.5, p: q }); g.arrow(cx, cy, cx + C1.H * sc, cy + C1.V[kA] * sc, { color: "s1", lw: 2.5, p: q });
+        g.arrow(cx, cy, cx, cy + 10 * sc, { color: "s2", lw: 2.5, p: q }); g.text(cx + 6, cy + 10 * sc + 4, "10 kN", { size: 11, color: "s2", bold: true, align: "left", alpha: q });
+        g.text(cx - C1.H * sc, cy - C1.V[kA - 1] * sc - 12, f1(C1.T[kA - 1]) + " kN", { size: 11, color: "s1", bold: true, alpha: q }); g.text(cx + C1.H * sc, cy + C1.V[kA] * sc - 12, f1(C1.T[kA]) + " kN", { size: 11, color: "s1", bold: true, alpha: q }); } },
+    { how: 2, title: "The same horizontal pull everywhere", dur: 4,
+      text: "Split each link force into a horizontal and a vertical part. The horizontal part is " + f1(C1.H) + " kN in every link; the vertical part (purple) is zero at the lowest point and grows towards each support by every load it passes.",
+      draw(g, p) { const v = view(g, 0, g.W); anchors(g, v); const pts = chainPts(C1, v); g.line(pts, { color: "s1", lw: 3.5 }); weight(g, C1, v);
+        // each link pulls uphill, towards its support: split that pull into a horizontal and a vertical part
+        const sc = 2.4; [2, 10, 18, 26, 36].forEach((k, i) => { const q = g.seg(p, 0.1 + i * 0.12, 0.3 + i * 0.12), [x, y] = pts[k], dir = C1.V[k] > 0 ? -1 : 1, vy = Math.abs(C1.V[k]);
+          g.arrow(x, y, x + dir * C1.H * sc, y, { color: "s3", lw: 2.2, p: q }); if (vy > 0.3) g.arrow(x, y, x, y - vy * sc, { color: "s7", lw: 2.2, p: q });
+          g.text(x + 5, y - vy * sc - 2, vy.toFixed(1), { size: 10.5, color: "s7", bold: true, align: "left", alpha: q }); });
+        g.chip(g.W * 0.3, 24, "horizontal: " + f1(C1.H) + " kN in every link", { tone: "s3", alpha: g.seg(p, 0.6, 0.9) }); g.chip(g.W * 0.75, 24, "vertical: grows to the supports", { tone: "s7", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "The force polygon", dur: 4.5,
+      text: "Stack the loads in a vertical line and draw a ray from one point, the pole, to each joint of that line. Every ray is parallel to one link and as long as its force; the weight shows as a long step with a sharp turn of the rays.",
+      draw(g, p) { const v = view(g, 0, g.W * 0.58); anchors(g, v); g.line(chainPts(C1, v), { color: "s1", lw: 3 }); weight(g, C1, v);
+        const tp = C1.V[0], bt = C1.V[N - 1], sc = (g.H - 70) / (tp - bt), lx = g.W * 0.68, py = 40 + tp * sc, PY = (V) => py - V * sc, px = lx + C1.H * sc;
+        g.line([[lx, PY(tp)], [lx, PY(bt)]], { color: "ink", lw: 2 }); g.line([[lx, PY(C1.V[kA - 1])], [lx, PY(C1.V[kA])]], { color: "s2", lw: 5 });
+        const n = Math.floor(g.seg(p, 0.15, 0.85) * N);
+        for (let k = 0; k < n; k++) if (k % 3 === 0 || k === kA - 1 || k === kA || k === N - 1) g.line([[lx, PY(C1.V[k])], [px, py]], { color: "s1", lw: k === kA - 1 || k === kA ? 2.2 : 1, alpha: k === kA - 1 || k === kA ? 1 : 0.55 });
+        g.dot(px, py, 4.5, { tone: "ink" }); g.text(px + 8, py, "pole", { size: 11, color: "ink2", align: "left" });
+        g.text(lx - 6, (PY(C1.V[kA - 1]) + PY(C1.V[kA])) / 2, "10 kN", { size: 11, color: "s2", bold: true, align: "right" });
+        g.text((lx + px) / 2, py - 10, "H", { size: 11, color: "s3", bold: true, alpha: g.seg(p, 0.7, 1) }); g.line([[lx, py], [px, py]], { color: "s3", dash: [4, 3], alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 4, title: "Turn it upside down: an arch", dur: 4.5,
+      text: "Mirror the shape. Each link now pushes instead of pulls, with the same " + f1(C1.H) + " kN horizontal force, which now thrusts the supports outwards: the inverted chain is a pure-compression arch for the same loads.",
+      draw(g, p) { const u = g.seg(p, 0, 0.6), s = Math.min(g.W / 11, (g.H - 60) / (2 * C1.sag + 1.4)), ox = (g.W - 10 * s) / 2, oy = g.H / 2;
+        const pts = C1.x.map((x, k) => [ox + x * s, oy - C1.y[k] * (1 - 2 * u) * s]);
+        g.line([[ox - 30, oy], [ox + 10 * s + 30, oy]], { color: "ink2", dash: [3, 4] });
+        g.line(pts, { color: u < 0.5 ? "s1" : "s8", lw: 3 + 4 * u });
+        const [xa, ya] = pts[kA]; if (u > 0.95) { g.arrow(xa, ya - 40, xa, ya - 6, { color: "s2", lw: 2.5 }); g.text(xa + 6, ya - 34, "10 kN", { size: 11, color: "s2", bold: true, align: "left" }); }
+        const q = g.seg(p, 0.65, 1); g.arrow(ox + 4, oy + 14, ox - 36, oy + 14, { color: "s3", lw: 2.5, p: q }); g.arrow(ox + 10 * s - 4, oy + 14, ox + 10 * s + 36, oy + 14, { color: "s3", lw: 2.5, p: q });
+        g.chip(g.W / 2, oy + 26, "thrust H = " + f1(C1.H) + " kN outwards", { tone: "s3", alpha: q }); } },
+  ];
+  L.flow({ title: "Watch a chain find its shape and turn into an arch", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

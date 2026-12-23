@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settlement &amp; consolidation</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="consolidation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a wet sponge in a closed plastic bag with a few tiny holes. Press on it: at first the water inside cannot get out fast enough, so the water takes your push and the sponge hardly changes. Slowly water seeps out through the holes, the sponge takes over more and more of the push, and it gets thinner. Saturated clay under a new building behaves like that. Its pores are full of water and its permeability is tiny, so the extra load first raises the pressure of the pore water. That water flows out towards the nearest layer of sand or gravel, and only as it leaves can the clay grains squeeze together and the ground settle. The water from the middle of the layer has the longest way to go, which is why the time grows with the square of the drainage path: twice as far takes four times as long.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A new load $\Delta\sigma$ is placed on saturated clay. At first the pore water carries all of it: the excess pore pressure $u$ jumps to $\Delta\sigma$ throughout the layer.</li>
+    <li>The pressure difference drives water out towards the draining boundaries, the sand layers above and (if present) below.</li>
+    <li>As the water leaves, the load passes to the grains (the effective stress rises) and the clay compresses: the ground settles.</li>
+    <li>Pore pressure falls first near the drains and last at the point farthest from them; the time scale is set by that drainage path, as $H_{dr}^2 / c_v$.</li>
+    <li>When the excess pore pressure has gone, the settlement has reached its final value $s_\infty$.</li>
+  </ol>
+</div>
+<h2>Terzaghi's theory (1923–1925)</h2>
+<p>Karl Terzaghi, working as a professor in Istanbul, published his theory of the consolidation of clay in 1923 and set it out in his book "Erdbaumechanik" (1925), the book usually taken as the start of soil mechanics. He combined the flow of water through the pores (Darcy's law) with the compressibility of the soil skeleton and the idea of effective stress: the grains carry only the part of the stress that the pore water does not. The result is the same diffusion equation as for heat flowing through a wall. Before it, nobody could explain why buildings on clay kept settling for years or decades. The Leaning Tower of Pisa, which began tilting during construction in the twelfth century, stands on soft clays; Mexico City sinks as water is pumped from the clays below it; and the Kansai International Airport in Osaka Bay, opened in 1994 on a reclaimed island over thick clay, has settled by several metres. There, sand drains were driven into the upper clay to shorten the drainage path, the standard trick that today's wick drains still use.</p>
+$$ \frac{\partial u}{\partial t} = c_v \, \frac{\partial^2 u}{\partial z^2} $$
+<span class="fx"><b>In words:</b> the excess pore pressure diffuses away like heat: where its profile is curved (higher in the middle than near the drains), it falls, and the faster the more curved it is. At the drains it is zero from the start. The coefficient of consolidation $c_v$ says how fast: high for silty clays, low for fat clays.<span class="sym">$u$ — excess pore water pressure (kPa); $t$ — time (years); $z$ — depth in the clay layer (m); $c_v$ — coefficient of consolidation (m²/year), which combines the permeability and the compressibility of the clay</span></span>
+$$ T_v = \frac{c_v\, t}{H_{dr}^2}, \qquad t_{50} = \frac{0.197\, H_{dr}^2}{c_v}, \qquad t_{90} = \frac{0.848\, H_{dr}^2}{c_v} $$
+<span class="fx"><b>In words:</b> the time factor $T_v$ is time measured in units of $H_{dr}^2/c_v$. Every clay layer follows the same curve of consolidation against $T_v$: it is half done at $T_v = 0.197$ and 90 % done at $T_v = 0.848$. The real time therefore grows with the square of the drainage path. A layer drained at both faces has $H_{dr}$ equal to half its thickness and consolidates four times faster than the same layer drained at one face only.<span class="sym">$T_v$ — time factor (no unit); $H_{dr}$ — drainage path, the longest distance water has to travel to a drain (m); $t_{50}, t_{90}$ — times for 50 % and 90 % of the consolidation settlement (years)</span></span>
+$$ s(t) = U(T_v)\, s_\infty, \qquad s_\infty = m_v\, \Delta\sigma\, H $$
+<span class="fx"><b>In words:</b> the settlement at any time is the average degree of consolidation $U$ (the share of the excess pore pressure that has drained away) times the final settlement. The final settlement is the compressibility times the added stress times the layer thickness: a thick, soft layer under a heavy load settles most.<span class="sym">$U$ — average degree of consolidation (0 to 1); $s_\infty$ — final consolidation settlement (m); $m_v$ — coefficient of volume compressibility (m²/kN); $\Delta\sigma$ — added vertical stress (kPa); $H$ — thickness of the clay layer (m)</span></span>
+<p>The two questions of foundation design on clay are how much and how fast. How much depends on the compressibility, best measured in an oedometer test, in which a disc of clay is loaded in a ring between porous stones and its compression is watched over time. How fast depends on $c_v$ and on the drainage path. Engineers speed up settlement before a building is finished by preloading the ground with a temporary embankment and by installing vertical drains a metre or two apart, which turn a drainage path of many metres into a short horizontal one. The same physics explains why a building's load from the <a href="../../01-forces-loads/tributary-load-takedown/index.html">load takedown</a> must be checked both for <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a> (failure) and for settlement, and why uneven settlement cracks walls (a difference of a few centimetres over a few metres is enough).</p>
+<div class="callout"><b>Pitfalls</b>Consolidation is not the immediate settlement that happens as the load goes on, nor the slow creep (secondary compression) that continues after the pore pressure has gone; Terzaghi's theory covers the middle part. Sands drain in minutes, so the theory matters for clays and silts. A thin sand seam inside a clay layer is a drain and can change the time scale completely, so the drainage boundaries matter more than any other input. And lowering the groundwater table raises the effective stress just like a new load, which is why pumping can make whole cities settle.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Predicting the settlement of buildings on clay, designing preloading or vertical drains, lowering groundwater near existing buildings, and assessing buildings that show settlement cracks. These need soil tests and a geotechnical engineer. This page explains the physics; it is not a design method.</div>
+<p><b>About the model.</b> The lab is Terzaghi's one-dimensional theory: a uniform clay layer, saturated, loaded at once by a wide load so the added stress is the same at every depth, with linear compressibility, constant $c_v$ and free-draining sand boundaries. The pore pressure is the textbook Fourier-series solution; the compressibility is fixed at $m_v = 0.5$ m²/MN (0.0005 m²/kN), a soft-to-firm clay (typical clays range from about 0.1 to 1.5 m²/MN). Immediate settlement and creep are left out, and so is the real decrease of the added stress with depth under a footing of finite size. Real settlement predictions are made by a licensed engineer from laboratory and field tests.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 6 m clay layer between two sand layers (two-way drainage, $H_{dr} = 3$ m), $c_v = 2$ m²/year, 100 kPa of load. The final settlement is 300 mm; half of it arrives after 10.6 months (0.89 years) and 90 % after 3.8 years. Press ▶ and watch the pore pressure fall first near the sand and last in the middle.</li>
+  <li>Switch to one-way drainage (rock below, no drain): the drainage path doubles to 6 m and every time becomes four times longer: $t_{90}$ = 15.3 years. The final settlement stays 300 mm.</li>
+  <li>Back to two-way, make the layer 12 m thick: the final settlement doubles to 600 mm, and $t_{90}$ grows fourfold to 15.3 years.</li>
+  <li>Drop $c_v$ to 0.5 m²/year (a fat clay) with the 6 m two-way layer: four times slower, $t_{90}$ becomes about 15 years. Doubling the load to 200 kPa doubles the settlement to 600 mm but leaves every time unchanged.</li>
+</ul></div>
+<div class="refs">References: K. Terzaghi, "Erdbaumechanik auf bodenphysikalischer Grundlage" (Deuticke, Vienna, 1925); K. Terzaghi, "Die Berechnung der Durchlässigkeitsziffer des Tones aus dem Verlauf der hydrodynamischen Spannungserscheinungen", Sitzungsberichte der Akademie der Wissenschaften in Wien (1923); K. Terzaghi, R. B. Peck and G. Mesri, "Soil Mechanics in Engineering Practice" (Wiley, 1996); R. F. Craig and J. A. Knappett, "Craig's Soil Mechanics" (CRC Press), chapter on consolidation; B. M. Das, "Principles of Geotechnical Engineering" (Cengage), chapter on compressibility of soil; D. W. Taylor, "Fundamentals of Soil Mechanics" (Wiley, 1948); J. B. Burland, M. B. Jamiolkowski and C. Viggiani, papers on the stabilisation of the Leaning Tower of Pisa (2003); Kansai International Airport Land Co. and Kyoto University papers on the settlement of the airport islands (Soils and Foundations).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Terzaghi 1-D consolidation: Fourier series for u(z, t), average degree of consolidation U(Tv) ----
+const MV = 0.0005;   // coefficient of volume compressibility (m²/kN) = 0.5 m²/MN
+const PU = new L.Plot("#c", { height: 300, xlim: [-40, 120], ylim: [-6.6, 0.6], pad: { l: 52, b: 36, t: 10, r: 12 } });
+const PT = new L.Plot("#c2", { height: 210, xlim: [-3, 3], ylim: [0, 0.35], pad: { l: 58, b: 40, t: 12, r: 12 } });
+let lt = -1.0;   // log10 of time in years
+const ui = L.controls("#ctl", {
+  H: { label: "clay thickness H", min: 1, max: 20, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  dr: { type: "select", label: "drainage", options: { two: "two-way: sand above and below", one: "one-way: sand above, rock below" }, value: "two" },
+  ds: { label: "added stress Δσ", min: 10, max: 200, step: 10, value: 100, fmt: (v) => v + " kPa" },
+  cv: { label: "coefficient of consolidation c_v", min: -1, max: 1, step: 0.05, value: Math.log10(2), fmt: (v) => L.fmt(10 ** v, 2) + " m²/yr" },
+  btns: { type: "buttons", items: [{ label: "▶ Play time", primary: true, id: "play" }] },
+}, () => draw());
+const Hdr = () => (ui.v.dr === "two" ? ui.v.H / 2 : ui.v.H);
+const CV = () => 10 ** ui.v.cv;
+// average degree of consolidation
+function Uavg(Tv) {
+  if (Tv <= 0) return 0;
+  if (Tv < 1e-3) return Math.sqrt(4 * Tv / Math.PI);
+  let s = 0; for (let m = 0; m < 400; m++) { const M = Math.PI * (2 * m + 1) / 2, e = Math.exp(-M * M * Tv); s += 2 / (M * M) * e; if (e < 1e-12) break; }
+  return 1 - s;
+}
+// excess pore pressure ratio u/u0 at Z = z / Hdr (0 at the top drain)
+function uRatio(Z, Tv) {
+  if (Tv <= 0) return Z > 0 && Z < (ui.v.dr === "two" ? 2 : 1e9) ? 1 : 0;
+  let s = 0; for (let m = 0; m < 3000; m++) { const M = Math.PI * (2 * m + 1) / 2, e = Math.exp(-M * M * Tv); if (e < 1e-9) break; s += 2 / M * Math.sin(M * Z) * e; }
+  return L.clamp(s, 0, 1);
+}
+const Tof = (t) => CV() * t / Hdr() ** 2;
+const tOfT = (Tv) => Tv * Hdr() ** 2 / CV();
+const fmtT = (t) => (t < 1 / 12 ? (t * 365).toFixed(t * 365 < 10 ? 1 : 0) + " days" : t < 2 ? (t * 12).toFixed(1) + " months" : t.toFixed(t < 20 ? 1 : 0) + " years");
+function draw() {
+  const H = ui.v.H, ds = ui.v.ds, hd = Hdr(), two = ui.v.dr === "two", t = 10 ** lt, Tv = Tof(t), sInf = MV * ds * H, U = Uavg(Tv), ink2 = L.col("ink2");
+  // left: the layer with its pore-pressure isochrones (u on x, depth down)
+  PU.setLimits([0, ds * 1.12], [-H - 0.12 * H - 0.4, 0.12 * H + 0.4]); PU.clear().axes({ xlabel: "excess pore pressure u (kPa)", ylabel: "depth (m)", yfmt: (v) => L.fmt(-v, 1), grid: true });
+  const [x0] = PU.xlim, sandH = 0.12 * H + 0.3;
+  PU.rect(x0, 0, ds * 1.12, sandH, { color: L.col("s4"), alpha: 0.35 }); PU.text("sand (drains)", x0 + 0.02 * ds, sandH / 2, { size: 11, color: L.col("ink") });
+  if (two) { PU.rect(x0, -H - sandH, ds * 1.12, -H, { color: L.col("s4"), alpha: 0.35 }); PU.text("sand (drains)", x0 + 0.02 * ds, -H - sandH / 2, { size: 11, color: L.col("ink") }); }
+  else { PU.rect(x0, -H - sandH, ds * 1.12, -H, { color: ink2, alpha: 0.35 }); PU.text("rock (no drainage)", x0 + 0.02 * ds, -H - sandH / 2, { size: 11, color: L.col("ink") }); }
+  PU.rect(x0, -H, 0, 0, { color: L.col("s7"), alpha: 0.12 }); PU.text("clay", x0 + 0.03 * ds, -H / 2, { size: 11.5, color: L.col("s7"), weight: 600 });
+  const zs = L.linspace(0, H, 121);
+  [0.02, 0.1, 0.3, 0.8].forEach((T) => { if (Math.abs(T - Tv) < 0.01) return; PU.line(zs.map((z) => ds * uRatio(z / hd, T)), zs.map((z) => -z), { color: ink2, width: 1, dash: [3, 3] });
+    const zm = H * ({ 0.02: 0.07, 0.1: 0.2, 0.3: 0.5, 0.8: two ? 0.5 : 0.85 })[T]; PU.text("T=" + T, ds * uRatio(zm / hd, T) + 0.01 * ds, -zm, { size: 10.5, color: ink2 }); });
+  PU.line(zs.map((z) => ds * uRatio(z / hd, Tv)), zs.map((z) => -z), { color: L.col("s1"), width: 3 });
+  PU.vline(ds, { color: L.col("s2"), width: 1.2, dash: [5, 4] });
+  const sNow = U * sInf;
+  // right: settlement against log time
+  const tEnd = tOfT(2.5), lo = Math.floor(Math.log10(tOfT(0.002))), hi = Math.ceil(Math.log10(tEnd));
+  PT.setLimits([lo, hi], [-sInf * 1120, sInf * 60]); PT.clear().axes({ xlabel: "time (years, log scale)", ylabel: "settlement (mm)", xfmt: (v) => L.fmt(10 ** v, 3), yfmt: (v) => L.fmt(Math.abs(v), 0), xticks: L.range(lo, hi + 1), grid: true });
+  const ls = L.linspace(lo, hi, 200); PT.line(ls, ls.map((l) => -1000 * sInf * Uavg(Tof(10 ** l))), { color: L.col("s8"), width: 2.5 });
+  [[0.197, "t₅₀"], [0.848, "t₉₀"]].forEach(([T, nm]) => { const l = Math.log10(tOfT(T)); PT.vline(l, { color: ink2, dash: [3, 3], width: 1 }); PT.text(nm, l, 0, { size: 11, color: ink2, align: "center", dy: -6 }); });
+  PT.hline(-1000 * sInf, { color: ink2, width: 1, dash: [6, 4] }); PT.text("final " + (sInf * 1000).toFixed(0) + " mm", lo, -1000 * sInf, { size: 11, color: ink2, dy: -9, dx: 4 });
+  PT.dot(L.clamp(lt, lo, hi), -1000 * sNow, { r: 6, color: L.col("s1") });
+  L.readout("#ro", {
+    "time t": fmtT(t) + " (T_v = " + L.fmt(Tv, 3) + ")",
+    "consolidation U": L.pct(U, 0),
+    "settlement now / final": (sNow * 1000).toFixed(0) + " / " + (sInf * 1000).toFixed(0) + " mm",
+    "t₅₀, t₉₀": fmtT(tOfT(0.197)) + ", " + fmtT(tOfT(0.848)),
+  });
+}
+PU.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "pore pressure now", color: L.col("s1"), kind: "line" }, { label: "earlier and later (time factor T)", color: L.col("ink2"), kind: "dash" }, { label: "load Δσ", color: L.col("s2"), kind: "dash" }, { label: "settlement", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { const lo = Math.log10(tOfT(0.002)), hi = Math.log10(tOfT(2.5)); if (lt >= hi - 1e-9 || lt < lo) lt = lo; lt = Math.min(hi, lt + dt * (hi - lo) / 7); draw(); if (lt >= hi) return false; });
+L.playButton(ui.els.play, loop, ["▶ Play time", "⏸ Pause"]);
+function init() { lt = Math.log10(tOfT(0.197)); }
+
+// mechanism flow: the start example (6 m clay, two-way drainage, 100 kPa, c_v = 2 m²/yr)
+(() => {
+  const H = 6, hd = 3, cv = 2, ds = 100, sInf = MV * ds * H, uR = (Z, T) => { let s = 0; for (let m = 0; m < 3000; m++) { const M = Math.PI * (2 * m + 1) / 2, e = Math.exp(-M * M * T); if (e < 1e-9) break; s += 2 / M * Math.sin(M * Z) * e; } return T <= 0 ? 1 : L.clamp(s, 0, 1); };
+  const RT = L.Random(7), TOK = L.range(70).map(() => [RT.u(), 0.03 + 0.94 * RT.u(), 0.05 + 0.9 * RT.u()]);   // water drops: x, depth, the pore pressure below which each has left
+  const lay = (g) => { const x = 24, w = g.W * 0.36, top = 46, h = g.H - 96; return { x, w, top, h, Y: (z) => top + z / H * h }; };
+  // the clay column with sand above and below; tokens = water drops
+  const column = (g, l, T, sink, flow = 0) => {
+    const d = sink * 1000 / 300 * 10;   // a visible but scaled surface drop
+    g.box(l.x, l.top - 22, l.w, 22, { fill: g.a("s4", 0.45), stroke: "axis", r: 2, text: "sand", size: 11 });
+    g.box(l.x, l.top + l.h, l.w, 22, { fill: g.a("s4", 0.45), stroke: "axis", r: 2, text: "sand", size: 11 });
+    g.box(l.x, l.top + d, l.w, l.h - d, { fill: g.a("s7", 0.18), stroke: "s7", r: 2 });
+    TOK.forEach(([zx, zz, th]) => { const u = uR(zz * 2, T);
+      if (u < th) return;
+      const dir = zz < 0.5 ? -1 : 1, mv = flow * (zz < 0.5 ? zz : 1 - zz) * l.h; g.dot(l.x + 8 + zx * (l.w - 16), l.top + d + zz * (l.h - d) + dir * mv, 3.2, { tone: "s1" }); });
+    if (d > 0.5) g.text(l.x + l.w + 6, l.top + d / 2, "↓ " + Math.round(sink * 1000) + " mm", { size: 11, color: "s8", bold: true, align: "left" });
+  };
+  const profile = (g, T, al = 1, tone = "s1", lw = 3) => { const x0 = g.W * 0.5, w = g.W * 0.42, l = lay(g), pts = [];
+    for (let k = 0; k <= 60; k++) { const z = H * k / 60; pts.push([x0 + w * uR(z / hd, T), l.Y(z)]); } g.line(pts, { color: tone, lw, alpha: al }); return { x0, w, l }; };
+  const axesU = (g) => { const x0 = g.W * 0.5, w = g.W * 0.42, l = lay(g); g.line([[x0, l.top], [x0, l.top + l.h]], { color: "axis" }); g.line([[x0, l.top], [x0 + w, l.top]], { color: "axis" });
+    g.text(x0 + w / 2, l.top - 16, "excess pore pressure u (0 → 100 kPa)", { size: 11, color: "ink2" }); g.line([[x0 + w, l.top], [x0 + w, l.top + l.h]], { color: "s2", dash: [4, 3] }); };
+  const T = (t) => cv * t / hd ** 2, U = (Tv) => { let s = 0; for (let m = 0; m < 400; m++) { const M = Math.PI * (2 * m + 1) / 2; s += 2 / (M * M) * Math.exp(-M * M * Tv); } return 1 - s; };
+  const steps = [
+    { how: 0, title: "The load goes on: water takes it all", dur: 3.5,
+      text: "A wide fill adds 100 kPa on a 6 m clay layer between two sand layers. The water cannot leave instantly, so at first it carries the whole 100 kPa: the excess pore pressure is 100 kPa everywhere.",
+      draw(g, p) { const l = lay(g); column(g, l, 0, 0); axesU(g); profile(g, 0.00005, g.seg(p, 0.2, 0.7)); for (let k = 0; k < 5; k++) g.arrow(l.x + (k + 0.5) * l.w / 5, l.top - 52, l.x + (k + 0.5) * l.w / 5, l.top - 26, { color: "s2", lw: 2, p: g.seg(p, 0, 0.4) }); } },
+    { how: 1, title: "Water flows to the sand", dur: 4,
+      text: "The pressure difference pushes water up into the top sand and down into the bottom sand. Next to the sand the pore pressure drops to zero at once.",
+      draw(g, p) { const l = lay(g); column(g, l, 0.02 * p + 0.002, 0, g.seg(p, 0, 1) * 0.12); axesU(g); profile(g, 0.002 + 0.02 * p); } },
+    { how: 2, title: "Grains take over: the ground settles", dur: 4,
+      text: "Where water has left, the grains carry the load and squeeze together. After " + (0.197 * 9 / 2 * 12).toFixed(1) + " months ($T_v = 0.197$) half the pore pressure is gone and the layer has settled 150 mm of its final 300 mm.",
+      draw(g, p) { const l = lay(g), Tv = 0.02 + (0.197 - 0.02) * g.seg(p, 0, 0.8); column(g, l, Tv, sInf * U(Tv), 0.05); axesU(g); profile(g, Tv); } },
+    { how: 3, title: "The middle drains last", dur: 4,
+      text: "The water in the middle has the longest way to go, 3 m to either sand: its pore pressure falls last. Twice that path would take four times as long.",
+      draw(g, p) { const l = lay(g), Tv = 0.197 + 0.3 * g.seg(p, 0, 0.8); column(g, l, Tv, sInf * U(Tv), 0.03); axesU(g); [0.05, 0.197].forEach((t) => profile(g, t, 0.45, "ink2", 1.2)); profile(g, Tv);
+        const x = g.W * 0.5 + g.W * 0.42 * uR(1, Tv); g.chip(Math.max(x, g.W * 0.62), l.Y(3), "mid-depth: " + Math.round(100 * uR(1, Tv)) + " kPa", { tone: "s1" }); } },
+    { how: 4, title: "90 % after 3.8 years", dur: 4,
+      text: "At $T_v = 0.848$, after $0.848 \\times 3^2 / 2 = 3.8$ years, 90 % of the consolidation is done: 270 mm of settlement. The last 30 mm take many more years.",
+      draw(g, p) { const l = lay(g), Tv = 0.5 + (0.848 - 0.5) * g.seg(p, 0, 0.7); column(g, l, Tv, sInf * U(Tv), 0.01); axesU(g); [0.05, 0.197, 0.5].forEach((t) => profile(g, t, 0.45, "ink2", 1.2)); profile(g, Tv);
+        g.chip(g.W * 0.72, g.H - 30, "U = " + Math.round(100 * U(Tv)) + " %, s = " + Math.round(1000 * sInf * U(Tv)) + " mm", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch water squeeze out of a clay layer", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

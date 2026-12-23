@@ -68,6 +68,21 @@ window.TOPICS = [
   { slug: "reinforced-concrete", cat: "mat", year: 1867, title: "Reinforced concrete",
     who: "Joseph-Louis Lambot (1848); Joseph Monier (1867); François Hennebique (1892)", paper: "",
     blurb: "Concrete cracks under a small pull, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam." },
+  { slug: "truss-method-of-joints", cat: "elem", year: 1847, title: "Trusses: the method of joints",
+    who: "Squire Whipple (1847)", paper: "A Work on Bridge Building (Utica, 1847)",
+    blurb: "In a pin-jointed truss every member only pulls or pushes along its own line, and balancing the forces joint by joint finds them all." },
+  { slug: "funicular-shapes", cat: "form", year: 1675, title: "Funicular shapes: hanging chains & inverted arches",
+    who: "Robert Hooke (1675)", paper: "A Description of Helioscopes, and Some Other Instruments (London, 1675)",
+    blurb: "A hanging chain finds the pure-tension shape for its loads; turned upside down, the same shape is an arch in pure compression." },
+  { slug: "arches-thrust-line", cat: "form", year: null, title: "Arches & the line of thrust",
+    who: "Robert Hooke (1675), Charles-Augustin Coulomb (1773), Jacques Heyman (1966)", paper: "J. Heyman, \"The stone skeleton\", International Journal of Solids and Structures (1966)",
+    blurb: "A masonry arch stands as long as a line of thrust fits inside its thickness; push the line out with a load and hinges form and it collapses." },
+  { slug: "bearing-capacity", cat: "geo", year: 1943, title: "Bearing capacity",
+    who: "Karl Terzaghi (1943), after Ludwig Prandtl (1921)", paper: "Theoretical Soil Mechanics (Wiley, New York, 1943)",
+    blurb: "Soil under an overloaded footing fails by a wedge that shoves soil sideways and up; its capacity grows with friction, cohesion, footing width and depth." },
+  { slug: "consolidation", cat: "geo", year: 1925, title: "Settlement & consolidation",
+    who: "Karl Terzaghi (1923–1925)", paper: "Erdbaumechanik auf bodenphysikalischer Grundlage (Vienna, 1925)",
+    blurb: "Clay under a new load settles slowly as water squeezes out of its pores, and the time grows with the square of the drainage path." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

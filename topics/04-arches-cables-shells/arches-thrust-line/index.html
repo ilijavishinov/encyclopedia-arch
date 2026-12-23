@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arches &amp; the line of thrust</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="arches-thrust-line">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A stone arch is a ring of wedge-shaped blocks, the voussoirs, often laid without any mortar strength at all. Nothing glues them together: gravity does. Each block presses on its neighbours, and the push travels from block to block around the ring down into the abutments. At every joint between two blocks, that push passes through one point, and joining those points gives the line of thrust. Stone cannot pull, so the push has to pass through the stone itself: as long as the line of thrust stays inside the thickness of the arch at every joint, the blocks squeeze together and the arch stands. A heavy load at one spot bends the line of thrust towards the edge; where it touches the edge, the joint starts to open like a hinge, and when four hinges have opened the arch turns into a mechanism and falls.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The arch is a chain of blocks that can only press on each other, never pull, so each joint passes a compressive force somewhere within its thickness.</li>
+    <li>Walking from one abutment, the force at each joint is the abutment's push plus the weight of every block (and every load) passed so far.</li>
+    <li>The line of thrust joins the points where these forces cross the joints; if one such line fits inside the arch everywhere, the arch can stand (the safe theorem).</li>
+    <li>A point load bends the line of thrust; where the line reaches the inner or outer edge, the joint can open there as a hinge.</li>
+    <li>When no line fits any more, four hinges form, alternating inside and outside, and the arch collapses as a mechanism of a few rigid pieces.</li>
+  </ol>
+</div>
+<h2>From Hooke's chain to Heyman's stone skeleton</h2>
+<p>Roman and medieval builders sized their arches by geometric rules that worked for centuries: the Pont du Gard and Gothic vaults still stand. The theory came later. Robert Hooke saw in 1675 that the ideal arch is a hanging chain turned upside down (see <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular shapes</a>). Around 1730 Pierre Couplet described how an arch fails by turning about hinges at its joints, and in 1773 Charles-Augustin Coulomb added sliding as a second way to fail. In the nineteenth century Henry Moseley and Édouard Méry drew the "line of resistance" or line of thrust inside real bridges, and engineers used it to design thousands of masonry bridges. In 1966 Jacques Heyman showed that the safe theorem of plastic theory applies to masonry, provided three assumptions hold: masonry has no tensile strength, its stresses are so low that it never crushes, and its blocks do not slide. Then, if any line of thrust in equilibrium with the loads can be drawn inside the arch, the arch is safe, even if cracks have opened. That is why so many cracked old arches still stand, and how engineers assess historic bridges and vaults today.</p>
+$$ -\frac{t}{2} \le e_i \le \frac{t}{2} \quad \text{at every joint } i $$
+<span class="fx"><b>In words:</b> the point where the thrust crosses each joint must lie within the thickness of the arch: its offset from the centre line, measured across the joint, may be at most half the thickness on either side. If one line of thrust in equilibrium with the loads satisfies this everywhere, the arch can carry those loads. The arch itself "chooses" which of the possible lines it uses, depending on small movements of its supports, but it does not matter: one is enough.<span class="sym">$e_i$ — offset of the thrust from the centre line at joint $i$, positive towards the outside (extrados) (m); $t$ — thickness of the arch ring (m)</span></span>
+$$ H = \frac{M_0(x)}{y_T(x)} $$
+<span class="fx"><b>In words:</b> the horizontal thrust is the bending moment that a simple beam of the same span would have under the same loads, divided by the height of the line of thrust above its end points. A flatter arch, with a lower thrust line, must push its abutments harder; a tall arch pushes them gently. This is the same balance as the chain's horizontal pull, turned upside down.<span class="sym">$H$ — horizontal thrust on each abutment (kN per metre of arch width); $M_0(x)$ — bending moment of a simply supported beam with the same loads, at position $x$ (kNm); $y_T(x)$ — height of the thrust line above the straight line joining its end points (m)</span></span>
+$$ \frac{t_{min}}{R} \approx 0.107 $$
+<span class="fx"><b>In words:</b> a semicircular arch carrying only its own weight needs a thickness of at least about a tenth of its radius. Thinner, and no line of thrust fits; the arch collapses with hinges at the crown, at both haunches and at the springings. This is the classic Couplet–Heyman problem; the value 0.107 (Milankovitch, 1907) is for radial joints and exact block centroids.<span class="sym">$t_{min}$ — least thickness (m); $R$ — radius of the centre line (m)</span></span>
+<p>Shape matters. A semicircle is not the funicular shape of its own weight, so its thrust line wanders: out towards the extrados at the crown and towards the intrados at the haunches, which is why semicircular arches carry heavy fill over their haunches. A parabola or catenary that follows the funicular keeps the line central and can be much thinner. A pointed Gothic arch is steeper: its thrust line stays inside under a heavy load at the crown, and it pushes its abutments less hard than a semicircle of the same span. The horizontal thrust has to be resisted by heavy abutments, by the next arch in a row, by flying buttresses, or by an iron tie.</p>
+<div class="callout"><b>Pitfalls</b>An arch fails by becoming a mechanism, not by the stone crushing: the stresses in most masonry arches are a small fraction of the stone's strength. Strength is therefore not the question, geometry is. A crack in an old arch is not automatically a sign of danger; a pattern of cracks that open alternately at the inside and the outside (a hinge pattern), or abutments that move apart, are. And for arch bridges with fill over the haunches, the most dangerous position for a heavy axle is usually near a quarter of the span, not at the crown.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Assessing a cracked or distorted masonry arch, vault or bridge; removing fill over the haunches, cutting openings through an arch or the wall above it, removing a tie rod or a buttress, or adding loads. Any of these can push the thrust line out. This page explains how arches stand and how to recognise warning signs; the assessment and any work need a structural engineer experienced with masonry and, in most places, a permit.</div>
+<p><b>About the model.</b> The lab is Heyman's limit analysis of a two-dimensional arch, 1 m wide, made of 60 blocks with radial joints (perpendicular to the centre line) and masonry weighing 20 kN/m³ (real masonry is about 18 to 24 kN/m³), on rigid abutments. No tensile strength, no crushing, no sliding are assumed, as in Heyman's theory, and there is no fill or spandrel wall over the arch. For every set of inputs it searches the three-parameter family of thrust lines (horizontal thrust, left vertical reaction and the moment of the left reaction) for the line that stays most central, and draws that one; its horizontal thrust is one possible value between the arch's minimum and maximum thrust. When even the most central line leaves the arch, the animation shows the four-hinge mechanism read off that line. A thrust line that touches the edge means collapse in theory, so real assessments demand a margin, usually expressed as a geometric safety factor on thickness. Real arches are assessed by a licensed engineer.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a semicircular arch of 10 m span (centre-line radius 5 m), 0.75 m thick, carrying only its own weight of 236 kN per metre of width. The most central line of thrust uses 72 % of the half-thickness, so the arch stands, pushing each abutment outwards with 46.5 kN per metre.</li>
+  <li>Make it thinner: at 0.55 m the line uses 98 % of the half-thickness, and at 0.50 m no line fits. Hinges open at the crown (outside), at both haunches about 54° from the crown (inside) and at a springing. The model's least thickness is 0.537 m, $t/R = 0.107$, the classic value.</li>
+  <li>Back at 0.75 m, set the load position to 25 % and press ▶: the load rises in steps of 5 kN and the arch folds on four hinges when it reaches 55 kN. At the crown (50 %) this bare semicircle fails already at 35 kN; the pointed arch of the same thickness carries a crown load up to 80 kN (it fails at 85 kN).</li>
+  <li>Switch to the parabolic arch: under its own weight it stands down to 0.145 m, about a quarter of the semicircle's least thickness, because a parabola is close to the funicular of its own weight. At 0.75 m it carries the whole 300 kN at the crown.</li>
+</ul></div>
+<div class="refs">References: J. Heyman, "The stone skeleton", International Journal of Solids and Structures 2 (1966); J. Heyman, "The Stone Skeleton: Structural Engineering of Masonry Architecture" (Cambridge University Press, 1995); J. Heyman, "The Masonry Arch" (Ellis Horwood, 1982); C.-A. Coulomb, "Essai sur une application des règles de maximis et minimis à quelques problèmes de statique relatifs à l'architecture" (Paris, 1773); P. Couplet, "De la poussée des voûtes", Mémoires de l'Académie royale des sciences (1729–1730); H. Moseley, "The Mechanical Principles of Engineering and Architecture" (London, 1843); M. Milankovitch, "Theorie der Druckkurven", Zeitschrift für Mathematik und Physik (1907); J. Ochsendorf, "Collapse of masonry structures" (PhD thesis, University of Cambridge, 2002); G. Cocchetti, G. Colasante and E. Rizzi, "On the analysis of minimum thickness in circular masonry arches", Applied Mechanics Reviews (2011); P. Block, T. Ciblac and J. Ochsendorf, "Real-time limit analysis of vaulted masonry buildings", Computers and Structures (2006).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- limit analysis of a voussoir arch (Heyman): find the most central line of thrust, show the 4-hinge mechanism if none fits ----
+const SPAN = 10, GAMMA = 20, M = 60;
+const PA = new L.Plot("#c", { height: 330, xlim: [-1.6, 11.6], ylim: [-1.4, 8.5], pad: { l: 8, r: 8, t: 8, b: 8 }, equal: true });
+const ui = L.controls("#ctl", {
+  shape: { type: "select", label: "arch shape (span 10 m)", options: { semi: "semicircular (rise 5 m)", par: "parabolic (rise 5 m)", pt: "pointed, two arcs of radius 7.5 m (rise 7.1 m)" }, value: "semi" },
+  t: { label: "thickness t", min: 0.2, max: 1.2, step: 0.05, value: 0.75, fmt: (v) => v.toFixed(2) + " m" },
+  P: { label: "point load P (per metre of width)", min: 0, max: 300, step: 5, value: 0, fmt: (v) => v + " kN" },
+  xp: { label: "load position (share of the span)", min: 5, max: 95, step: 5, value: 50, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the load until it fails", primary: true, id: "play" }] },
+}, () => { phi = 0; compute(); draw(); });
+let G = null, R = null, phi = 0, mech = null;
+// centre line: M+1 points at equal arc length, with unit tangents (left to right) and outward normals
+function centreline(shape) {
+  const n = 3000, pts = [];
+  for (let k = 0; k <= n; k++) {
+    const u = k / n;
+    if (shape === "semi") { const th = Math.PI * (1 - u); pts.push([5 + 5 * Math.cos(th), 5 * Math.sin(th)]); }
+    else if (shape === "par") { const x = SPAN * u; pts.push([x, 5 * (1 - ((x - 5) / 5) ** 2)]); }
+    else { const r = 7.5, thc = Math.acos((5 - r) / r); if (u <= 0.5) { const th = Math.PI - (Math.PI - thc) * (u / 0.5); pts.push([r + r * Math.cos(th), r * Math.sin(th)]); }
+      else { const th = thc + (Math.PI - thc) * ((u - 0.5) / 0.5); pts.push([SPAN - r - r * Math.cos(th), r * Math.sin(th)]); } }
+  }
+  const cum = [0]; for (let k = 1; k <= n; k++) cum.push(cum[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+  const Ltot = cum[n], P = [], T = [], Nn = []; let j = 0;
+  for (let i = 0; i <= M; i++) {
+    const s = Ltot * i / M; while (j < n - 1 && cum[j + 1] < s) j++;
+    const f = (s - cum[j]) / (cum[j + 1] - cum[j] || 1), p = [pts[j][0] + f * (pts[j + 1][0] - pts[j][0]), pts[j][1] + f * (pts[j + 1][1] - pts[j][1])];
+    const a = pts[Math.max(0, j - 2)], b = pts[Math.min(n, j + 3)], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let tx = (b[0] - a[0]) / d, ty = (b[1] - a[1]) / d;
+    if (shape === "pt" && i === M / 2) { tx = 1; ty = 0; }          // crown joint of the pointed arch: vertical
+    P.push(p); T.push([tx, ty]); Nn.push([-ty, tx]);
+  }
+  return { P, T, N: Nn, Ltot };
+}
+const polyArea = (q) => { let A = 0, cx = 0, cy = 0; for (let k = 0; k < q.length; k++) { const [x1, y1] = q[k], [x2, y2] = q[(k + 1) % q.length], c = x1 * y2 - x2 * y1; A += c; cx += (x1 + x2) * c; cy += (y1 + y2) * c; } A /= 2; return { A: Math.abs(A), cx: cx / (6 * A), cy: cy / (6 * A) }; };
+function setup(shape, t, Pk, xP) {
+  const C = centreline(shape), h = t / 2, IN = [], EX = [], W = [], XW = [], YW = [], blocks = [];
+  for (let i = 0; i <= M; i++) { IN.push([C.P[i][0] - h * C.N[i][0], C.P[i][1] - h * C.N[i][1]]); EX.push([C.P[i][0] + h * C.N[i][0], C.P[i][1] + h * C.N[i][1]]); }
+  for (let k = 0; k < M; k++) { const q = [IN[k], IN[k + 1], EX[k + 1], EX[k]], a = polyArea(q); blocks.push(q); W.push(GAMMA * a.A); XW.push(a.cx); YW.push(a.cy); }
+  // the point load sits on the block whose top (extrados) spans x = xP
+  let jp = 0; for (let k = 0; k < M; k++) { const x0 = Math.min(EX[k][0], EX[k + 1][0]), x1 = Math.max(EX[k][0], EX[k + 1][0]); if (xP >= x0 && xP <= x1) { jp = k; break; } }
+  const f = (xP - EX[jp][0]) / ((EX[jp + 1][0] - EX[jp][0]) || 1), yP = EX[jp][1] + f * (EX[jp + 1][1] - EX[jp][1]);
+  const cumS = [0], cumM = [0];
+  for (let k = 0; k < M; k++) { const extra = k === jp ? Pk : 0; cumS.push(cumS[k] + W[k] + extra); cumM.push(cumM[k] + W[k] * XW[k] + extra * xP); }
+  return { C, t, h, IN, EX, W, XW, YW, blocks, jp, xP, yP, Pk, cumS, cumM, Wself: L.sum(W), Wt: cumS[M] };
+}
+// offsets e_i / (t/2) of the thrust at every joint for a left reaction (H, VA) with moment mA about the origin
+function offsets(g, H, VA, mA, out) {
+  let worst = 0;
+  for (let i = 0; i <= M; i++) {
+    const Gx = -H, Gy = -(VA - g.cumS[i]), m = -mA + g.cumM[i], [tx, ty] = g.C.T[i], [nx, ny] = g.C.N[i], [px, py] = g.C.P[i];
+    if (Gx * tx + Gy * ty >= 0) return 50;                         // the joint would have to pull: impossible
+    const den = nx * Gy - ny * Gx; if (Math.abs(den) < 1e-9) return 50;
+    const e = (m - (px * Gy - py * Gx)) / den / g.h;
+    if (out) out[i] = e; worst = Math.max(worst, Math.abs(e));
+  }
+  return worst;
+}
+// inner search over (VA, mA) for a fixed H: the feasible set is convex, so a shrinking pattern search with diagonals works
+function bestFor(g, H, start) {
+  let [VA, mA] = start || [g.cumM[M] > 0 ? g.Wt - g.cumM[M] / SPAN : g.Wt / 2, 0], f = offsets(g, H, VA, mA);
+  let dV = 0.05 * g.Wt, dm = 0.3 * Math.hypot(H, g.Wt) * g.t;
+  const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  for (let it = 0; it < 400 && dV > 1e-6 * g.Wt; it++) {
+    let moved = false;
+    for (const [a, b] of dirs) { const V2 = VA + a * dV, m2 = mA + b * dm, f2 = offsets(g, H, V2, m2); if (f2 < f - 1e-12) { VA = V2; mA = m2; f = f2; moved = true; break; } }
+    if (!moved) { dV /= 2; dm /= 2; }
+  }
+  return { H, VA, mA, f };
+}
+function solveArch(g) {
+  let best = null; const hs = [];
+  for (let k = 0; k < 28; k++) { const H = g.Wt * 0.01 * Math.pow(300, k / 27); const r = bestFor(g, H, best && [best.VA, best.mA]); hs.push(r); if (!best || r.f < best.f) best = r; }
+  // golden-section refinement of H around the best grid value
+  let i = hs.indexOf(best), a = Math.log(hs[Math.max(0, i - 1)].H), b = Math.log(hs[Math.min(hs.length - 1, i + 1)].H);
+  const gr = (Math.sqrt(5) - 1) / 2; let c = b - gr * (b - a), d = a + gr * (b - a), fc = bestFor(g, Math.exp(c), [best.VA, best.mA]), fd = bestFor(g, Math.exp(d), [best.VA, best.mA]);
+  for (let it = 0; it < 22; it++) { if (fc.f < fd.f) { b = d; d = c; fd = fc; c = b - gr * (b - a); fc = bestFor(g, Math.exp(c), [fd.VA, fd.mA]); } else { a = c; c = d; fc = fd; d = a + gr * (b - a); fd = bestFor(g, Math.exp(d), [fc.VA, fc.mA]); } }
+  [fc, fd].forEach((r) => { if (r.f < best.f) best = r; });
+  const e = new Array(M + 1).fill(0); offsets(g, best.H, best.VA, best.mA, e);
+  return Object.assign(best, { e, ok: best.f <= 1 });
+}
+// ---- four-hinge mechanism read off the most central (but escaping) line ----
+function pickHinges(e) {
+  let c = [];
+  for (let i = 0; i <= M; i++) { const l = i > 0 ? e[i - 1] : -Infinity * Math.sign(e[i]), r = i < M ? e[i + 1] : -Infinity * Math.sign(e[i]);
+    if ((e[i] >= l && e[i] >= r) || (e[i] <= l && e[i] <= r)) c.push(i); }
+  const merge = (arr) => { const out = []; arr.forEach((i) => { const last = out[out.length - 1]; if (last !== undefined && Math.sign(e[last]) === Math.sign(e[i])) { if (Math.abs(e[i]) > Math.abs(e[last])) out[out.length - 1] = i; } else out.push(i); }); return out; };
+  c = merge(c);
+  // drop the least important hinges while keeping the signs alternating: an end one, or an adjacent inner pair
+  while (c.length > 4) {
+    const A = (i) => Math.abs(e[i]); let best = [0, 1, A(c[0])];
+    if (A(c[c.length - 1]) < best[2]) best = [c.length - 1, 1, A(c[c.length - 1])];
+    if (c.length >= 6) for (let k = 1; k < c.length - 2; k++) { const v = Math.max(A(c[k]), A(c[k + 1])); if (v < best[2]) best = [k, 2, v]; }
+    c.splice(best[0], best[1]);
+  }
+  if (c.length < 4 && c[0] !== 0) c.unshift(0);
+  if (c.length < 4 && c[c.length - 1] !== M) c.push(M);
+  return c.length === 4 ? c : null;
+}
+const rot = (p, o, a) => { const dx = p[0] - o[0], dy = p[1] - o[1], c = Math.cos(a), s = Math.sin(a); return [o[0] + c * dx - s * dy, o[1] + s * dx + c * dy]; };
+function buildMech(g, r) {
+  const hs = pickHinges(r.e); if (!hs) return null;
+  const HP = hs.map((i) => (r.e[i] > 0 ? g.EX[i] : g.IN[i]));
+  const r4 = Math.hypot(HP[2][0] - HP[3][0], HP[2][1] - HP[3][1]), r23 = Math.hypot(HP[2][0] - HP[1][0], HP[2][1] - HP[1][1]);
+  const pose = (ph, prev) => {        // returns transforms of the three moving pieces, or null if the linkage locks
+    const H2 = rot(HP[1], HP[0], ph), dx = HP[3][0] - H2[0], dy = HP[3][1] - H2[1], d = Math.hypot(dx, dy);
+    if (d > r4 + r23 || d < Math.abs(r4 - r23)) return null;
+    const a = (r23 * r23 - r4 * r4 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, r23 * r23 - a * a)), mx = H2[0] + a * dx / d, my = H2[1] + a * dy / d;
+    const cands = [[mx + hh * dy / d, my - hh * dx / d], [mx - hh * dy / d, my + hh * dx / d]], ref = prev || HP[2];
+    const H3 = cands.sort((p, q) => Math.hypot(p[0] - ref[0], p[1] - ref[1]) - Math.hypot(q[0] - ref[0], q[1] - ref[1]))[0];
+    const ps = Math.atan2(H3[1] - HP[3][1], H3[0] - HP[3][0]) - Math.atan2(HP[2][1] - HP[3][1], HP[2][0] - HP[3][0]);
+    const be = Math.atan2(H3[1] - H2[1], H3[0] - H2[0]) - Math.atan2(HP[2][1] - HP[1][1], HP[2][0] - HP[1][0]);
+    return { ph, ps, be, H2, H3 };
+  };
+  const place = (k, p, ps) => {      // where point p of block k goes for pose ps
+    if (k < hs[0] || k >= hs[3]) return p;
+    if (k < hs[1]) return rot(p, HP[0], ps.ph);
+    if (k >= hs[2]) return rot(p, HP[3], ps.ps);
+    const q = rot(p, HP[1], ps.be); return [q[0] + ps.H2[0] - HP[1][0], q[1] + ps.H2[1] - HP[1][1]];
+  };
+  // falls the way that lowers the weights (virtual work)
+  const pot = (ph) => { const ps = pose(ph); if (!ps) return Infinity; let V = 0; for (let k = 0; k < M; k++) V += g.W[k] * place(k, [g.XW[k], g.YW[k]], ps)[1]; return V + g.Pk * place(g.jp, [g.xP, g.yP], ps)[1]; };
+  const dir = pot(0.01) < pot(-0.01) ? 1 : -1;
+  return { hs, HP, pose, place, dir };
+}
+function compute() { G = setup(ui.v.shape, ui.v.t, ui.v.P, SPAN * ui.v.xp / 100); R = solveArch(G); mech = R.ok ? null : buildMech(G, R); }
+function draw() {
+  const g = G, ink2 = L.col("ink2"), top = Math.max(...g.EX.map((p) => p[1]));
+  PA.setLimits([-1.6, SPAN + 1.6], [-1.4, top + 2.7]); PA.clear();
+  let ps = null, prev = null; if (mech && phi > 0) { for (let a = 0; a <= phi + 1e-9; a += Math.min(0.01, phi)) { const q = mech.pose(mech.dir * a, prev); if (!q) break; ps = q; prev = q.H3; } }
+  const at = (k, p) => (ps ? mech.place(k, p, ps) : p);
+  // abutments
+  [[g.IN[0], g.EX[0], -1], [g.IN[M], g.EX[M], 1]].forEach(([a, b, s]) => { const xo = s < 0 ? Math.min(a[0], b[0]) - 1.2 : Math.max(a[0], b[0]) + 1.2;
+    const poly = [a, b, [b[0], Math.min(a[1], b[1])], [xo, Math.min(a[1], b[1])], [xo, -1.2], [s < 0 ? Math.max(a[0], b[0]) : Math.min(a[0], b[0]), -1.2]];
+    const c = PA.ctx; c.save(); c.fillStyle = L.rgba(ink2, 0.22); c.strokeStyle = ink2; c.lineWidth = 1.2; c.beginPath(); poly.forEach((p, i) => (i ? c.lineTo(PA.X(p[0]), PA.Y(p[1])) : c.moveTo(PA.X(p[0]), PA.Y(p[1])))); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  // voussoirs
+  const c = PA.ctx; c.save(); c.lineWidth = 0.8; c.strokeStyle = ink2;
+  g.blocks.forEach((q, k) => { c.fillStyle = L.rgba(L.col("s4"), k % 2 ? 0.22 : 0.32); c.beginPath(); q.forEach((p, i) => { const r = at(k, p); i ? c.lineTo(PA.X(r[0]), PA.Y(r[1])) : c.moveTo(PA.X(r[0]), PA.Y(r[1])); }); c.closePath(); c.fill(); c.stroke(); });
+  c.restore();
+  // line of thrust (only while the arch is still in its original shape)
+  if (!ps) { const pts = R.e.map((e, i) => { const ee = L.clamp(e, -3, 3); return [g.C.P[i][0] + ee * g.h * g.C.N[i][0], g.C.P[i][1] + ee * g.h * g.C.N[i][1]]; });
+    PA.line(pts.map((p) => p[0]), pts.map((p) => p[1]), { color: R.ok ? L.col("s1") : L.col("s8"), width: 2.5 });
+    const yH = 0.35; PA.arrow(-0.3, yH, -1.4, yH, { color: L.col("s3"), width: 2.5, head: 9 }); PA.arrow(SPAN + 0.3, yH, SPAN + 1.4, yH, { color: L.col("s3"), width: 2.5, head: 9 });
+    PA.text("H = " + R.H.toFixed(1) + " kN", -1.5, yH + 0.45, { size: 11, weight: 600, color: L.col("s3") }); }
+  // hinges
+  if (mech) mech.hs.forEach((i, k) => { const p = ps ? (k === 0 || k === 3 ? mech.HP[k] : k === 1 ? ps.H2 : ps.H3) : mech.HP[k]; PA.marker(p[0], p[1], { r: 7, color: L.col("s8"), width: 2.5 }); });
+  // point load
+  if (g.Pk > 0) { const p = at(g.jp, [g.xP, g.yP]); PA.arrow(p[0], p[1] + 1.5, p[0], p[1] + 0.05, { color: L.col("s2"), width: 3, head: 11 }); PA.text("P = " + g.Pk + " kN", p[0] + 0.15, p[1] + 1.3, { size: 11.5, weight: 600, color: L.col("s2") }); }
+  PA.text(R.ok ? "a line of thrust fits: the arch stands" : "no line of thrust fits: four hinges, the arch collapses", SPAN / 2, top + 2.35, { size: 12.5, weight: 600, color: R.ok ? L.col("s3") : L.col("s8"), align: "center" });
+  L.readout("#ro", {
+    "verdict": R.ok ? "stands" : "collapses",
+    "thrust line uses": Math.round(R.f * 100) + " % of the half-thickness",
+    "horizontal thrust H (central line)": R.H.toFixed(1) + " kN/m",
+    "arch weight": g.Wself.toFixed(0) + " kN/m",
+  });
+}
+PA.ondraw = draw;
+L.legend("#leg", [{ label: "line of thrust (fits)", color: L.col("s1"), kind: "line" }, { label: "line of thrust (escapes)", color: L.col("s8"), kind: "line" }, { label: "hinge", color: L.col("s8"), kind: "dot" }, { label: "point load", color: L.col("s2"), kind: "line" }, { label: "horizontal thrust", color: L.col("s3"), kind: "line" }]);
+let failing = false;
+const loop = L.loop((dt) => {
+  if (!failing) { if (R.ok) { if (ui.v.P >= 300) return false; ui.set("P", Math.min(300, ui.v.P + 5), false); phi = 0; compute(); draw(); if (!R.ok) failing = true; return; } failing = true; }
+  phi = Math.min(0.3, phi + dt * 0.15); draw(); if (phi >= 0.3) { failing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Raise the load until it fails", "⏸ Pause"]);
+function init() { phi = 0; failing = false; compute(); }
+
+// mechanism flow: a semicircular arch 0.6 m thick, first under its own weight, then with a load at the quarter point
+(() => {
+  const g0 = setup("semi", 0.6, 0, 2.5), r0 = solveArch(g0);
+  const g1 = setup("semi", 0.6, 60, 2.5), r1 = solveArch(g1), m1 = r1.ok ? null : buildMech(g1, r1);
+  const view = (g) => { const s = Math.min((g.W - 40) / 12.4, (g.H - 70) / 7.2), ox = (g.W - 10 * s) / 2, oy = g.H - 34; return { X: (x) => ox + x * s, Y: (y) => oy - y * s, s, ox, oy }; };
+  const tline = (G0, r, v) => r.e.map((e, i) => { const ee = L.clamp(e, -3, 3); return [v.X(G0.C.P[i][0] + ee * G0.h * G0.C.N[i][0]), v.Y(G0.C.P[i][1] + ee * G0.h * G0.C.N[i][1])]; });
+  const arch = (g, G0, v, { hl = -1, upto = M, place = null, alpha = 1 } = {}) => {
+    g.line([[v.X(-1.3), v.oy], [v.X(11.3), v.oy]], { color: "ink2" });
+    G0.blocks.forEach((q, k) => { const pts = q.map((p) => { const r = place ? place(k, p) : p; return [v.X(r[0]), v.Y(r[1])]; });
+      g.line(pts, { close: true, fill: g.a(k === hl ? "s4" : "s4", k < upto ? (k % 2 ? 0.3 : 0.45) : 0.1), color: "ink2", lw: 0.8, alpha }); });
+  };
+  const arrowOn = (g, v, x, y, P, lbl, p = 1) => { g.arrow(v.X(x), v.Y(y) - 46, v.X(x), v.Y(y) - 3, { color: "s2", lw: 3, p, head: 10 }); g.text(v.X(x) + 8, v.Y(y) - 40, lbl, { size: 11.5, color: "s2", bold: true, align: "left", alpha: p }); };
+  const steps = [
+    { how: 0, title: "Blocks that can only press", dur: 3.5,
+      text: "A semicircular arch of 10 m span, 0.6 m thick, built of 60 stone blocks weighing " + g0.Wself.toFixed(0) + " kN per metre of width in total. No mortar holds them: each joint can pass a push, but never a pull.",
+      draw(g, p) { const v = view(g); arch(g, g0, v, { upto: Math.round(g.seg(p, 0, 0.8) * M) }); } },
+    { how: 1, title: "Adding up the forces from one abutment", dur: 4.5,
+      text: "Start at the left abutment with a push of H = " + r0.H.toFixed(1) + " kN horizontally. At each joint the force is that push plus the weight of every block passed so far, so it turns and grows as it climbs.",
+      draw(g, p) { const v = view(g); arch(g, g0, v); const pts = tline(g0, r0, v), n = Math.max(1, Math.round(g.seg(p, 0, 0.9) * M));
+        g.line(pts.slice(0, n + 1), { color: "s1", lw: 2.5 });
+        [0, 10, 20, 30].filter((i) => i <= n).forEach((i) => { const Gx = r0.H, Gy = r0.VA - g0.cumS[i], sc = 0.6, [x, y] = pts[i]; g.arrow(x - Gx * sc, y + Gy * sc, x, y, { color: "s7", lw: 2 }); }); } },
+    { how: 2, title: "The line of thrust fits: it stands", dur: 4,
+      text: "Joining the points where the force crosses each joint gives the line of thrust. Under its own weight one line fits inside the 0.6 m ring everywhere, using " + Math.round(r0.f * 100) + " % of the half-thickness: the arch is safe.",
+      draw(g, p) { const v = view(g); arch(g, g0, v); g.line(tline(g0, r0, v), { color: "s1", lw: 2.5 }); g.chip(g.W / 2, 22, "inside the thickness everywhere", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) });
+        g.arrow(v.X(-0.3), v.Y(0.4), v.X(-1.3), v.Y(0.4), { color: "s3", lw: 2.5, p: g.seg(p, 0.5, 0.9) }); g.arrow(v.X(10.3), v.Y(0.4), v.X(11.3), v.Y(0.4), { color: "s3", lw: 2.5, p: g.seg(p, 0.5, 0.9) }); } },
+    { how: 3, title: "A load at the quarter point bends it out", dur: 4.5,
+      text: "Put 60 kN at the quarter point. The thrust line kinks under the load and swings towards the edges; even the most central line now reaches " + Math.round(r1.f * 100) + " % of the half-thickness, outside the stone where it is drawn red.",
+      draw(g, p) { const v = view(g); arch(g, g1, v); const u = g.seg(p, 0, 0.7), a = tline(g0, r0, v), b = tline(g1, r1, v);
+        g.line(a.map((q, i) => [g.lerp(q[0], b[i][0], u), g.lerp(q[1], b[i][1], u)]), { color: u > 0.5 ? "s8" : "s1", lw: 2.5 }); arrowOn(g, v, g1.xP, g1.yP, 60, "60 kN", g.seg(p, 0, 0.3)); } },
+    { how: 4, title: "Four hinges: a mechanism", dur: 4,
+      text: "Where the line leaves the ring the joints open: four hinges, alternately at the inside and the outside edge. Three rigid pieces linked by four hinges can move, so nothing holds the load any more.",
+      draw(g, p) { const v = view(g); arch(g, g1, v); g.line(tline(g1, r1, v), { color: "s8", lw: 2, alpha: 0.6 }); arrowOn(g, v, g1.xP, g1.yP, 60, "60 kN");
+        if (m1) m1.HP.forEach((h, k) => { const q = g.seg(p, k * 0.18, k * 0.18 + 0.25); g.ring(v.X(h[0]), v.Y(h[1]), 9, { tone: "s8", lw: 3, alpha: q }); g.text(v.X(h[0]), v.Y(h[1]) - 18, "hinge " + (k + 1), { size: 11, color: "s8", bold: true, alpha: q }); }); } },
+    { how: 4, title: "Collapse", dur: 4,
+      text: "The load pushes its piece down, the hinges open further and the arch folds. Nothing has crushed: the arch failed because its shape could no longer contain the thrust, not because the stone was too weak.",
+      draw(g, p) { const v = view(g); if (!m1) { arch(g, g1, v); return; }
+        const ph = 0.3 * g.seg(p, 0.05, 1); let ps = null, prev = null; for (let a = 0; a <= ph + 1e-9; a += 0.01) { const q = m1.pose(m1.dir * a, prev); if (!q) break; ps = q; prev = q.H3; }
+        arch(g, g1, v, { place: ps ? (k, pt) => m1.place(k, pt, ps) : null }); const lp = ps ? m1.place(g1.jp, [g1.xP, g1.yP], ps) : [g1.xP, g1.yP]; arrowOn(g, v, lp[0], lp[1], 60, "60 kN");
+        if (ps) [m1.HP[0], ps.H2, ps.H3, m1.HP[3]].forEach((h) => g.ring(v.X(h[0]), v.Y(h[1]), 8, { tone: "s8", lw: 2.5 })); } },
+  ];
+  L.flow({ title: "Watch the line of thrust carry an arch, then escape", steps, height: (w) => Math.max(300, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

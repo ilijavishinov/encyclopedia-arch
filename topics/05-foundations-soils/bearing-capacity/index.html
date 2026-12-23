@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bearing capacity</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="bearing-capacity">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Press your fist slowly into wet sand on a beach. At first it sinks a little, then quite suddenly it plunges and the sand bulges up beside it. The sand under your fist did not get crushed: a wedge of it was pushed down with your fist, and that wedge shoved the sand next to it sideways and up along curved slip surfaces. A footing fails the same way. The soil resists in three ways: its cohesion, the glue between clay particles acting along the slip surfaces; the weight of the soil beside the footing, which holds down the soil that wants to heave up; and the friction inside the soil wedge itself, which grows with the footing's width. Friction is the strongest lever: a few degrees more friction angle can double the capacity.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The footing presses on the soil below with a pressure $q_{app}$, its load divided by its area.</li>
+    <li>A wedge of soil right under the footing is trapped by friction against its base and moves down with it as one block.</li>
+    <li>The wedge shoves the soil beside it sideways along curved slip surfaces (log spirals), the radial shear zone.</li>
+    <li>That soil pushes a passive wedge next to the footing upwards and outwards, so the ground beside the footing heaves.</li>
+    <li>Cohesion along the slip surfaces, the weight of soil beside the footing and the weight of the soil in the mechanism resist; their sum is the bearing capacity $q_{ult}$.</li>
+  </ol>
+</div>
+<h2>Prandtl (1921), Terzaghi (1943) and the leaning grain elevator</h2>
+<p>Ludwig Prandtl solved the problem of a rigid punch pressed into a plastic material in 1920–1921, and Hans Reissner added the effect of a surcharge beside it in 1924. Karl Terzaghi, the founder of soil mechanics, combined these results with the weight of the soil and the roughness of a real footing in "Theoretical Soil Mechanics" (1943), giving the three-term equation that every foundation course still starts from. Later work by George Meyerhof (1951, 1963) and Aleksandar Vesić (1973) refined the factors and added corrections for footing shape, depth, inclined loads and sloping ground, which today's codes use. The classic full-scale failure is the Transcona grain elevator near Winnipeg, Canada: in October 1913, as it was first filled, the pressure under its raft reached the bearing capacity of the clay, and within about a day the building tilted by about 27° while the ground on one side heaved up. Ralph Peck and Frank Bryant showed in 1953 that the calculated capacity, about 6,400 psf, matched the pressure at failure, about 6,200 psf (roughly 300 kPa). The elevator was jacked back upright and used for decades.</p>
+$$ q_{ult} = c\,N_c + q\,N_q + \tfrac{1}{2}\,\gamma\,B\,N_\gamma $$
+<span class="fx"><b>In words:</b> the pressure a long (strip) footing can take before the soil fails is the sum of three parts: one from cohesion, one from the soil beside the footing that holds the heave down, and one from the weight and friction of the soil inside the mechanism, which grows with the footing's width. Each part is a soil property times a bearing capacity factor that depends only on the friction angle.<span class="sym">$q_{ult}$ — ultimate bearing capacity (kPa = kN/m²); $c$ — cohesion (kPa); $q$ — effective overburden pressure at the footing base, the weight of soil above it (kPa); $\gamma$ — effective unit weight of the soil below the base (kN/m³); $B$ — footing width (m); $N_c, N_q, N_\gamma$ — bearing capacity factors</span></span>
+$$ N_q = \frac{e^{2\left(\frac{3\pi}{4} - \frac{\phi}{2}\right)\tan\phi}}{2\cos^2\!\left(45^\circ + \frac{\phi}{2}\right)}, \qquad N_c = \frac{N_q - 1}{\tan\phi} $$
+<span class="fx"><b>In words:</b> Terzaghi's factors grow explosively with the friction angle, because the log-spiral slip surfaces get longer and the mechanism has to push a larger and larger body of soil: $N_q$ is 1 at 0°, about 22 at 30° and about 81 at 40°. For a clay loaded quickly, with no friction ($\phi = 0$), $N_c$ is 5.7 in Terzaghi's version (Prandtl's exact value for a smooth footing is $2 + \pi = 5.14$). The third factor $N_\gamma$ has no simple closed form; the lab uses Coduto's approximation of Terzaghi's chart, $N_\gamma \approx 2 (N_q + 1) \tan\phi / (1 + 0.4 \sin 4\phi)$, within about 10 %.<span class="sym">$\phi$ — angle of internal friction of the soil (degrees); $e$ — Euler's number</span></span>
+$$ FS = \frac{q_{ult}}{q_{app}}, \qquad q_{all} = \frac{q_{ult}}{3} $$
+<span class="fx"><b>In words:</b> the factor of safety is how many times the capacity exceeds the pressure actually applied. Because soil properties are uncertain, Terzaghi's classic advice was a factor of about 3 for footings, which gives the allowable bearing pressure. Modern limit-state codes such as Eurocode 7 apply partial factors to the loads and soil strengths instead; those are design-code coefficients, not physics.<span class="sym">$FS$ — factor of safety; $q_{app}$ — applied pressure (kPa); $q_{all}$ — allowable bearing pressure (kPa)</span></span>
+<h2>What the water table does</h2>
+<p>Below the water table the soil grains are buoyed up: their effective unit weight drops from about 18 to 20 kN/m³ to roughly 10 kN/m³. A rising water table therefore weakens both the overburden term and the weight term, and with water at the ground surface a footing on sand loses close to half its capacity. That is one reason why foundations are checked for the highest groundwater level expected, and why a flood or a broken water main can undermine footings that were safe for years. The footing's load comes down the building as on the page on <a href="../../01-forces-loads/load-paths/index.html">load paths</a> and <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas</a>; whether the soil carries it is a question of bearing capacity and, for clay, also of slow <a href="../../05-foundations-soils/consolidation/index.html">settlement</a>, which often governs before strength does.</p>
+<div class="callout"><b>Pitfalls</b>Bearing capacity is a strength check, not a settlement check: a footing can be safe against shear failure and still settle too much. Loose sands and soft clays do not fail in the neat general-shear mechanism drawn here but by local or punching shear at lower loads, for which Terzaghi reduced the strength parameters. For a quickly loaded saturated clay use $\phi = 0$ and the undrained strength as $c$; using a drained friction angle for it overestimates the capacity badly. And digging next to an existing footing removes the soil whose weight holds the passive wedge down: the $q N_q$ term disappears.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Choosing and sizing foundations, interpreting soil investigations, underpinning, and any excavation next to or below existing footings. These need a site investigation and a geotechnical or structural engineer, and in most places a permit. This page explains why soil fails under a footing; it is not a design method.</div>
+<p><b>About the model.</b> The lab uses Terzaghi's general-shear equation for a long strip footing with a rough base on uniform soil: $N_q$ and $N_c$ as above (5.7 at $\phi = 0$), $N_\gamma$ from Coduto's approximation. Unit weights: 18 kN/m³ above the water table, 20 kN/m³ saturated below it, so 10.2 kN/m³ effective. A water table between the base and one width below it is handled by the usual linear interpolation of the unit weight (Das). The drawing is Terzaghi's mechanism: a wedge with sides at $\phi$ to the base, log-spiral zones centred on the footing edges, and passive wedges at $45^\circ - \phi/2$; the soil above the base level is treated only as a surcharge. Shape, depth and load-inclination factors are left out, and the factor of safety is on the gross pressure. Real foundations are designed by a licensed engineer to the local code, from a site investigation.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a strip footing 2 m wide, 1 m deep in sand with $\phi = 30^\circ$, no cohesion, the water table deep. Capacity 766 kPa against 200 kPa applied: factor of safety 3.8. The overburden term (404 kPa) and the width term (362 kPa) share the work.</li>
+  <li>Change only the friction angle: at 25° the capacity falls to 394 kPa (FS 2.0), at 35° it rises to 1597 kPa (FS 8.0). Watch the slip surfaces stretch further sideways as the angle grows.</li>
+  <li>Drag the water table (the blue line) up to the ground surface: the capacity drops to 434 kPa and the factor of safety to 2.2, because the soil below the water is buoyed up to about half its weight.</li>
+  <li>Model a soft clay loaded quickly: $\phi = 0$, cohesion 30 kPa. The capacity is $5.7 \times 30 + 18 = 189$ kPa, less than the 200 kPa applied: the footing fails, and making it wider does not help at all, because with $\phi = 0$ the width term vanishes. Only a deeper footing or a lower pressure does.</li>
+</ul></div>
+<div class="refs">References: K. Terzaghi, "Theoretical Soil Mechanics" (Wiley, New York, 1943); L. Prandtl, "Über die Eindringungsfestigkeit (Härte) plastischer Baustoffe und die Festigkeit von Schneiden", Zeitschrift für angewandte Mathematik und Mechanik (1921); H. Reissner, "Zum Erddruckproblem", Proceedings of the 1st International Congress of Applied Mechanics (Delft, 1924); G. G. Meyerhof, "The ultimate bearing capacity of foundations", Géotechnique (1951); A. S. Vesić, "Analysis of ultimate loads of shallow foundations", Journal of the Soil Mechanics and Foundations Division, ASCE (1973); D. P. Coduto, "Foundation Design: Principles and Practices" (Prentice Hall), chapter on bearing capacity; B. M. Das, "Principles of Foundation Engineering" (Cengage), chapter on shallow foundations; R. B. Peck and F. G. Bryant, "The bearing-capacity failure of the Transcona elevator", Géotechnique (1953); Canadian Geotechnical Society, "Transcona Grain Elevator" heritage site summary; EN 1997-1 "Eurocode 7: Geotechnical design" (CEN, 2004), annex D.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Terzaghi's strip footing: capacity terms, the general-shear mechanism and the water table ----
+const GAM = 18, GSAT = 20, GW = 9.81, GEFF = GSAT - GW;    // unit weights (kN/m³)
+let dw = 20;                                               // water table depth below ground (m); 20 = deep
+const PS = new L.Plot("#c", { height: 320, xlim: [-8, 8], ylim: [-8, 1.5], pad: { l: 8, r: 8, t: 8, b: 8 }, equal: true });
+const PB = new L.Plot("#c2", { height: 210, xlim: [-0.5, 4.5], ylim: [0, 1000], pad: { l: 52, b: 40, t: 12 } });
+const ui = L.controls("#ctl", {
+  B: { label: "footing width B", min: 0.5, max: 4, step: 0.25, value: 2, fmt: (v) => v.toFixed(2) + " m" },
+  Df: { label: "footing depth D", min: 0, max: 3, step: 0.25, value: 1, fmt: (v) => v.toFixed(2) + " m" },
+  phi: { label: "friction angle φ", min: 0, max: 40, step: 1, value: 30, fmt: (v) => v + "°" },
+  c: { label: "cohesion c", min: 0, max: 60, step: 1, value: 0, fmt: (v) => v + " kPa" },
+  qa: { label: "applied pressure q_app (drag the blue water table in the picture)", min: 50, max: 600, step: 10, value: 200, fmt: (v) => v + " kPa" },
+}, () => draw());
+function factors(phiDeg) {
+  const f = phiDeg * Math.PI / 180;
+  if (phiDeg < 1e-6) return { Nq: 1, Nc: 1.5 * Math.PI + 1, Ng: 0 };          // limit of Terzaghi's Nc at φ = 0: 5.71
+  const Nq = Math.exp(2 * (0.75 * Math.PI - f / 2) * Math.tan(f)) / (2 * Math.cos(Math.PI / 4 + f / 2) ** 2);
+  return { Nq, Nc: (Nq - 1) / Math.tan(f), Ng: 2 * (Nq + 1) * Math.tan(f) / (1 + 0.4 * Math.sin(4 * f)) };
+}
+function capacity(B, Df, phi, c, dwt) {
+  const F = factors(phi);
+  const q = dwt >= Df ? GAM * Df : GAM * dwt + GEFF * (Df - dwt);            // effective overburden at the base (kPa)
+  const g = dwt <= Df ? GEFF : dwt >= Df + B ? GAM : GEFF + (dwt - Df) / B * (GAM - GEFF);
+  const tc = c * F.Nc, tq = q * F.Nq, tg = 0.5 * g * B * F.Ng;
+  return Object.assign({ q, g, tc, tq, tg, qult: tc + tq + tg }, F);
+}
+// Terzaghi's mechanism for the right half (left half mirrored), in metres, base centre at (0, -Df)
+function mechanism(B, Df, phiDeg) {
+  const f = phiDeg * Math.PI / 180, b = B / 2, y0 = -Df, r0 = b / Math.cos(f), a = Math.PI / 4 - f / 2, sweep = Math.PI - f - a;
+  const apex = [0, y0 - b * Math.tan(f)], spiral = [];
+  // log spiral centred on the footing edge: from the apex (direction pi + phi) round through straight down to D (direction 2 pi - a)
+  for (let k = 0; k <= 40; k++) { const th = sweep * k / 40, r = r0 * Math.exp(th * Math.tan(f)), ang = Math.PI + f + th; spiral.push([b + r * Math.cos(ang), y0 + r * Math.sin(ang)]); }
+  const D = spiral[spiral.length - 1], r1 = r0 * Math.exp(sweep * Math.tan(f)), E = [b + 2 * r1 * Math.cos(a), y0];
+  return { b, y0, apex, spiral, D, E, r1, depth: Math.max(...spiral.map((p) => y0 - p[1])) };
+}
+function draw() {
+  const B = ui.v.B, Df = ui.v.Df, phi = ui.v.phi, C = capacity(B, Df, phi, ui.v.c, dw), Mx = mechanism(B, Df, phi), ink2 = L.col("ink2");
+  const half = Math.max(Mx.E[0] + 1.2, 4), deep = Math.max(Df + Mx.depth + 1.2, 4);
+  PS.setLimits([-half, half], [-deep, 1.6]); PS.clear();
+  const [x0, x1] = PS.xlim, [y0b, y1t] = PS.ylim;
+  PS.rect(x0, y0b, x1, 0, { color: L.col("s4"), alpha: 0.12 });
+  if (dw < -y0b) PS.rect(x0, y0b, x1, -dw, { color: L.col("s1"), alpha: 0.12 });
+  // zones of the mechanism, both sides
+  const zone = (pts, col, al) => { const c = PS.ctx; c.save(); c.globalAlpha = al; c.fillStyle = col; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(PS.X(p[0]), PS.Y(p[1])) : c.moveTo(PS.X(p[0]), PS.Y(p[1])))); c.closePath(); c.fill(); c.restore(); };
+  const edge = [Mx.b, Mx.y0];
+  [1, -1].forEach((s) => { const m = (p) => [s * p[0], p[1]];
+    zone([m(edge), ...Mx.spiral.map(m)], L.col("s7"), 0.22);
+    zone([m(edge), m(Mx.D), m(Mx.E)], L.col("s3"), 0.22);
+    PS.line(Mx.spiral.map((p) => s * p[0]), Mx.spiral.map((p) => p[1]), { color: L.col("s8"), width: 2.2 });
+    PS.line([s * Mx.D[0], s * Mx.E[0]], [Mx.D[1], Mx.E[1]], { color: L.col("s8"), width: 2.2 });
+    PS.line([s * Mx.b, s * Mx.D[0]], [Mx.y0, Mx.D[1]], { color: L.col("s8"), width: 1, dash: [4, 3] });
+    PS.arrow(s * (Mx.E[0] - 0.35 * (Mx.E[0] - Mx.D[0])), Mx.y0 + 0.1, s * (Mx.E[0] - 0.35 * (Mx.E[0] - Mx.D[0])) + s * 0.25, Mx.y0 + 0.75, { color: L.col("s3"), width: 2, head: 8 });
+  });
+  zone([[-Mx.b, Mx.y0], [Mx.b, Mx.y0], Mx.apex], L.col("s1"), 0.3);
+  PS.line([-Mx.b, Mx.apex[0], Mx.b], [Mx.y0, Mx.apex[1], Mx.y0], { color: L.col("s8"), width: 2.2 });
+  // ground, footing, column, load
+  PS.line([x0, x1], [0, 0], { color: L.col("ink"), width: 1.5 });
+  PS.rect(-Mx.b, -Df, Mx.b, -Df + 0.4, { color: ink2, alpha: 0.6, stroke: L.col("ink"), width: 1.2 });
+  PS.rect(-0.2, -Df + 0.4, 0.2, 1.0, { color: ink2, alpha: 0.6, stroke: L.col("ink"), width: 1.2 });
+  PS.arrow(0, 1.5, 0, 1.0, { color: L.col("s2"), width: 3, head: 10 });
+  PS.text("q_app = " + ui.v.qa + " kPa", 0.35, 1.25, { size: 11.5, weight: 600, color: L.col("s2") });
+  // water table
+  if (dw < -y0b) { PS.line([x0, x1], [-dw, -dw], { color: L.col("s1"), width: 2.5 }); PS.text("▽ water table " + dw.toFixed(2) + " m (drag)", x0 + 0.2, -dw + 0.3, { size: 11, color: L.col("s1"), weight: 600 }); }
+  else PS.text("water table deep (drag up from the bottom edge)", x0 + 0.2, y0b + 0.35, { size: 11, color: L.col("s1") });
+  PS.text("I wedge", 0, Mx.y0 - Mx.b * Math.tan(phi * Math.PI / 180) * 0.45 - 0.05, { size: 10.5, color: L.col("ink"), align: "center" });
+  // bars: the three terms, the total and the applied pressure
+  const vals = [C.tc, C.tq, C.tg, C.qult], top = Math.max(C.qult, ui.v.qa) * 1.15;
+  PB.setLimits([-0.5, 4.5], [0, top]); PB.clear().axes({ ylabel: "pressure (kPa)", xticks: [], grid: true });
+  PB.bars([0, 1, 2, 3], vals, 0.62, { colors: [L.col("s7"), L.col("s4"), L.col("s3"), L.col("s1")] });
+  ["c·Nc", "q·Nq", "½γB·Nγ", "q_ult"].forEach((s, i) => { PB.text(s, i, 0, { size: 11, align: "center", dy: 14, color: L.col("ink") }); PB.text(vals[i].toFixed(0), i, vals[i], { size: 11, align: "center", dy: -9, weight: 600 }); });
+  PB.hline(ui.v.qa, { color: L.col("s2"), width: 2, dash: [6, 4] }); PB.text("applied " + ui.v.qa + " kPa", 4.45, ui.v.qa, { size: 11, align: "right", dy: -9, color: L.col("s2"), weight: 600 });
+  const FS = C.qult / ui.v.qa;
+  L.readout("#ro", {
+    "capacity q_ult": C.qult.toFixed(0) + " kPa",
+    "factor of safety": FS.toFixed(1) + (FS < 1 ? " (fails)" : FS < 3 ? " (below the usual 3)" : ""),
+    "Nc, Nq, Nγ": C.Nc.toFixed(1) + ", " + C.Nq.toFixed(1) + ", " + C.Ng.toFixed(1),
+    "overburden q, γ below": C.q.toFixed(1) + " kPa, " + C.g.toFixed(1) + " kN/m³",
+  });
+}
+PS.ondraw = draw; PB.ondraw = draw;
+let dragW = false;
+PS.interact({
+  down(x, y) { const yy = dw < -PS.ylim[0] ? -dw : PS.ylim[0] + 0.2; if (Math.abs(PS.Y(y) - PS.Y(yy)) < 14) { dragW = true; return true; } return false; },
+  drag(x, y) { if (!dragW) return; dw = L.clamp(Math.round(-y * 4) / 4, 0, 20); if (-dw <= PS.ylim[0] + 0.1) dw = 20; draw(); },
+  up() { dragW = false; },
+});
+L.legend("#leg", [{ label: "I: wedge moving down with the footing", color: L.col("s1"), kind: "box" }, { label: "II: radial shear zone", color: L.col("s7"), kind: "box" }, { label: "III: passive wedge pushed up", color: L.col("s3"), kind: "box" }, { label: "slip surfaces", color: L.col("s8"), kind: "line" }, { label: "below the water table", color: L.rgba(L.col("s1"), 0.35), kind: "box" }]);
+function init() { dw = 20; }
+
+// mechanism flow: the start example (B = 2 m, D = 1 m, φ = 30°, sand) failing step by step
+(() => {
+  const B = 2, Df = 1, phi = 30, C = capacity(B, Df, phi, 0, 20), Mx = mechanism(B, Df, phi);
+  const view = (g, w) => { const s = Math.min(w / (2 * Mx.E[0] + 1.5), (g.H - 60) / (Df + Mx.depth + 2.2)), ox = w / 2, oy = 30 + 1.6 * s; return { X: (x) => ox + x * s, Y: (y) => oy - y * s, s }; };
+  const scene = (g, v, { hl = -1, push = 0, heave = 0, al = [0.12, 0.12, 0.12] } = {}) => {
+    const P = (p) => [v.X(p[0]), v.Y(p[1])], E = Mx.E[0];
+    g.line([P([-E - 0.6, 0]), P([E + 0.6, 0])], { color: "ink", lw: 1.5 });
+    [1, -1].forEach((s) => { const m = (p) => P([s * p[0], p[1]]);
+      g.line([m([Mx.b, Mx.y0]), ...Mx.spiral.map(m)], { close: true, fill: g.a("s7", hl === 2 ? 0.4 : al[1]), color: hl === 2 ? "s8" : "axis", lw: hl === 2 ? 2 : 1 });
+      const lift = heave * 0.15;
+      g.line([m([Mx.b, Mx.y0]), m(Mx.D), m([Mx.E[0], Mx.y0])].map((q, i) => [q[0], q[1] - (i === 1 ? 0 : lift * v.s)]), { close: true, fill: g.a("s3", hl === 3 ? 0.45 : al[2]), color: hl === 3 ? "s8" : "axis", lw: hl === 3 ? 2 : 1 }); });
+    const d = push * 0.3;
+    g.line([P([-Mx.b, Mx.y0 - d]), P([Mx.b, Mx.y0 - d]), P([Mx.apex[0], Mx.apex[1] - d])], { close: true, fill: g.a("s1", hl === 1 ? 0.5 : al[0]), color: hl === 1 ? "s8" : "axis", lw: hl === 1 ? 2 : 1 });
+    const [fx, fy] = P([-Mx.b, -Df + 0.4 - d]); g.box(fx, fy, B * v.s, 0.4 * v.s, { fill: "ink2", stroke: "ink", r: 2, lw: 1 });
+    const [cx, cy] = P([-0.2, 1.0]); g.box(cx, cy, 0.4 * v.s, (1.0 - (-Df + 0.4 - d)) * v.s, { fill: "ink2", stroke: "ink", r: 1, lw: 1 });
+  };
+  const bars = (g, n, p) => { const x = g.W * 0.7, w = g.W * 0.27, top = 40, h = g.H - 90;
+    g.text(x + w / 2, 22, "capacity terms (kPa)", { size: 12, bold: true });
+    g.bars(x, top, w, h, [C.tc, C.tq, C.tg, C.qult].map((v, i) => (i < n ? v : 0) * (i === n - 1 ? p : 1)), { max: C.qult * 1.1, labels: ["c·Nc", "q·Nq", "½γBNγ", "total"], toneOf: (k) => ["s7", "s4", "s3", "s1"][k] });
+    [C.tc, C.tq, C.tg, C.qult].forEach((v, i) => { if (i < n) g.text(x + (i + 0.5) * w / 4, top + h - (v / (C.qult * 1.1)) * h * (i === n - 1 ? p : 1) - 9, v.toFixed(0), { size: 11, bold: true, alpha: i === n - 1 ? p : 1 }); }); };
+  const steps = [
+    { how: 0, title: "The footing presses down", dur: 3.5,
+      text: "A strip footing 2 m wide, 1 m deep in sand ($\\phi = 30^\\circ$, 18 kN/m³) presses on the soil below. Raise its pressure and, at some point, the soil gives way.",
+      draw(g, p) { const v = view(g, g.W); scene(g, v); for (let k = -2; k <= 2; k++) g.arrow(v.X(k * 0.45), v.Y(1.9) , v.X(k * 0.45), v.Y(1.9) + 18 * g.seg(p, 0, 0.6) + 4, { color: "s2", lw: 2.2 }); } },
+    { how: 1, title: "A wedge moves down with it", dur: 3.5,
+      text: "Friction on the rough base traps a triangular wedge of soil under the footing. Its sides slope at $\\phi = 30^\\circ$, and it moves down with the footing as one rigid block.",
+      draw(g, p) { const v = view(g, g.W); scene(g, v, { hl: 1, push: g.seg(p, 0.2, 1) }); } },
+    { how: 2, title: "Soil is shoved sideways", dur: 4,
+      text: "The wedge pushes the soil beside it outwards. That soil slides along curved slip surfaces, log spirals centred on the footing edges, the radial shear zone.",
+      draw(g, p) { const v = view(g, g.W); scene(g, v, { hl: 2, push: 1 }); [1, -1].forEach((s) => { const pts = Mx.spiral.map((q) => [v.X(s * q[0]), v.Y(q[1]) - 8]); for (let k = 0; k < 4; k++) { const u = (k / 4 + p * 0.5) % 1, a = g.along(pts, u), b = g.along(pts, Math.min(1, u + 0.06)); g.arrow(a[0], a[1], b[0], b[1], { color: "s7", lw: 2.2 }); } }); } },
+    { how: 3, title: "The ground beside it heaves", dur: 3.5,
+      text: "The soil in the radial zones pushes a passive wedge on each side up and out along a plane at $45^\\circ - \\phi/2 = 30^\\circ$: the ground next to the footing bulges up, as at Transcona in 1913.",
+      draw(g, p) { const v = view(g, g.W); scene(g, v, { hl: 3, push: 1, heave: g.seg(p, 0.1, 0.9) }); } },
+    { how: 4, title: "Three parts of the resistance", dur: 5,
+      text: "No cohesion here, so $cN_c = 0$. The 18 kPa of soil above the base holds the heave down: $q N_q = 18 \\times 22.5 = 404$ kPa. The soil's own weight in the mechanism adds $\\tfrac12 \\gamma B N_\\gamma = 362$ kPa.",
+      draw(g, p) { const v = view(g, g.W * 0.66); scene(g, v, { push: 1, al: [0.3, 0.3, 0.3] }); bars(g, 3, g.seg(p, 0.2, 0.9)); } },
+    { how: 4, title: "Capacity and safety", dur: 4,
+      text: "The capacity is the sum, 766 kPa. Under the 200 kPa applied the factor of safety is $766 / 200 = 3.8$, above the usual 3: this footing is safe against shear failure.",
+      draw(g, p) { const v = view(g, g.W * 0.66); scene(g, v, { push: 1, al: [0.3, 0.3, 0.3] }); bars(g, 4, g.seg(p, 0, 0.6)); g.chip(v.X(0), 22, "FS = 3.8", { tone: "s3", alpha: g.seg(p, 0.6, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch the soil under a footing fail", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

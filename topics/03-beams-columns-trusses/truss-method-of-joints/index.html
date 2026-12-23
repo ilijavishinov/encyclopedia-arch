@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusses: the method of joints</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="truss-method-of-joints">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A truss is a frame of straight bars joined in triangles. A triangle cannot change its shape unless one of its sides changes length, so a frame made of triangles is rigid even when its joints could turn freely. Because the bars are joined by pins and the loads arrive only at the joints, a bar has no way to bend: it can only be stretched (tension) or squeezed (compression) along its own line. That makes the forces easy to find. Every joint is a small knot that must stay still, so the pulls and pushes of the bars meeting there, together with any load or support force, must add up to nothing. Start at a joint where only two bar forces are unknown, solve them, and walk from joint to joint across the truss.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Loads act only at the joints, and each member is pinned at both ends, so it can only pull (tension) or push (compression) along its own line.</li>
+    <li>Treat the whole truss as one body: equilibrium gives the support reactions first.</li>
+    <li>Pick a joint where at most two member forces are still unknown; all forces meeting there must balance, $\sum F_x = 0$ and $\sum F_y = 0$.</li>
+    <li>Solve those two equations, carry the forces you found to the neighbouring joints, and repeat joint by joint.</li>
+    <li>The result: the top and bottom chords carry the bending as a compression–tension pair, and the diagonals and verticals carry the shear.</li>
+  </ol>
+</div>
+<h2>From carpenters' rules to Whipple (1847)</h2>
+<p>Timber trusses are old: Andrea Palladio drew truss bridges in his "Quattro libri dell'architettura" (1570), and medieval roofs were trussed long before that. They were proportioned by experience. The railway boom of the 1840s changed that, because iron bridges had to carry heavy, moving loads and builders needed to know the force in every bar. In 1847 the American engineer Squire Whipple published "A Work on Bridge Building", the first correct analysis of the forces in the members of a truss. In the same years the patents that gave the classic types their names were filed: William Howe's truss (1840), timber diagonals in compression with iron rods as verticals in tension; Thomas and Caleb Pratt's truss (1844), with the roles swapped so that the long diagonals are in tension and the short verticals in compression; and the Warren truss of James Warren and Willoughby Monzani (1848), a zig-zag of equal triangles. James Clerk Maxwell (1864) and Luigi Cremona (1872) turned the joint-by-joint balance into a drawing, the force diagram, which engineers used until computers took over. Roof trusses, bridges, tower cranes, pylons and the space frames over airport halls are all designed with the same idea.</p>
+$$ \sum_{k} N_k \cos\theta_k + F_x = 0, \qquad \sum_{k} N_k \sin\theta_k + F_y = 0 $$
+<span class="fx"><b>In words:</b> at every joint the member forces, each pointing along its member, plus the external load or support force, must add up to zero both horizontally and vertically. A tension force pulls the joint towards the far end of its member, a compression force pushes it away. Two equations per joint can find at most two unknown forces, which is why you start where only two are unknown.<span class="sym">$N_k$ — axial force in member $k$, positive for tension (kN); $\theta_k$ — angle of member $k$ measured from the horizontal at the joint; $F_x, F_y$ — external load or reaction at the joint (kN)</span></span>
+$$ m + r = 2j $$
+<span class="fx"><b>In words:</b> a plane truss can be solved by equilibrium alone (it is statically determinate) when the number of unknowns, one force per member plus the support reactions, equals the number of equations, two per joint. With fewer members it is a mechanism and folds up; with more it is statically indeterminate and the member stiffnesses decide how the forces share.<span class="sym">$m$ — number of members; $r$ — number of support reactions (3 for a pin plus a roller); $j$ — number of joints</span></span>
+$$ N_{chord} \approx \frac{M}{h}, \qquad N_{diag} \sin\theta = V $$
+<span class="fx"><b>In words:</b> a truss with parallel chords works like a beam with the web cut away. The bending moment at a section is carried by the two chords as a pull and a push a depth $h$ apart, so the chord force is the moment divided by the depth: a deeper truss has smaller chord forces. The shear force is carried by the vertical component of the diagonal in that panel.<span class="sym">$M$ — bending moment at the section, as on the page on <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">shear and moment diagrams</a> (kNm); $h$ — depth between chord centre lines (m); $V$ — shear force at the section (kN); $\theta$ — angle of the diagonal from the horizontal</span></span>
+<h2>Pratt, Howe and Warren</h2>
+<p>Under gravity loads the top chord of a simply supported truss is squeezed and the bottom chord is stretched, whatever the pattern. The pattern decides which web members are in tension. In a Pratt truss the diagonals slope down towards the middle and are pulled, while the short verticals are pushed. A Howe truss has the diagonals the other way, so they are pushed and the verticals pulled. Tension members can be thin rods or flat bars, while compression members must be stocky enough not to buckle (see <a href="../../03-beams-columns-trusses/column-buckling/index.html">columns and buckling</a>), so a steel bridge prefers the Pratt layout with its long diagonals in tension. The Howe layout suited timber, which is easy to push but hard to connect in tension, with iron rods as the vertical ties.</p>
+<p>The forces themselves come from the same <a href="../../01-forces-loads/equilibrium/index.html">equilibrium</a> as for any structure. A member that carries no force under a load case is called a zero-force member: it is not useless, because it braces other members against buckling and carries force under other loads. The sign convention used here is the common one, tension positive and compression negative.</p>
+<div class="callout"><b>Pitfalls</b>The method only works for loads applied at the joints. A load in the middle of a member bends it, and that member must then also be checked as a beam. A compression member that is safe for strength can still buckle, and its buckling length is the distance between the joints that brace it. And the real joints of a truss are bolted or welded plates, not frictionless pins: the pin model gives the main forces well, but connection design is a separate job.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Cutting, notching, drilling or removing any member of a roof truss or floor truss, adding load such as storage, solar panels or a water tank to trusses not designed for it, or repairing a damaged truss. Removing a single web member can turn the triangles into a mechanism. This page explains how trusses carry load; changes need a structural engineer's design and, in most places, a permit.</div>
+<p><b>About the model.</b> The lab is the textbook ideal truss: straight, weightless members joined by frictionless pins, loads only at the joints, small deflections, solved by joint equilibrium (all joints at once, as a linear system). A pin at the left support and a roller at the right make it statically determinate. Member sizes, self-weight, buckling and connection design are not modelled. Real trusses are designed by a licensed engineer to the local code, with load and material safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 12 m Pratt truss, 2 m deep, with 10 kN at each of the five inner bottom joints. The reactions are 25 kN each. The top chord in the middle panels pushes with −45.0 kN, exactly $M/h = 90/2$ with the mid-span moment of 90 kNm; the bottom chord in the middle panels pulls with 40.0 kN, the moment of 80 kNm about the opposite top joint divided by $h$. The middle vertical carries nothing (dashed). Press ▶ to watch the joints being solved one after another.</li>
+  <li>Switch to the Howe truss: the inner diagonals flip from +21.2 kN (tension) to −21.2 kN (compression), and the verticals next to the supports now pull with +25.0 kN; the sloping end posts stay in compression (−35.4 kN). Back to Pratt, make it 4 m deep: the mid-span top chord halves to −22.5 kN, but the outer inner diagonal only drops from 21.2 to 16.8 kN, because its vertical component must still carry the 15 kN shear of its panel.</li>
+  <li>Move the roller one panel in from the right end: the last panel becomes an overhang that hogs, and the roles swap there: the bottom chord of the overhang pushes (−10.0 kN) and the end diagonal pulls (+14.1 kN). The reactions become 18.0 kN and 32.0 kN.</li>
+  <li>Set the depth to 3 m, then drag the outer top joints down to a height of 1.65 m and the next ones to 2.65 m (the readout shows the joint you move): the top chord now follows a parabola and every diagonal falls below 0.4 kN, while each vertical simply hangs its 10 kN load from the arch above (see <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular shapes</a>). Drag the middle top joint down onto the bottom chord and the truss reports a mechanism.</li>
+</ul></div>
+<div class="refs">References: S. Whipple, "A Work on Bridge Building" (Utica, 1847); A. Palladio, "I quattro libri dell'architettura" (Venice, 1570), book 3; J. C. Maxwell, "On reciprocal figures and diagrams of forces", Philosophical Magazine (1864); L. Cremona, "Le figure reciproche nella statica grafica" (Milan, 1872); R. C. Hibbeler, "Structural Analysis" (Pearson), chapter on the analysis of statically determinate trusses; F. P. Beer, E. R. Johnston et al., "Vector Mechanics for Engineers: Statics" (McGraw-Hill), chapter on the analysis of structures; S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953); Historic American Engineering Record and state DOT historic bridge surveys for the Howe (1840), Pratt (1844) and Warren (1848) patents.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- ideal pin-jointed plane truss, solved by equilibrium of all joints (method of joints as one linear system) ----
+const SPAN = 12, NP = 6, D = SPAN / NP;
+const f1 = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);   // signed, one decimal
+let lastK = -1, J = [], MEM = [], pinJ = 0, rollJ = NP, loadJ = 2, S = null, order = [], reveal = Infinity, dragK = -1;
+const P = new L.Plot("#c", { height: 330, xlim: [-1.2, 13.2], ylim: [-2.4, 6.2], pad: { l: 8, r: 8, t: 8, b: 8 }, equal: true });
+const ui = L.controls("#ctl", {
+  type: { type: "select", label: "truss type", options: { pratt: "Pratt: diagonals slope down to the middle", howe: "Howe: diagonals slope up to the middle", warren: "Warren: zig-zag, no verticals" }, value: "pratt" },
+  h: { label: "depth h (drag joints to reshape)", min: 1, max: 4, step: 0.25, value: 2, fmt: (v) => v + " m" },
+  load: { type: "select", label: "loads", options: { all: "equal load P at every unsupported bottom joint", one: "one load P (click a joint to move it)" }, value: "all" },
+  P: { label: "load P", min: 0, max: 50, step: 1, value: 10, fmt: (v) => v + " kN" },
+  sup: { type: "select", label: "supports", options: { ends: "pin at the left end, roller at the right end", in: "roller one panel in from the right end" }, value: "ends" },
+  btns: { type: "buttons", items: [{ label: "▶ Solve joint by joint", primary: true, id: "play" }, { label: "Reset the shape", onClick: () => { build(); draw(); } }] },
+}, (k) => { if (k === "type" || k === "h" || k === "sup") build(); reveal = Infinity; draw(); });
+
+// joints {x, y, name}; members [a, b, kind]
+function makeTruss(type, n, d, h) {
+  const Jt = [], Mt = [];
+  for (let i = 0; i <= n; i++) Jt.push({ x: i * d, y: 0, name: "B" + i });
+  if (type === "warren") {
+    for (let i = 0; i < n; i++) Jt.push({ x: (i + 0.5) * d, y: h, name: "T" + i });
+    const T = (i) => n + 1 + i;
+    for (let i = 0; i < n; i++) Mt.push([i, i + 1, "bottom chord"]);
+    for (let i = 0; i < n - 1; i++) Mt.push([T(i), T(i + 1), "top chord"]);
+    for (let i = 0; i < n; i++) { Mt.push([i, T(i), "diagonal"]); Mt.push([T(i), i + 1, "diagonal"]); }
+  } else {
+    for (let i = 1; i < n; i++) Jt.push({ x: i * d, y: h, name: "T" + i });
+    const T = (i) => n + i;
+    for (let i = 0; i < n; i++) Mt.push([i, i + 1, "bottom chord"]);
+    for (let i = 1; i < n - 1; i++) Mt.push([T(i), T(i + 1), "top chord"]);
+    for (let i = 1; i < n; i++) Mt.push([T(i), i, "vertical"]);
+    Mt.push([0, T(1), "end diagonal"], [n, T(n - 1), "end diagonal"]);
+    for (let i = 1; i < n - 1; i++) {
+      const left = i + 1 <= n / 2, pratt = type === "pratt";
+      if (left === pratt) Mt.push([T(i), i + 1, "diagonal"]); else Mt.push([i, T(i + 1), "diagonal"]);
+    }
+  }
+  return { J: Jt, M: Mt };
+}
+function gauss(A, b) {            // Gaussian elimination; null if the system is singular (a mechanism)
+  const n = A.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-7) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+  return x;
+}
+// unknowns: member forces (tension +), then pin Rx, pin Ry, roller Ry; loads [[joint, Fx, Fy]] in kN
+function solveTruss(Jt, Mt, pin, roll, loads) {
+  const nj = Jt.length, nm = Mt.length, nu = nm + 3;
+  if (2 * nj !== nu) return null;
+  const A = L.zeros(2 * nj, nu), b = new Array(2 * nj).fill(0);
+  Mt.forEach(([a, c], k) => { const dx = Jt[c].x - Jt[a].x, dy = Jt[c].y - Jt[a].y, l = Math.hypot(dx, dy) || 1e-9;
+    A[2 * a][k] += dx / l; A[2 * a + 1][k] += dy / l; A[2 * c][k] -= dx / l; A[2 * c + 1][k] -= dy / l; });
+  A[2 * pin][nm] = 1; A[2 * pin + 1][nm + 1] = 1; A[2 * roll + 1][nm + 2] = 1;
+  loads.forEach(([j, fx, fy]) => { b[2 * j] -= fx; b[2 * j + 1] -= fy; });
+  const x = gauss(A, b);
+  if (!x || x.some((v) => !isFinite(v) || Math.abs(v) > 1e5)) return null;
+  return { N: x.slice(0, nm), Rx: x[nm], Ry: x[nm + 1], Rr: x[nm + 2] };
+}
+// the order a person would use: always a joint with at most two unknown members, leftmost first
+function jointOrder(Jt, Mt) {
+  const known = Mt.map(() => false), done = Jt.map(() => false), out = [];
+  for (let it = 0; it < Jt.length; it++) {
+    let pick = -1, unkP = null;
+    Jt.forEach((jt, j) => { if (done[j]) return; const unk = Mt.map((m, k) => k).filter((k) => !known[k] && (Mt[k][0] === j || Mt[k][1] === j));
+      if (unk.length && unk.length <= 2 && (pick < 0 || jt.x < Jt[pick].x - 1e-9)) { pick = j; unkP = unk; } });
+    if (pick < 0) break;
+    unkP.forEach((k) => (known[k] = true)); done[pick] = true; out.push({ j: pick, members: unkP });
+  }
+  return out;
+}
+function build() {
+  const t = makeTruss(ui.v.type, NP, D, ui.v.h); J = t.J; MEM = t.M; lastK = -1;
+  pinJ = 0; rollJ = ui.v.sup === "in" ? NP - 1 : NP;
+  if (loadJ >= J.length) loadJ = 2;
+}
+function fitView() { const ys = J.map((j) => j.y); P.setLimits([-1.2, SPAN + 1.2], [Math.min(...ys) - 2.3, Math.max(...ys) + 1.7]); }
+function loadList() {
+  const Pk = ui.v.P;
+  if (ui.v.load === "one") return [[loadJ, 0, -Pk]];
+  const out = []; for (let i = 0; i <= NP; i++) if (i !== pinJ && i !== rollJ) out.push([i, 0, -Pk]); return out;
+}
+function solve() { S = solveTruss(J, MEM, pinJ, rollJ, loadList()); order = S ? jointOrder(J, MEM) : []; return S; }
+function support(x, y, roller) {
+  const c = P.ctx, X = P.X(x), Y = P.Y(y) + 6; c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 11, Y + 17); c.lineTo(X + 11, Y + 17); c.closePath(); c.fill(); c.stroke();
+  if (roller) [-6, 6].forEach((d) => { c.beginPath(); c.arc(X + d, Y + 21, 3.5, 0, 7); c.stroke(); });
+  c.beginPath(); c.moveTo(X - 16, Y + (roller ? 25 : 18)); c.lineTo(X + 16, Y + (roller ? 25 : 18)); c.stroke(); c.restore();
+}
+function draw() {
+  solve();
+  P.clear();
+  if (dragK < 0) fitView();
+  const ys = J.map((j) => j.y);
+  const ink2 = L.col("ink2");
+  // which members are solved so far (during the joint-by-joint animation)
+  const shown = new Set(), kStep = Math.floor(reveal);
+  if (S) { if (reveal === Infinity) MEM.forEach((m, k) => shown.add(k)); else order.forEach((o, i) => { if (i < kStep) o.members.forEach((k) => shown.add(k)); }); }
+  const Nmax = S ? Math.max(1e-9, ...S.N.map(Math.abs)) : 1, tol = 0.05 + 1e-6 * Nmax;
+  MEM.forEach(([a, b], k) => {
+    const A = J[a], B = J[b];
+    if (!S || !shown.has(k)) { P.line([A.x, B.x], [A.y, B.y], { color: ink2, width: 1.5, alpha: 0.55 }); return; }
+    const N = S.N[k], z = Math.abs(N) < tol;
+    P.line([A.x, B.x], [A.y, B.y], { color: z ? ink2 : N > 0 ? L.col("s1") : L.col("s8"), width: z ? 1.3 : 1.8 + 8 * Math.abs(N) / Nmax, dash: z ? [5, 4] : null });
+  });
+  if (S) MEM.forEach(([a, b, kind], k) => {
+    if (!shown.has(k)) return;
+    const A = J[a], B = J[b], N = S.N[k], z = Math.abs(N) < tol, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const dy = kind === "bottom chord" ? 14 : kind === "top chord" ? -14 : 0;
+    P.text(z ? "0" : f1(N), mx, my, { size: 10.5, weight: 600, color: z ? ink2 : N > 0 ? L.col("s1") : L.col("s8"), dy, align: "center" });
+  });
+  support(J[pinJ].x, J[pinJ].y, false); support(J[rollJ].x, J[rollJ].y, true);
+  // loads: hanging below bottom joints, pressing down on top joints
+  loadList().forEach(([j, , fy]) => { if (!fy) return; const q = J[j], isTop = J[j].name[0] === "T" || j === pinJ || j === rollJ;
+    if (isTop) P.arrow(q.x, q.y + 1.25, q.x, q.y + 0.12, { color: L.col("s2"), width: 2.5, head: 9 });
+    else P.arrow(q.x, q.y - 0.1, q.x, q.y - 1.15, { color: L.col("s2"), width: 2.5, head: 9 });
+    P.text(L.fmt(-fy, 0) + " kN", q.x, isTop ? q.y + 1.45 : q.y - 1.38, { size: 10.5, color: L.col("s2"), weight: 600, align: "center" }); });
+  if (S) [[pinJ, S.Ry, "R₁"], [rollJ, S.Rr, "R₂"]].forEach(([j, R, nm]) => { const q = J[j], y0 = q.y - 0.95, y1 = q.y - 2.0;
+    if (Math.abs(R) > 1e-6) P.arrow(q.x + 0.42, R > 0 ? y1 : y0, q.x + 0.42, R > 0 ? y0 : y1, { color: L.col("s3"), width: 2.5, head: 9 });
+    P.text(nm + " = " + R.toFixed(1) + " kN", q.x + 0.55, q.y - 1.75, { size: 10.5, weight: 600, color: L.col("s3"), align: j === NP ? "right" : "left", dx: j === NP ? -14 : 0 }); });
+  // joints; the joint being solved now is ringed
+  const cur = S && reveal !== Infinity && order[kStep] ? order[kStep].j : -1;
+  J.forEach((q, j) => { P.dot(q.x, q.y, { r: 4.5, color: L.col("surface"), stroke: L.col("ink"), ring: true }); if (j === cur) P.marker(q.x, q.y, { r: 11, color: L.col("s4"), width: 2.5 }); });
+  if (!S) P.text("mechanism: this shape cannot carry load (a joint lies on the line of its neighbours or a triangle is missing)", SPAN / 2, Math.max(...ys) + 1.0, { size: 12, weight: 600, color: L.col("s8"), align: "center" });
+  // readouts
+  const nm = MEM.length, nj = J.length; let ro = {};
+  if (lastK >= 0) ro["moved joint " + J[lastK].name] = "x = " + J[lastK].x.toFixed(2) + " m, y = " + J[lastK].y.toFixed(2) + " m";
+  ro = Object.assign(ro, { "count m + r = 2j": nm + " + 3 = 2 × " + nj + (nm + 3 === 2 * nj ? "" : " fails") });
+  if (S) {
+    const kt = L.argmax(S.N), kc = L.argmin(S.N);
+    ro["reactions R₁, R₂"] = S.Ry.toFixed(1) + " kN, " + S.Rr.toFixed(1) + " kN";
+    ro["largest tension"] = (S.N[kt] > tol ? f1(S.N[kt]) + " kN (" + MEM[kt][2] + ")" : "none");
+    ro["largest compression"] = (S.N[kc] < -tol ? f1(S.N[kc]) + " kN (" + MEM[kc][2] + ")" : "none");
+  } else ro["state"] = "mechanism (unstable)";
+  L.readout("#ro", ro);
+}
+P.ondraw = draw;
+P.interact({
+  down(x, y) { const k = P.nearest(J.map((q) => [q.x, q.y]), x, y, 16); if (k < 0) return false; dragK = k; return true; },
+  drag(x, y) { if (dragK < 0 || dragK === pinJ || dragK === rollJ) return; J[dragK].x = L.clamp(Math.round(x * 20) / 20, -0.5, SPAN + 0.5); J[dragK].y = L.clamp(Math.round(y * 20) / 20, -1.5, 5.5); lastK = dragK; reveal = Infinity; draw(); },
+  up() { dragK = -1; draw(); },
+  click(x, y) { const k = P.nearest(J.map((q) => [q.x, q.y]), x, y, 16); if (k >= 0 && ui.v.load === "one") { loadJ = k; draw(); } },
+});
+L.legend("#leg", [{ label: "tension (pull)", color: L.col("s1"), kind: "line" }, { label: "compression (push)", color: L.col("s8"), kind: "line" }, { label: "zero force", color: L.col("ink2"), kind: "dash" },
+  { label: "loads", color: L.col("s2"), kind: "line" }, { label: "support reactions", color: L.col("s3"), kind: "line" }]);
+const loop = L.loop((dt) => { if (reveal === Infinity) reveal = 0; reveal += dt * 1.4; draw(); if (reveal >= order.length + 0.5) { reveal = Infinity; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Solve joint by joint", "⏸ Pause"]);
+function init() { reveal = Infinity; build(); }
+
+// mechanism flow: a 4-panel Pratt truss solved joint by joint
+(() => {
+  const t = makeTruss("pratt", 4, 2, 2), Jt = t.J, Mt = t.M, loads = [[1, 0, -10], [2, 0, -10], [3, 0, -10]];
+  const R = solveTruss(Jt, Mt, 0, 4, loads), ord = jointOrder(Jt, Mt);
+  const mid = (k) => Mt.findIndex((m) => (m[0] === k[0] && m[1] === k[1]) || (m[0] === k[1] && m[1] === k[0]));
+  const iD0 = mid([0, 5]), iB01 = mid([0, 1]), iV1 = mid([5, 1]), iB12 = mid([1, 2]), iT12 = mid([5, 6]), iD1 = mid([5, 2]);
+  const view = (g, wFrac) => { const w = g.W * wFrac, s = Math.min((w - 40) / 9, (g.H - 100) / 3.3), x0 = 24 + (w - 40 - 8 * s) / 2, y0 = 46 + 2.1 * s;
+    return { X: (x) => x0 + x * s, Y: (y) => y0 - y * s, s }; };
+  // draw the truss; solved = set of member indices with known forces; hl = member indices being solved now; jhl = joint ringed
+  const truss = (g, v, solved, hl = [], jhl = -1, al = 1) => {
+    Mt.forEach(([a, b], k) => { const A = Jt[a], B = Jt[b], on = solved.has(k), N = R.N[k];
+      const col = !on ? "ink2" : Math.abs(N) < 0.05 ? "ink2" : N > 0 ? "s1" : "s8";
+      g.line([[v.X(A.x), v.Y(A.y)], [v.X(B.x), v.Y(B.y)]], { color: col, lw: on ? 2 + 5 * Math.abs(N) / 21.3 : 1.5, alpha: hl.length && !hl.includes(k) ? 0.45 * al : al }); });
+    Jt.forEach((q, j) => { g.dot(v.X(q.x), v.Y(q.y), 4.5, { fill: "surface", stroke: "ink" }); if (j === jhl) g.ring(v.X(q.x), v.Y(q.y), 12, { tone: "s4", lw: 2.5 }); });
+    // supports
+    [[0, false], [4, true]].forEach(([j, r]) => { const X = v.X(Jt[j].x), Y = v.Y(0) + 6; g.line([[X, Y], [X - 10, Y + 15], [X + 10, Y + 15]], { color: "ink2", close: true, fill: "surface" }); if (r) { g.ring(X - 5, Y + 19, 3, { tone: "ink2", lw: 1.4 }); g.ring(X + 5, Y + 19, 3, { tone: "ink2", lw: 1.4 }); } });
+  };
+  const loadArrows = (g, v, p = 1) => [1, 2, 3].forEach((j) => { const X = v.X(Jt[j].x), Y = v.Y(0); g.arrow(X, Y + 6, X, Y + 6 + 0.55 * v.s, { color: "s2", lw: 2.5, p }); g.text(X, Y + 16 + 0.55 * v.s, "10 kN", { size: 11, color: "s2", bold: true, alpha: p }); });
+  const reactArrows = (g, v, p = 1) => [0, 4].forEach((j) => { const X = v.X(Jt[j].x) + (j ? 16 : -16), Y = v.Y(0); g.arrow(X, Y + 0.75 * v.s, X, Y + 4, { color: "s3", lw: 2.5, p }); g.text(X, Y + 0.75 * v.s + 10, "15 kN", { size: 11, color: "s3", bold: true, alpha: p }); });
+  const tag = (g, x, y, s, tone, al = 1, align = "center") => { if (al <= 0) return; g.font(11, true); const w = g.ctx.measureText(s).width + 6, x0 = align === "left" ? x : align === "right" ? x - w : x - w / 2;
+    g.box(x0, y - 8, w, 16, { fill: "surface", stroke: "surface", r: 3, lw: 0, alpha: al * 0.9 }); g.text(x0 + w / 2, y, s, { size: 11, bold: true, color: tone, alpha: al }); };
+  // free-body of one joint, in the right-hand panel: forces drawn as arrows ON the joint
+  const fbd = (g, j, forces, p, title) => {
+    const cx = g.W * 0.8, cy = g.H * 0.5, sc = Math.min(g.W * 0.15, g.H * 0.32) / 21.3;
+    g.box(g.W * 0.61, 16, g.W * 0.38, g.H - 32, { fill: "surface", stroke: "axis", lw: 1 });
+    g.text(cx, 32, title, { size: 12, bold: true, max: g.W * 0.36 });
+    g.dot(cx, cy, 5, { fill: "surface", stroke: "ink" });
+    forces.forEach(([ux, uy, mag, tone, label, push, pp, side]) => { const q = g.seg(p, pp[0], pp[1]); if (q <= 0) return; const L1 = 14 + mag * sc;
+      if (push) g.arrow(cx + ux * (L1 + 8), cy - uy * (L1 + 8), cx + ux * 8, cy - uy * 8, { color: tone, lw: 2.5, p: q, head: 9 });
+      else g.arrow(cx + ux * 8, cy - uy * 8, cx + ux * (L1 + 8), cy - uy * (L1 + 8), { color: tone, lw: 2.5, p: q, head: 9 });
+      const ex = cx + ux * (L1 + 8), ey = cy - uy * (L1 + 8);
+      if (Math.abs(ux) > 0.9) tag(g, cx + ux * (L1 / 2 + 8), cy - 14 * (uy >= 0 ? 1 : 1), label, tone, q);
+      else if (Math.abs(uy) > 0.9) tag(g, ex + (side === "left" ? -6 : 6), ey + (uy > 0 ? 4 : -4), label, tone, q, side === "left" ? "right" : "left");
+      else tag(g, ex + (ux > 0 ? 4 : -4), ey + (uy > 0 ? -8 : 8), label, tone, q, ux > 0 ? "right" : "left"); });
+  };
+  const r2 = Math.SQRT1_2, NONE = new Set();
+  const upTo = (n) => { const s = new Set(); ord.slice(0, n).forEach((o) => o.members.forEach((k) => s.add(k))); return s; };
+  const steps = [
+    { how: 0, title: "Pins, joints and two-force members", dur: 3.5,
+      text: "An 8 m Pratt truss, 2 m deep, with 10 kN hung at each of its three inner bottom joints. Every member is pinned at both ends and loaded only there, so it can only pull or push along its own line.",
+      draw(g, p) { const v = view(g, 1); truss(g, v, NONE); loadArrows(g, v, g.seg(p, 0.2, 0.8)); } },
+    { how: 1, title: "Support reactions first", dur: 3.5,
+      text: "The whole truss must balance: 30 kN of load, placed symmetrically, so each support pushes up with 15 kN.",
+      draw(g, p) { const v = view(g, 1); truss(g, v, NONE); loadArrows(g, v); reactArrows(g, v, g.seg(p, 0.1, 0.7)); g.chip(g.W / 2, 24, "R₁ + R₂ = 30 kN → 15 kN each", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 2, title: "Joint B0: two unknowns", dur: 4.5,
+      text: "At the left support only the end diagonal and the bottom chord meet. Vertically: $15 + N \\sin 45^\\circ = 0$, so the diagonal pushes with " + f1(R.N[iD0]) + " kN. Horizontally the bottom chord must then pull with " + f1(R.N[iB01]) + " kN.",
+      draw(g, p) { const v = view(g, 0.6); truss(g, v, g.seg(p, 0.55, 0.6) > 0 ? new Set([iD0, iB01]) : NONE, [iD0, iB01], 0); loadArrows(g, v); reactArrows(g, v);
+        fbd(g, 0, [[0, 1, 15, "s3", "R₁ = 15", false, [0, 0.25], "left"], [r2, r2, 21.2, "s8", f1(R.N[iD0]) + " push", true, [0.25, 0.55]], [1, 0, 15, "s1", f1(R.N[iB01]) + " pull", false, [0.55, 0.85]]], p, "forces on joint B0"); } },
+    { how: 3, title: "Joint B1: the vertical lifts the load", dur: 4,
+      text: "Now move one joint along. At B1 the left chord force (+15 kN) is known, so only two unknowns are left: the vertical must lift the 10 kN load, " + f1(R.N[iV1]) + " kN (tension), and the next chord carries " + f1(R.N[iB12]) + " kN.",
+      draw(g, p) { const v = view(g, 0.6); truss(g, v, new Set([iD0, iB01, ...(p > 0.6 ? [iV1, iB12] : [])]), [iV1, iB12], 1); loadArrows(g, v); reactArrows(g, v);
+        fbd(g, 1, [[0, -1, 10, "s2", "10 kN load", false, [0, 0.25]], [-1, 0, 15, "s1", "+15.0 known", false, [0, 0.25]], [0, 1, 10, "s1", f1(R.N[iV1]) + " pull", false, [0.3, 0.6]], [1, 0, 15, "s1", f1(R.N[iB12]) + " pull", false, [0.6, 0.9]]], p, "forces on joint B1"); } },
+    { how: 3, title: "Joint T1: the first top joint", dur: 4.5,
+      text: "At T1 the end diagonal and the vertical are now known. Balancing vertically gives the diagonal " + f1(R.N[iD1]) + " kN (tension, as in every Pratt diagonal), horizontally the top chord " + f1(R.N[iT12]) + " kN (compression).",
+      draw(g, p) { const v = view(g, 0.6); truss(g, v, new Set([iD0, iB01, iV1, iB12, ...(p > 0.6 ? [iT12, iD1] : [])]), [iT12, iD1], 5); loadArrows(g, v); reactArrows(g, v);
+        fbd(g, 5, [[-r2, -r2, 21.2, "s8", "−21.2 known", true, [0, 0.25]], [0, -1, 10, "s1", "+10.0 known", false, [0, 0.25], "left"], [r2, -r2, 7.1, "s1", f1(R.N[iD1]) + " pull", false, [0.3, 0.6]], [1, 0, 20, "s8", f1(R.N[iT12]) + " push", true, [0.6, 0.9]]], p, "forces on joint T1"); } },
+    { how: 4, title: "All members: chords bend, web shears", dur: 4.5,
+      text: "Walking on joint by joint solves every member. Mid-span moment $M = 15 \\times 4 - 10 \\times 2 = 40$ kNm, carried by the chords as $\\pm M/h = \\pm 20$ kN; the diagonals carry the shear.",
+      draw(g, p) { const v = view(g, 1); const n = Math.max(3, Math.min(ord.length, Math.ceil(g.seg(p, 0, 0.6) * ord.length))); truss(g, v, upTo(n)); loadArrows(g, v); reactArrows(g, v);
+        if (p > 0.6) Mt.forEach(([a, b, kind], k) => { const A = Jt[a], B = Jt[b], N = R.N[k]; const dy = kind === "bottom chord" ? 13 : kind === "top chord" ? -13 : 0;
+          tag(g, (v.X(A.x) + v.X(B.x)) / 2, (v.Y(A.y) + v.Y(B.y)) / 2 + dy, Math.abs(N) < 0.05 ? "0" : f1(N), Math.abs(N) < 0.05 ? "ink2" : N > 0 ? "s1" : "s8", g.seg(p, 0.6, 0.85)); });
+        g.chip(g.W * 0.3, 22, "blue = tension", { tone: "s1", alpha: g.seg(p, 0.7, 1) }); g.chip(g.W * 0.7, 22, "red = compression", { tone: "s8", alpha: g.seg(p, 0.7, 1) }); } },
+  ];
+  L.flow({ title: "Watch the method of joints solve a truss", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>
