@@ -182,7 +182,7 @@ function init() { shown = 99; }
         [3, 9].forEach((x) => g.line([[t.X(x), t.Y(0)], [t.X(x), t.Y(12.5)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
         [2.5, 7.5].forEach((y) => g.line([[t.X(0), t.Y(y)], [t.X(15), t.Y(y)]], { color: "ink2", dash: [4, 4], alpha: g.seg(p, 0, 0.4) }));
         g.dot(t.X(6), t.Y(5), 8, { tone: "s1" });
-        g.chip(t.X(6), t.Y(5) + 26, "A_T = 30 m²", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
+        g.chip(t.X(6), t.Y(5) + 26, "patch: 30 m²", { tone: "s1", alpha: g.seg(p, 0.6, 1) }); } },
     { how: 1, title: "Area times floor load", dur: 3.5,
       text: "Each floor carries 6 kN/m² of dead load and 2.5 kN/m² of live load. The column picks up $8.5 \\times 30 = 255$ kN at every floor, plus 14 kN for one storey of its own weight.",
       draw(g, p) { const t = plan(g, [[3, 2.5, 9, 7.5, "s1", 1]]);
