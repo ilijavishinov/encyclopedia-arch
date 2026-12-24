@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperbolic paraboloid shells</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="hypar-shells">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Take a crisp shaped like a saddle and press on it: for something so thin it is surprisingly strong. Now stretch strings between two sticks that are not parallel, one string next to the other. Every string is straight, yet together they form a saddle. Both facts belong to one surface, the hyperbolic paraboloid, or hypar. Because it is made of straight lines, a carpenter can build its mould from ordinary straight boards. Because it curves in two opposite directions, it carries load like two structures in one skin: in one direction it is a row of arches, in the other a row of hanging cables. Each takes half the load, and where the pushing arches meet the pulling cables at the edge, the two cancel sideways and leave only a slide along the edge.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Lay straight boards between two edges that slope in opposite ways. Each board is straight, but together they form a twisted surface.</li>
+    <li>Cut along the diagonals, the surface curves: as an arch in one direction and as a hanging cable in the other.</li>
+    <li>An even load splits: half goes to the arches in compression, half to the cables in tension.</li>
+    <li>The equal push and pull at right angles are the same thing as pure shear along the straight lines, with the same value everywhere in the shell.</li>
+    <li>The edge beams collect this shear metre by metre and carry it as a growing push or pull to the supports.</li>
+  </ol>
+</div>
+<h2>Thin shells from straight boards</h2>
+<p>In the 1930s the French engineers Bernard Laffaille and Fernand Aimond worked out how such surfaces carry load and built the first concrete examples. The person who made them famous was Félix Candela, a Spanish architect who settled in Mexico. His Cosmic Rays Pavilion at the university in Mexico City (1951) needed a roof thin enough to let the rays through, and he made it only about 16 mm (5/8 inch) thick for most of its surface. He went on to build hundreds of shells, many of them simple "umbrellas" of four hypar panels on one column for factories and markets. His restaurant Los Manantiales in Xochimilco (1958) joins four hypar saddles into an eight-sided flower that spans about 32 m between supports with a shell about 40 mm thick. A concrete floor of that span would be many times thicker.</p>
+$$ z = \frac{h}{a\,b}\;x\,y $$
+<span class="fx"><b>In words:</b> start in the corner where the panel is flat; the height grows with the distance along one edge times the distance along the other. Hold $y$ fixed and the height grows in simple proportion to $x$: a straight line. The same is true the other way round, so two families of straight lines cover the whole surface. The number $h/ab$ says how strongly the panel is twisted.<span class="sym">$z$ — height above the plane through three of the corners (m); $x, y$ — distances along the two edges in plan (m); $a, b$ — side lengths of the panel in plan (m); $h$ — how far the fourth corner lies out of the plane of the other three (m)</span></span>
+$$ S = \frac{w\,a\,b}{2\,h}, \qquad \tau = \frac{S}{t} $$
+<span class="fx"><b>In words:</b> the shear in the skin is the load divided by twice the twist. It is the same at every point. A bigger panel needs more, a stronger twist needs less: lift the corner twice as high and the force halves. This shear is the same as an equal push and pull along the two diagonals, so the concrete is squeezed one way and the steel inside it is stretched the other way.<span class="sym">$S$ — shear force per metre in the shell (kN/m); $w$ — load per square metre of plan, including the shell's own weight (kN/m²); $\tau$ — shear stress (MPa when $S$ is in kN/m and $t$ in mm); $t$ — thickness (mm)</span></span>
+$$ F_{edge} = S \, \ell $$
+<span class="fx"><b>In words:</b> the shell slides along its edge beam and drags it with the force $S$ on every metre. The beam adds this up along its length, from nothing at the free end to the full force at the support. It is pushed or pulled along its axis and hardly bent, so it can be slim, although the forces are large.<span class="sym">$F_{edge}$ — force in the edge beam at the support (kN); $\ell$ — real, sloping length of the edge (m)</span></span>
+<h2>Where the forces come out</h2>
+<p>A single saddle resting on its two low corners has four edge beams in compression that lean against those corners. They push down, but also outwards along the line between the supports, so the footings must be tied together or held by the ground, just as for an <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arch</a>. Candela's umbrella closes most of this circle within itself: the four sloping valleys are pushed towards the column, the outer rim is pulled like a belt, and under an even load the column receives only a vertical force. Snow or wind on one side, however, tries to tip the umbrella, and the column and its footing must resist that bending.</p>
+<p>So why are there not more hypars? The stresses in the examples below are far below what concrete can bear, and little material is needed. But a mould and careful hand work are needed for every square metre, and where labour is expensive this costs more than the concrete it saves. Compare <a href="../../04-arches-cables-shells/domes/index.html">domes</a>, which need curved moulds as well, and <a href="../../04-arches-cables-shells/tensile-membranes/index.html">tensile membranes</a>, which use the same saddle shape with tension in both directions.</p>
+<div class="callout"><b>Pitfalls</b>The neat result holds for an even load on a shell with edges that can take the shear. A heavy point load, or an edge that is cut off along a curve, brings bending. A flat hypar is dangerous in another way: with little twist the forces grow quickly and a thin shell can buckle or creep downwards over the years. And cutting an opening or removing an edge beam of an existing shell can bring it down; that is a matter for a structural engineer.</div>
+<p><b>About the model.</b> The lab uses membrane theory for a shallow shell: the load is counted per square metre of plan, the concrete weighs 25 kN/m³, and the small extra weight due to the slope, the weight of the edge beams, bending, buckling and creep are left out. The steel shown is only what the diagonal pull needs at 435 MPa, the usual design strength of European reinforcing steel. Real shells are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 20 m saddle, 50 mm thick, its high corners 4 m above the low ones. The shell shear is 56 kN/m everywhere, a stress of only 1.1 MPa (163 psi). The edge beams push with 1,147 kN into each low corner.</li>
+  <li>Halve the rise to 2 m: the shear doubles to 113 kN/m. At 0.5 m it is 450 kN/m and 9 MPa. Press ▶ to see the forces fall as the corners are lifted.</li>
+  <li>Make the shell twice as thick: the stress drops only from 1.1 to 0.9 MPa, because the shell now has to carry twice its own weight too.</li>
+  <li>Switch to the umbrella with the same size and rise: the shear is half as large, 28 kN/m, because each quarter is twisted twice as strongly. The outer rim turns red: it is in tension, up to 281 kN.</li>
+</ul></div>
+<div class="refs">References: F. Candela, "Structural Applications of Hyperbolic Paraboloidical Shells", Journal of the American Concrete Institute 26 (1955); D. P. Billington, "Thin Shell Concrete Structures" (McGraw-Hill, 2nd ed. 1982); C. Faber, "Candela: The Shell Builder" (Reinhold, 1963); N. Burger and D. P. Billington, "Felix Candela, Elegance and Endurance: An Examination of the Xochimilco Shell", Journal of the International Association for Shell and Spatial Structures 47 (2006); M. E. Moreyra Garlock and D. P. Billington, "Félix Candela: Engineer, Builder, Structural Artist" (Yale University Press, 2008).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- hypar membrane theory: S = w / (2 × twist) ----
+const GC = 25, FYD = 435;                                                  // concrete kN/m³; design strength of reinforcement, MPa
+const twist = (kind, s, r) => (kind === "saddle" ? 2 * r / (s * s) : 4 * r / (s * s));   // saddle: the 4th corner lies 2r out of plane; umbrella: r on a quarter panel
+function hypar(kind, s, r, t, p) {
+  const w = GC * t / 1000 + p, S = w / (2 * twist(kind, s, r)), sad = kind === "saddle", len = sad ? Math.hypot(s, r) : Math.hypot(s / 2, r);
+  return { kind, sad, s, r, t, p, w, S, tau: S / t, len, comp: sad ? S * len : 2 * S * len, tens: sad ? 0 : S * s / 2, thrust: sad ? S * s * Math.SQRT2 : 0, down: sad ? w * s * s / 2 : w * s * s, As: S * 1000 / FYD, conc: s * s * t / 1000 };
+}
+// surface height at plan position u, v in 0..1
+const zAt = (B, u, v) => (B.sad ? B.r * (u + v - 2 * u * v) : B.r * (1 - (1 - Math.abs(2 * u - 1)) * (1 - Math.abs(2 * v - 1))));
+const P1 = new L.Plot("#c", { height: 300, xlim: [-16, 16], ylim: [-9, 12], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, 10], ylim: [0, 1], pad: { l: 52, b: 36, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  kind: { type: "select", label: "shape", options: { saddle: "saddle on its two low corners", umbrella: "umbrella: four panels on one column" }, value: "saddle" },
+  s: { label: "plan size (square)", min: 6, max: 40, step: 1, value: 20, fmt: (v) => v + " × " + v + " m" },
+  r: { label: "rise of the high corners or rim", min: 0.5, max: 10, step: 0.5, value: 4, fmt: (v) => v + " m" },
+  t: { label: "shell thickness", min: 30, max: 150, step: 5, value: 50, fmt: (v) => v + " mm" },
+  p: { label: "snow and other load", min: 0, max: 4, step: 0.25, value: 1, fmt: (v) => v + " kN/m²" },
+  par: { type: "check", label: "show the arches and cables in the skin", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Lift the corners", primary: true, id: "play" }] },
+}, () => draw());
+let B = null, az = -0.35, el = 0.42;
+const prj = (B, u, v, z) => { const x = (u - 0.5) * B.s, y = (v - 0.5) * B.s; return [x * Math.cos(az) - y * Math.sin(az), z * Math.cos(el) + (x * Math.sin(az) + y * Math.cos(az)) * Math.sin(el)]; };
+const on = (B, u, v) => prj(B, u, v, zAt(B, u, v));
+const seg = (B, a, b, n = 24) => L.linspace(0, 1, n).map((k) => on(B, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k));
+// diagonal cuts; dir "low" runs parallel to the line between the low corners of the panel [u0,v0]-[u1,v1]
+function cuts(B) {
+  const out = { arch: [], cable: [] }, panels = B.sad ? [[0, 0, 1, 1]] : [[0.5, 0.5, 1, 1], [0.5, 0.5, 0, 1], [0.5, 0.5, 1, 0], [0.5, 0.5, 0, 0]], m = B.sad ? 6 : 3;
+  panels.forEach(([u0, v0, u1, v1]) => { const P = (a, b) => [u0 + (u1 - u0) * a, v0 + (v1 - v0) * b]; for (let i = -m + 1; i < m; i++) { const c = i / m, a0 = Math.max(0, c), a1 = Math.min(1, 1 + c); out.arch.push([P(a0, a0 - c), P(a1, a1 - c)]); const s0 = 1 + c; const x0 = Math.max(0, s0 - 1), x1 = Math.min(1, s0); out.cable.push([P(x0, s0 - x0), P(x1, s0 - x1)]); } });
+  return out;
+}
+function edges(B) {                                                        // [from (force 0), to (full force), largest force, compression?]
+  if (B.sad) return [[[1, 0], [0, 0]], [[0, 1], [0, 0]], [[1, 0], [1, 1]], [[0, 1], [1, 1]]].map(([a, b]) => [a, b, B.comp, true]);
+  return [[[1, 0.5], [0.5, 0.5]], [[0, 0.5], [0.5, 0.5]], [[0.5, 1], [0.5, 0.5]], [[0.5, 0], [0.5, 0.5]]].map(([a, b]) => [a, b, B.comp, true]).concat([[0, 0, 0.5, 0], [1, 0, 0.5, 0], [0, 1, 0.5, 1], [1, 1, 0.5, 1], [0, 0, 0, 0.5], [0, 1, 0, 0.5], [1, 0, 1, 0.5], [1, 1, 1, 0.5]].map(([a, b, c, d]) => [[a, b], [c, d], B.tens, false]));
+}
+function draw3d() {
+  const s = B.s, half = s * 0.86, foot = B.sad ? 0 : -s * 0.28, ink2 = L.col("ink2"); P1.setLimits([-half, half], [-s * 0.56, s * 0.52]); P1.clear();
+  const sh = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]].map(([u, v]) => prj(B, u, v, foot)); P1.polyline(sh, { color: L.col("axis"), width: 1, dash: [4, 4] });
+  if (!B.sad) { const a = prj(B, 0.5, 0.5, foot), b = on(B, 0.5, 0.5); P1.line([a[0], b[0]], [a[1], b[1]], { color: ink2, width: Math.max(5, P1.sx(s * 0.025)) }); }
+  else { const a = on(B, 0, 0), b = on(B, 1, 1); P1.line([a[0], b[0]], [a[1], b[1]], { color: L.col("s3"), width: 2.5, dash: [7, 4] }); [[1, 0], [0, 1]].forEach(([u, v]) => { const p = on(B, u, v), q = prj(B, u, v, 0); P1.line([p[0], q[0]], [p[1], q[1]], { color: L.col("axis"), width: 1, dash: [3, 3] }); }); }
+  const n = B.sad ? 10 : 12, cells = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push([[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => on(B, a / n, b / n)));
+  const c = P1.ctx; c.save(); c.fillStyle = L.rgba(L.col("ink2"), 0.1); cells.forEach((q) => { c.beginPath(); q.forEach(([x, y], k) => (k ? c.lineTo(P1.X(x), P1.Y(y)) : c.moveTo(P1.X(x), P1.Y(y)))); c.closePath(); c.fill(); }); c.restore();
+  const dim = ui.v.par ? 0.25 : 0.85; for (let i = 0; i <= n; i++) { const k = i / n, parts = B.sad ? [[0, 1]] : [[0, 0.5], [0.5, 1]]; parts.forEach(([a, b]) => { P1.polyline([on(B, k, a), on(B, k, b)], { color: ink2, width: 1.1, alpha: dim }); P1.polyline([on(B, a, k), on(B, b, k)], { color: ink2, width: 1.1, alpha: dim }); }); }
+  if (ui.v.par) { const q = cuts(B); q.arch.forEach(([a, b]) => P1.polyline(seg(B, a, b), { color: L.col("s1"), width: 2 })); q.cable.forEach(([a, b]) => P1.polyline(seg(B, a, b), { color: L.col("s8"), width: 2 })); }
+  const top = Math.max(B.comp, B.tens); edges(B).forEach(([a, b, F, cmp]) => { for (let i = 0; i < 12; i++) { const k0 = i / 12, k1 = (i + 1) / 12, p = on(B, a[0] + (b[0] - a[0]) * k0, a[1] + (b[1] - a[1]) * k0), q = on(B, a[0] + (b[0] - a[0]) * k1, a[1] + (b[1] - a[1]) * k1); P1.line([p[0], q[0]], [p[1], q[1]], { color: L.col(cmp ? "s1" : "s8"), width: 2 + 8 * (F / top) * k1 }); } });
+  if (B.sad) { [[0, 0], [1, 1]].forEach(([u, v]) => { const [x, y] = on(B, u, v); P1.dot(x, y, { r: 7, color: L.col("ink") }); }); const a = on(B, 0, 0), b = on(B, 1, 1), l = (P1.Y(a[1]) > P1.Y(b[1])) ? a : b; P1.text("edges push with " + L.fmt(B.comp, 0) + " kN", l[0], l[1], { size: 12, weight: 700, color: L.col("s1"), align: "center", dy: 19 }); const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; P1.text("tie " + L.fmt(B.thrust, 0) + " kN", m[0], m[1], { size: 12, weight: 700, color: L.col("s3"), align: "center", dy: 14 }); }
+  else { const p = prj(B, 0.5, 0.5, foot); P1.text("column " + L.fmt(B.down, 0) + " kN", p[0], p[1], { size: 12, weight: 700, align: "center", dy: 14 }); }
+  P1.text("drag to turn", P1.W - 8, P1.H - 10, { px: true, size: 11, color: ink2, align: "right" });
+}
+function drawChart() {
+  const at = (kind, r) => hypar(kind, B.s, r, B.t, B.p).S, top = at("saddle", 1.5) * 1.05; P2.setLimits([0, 10], [0, top]); P2.clear().axes({ xlabel: "rise (m)", ylabel: "shell shear S (kN/m)", yfmt: (v) => L.fmt(v, 0) });
+  P2.clip(true); ["saddle", "umbrella"].forEach((k, i) => P2.fn((r) => at(k, r), { from: 0.3, to: 10, color: L.col(i ? "s2" : "s7"), width: B.kind === k ? 3 : 1.6, dash: B.kind === k ? null : [6, 4] })); P2.clip(false);
+  P2.dot(B.r, Math.min(top, B.S), { r: 6.5, color: L.col(B.sad ? "s7" : "s2") });
+}
+function draw() {
+  B = hypar(ui.v.kind, ui.v.s, ui.v.r, ui.v.t, ui.v.p); draw3d(); drawChart();
+  L.readout("#ro", Object.assign({ "shear in the shell": L.fmt(B.S, 0) + " kN/m", "stress in the shell": L.fmt(B.tau, 1) + " MPa", [B.sad ? "push in an edge at the low corner" : "push in a valley at the column"]: L.fmt(B.comp, 0) + " kN" }, B.sad ? { "outward push at each support": L.fmt(B.thrust, 0) + " kN" } : { "pull in the rim": L.fmt(B.tens, 0) + " kN" }, { "load with own weight": L.fmt(B.w, 2) + " kN/m²", "steel for the diagonal pull": L.fmt(B.As, 0) + " mm² per m", "concrete": L.fmt(B.conc, 0) + " m³" }));
+}
+P1.ondraw = draw; P2.ondraw = draw;
+let last = null; P1.interact({ down: (x, y) => { last = [x, y]; return true; }, drag: (x, y) => { az += (x - last[0]) / B.s; el = L.clamp(el - (y - last[1]) / B.s, 0.08, 1.35); last = [x, y]; draw3d(); } });
+L.legend("#leg", [{ label: "straight lines of the surface", color: L.col("ink2"), kind: "line" }, { label: "compression", color: L.col("s1"), kind: "line" }, { label: "tension", color: L.col("s8"), kind: "line" }, { label: "tie between the footings", color: L.col("s3"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "saddle", color: L.col("s7"), kind: "line" }, { label: "umbrella", color: L.col("s2"), kind: "line" }, { label: "now", color: L.col("ink2"), kind: "dot" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 5); ui.set("r", Math.round((0.5 + 7.5 * tt) * 2) / 2, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Lift the corners", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: the 20 m saddle with 4 m rise (rise drawn 1.6 times larger) ----
+(() => {
+  const F = hypar("saddle", 20, 4, 50, 1), V = Object.assign({}, F, { r: 6.4 }), f0 = (v) => L.fmt(v, 0), A0 = -0.35, E0 = 0.45, n = 12;
+  const pj = (u, v, z) => { const x = (u - 0.5) * 20, y = (v - 0.5) * 20; return [x * Math.cos(A0) - y * Math.sin(A0), z * Math.cos(E0) + (x * Math.sin(A0) + y * Math.cos(A0)) * Math.sin(E0)]; };
+  const map = (g) => { const k = Math.min(g.W / 34, g.H / 21), x0 = g.W * 0.5, y0 = g.H * 0.67; return (u, v, z = zAt(V, u, v)) => { const [x, y] = pj(u, v, z); return [x0 + x * k, y0 - y * k]; }; };
+  const rimF = (g, M, al = 1, lw = 4) => g.line([[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => M(u, v)), { color: "ink", lw, close: true, alpha: al });
+  const skin = (g, M, al = 0.1) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) g.line([[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => M(a / 8, b / 8)), { color: g.a("ink2", 0), lw: 0.1, close: true, fill: g.a("ink2", al) }); };
+  const lines = (g, M, k, al, dir = 0) => { for (let i = 0; i <= n; i++) { const q = L.clamp(k * (n + 1) - i, 0, 1), u = i / n; if (q > 0) g.line(dir ? [M(0, u), M(q, u, zAt(V, q, u))] : [M(u, 0), M(u, q, zAt(V, u, q))], { color: dir ? "ink2" : "s2", lw: dir ? 1.2 : 2.6, alpha: al }); } };
+  const curve = (M, a, b, m = 30) => L.linspace(0, 1, m).map((k) => M(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k));
+  const Q = cuts(V), feet = (g, M) => [[0, 0], [1, 1]].forEach(([u, v]) => { const [x, y] = M(u, v); g.dot(x, y, 7, { tone: "ink" }); });
+  const steps = [
+    { how: 0, title: "Straight boards, twisted surface", dur: 5, text: "A 20 m square with two corners on the ground and two corners 4 m up (drawn steeper here). Lay straight boards from one sloping edge to the opposite one. Every board is straight, but each has a slightly different slope, so together they form a saddle.",
+      draw(g, p) { const M = map(g); rimF(g, M); lines(g, M, g.seg(p, 0.1, 0.9), 1); feet(g, M); const a = g.seg(p, 0, 0.2), h = M(1, 0), h2 = M(0, 1); g.chip(h[0], h[1] + 20, "high corner", { tone: "ink2", alpha: a }); g.chip(h2[0], h2[1] - 18, "high corner", { tone: "ink2", alpha: a }); } },
+    { how: 1, title: "Curved along the diagonals", dur: 5, text: "Now walk along the diagonals. From one low corner to the other you climb over an arch. From one high corner to the other you go down and up again, along a hanging curve. Both are parabolas.",
+      draw(g, p) { const M = map(g); skin(g, M); lines(g, M, 1, 0.3); rimF(g, M, 0.5, 3); feet(g, M); const a = g.seg(p, 0.05, 0.45), b = g.seg(p, 0.5, 0.9), ca = curve(M, [0, 0], [1, 1]), cb = curve(M, [1, 0], [0, 1]); g.line(ca.slice(0, Math.max(2, Math.round(30 * a))), { color: "s1", lw: 6, alpha: a > 0 ? 1 : 0 }); g.line(cb.slice(0, Math.max(2, Math.round(30 * b))), { color: "s8", lw: 6, alpha: b > 0 ? 1 : 0 });
+        g.chip(12, 16, "arch, from low corner to low corner", { tone: "s1", align: "left", alpha: a }); g.chip(g.W - 12, g.H - 14, "cable, from high corner to high corner", { tone: "s8", align: "right", alpha: b }); } },
+    { how: 2, title: "Half the load each", dur: 5, text: "The shell and the snow weigh 2.25 kN on every square metre. The arches take half of it, 1.125 kN/m², and are squeezed. The cables take the other half and are stretched. Each strip one metre wide carries " + f0(F.S) + " kN.",
+      draw(g, p) { const M = map(g), a = g.seg(p, 0.3, 0.65), b = g.seg(p, 0.55, 0.9); skin(g, M); rimF(g, M, 0.5, 3); feet(g, M); Q.arch.forEach(([u, v]) => g.line(curve(M, u, v), { color: "s1", lw: 2.6, alpha: a })); Q.cable.forEach(([u, v]) => g.line(curve(M, u, v), { color: "s8", lw: 2.6, alpha: b }));
+        [0.2, 0.4, 0.6, 0.8].forEach((u) => [0.25, 0.5, 0.75].forEach((v) => { const [x, y] = M(u, v), q = g.seg(p, 0, 0.3); g.arrow(x, y - 44 + 0 * q, x, y - 6, { p: q, color: "s2", lw: 2, head: 7, alpha: 1 - 0.5 * a }); }));
+        g.chip(12, 16, "arches: " + f0(F.S) + " kN/m push", { tone: "s1", align: "left", alpha: a }); g.chip(g.W - 12, g.H - 14, "cables: " + f0(F.S) + " kN/m pull", { tone: "s8", align: "right", alpha: b }); } },
+    { how: 3, title: "Push plus pull is pure shear", dur: 5.5, text: "Cut out a small piece of skin. Along the diagonals it feels a push and an equal pull. Turn the piece by 45° so that its sides follow the straight boards: now nothing pushes or pulls on the sides, they only slide, with the same " + f0(F.S) + " kN on each metre. In 50 mm of concrete that is " + L.fmt(F.tau, 1) + " MPa.",
+      draw(g, p) { const c1 = g.W * 0.27, c2 = g.W * 0.74, y = g.H * 0.46, h = Math.min(g.W * 0.085, g.H * 0.17), a = g.seg(p, 0.05, 0.4), b = g.seg(p, 0.5, 0.9), al = 34 + h * 0.3;
+        g.line([[c1 - h, y - h], [c1 + h, y - h], [c1 + h, y + h], [c1 - h, y + h]], { color: "ink", lw: 2, close: true, fill: g.a("ink2", 0.12) });
+        [[-1, 0], [1, 0]].forEach(([s]) => g.arrow(c1 + s * (h + al), y, c1 + s * (h + 4), y, { p: a, color: "s1", lw: 4, head: 11 })); [-1, 1].forEach((s) => g.arrow(c1, y + s * (h + 4), c1, y + s * (h + al), { p: a, color: "s8", lw: 4, head: 11 }));
+        g.text(c1 - h - al / 2 - 2, y - 14, "push", { color: "s1", bold: true, size: 12, alpha: a }); g.text(c1 + 10, y - h - al * 0.6, "pull", { color: "s8", bold: true, size: 12, alpha: a, align: "left" }); g.text(c1, g.H - 16, "sides across the diagonals", { size: 12, color: "ink2", alpha: a, max: g.W * 0.46 });
+        g.text((c1 + c2) / 2, y, "=", { size: 26, bold: true, alpha: b }); const d = h * 1.3, cs = [[c2, y - d], [c2 + d, y], [c2, y + d], [c2 - d, y]]; g.line(cs, { color: "ink", lw: 2, close: true, fill: g.a("ink2", 0.12), alpha: Math.max(0.001, b) });
+        // shear arrows on the 45° sides: they add up to push horizontally and pull vertically
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => { const mx = c2 + sx * (d / 2 + 9), my = y + sy * (d / 2 + 9), e = d * 0.36, dx = -sx, dy = sy; g.arrow(mx - dx * e, my - dy * e, mx + dx * e, my + dy * e, { p: b, color: "s7", lw: 3.5, head: 10 }); }); g.chip(c2, y, f0(F.S) + " kN/m", { tone: "s7", alpha: b }); g.text(c2, g.H - 16, "sides along the straight boards", { size: 12, color: "ink2", alpha: b, max: g.W * 0.46 }); } },
+    { how: 4, title: "The edges collect it", dur: 5.5, text: "Along each edge beam the shell adds " + f0(F.S) + " kN on every metre. From zero at the high corner the push grows to " + f0(F.comp) + " kN at the low corner. There two edges meet, press " + f0(F.down) + " kN into the ground and push outwards, so a tie of " + f0(F.thrust) + " kN joins the two footings.",
+      draw(g, p) { const M = map(g), a = g.seg(p, 0.05, 0.6), b = g.seg(p, 0.65, 0.95); skin(g, M); lines(g, M, 1, 0.18); const A = M(0, 0), Z = M(1, 1); g.line([A, Z], { color: "s3", lw: 4, dash: [9, 5], alpha: b });
+        [[[1, 0], [0, 0]], [[0, 1], [0, 0]], [[1, 0], [1, 1]], [[0, 1], [1, 1]]].forEach(([u, v]) => { g.line([M(...u), M(...v)], { color: "axis", lw: 2 }); for (let i = 0; i < 14 * a; i++) { const k0 = i / 14, k1 = Math.min(a, (i + 1) / 14), P = (k) => M(u[0] + (v[0] - u[0]) * k, u[1] + (v[1] - u[1]) * k); g.line([P(k0), P(k1)], { color: "s1", lw: 2 + 9 * k1 }); } });
+        feet(g, M); const lo = A[1] > Z[1] ? A : Z; g.arrow(lo[0], lo[1] + 6, lo[0], lo[1] + 40, { p: b, color: "ink", lw: 4, head: 11 }); g.chip(lo[0] + 14, lo[1] + 26, f0(F.down) + " kN down", { tone: "ink2", alpha: b, align: "left" }); const m = [(A[0] + Z[0]) / 2, (A[1] + Z[1]) / 2]; g.chip(m[0], m[1] + 16, "tie " + f0(F.thrust) + " kN", { tone: "s3", alpha: b }); g.chip(12, 16, "edge beams: up to " + f0(F.comp) + " kN push", { tone: "s1", align: "left", alpha: a }); } },
+  ];
+  L.flow({ title: "Watch a hypar carry its load", steps, height: (w) => Math.max(290, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

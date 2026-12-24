@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domes: meridians &amp; hoop forces</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="domes">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Cut an orange in half and lay one half on the table. Now cut it into segments and stand them up again: they lean together at the top and splay apart at the bottom. A dome is a crowd of such segments, each one a slim arch, all leaning on each other around a circle. Near the top every segment wants to fall inwards, so they squeeze against their neighbours and hold each other up. Near the bottom every segment is pushed outwards by the weight above, so they want to part, and something has to hold them together like the hoops of a barrel. A dome that has those hoops can be astonishingly thin. A dome that lacks them splits along its segments, which is exactly the crack pattern found in the great old domes.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The weight of everything above a circle runs down through that circle along the meridians, the lines from the crown to the base, in compression.</li>
+    <li>Near the crown the meridians lie flat and want to drop inwards. The horizontal circles, the hoops, are squeezed and hold them out.</li>
+    <li>Lower down the meridians stand steep and are pushed outwards. The hoops are stretched. For a plain dome under its own weight the change comes 51.8° from the crown.</li>
+    <li>If the dome stops before its sides are vertical, its edge still pushes outwards, and a strong ring in tension must hold it.</li>
+    <li>If neither the shell nor a ring can take that pull, the dome cracks along meridians into slices that work as arches and push on whatever supports them.</li>
+  </ol>
+</div>
+<h2>Built first, explained later</h2>
+<p>The dome of the Pantheon in Rome, finished around 126 CE, spans 43.3 m in concrete without steel. Its builders made it about 6.4 m thick at the base and only about 1.2 m at the rim of the 9 m wide opening at the top, the oculus, and mixed lighter and lighter stone into the concrete towards the crown, ending with pumice. It is cracked along meridians in its lower part all the same, and it still stands. Whether its own weight or the shrinking of the fresh concrete opened those cracks is still discussed; both pull on the same hoops.</p>
+<p>The first real calculation of a dome came from a worry. By the 1740s the dome of St Peter's in Rome had wide cracks running up from its base. Giovanni Poleni, asked to judge it in 1743, imagined the dome cut into slices like the orange, and hung a chain with weights in proportion to the weights of one slice. The chain, turned upside down, stayed inside the thickness of the dome, so the slice could stand as an <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arch</a>: the dome was not about to fall. He still advised more iron rings around it to hold the spreading base, and in the 1740s they were added. The theory below, which treats the dome as a thin skin, came with the thin concrete shells of the 20th century.</p>
+$$ N_\varphi = -\,\frac{q R}{1+\cos\varphi} $$
+<span class="fx"><b>In words:</b> take the cap above a circle, add up its weight, and share it around the circle: that is the push along each meridian. It is always compression. It is $qR/2$ at the crown and grows slowly to $qR$, twice as much, at the foot of a full hemisphere. It depends on the radius of the sphere, not on how far down the dome goes.<span class="sym">$N_\varphi$ — force along the meridian per metre of circle (kN/m), compression negative; $q$ — weight of the shell per square metre of its surface (kN/m²); $R$ — radius of the sphere (m); $\varphi$ — angle from the crown (0° at the top, 90° at the foot of a hemisphere)</span></span>
+$$ N_\theta = q R\left(\frac{1}{1+\cos\varphi} - \cos\varphi\right) = 0 \;\;\text{at}\;\; \varphi = 51.8^\circ $$
+<span class="fx"><b>In words:</b> at each point of a sphere the two forces in the skin together must carry the part of the weight that presses straight into the shell, $q\cos\varphi$. Near the crown that part is large and the meridians cannot take all of it, so the hoops help in compression. Lower down the skin stands steeper, the weight presses less into it, and the meridians now push out more than is needed, so the hoops must pull back. The balance point is where $\cos\varphi\,(1+\cos\varphi) = 1$. At the foot of a hemisphere the hoop pull is as large as the meridian push: $qR$.<span class="sym">$N_\theta$ — force around the hoop per metre of meridian (kN/m), tension positive, compression negative</span></span>
+$$ T = \left|N_\varphi\right|\cos\varphi_0 \; r_0 $$
+<span class="fx"><b>In words:</b> a dome that is cut off at the angle $\varphi_0$ leans on its support at a slant. The sideways part of the push, on every metre of the edge, tries to burst the edge open, and a closed ring holds it with a pull equal to that push times the radius of the ring: the same rule as for the wall of a pressurised pipe. In a full hemisphere the edge is vertical, so this ring force is zero, but the hoops above it are in tension instead.<span class="sym">$T$ — pull in the ring at the base (kN); $\varphi_0$ — angle from the crown to the edge; $r_0$ — radius of the edge circle (m)</span></span>
+<h2>Why domes can be so thin</h2>
+<p>Because the weight and the thickness grow together, the stress in a dome under its own weight does not depend on the thickness at all: divide $N$ by the thickness and only density times radius is left. For concrete and a radius of 15 m the stress is at most 0.36 MPa (52 psi), roughly a hundredth of what ordinary concrete can bear in compression. That is why even a very thick dome like the Pantheon's cannot lower the stress by being thicker, but only by being lighter: a computer study by Mark and Hutchinson (1986) found that its stresses would have been about 80 % higher in ordinary concrete throughout. The weak point is tension, which unreinforced concrete and masonry can hardly take. Modern concrete domes therefore carry steel in the hoops and usually a prestressed ring at the edge. Their thickness is set by the room the steel needs and by buckling, not by the stress.</p>
+<p>An oculus does no harm: a closed ring in compression replaces the missing keystone, the reason why domes, unlike arches, can also stand unfinished. (The squeeze around the rim of the opening is about twice what it would be at a closed crown.) A heavy lantern on top is another matter. It adds to the push along all meridians and so to the pull in the hoops and the ring far below.</p>
+<div class="callout"><b>Pitfalls</b>"A dome is an arch spun around" is only half true. An arch has one path for its load and needs a shape close to its <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular</a>; a dome has a second set of forces around its circles and can carry many different loads in pure push and pull. The other trap is the edge: the theory asks the edge to move in and out freely, and a real ring does not, so a strip near the edge also bends and is made thicker. Cracks along meridians in an old dome are a question for a structural engineer: they may be centuries old and stable, or still growing.</div>
+<p><b>About the model.</b> The lab uses membrane theory: a thin spherical shell of constant thickness carrying only its own weight (concrete taken as 24 kN/m³) and, if you like, a lantern standing on the ring of the oculus. When the lantern has weight, the oculus is at least 2 m wide. Bending near the edge, buckling, wind, snow, temperature and shrinkage are left out. Real domes are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a hemisphere of 30 m, 200 mm thick. The hoops change from squeezed to stretched at 51.8°, and at the foot they pull with 72 kN on every metre. The ring at the base has nothing to do: 0 kN.</li>
+  <li>Lower the depth to 50°: now all hoops are squeezed and the shell has no tension anywhere. The price is at the edge, where the ring must hold 552 kN. Press ▶ to see both change as the dome deepens.</li>
+  <li>Double the thickness to 400 mm: every force doubles, but the stress stays at 0.36 MPa. Double the span instead and the stress doubles too.</li>
+  <li>Go back to 200 mm, open a 6 m oculus and put a lantern of 1,000 kN on it: the hoop tension now starts right at the oculus, and at the foot of the dome it grows from 71 to 81 kN/m. Close to the lantern it is far larger, 195 kN/m.</li>
+</ul></div>
+<div class="refs">References: S. P. Timoshenko and S. Woinowsky-Krieger, "Theory of Plates and Shells" (McGraw-Hill, 2nd ed. 1959), chapter on the membrane theory of shells; D. P. Billington, "Thin Shell Concrete Structures" (McGraw-Hill, 2nd ed. 1982); J. Heyman, "The Stone Skeleton" (Cambridge University Press, 1995), chapter on domes; G. Poleni, "Memorie istoriche della gran cupola del Tempio Vaticano" (Padua, 1748); R. Mark and P. Hutchinson, "On the structure of the Roman Pantheon", The Art Bulletin 68 (1986); F. Masi, I. Stefanou and P. Vannucci, "On the origin of the cracks in the dome of the Pantheon in Rome", Engineering Failure Analysis 92 (2018).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- membrane theory of a spherical dome: own weight + lantern on the oculus ring; tension positive ----
+const GAM = 24, RAD = Math.PI / 180;                                       // unit weight of concrete, kN/m³
+function dome(D, deg, tmm, oc, W) {
+  const p0 = deg * RAD, R = D / (2 * Math.sin(p0)), q = GAM * tmm / 1000, d = W > 0 ? Math.max(2, oc) : oc, pi = d > 0 ? Math.asin(Math.min(0.95, d / (2 * R))) : 0, P = W > 0 ? W / (Math.PI * d) : 0;
+  const Nm = (p) => (p < 1e-4 ? -q * R / 2 : -(q * R * (Math.cos(pi) - Math.cos(p)) + P * Math.sin(pi)) / Math.sin(p) ** 2);  // along the meridian
+  const Nh = (p) => -q * R * Math.cos(p) - Nm(p);                                                                               // around the hoop
+  let zero = null, hm = -Infinity, hp = 0, lo = Infinity, pk = 0; const M = 900; for (let i = 0; i <= M; i++) { const p = pi + (p0 - pi) * i / M, h = Nh(p); if (h > hm) { hm = h; hp = p; } lo = Math.min(lo, h); pk = Math.max(pk, Math.abs(h), Math.abs(Nm(p))); }
+  if (hm > 1e-9 && lo < 0) { let a = pi, b = p0; if (Nh(a) < 0 && Nh(b) > 0) { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (Nh(m) < 0) a = m; else b = m; } zero = a; } }
+  const weight = 2 * Math.PI * R * R * q * (Math.cos(pi) - Math.cos(p0)), T = deg >= 90 ? 0 : Math.max(0, -Nm(p0) * Math.cos(p0) * D / 2);
+  return { D, deg, p0, R, q, t: tmm, d, pi, P, W, Nm, Nh, zero, hm, hp, lo, pk, weight, T, rise: R * (1 - Math.cos(p0)), sig: pk / tmm };
+}
+const P1 = new L.Plot("#c", { height: 290, xlim: [-22, 22], ylim: [-6, 18], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 240, xlim: [0, 90], ylim: [-1, 1], pad: { l: 56, b: 36, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  D: { label: "span at the base", min: 10, max: 60, step: 1, value: 30, fmt: (v) => v + " m" },
+  deg: { label: "depth, crown to edge", min: 20, max: 90, step: 1, value: 90, fmt: (v) => v + "°" + (v === 90 ? " (hemisphere)" : "") },
+  t: { label: "thickness", min: 50, max: 1000, step: 10, value: 200, fmt: (v) => v + " mm" },
+  oc: { label: "oculus diameter", min: 0, max: 9, step: 0.5, value: 0, fmt: (v) => (v ? v + " m" : "none") },
+  W: { label: "lantern on the oculus ring", min: 0, max: 3000, step: 100, value: 0, fmt: (v) => (v ? v + " kN" : "none") },
+  btns: { type: "buttons", items: [{ label: "▶ Deepen the dome", primary: true, id: "play" }] },
+}, () => draw());
+let A = null;
+const TILT = 0.3;                                                          // view from slightly above
+const prj = (A, p, lam) => [A.R * Math.sin(p) * Math.cos(lam), A.R * (Math.cos(p) - Math.cos(A.p0)) * Math.cos(TILT) + A.R * Math.sin(p) * Math.sin(lam) * Math.sin(TILT)];
+const arc = (A, p, a, b, n = 48) => L.linspace(a, b, n).map((l) => prj(A, p, l));
+const merid = (A, l, a = A.pi, b = A.p0, n = 30) => L.linspace(a, b, n).map((p) => prj(A, p, l));
+function hoopCol(h, m) { return { color: L.col(h > 0 ? "s8" : "s1"), k: Math.min(1, Math.abs(h) / m) }; }
+function drawDome() {
+  const half = A.D * 0.72; P1.setLimits([-half, half], [-A.D * 0.24, Math.max(A.D * 0.42, A.rise) + A.D * 0.16]); P1.clear();
+  const n = 13, mx = Math.max(Math.abs(A.lo), Math.abs(A.hm), 1e-6);
+  for (let i = 0; i < 24; i++) { const l = i * Math.PI / 12, back = Math.sin(l) > 0.01; P1.polyline(merid(A, l), { color: L.col("s7"), width: back ? 0.8 : 1.5, alpha: back ? 0.18 : 0.6 }); }
+  for (let i = 0; i <= n; i++) { const p = A.pi + (A.p0 - A.pi) * i / n; if (p < 0.02) continue; const h = hoopCol(A.Nh(p), mx); P1.polyline(arc(A, p, 0, Math.PI), { color: h.color, width: 1, alpha: 0.2 }); P1.polyline(arc(A, p, Math.PI, 2 * Math.PI), { color: h.color, width: 1.5 + 4.5 * h.k, alpha: 0.95 }); }
+  if (A.zero) { P1.polyline(arc(A, A.zero, Math.PI, 2 * Math.PI), { color: L.col("ink"), width: 1.6, dash: [6, 4] }); const e = prj(A, A.zero, 0); P1.text(L.fmt(A.zero / RAD, 1) + "°", e[0], e[1], { size: 12, weight: 700, dx: 10, dy: -4 }); }
+  if (A.W > 0) { const r = A.d / 2, y = prj(A, A.pi, 0)[1]; P1.rect(-r * 0.8, y, r * 0.8, y + A.D * 0.09, { fill: L.col("ink2"), alpha: 0.75 }); P1.text(A.W + " kN", 0, y + A.D * 0.09, { size: 12, weight: 700, align: "center", dy: -9 }); }
+  // push on the support, and the ring at the edge
+  const len = A.D * 0.13; [0, Math.PI].forEach((l) => { const [x, y] = prj(A, A.p0, l), s = l ? -1 : 1; P1.arrow(x, y, x + s * len * Math.cos(A.p0), y - len * Math.sin(A.p0), { color: L.col("s7"), width: 3.5, head: 11 }); });
+  if (A.T > 0.5) { P1.polyline(arc(A, A.p0, 0, Math.PI, 60), { color: L.col("s3"), width: 3, alpha: 0.3 }); P1.polyline(arc(A, A.p0, Math.PI, 2 * Math.PI, 60), { color: L.col("s3"), width: 6 }); const [x, y] = prj(A, A.p0, 1.5 * Math.PI); P1.text("ring pull T = " + L.fmt(A.T, 0) + " kN", x, y, { size: 12.5, weight: 700, color: L.col("s3"), align: "center", dy: 17 }); }
+  else { const [x, y] = prj(A, A.p0, 1.5 * Math.PI); P1.text("no outward push at the edge", x, y, { size: 12, color: L.col("ink2"), align: "center", dy: 17 }); }
+}
+function drawForces() {
+  const all = dome(A.D, 90, A.t, 0, 0), top = Math.max(A.hm, 0.15 * A.pk) * 1.2, bot = -1.15 * Math.max(...[A.pi, A.p0].map((p) => -A.Nm(p)), -A.lo, 0.1);
+  P2.setLimits([0, 90], [bot, Math.max(top, -bot * 0.35)]); P2.clear(); const y1 = P2.ylim[1];
+  for (let i = 0, a = null; i <= 300; i++) { const p = A.pi + (A.p0 - A.pi) * i / 300, on = A.Nh(p) > 1e-9; if (on && a === null) a = p; if (a !== null && (!on || i === 300)) { P2.rect(a / RAD, bot, p / RAD, y1, { fill: L.col("s8"), alpha: 0.1 }); a = null; } }
+  P2.axes({ xlabel: "angle from the crown (degrees)", ylabel: "force (kN per m)", xticks: [0, 15, 30, 45, 60, 75, 90], xfmt: (v) => v + "°", yfmt: (v) => L.fmt(v, 0), yticks: L.niceTicks(P2.ylim[0], y1, 6) }); P2.hline(0, { color: L.col("axis"), width: 1.5 });
+  const xs = L.linspace(A.pi, A.p0, 240); P2.clip(true);
+  P2.line(xs.map((p) => p / RAD), xs.map(A.Nm), { color: L.col("s7"), width: 2.6 }); [[1, "s8"], [-1, "s1"]].forEach(([s, c]) => P2.line(xs.map((p) => p / RAD), xs.map((p) => (A.Nh(p) * s >= -1e-9 ? A.Nh(p) : NaN)), { color: L.col(c), width: 3 }));
+  P2.vline(A.p0 / RAD, { color: L.col("ink2"), dash: [3, 3] }); P2.clip(false);
+  P2.text("tension", 1, y1, { size: 11, color: L.col("ink2"), dy: 9 }); P2.text("compression", 1, bot, { size: 11, color: L.col("ink2"), dy: -9 });
+}
+function draw() {
+  A = dome(ui.v.D, ui.v.deg, ui.v.t, ui.v.oc, ui.v.W); drawDome(); drawForces();
+  L.readout("#ro", { "hoops change to tension at": A.zero ? L.fmt(A.zero / RAD, 1) + "°" : A.hm > 1e-6 ? "right at the oculus" : "never: all squeezed", "largest hoop tension": A.hm > 1e-6 ? L.fmt(A.hm, 0) + " kN/m" : "none", "push along the meridian at the base": L.fmt(-A.Nm(A.p0), 0) + " kN/m", "pull in the base ring": L.fmt(A.T, 0) + " kN", "largest stress in the shell": L.fmt(A.sig, 2) + " MPa", "rise": L.fmt(A.rise, 1) + " m", "weight of the shell": L.fmt(A.weight, 0) + " kN" });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "hoop squeezed", color: L.col("s1"), kind: "line" }, { label: "hoop stretched", color: L.col("s8"), kind: "line" }, { label: "meridians (compression)", color: L.col("s7"), kind: "line" }, { label: "ring at the base", color: L.col("s3"), kind: "line" }]);
+L.legend("#leg2", [{ label: "along the meridian", color: L.col("s7"), kind: "line" }, { label: "around the hoop, squeezed", color: L.col("s1"), kind: "line" }, { label: "around the hoop, stretched", color: L.col("s8"), kind: "line" }, { label: "edge of the dome", color: L.col("ink2"), kind: "dash" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 5); ui.set("deg", Math.round(20 + 70 * tt), false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Deepen the dome", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: hemisphere of 30 m, 200 mm thick; then a cap of 50° ----
+(() => {
+  const H = dome(30, 90, 200, 0, 0), K = dome(30, 50, 200, 0, 0), f0 = (v) => L.fmt(v, 0), Z = H.zero;
+  const map = (g, B, k0) => { const k = k0 || Math.min(g.W / 44, g.H / 23), x0 = g.W / 2, y0 = g.H * (k0 ? 0.66 : 0.71); return ([x, y]) => [x0 + x * k, y0 - y * k]; };
+  const shell = (g, B, M, { al = 0.45, hoops = true } = {}) => {
+    const out = [...L.linspace(-B.p0, B.p0, 60).map((p) => prj(B, Math.abs(p), p < 0 ? Math.PI : 0)), ...arc(B, B.p0, 2 * Math.PI, Math.PI, 40)]; g.line(out.map(M), { color: "axis", lw: 1.5, close: true, fill: g.a("ink2", 0.07) });
+    for (let i = 0; i <= 12; i++) g.line(merid(B, Math.PI + i * Math.PI / 12).map(M), { color: "ink2", lw: 1, alpha: al });
+    if (hoops) for (let i = 1; i <= 9; i++) g.line(arc(B, B.p0 * i / 9, Math.PI, 2 * Math.PI).map(M), { color: "ink2", lw: 1, alpha: al * 0.8 }); };
+  const steps = [
+    { how: 0, title: "Weight runs down the meridians", dur: 4.5, text: "A concrete hemisphere, 30 m across and 200 mm thick, weighs 4.8 kN on every square metre. The weight collects on its way down: each metre of circle carries " + f0(-H.Nm(0)) + " kN near the crown and " + f0(-H.Nm(H.p0)) + " kN at the foot, always as a push.",
+      draw(g, p) { const M = map(g, H); shell(g, H, M); [1.17, 1.33, 1.5, 1.67, 1.83].forEach((u, i) => { const l = u * Math.PI, pts = merid(H, l, 0.12, H.p0).map(M), q = g.seg(p, 0.05 + 0.05 * i, 0.75 + 0.05 * i); for (let k = 1; k < pts.length * q; k++) g.line([pts[k - 1], pts[k]], { color: "s7", lw: 2 + 4 * (-H.Nm(0.12 + (H.p0 - 0.12) * k / 30)) / 72 }); if (q > 0.02) { const [x, y] = g.along(pts, q); g.dot(x, y, 5, { tone: "s7" }); } });
+        const [x, y] = M(prj(H, 0, 0)), [u, v] = M(prj(H, H.p0, 1.5 * Math.PI)); g.chip(x, y - 16, f0(-H.Nm(0)) + " kN/m", { tone: "s7", alpha: g.seg(p, 0.1, 0.3) }); g.chip(u, v + 16, f0(-H.Nm(H.p0)) + " kN/m", { tone: "s7", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 1, title: "Upper hoops: squeezed", dur: 4.5, text: "Near the crown the slices lie almost flat and lean inwards. They jam against each other around the circle, so the hoops are in compression: " + f0(-H.Nh(0)) + " kN per metre at the top, fading as you go down. Every closed ring already holds itself.",
+      draw(g, p) { const M = map(g, H); shell(g, H, M, { hoops: false }); const a = g.seg(p, 0.05, 0.6); L.linspace(0.14, Z - 0.05, 6).forEach((q, i) => g.line(arc(H, q, Math.PI, 2 * Math.PI).map(M), { color: "s1", lw: 1.5 + 5 * (-H.Nh(q)) / 36, alpha: g.seg(p, 0.05 + i * 0.07, 0.25 + i * 0.07) }));
+        const q = 0.55, L0 = M(prj(H, q, 1.12 * Math.PI)), R0 = M(prj(H, q, 1.88 * Math.PI)), C = M(prj(H, q, 1.5 * Math.PI)); g.arrow(L0[0] - 62, L0[1] - 10, L0[0] - 8, L0[1], { p: a, color: "s1", lw: 4, head: 11 }); g.arrow(R0[0] + 62, R0[1] - 10, R0[0] + 8, R0[1], { p: a, color: "s1", lw: 4, head: 11 }); g.chip(C[0], C[1] + 22, "squeezed: hoops push the slices apart", { tone: "s1", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 2, title: "Lower hoops: stretched", dur: 5, text: "Below " + L.fmt(Z / RAD, 1) + "° from the crown the slices stand steep and the load from above pushes them outwards. Now the hoops must pull them together: " + f0(H.hm) + " kN per metre at the foot, a stress of " + L.fmt(H.sig, 2) + " MPa in tension.",
+      draw(g, p) { const M = map(g, H); shell(g, H, M, { hoops: false }); L.linspace(0.14, Z - 0.05, 6).forEach((q) => g.line(arc(H, q, Math.PI, 2 * Math.PI).map(M), { color: "s1", lw: 1.5 + 5 * (-H.Nh(q)) / 36, alpha: 0.4 }));
+        g.line(arc(H, Z, Math.PI, 2 * Math.PI).map(M), { color: "ink", lw: 1.8, dash: [6, 4], alpha: g.seg(p, 0, 0.25) }); const e = M(prj(H, Z, 0)); g.text(e[0] + 10, e[1] - 4, L.fmt(Z / RAD, 1) + "°", { align: "left", bold: true, alpha: g.seg(p, 0, 0.25) });
+        L.linspace(Z + 0.1, H.p0, 5).forEach((q, i) => g.line(arc(H, q, Math.PI, 2 * Math.PI).map(M), { color: "s8", lw: 1.5 + 5.5 * H.Nh(q) / 72, alpha: g.seg(p, 0.25 + i * 0.09, 0.45 + i * 0.09) }));
+        const a = g.seg(p, 0.6, 0.95), q = 1.33, l = M(prj(H, q, Math.PI)), r = M(prj(H, q, 0)); g.arrow(l[0], l[1], l[0] - 52, l[1] + 4, { p: a, color: "s8", lw: 4, head: 11 }); g.arrow(r[0], r[1], r[0] + 52, r[1] + 4, { p: a, color: "s8", lw: 4, head: 11 }); const c = M(prj(H, H.p0, 1.5 * Math.PI)); g.chip(c[0], c[1] + 16, "stretched: " + f0(H.hm) + " kN/m at the foot", { tone: "s8", alpha: a }); } },
+    { how: 3, title: "Stop earlier: a ring at the edge", dur: 5, text: "Cut the dome off at 50° and all its hoops stay squeezed. But its edge now leans on the support at a slant and pushes outwards with " + f0(K.T / 15) + " kN on every metre. A ring around the edge holds it with a pull of " + f0(K.T) + " kN.",
+      draw(g, p) { const M = map(g, K, Math.min(g.W / 44, g.H / 18)); shell(g, K, M, { hoops: false }); L.linspace(0.12, K.p0 - 0.06, 7).forEach((q) => g.line(arc(K, q, Math.PI, 2 * Math.PI).map(M), { color: "s1", lw: 1.5 + 4 * (-K.Nh(q)) / -K.Nh(0) }));
+        const a = g.seg(p, 0.1, 0.5), b = g.seg(p, 0.55, 0.9); [[Math.PI, -1], [0, 1]].forEach(([l, s]) => { const [x, y] = M(prj(K, K.p0, l)); g.arrow(x, y, x + s * 58, y, { p: a, color: "s7", lw: 4, head: 11 }); g.text(x + s * 34, y - 14, "push", { size: 12, color: "s7", bold: true, alpha: a }); });
+        g.line(arc(K, K.p0, 0, Math.PI, 60).map(M), { color: "s3", lw: 3, alpha: 0.3 * b }); g.line(arc(K, K.p0, Math.PI, 2 * Math.PI, 60).map(M), { color: "s3", lw: 7, alpha: b }); const c = M(prj(K, K.p0, 1.5 * Math.PI)); g.chip(c[0], c[1] + 20, "ring pull " + f0(K.T) + " kN", { tone: "s3", alpha: b, size: 13 }); } },
+    { how: 4, title: "Without tension: slices", dur: 5.5, text: "Old concrete and masonry hardly resist tension. The lower part cracks along the meridians, and the dome becomes a circle of slices, each an arch leaning on the others at the crown. It can still stand, but the slices push outwards, and iron rings like those added to St Peter's hold them.",
+      draw(g, p) { const M = map(g, H), a = g.seg(p, 0.05, 0.6), b = g.seg(p, 0.65, 0.95); shell(g, H, M, { hoops: false, al: 0.25 });
+        for (let i = 0; i <= 6; i++) { const l = Math.PI * (1 + (i + 0.5) / 7), pts = L.linspace(H.p0, H.p0 - (H.p0 - 0.75) * a, 24).map((q, k) => { const [x, y] = M(prj(H, q, l + 0.018 * Math.sin(k * 1.9 + i))); return [x, y]; }); if (i < 7) g.line(pts, { color: "s8", lw: 3 }); }
+        [[Math.PI, -1], [0, 1]].forEach(([l, s]) => { const [x, y] = M(prj(H, 1.45, l)); g.arrow(x, y, x + s * 46, y, { p: a, color: "s7", lw: 4, head: 11 }); });
+        [1.12, 1.3, 1.48].forEach((q) => g.line(arc(H, q, Math.PI, 2 * Math.PI).map(M), { color: "s3", lw: 5, alpha: b })); const c = M(prj(H, H.p0, 1.5 * Math.PI)); g.chip(c[0] - 8, c[1] + 16, "cracks along the meridians", { tone: "s8", alpha: a, align: "right" }); g.chip(c[0] + 8, c[1] + 16, "iron rings hold the slices", { tone: "s3", alpha: b, align: "left" }); } },
+  ];
+  L.flow({ title: "Watch a dome carry its weight", steps, height: (w) => Math.max(290, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

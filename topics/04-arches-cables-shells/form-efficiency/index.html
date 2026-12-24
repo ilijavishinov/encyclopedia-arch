@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form and efficiency: material per span</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="form-efficiency">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Break a dry stick by bending it across your knee: easy. Now try to break the same stick by pulling on its ends: hopeless. The material is the same; only the way it is loaded has changed. When a stick bends, its top is squeezed, its bottom is stretched, and everything in the middle is along for the ride, loafing. When it is pulled, every fibre works equally hard. So the road to a light structure is to get rid of the loafers. First take the idle middle out of a beam, and you get an I-beam or a truss. Then bend the whole structure into the shape the load asks for, and you get an arch or a cable, in which nothing bends at all. For a shelf the gain hardly matters. For a bridge it decides everything, because a structure must also carry itself.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A solid beam bends: only its outermost fibres reach the allowed stress, and the middle hardly works.</li>
+    <li>Move the material to the top and bottom, as in an I-beam or a truss: now most of it works in plain push or pull.</li>
+    <li>Give the structure the shape of its load, as in an arch or a cable: one curved member carries everything along its axis, and the ground holds the ends.</li>
+    <li>Add up force times length over all the parts and divide by the allowed stress: that is the volume of material each form needs.</li>
+    <li>Make the span longer: the structure's own weight grows faster than the load, until at some limiting span the form can carry nothing but itself.</li>
+  </ol>
+</div>
+<h2>Galileo's giants and Maxwell's sum</h2>
+<p>In 1638 Galileo pointed out that nature and builders cannot simply enlarge a design. Make a beam ten times bigger in every direction: its cross-section grows a hundredfold, but its weight a thousandfold. A giant shaped like a man would break his bones; he would need different proportions. In 1870 James Clerk Maxwell found the bookkeeping behind this for frames of bars: add up force times length over all bars in tension, subtract the same sum for the bars in compression, and the result depends only on the loads and where they are held, not on the design. A. G. M. Michell used it in 1904 to find the lightest possible frames. Their sum is still the quickest way to judge how efficient a form is.</p>
+$$ V = \frac{\sum |F|\,\ell}{\sigma} = k\,\frac{w L^2}{\sigma} $$
+<span class="fx"><b>In words:</b> a bar with force $F$ needs a cross-section of force divided by allowed stress, and its volume is that times its length. Add this up over the whole structure. For any form carrying an even load the answer has the same pattern: load times span squared, divided by the stress, times a number $k$ that belongs to the form alone. That number is what this page is about: 11.25 for a solid beam with a depth of a fifteenth of its span, and well below 1 for a good arch.<span class="sym">$V$ — volume of material (m³); $F$ — force in a member (kN); $\ell$ — its length (m); $\sigma$ — allowed stress (kN/m²; 1 MPa = 1,000 kN/m²); $w$ — load per metre of span (kN/m); $L$ — span (m); $k$ — form number (no unit)</span></span>
+$$ k_{beam} = \frac{3}{4}\,\frac{L}{d}, \qquad k_{arch} = k_{cable} = \frac{1}{8\,n} + \frac{2}{3}\,n $$
+<span class="fx"><b>In words:</b> for a solid beam only the depth matters: the shallower it is, the more material it needs. For a parabolic arch or cable the first part is the horizontal thrust along the span, which shrinks as the curve gets deeper; the second part is the extra length and the vertical load, which grow with depth. Both forms share the same formula, because an arch is a cable turned upside down. The best rise is 0.43 of the span, but the curve around it is flat, so real arches can be much flatter.<span class="sym">$L/d$ — span divided by beam depth; $n$ — rise of the arch, or sag of the cable, divided by the span</span></span>
+$$ \frac{g}{w} = \frac{L/L^*}{1 - L/L^*}, \qquad L^* = \frac{\sigma}{\gamma\,k} $$
+<span class="fx"><b>In words:</b> the structure's own weight is a load too, and carrying it needs more structure, which weighs more. This spiral stays small while the span is short compared with the limiting span $L^*$. At half of $L^*$ the own weight equals the useful load, and close to $L^*$ it grows without end. The limit does not depend on the load at all, only on the strength per weight of the material and on the form.<span class="sym">$g$ — own weight per metre (kN/m); $L^*$ — limiting span (m); $\gamma$ — unit weight of the material (78.5 kN/m³ for steel)</span></span>
+<h2>What it means for real buildings</h2>
+<p>For a floor span of 6 or 8 m the difference hardly matters. A rolled steel beam or a concrete slab is cheap to make, thin, and has a flat top to walk on, and its own weight is small beside the load. As spans grow, the choice narrows: <a href="../../03-beams-columns-trusses/truss-forms/index.html">trusses</a> for halls and stadium roofs, <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches</a> and <a href="../../04-arches-cables-shells/cables/index.html">cables</a> for the largest bridges. The longest span of a cantilever truss bridge is that of the Quebec Bridge of 1917, 549 m. Its first version collapsed during construction in 1907, partly because its real weight was far greater than the design had assumed. The longest suspension bridge, the 1915 Çanakkale Bridge in Turkey (2022), spans 2,023 m. It can do that because its wire is also several times stronger than ordinary steel, which raises $L^*$ in proportion.</p>
+<p>The efficient forms have their price. An arch or cable pushes or pulls sideways, and something must hold it: rock, a heavy abutment, or a tie as long as the span, which can use as much material as the arch itself. It also needs height, which a truss or beam does not. And each has just one ideal shape for one load: a heavy load on one side bends it, so bridges and roofs of this kind need extra stiffness (see <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular shapes</a>).</p>
+<div class="callout"><b>Pitfalls</b>Least material is not lowest cost: joints, labour, transport and fire protection often cost more than steel. Slender compression members buckle long before the steel is used up, so an arch or a truss needs more material than the plain sum says; the lab has a slider for it. And long beams are usually governed by <a href="../../03-beams-columns-trusses/beam-deflection/index.html">deflection</a>, not by strength, which makes the comparison even worse for the beam.</div>
+<p><b>About the model.</b> Everything in the lab is made of the same steel with an allowed stress of 160 MPa (a round teaching value) and carries an even load on level supports. The solid beam and the I-beam are L/15 deep; the I-beam is an ideal one with half its steel in the flanges and half in the web, which makes it exactly twice as strong as a solid beam of the same depth and weight. The truss is L/10 deep with vertical posts and diagonals in square panels, each bar sized for its own force. Members in compression may only use part of the stress, set by a slider, to allow for buckling. The own weight is treated as evenly spread. Joints, bracing, abutments, towers, anchors and deflection limits are left out. Real structures are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 50 m span, 20 kN/m. The solid beam needs 39 t of steel, the ideal I-beam 16 t, the truss 8.7 t, the arch 3.3 t and the cable 1.9 t: about 12 times less for the arch than for the solid beam.</li>
+  <li>Double the span to 100 m. The arch needs about 4 times as much steel (13 t), as the formula says, but the solid beam 6.5 times as much (251 t), because it now weighs more than its load. At 200 m the solid beam cannot even carry itself: its limiting span is 181 m. Press ▶ to watch the forms give up one by one. The load slider changes the tonnes, but not the curves in the lower chart.</li>
+  <li>Back at 50 m, tick the box so that arch and cable hold their own thrust: the arch goes up to about 5 t and the cable from 1.9 to 4.7 t. Both still beat the truss.</li>
+  <li>Make the arch flat, with a rise of 0.05 L: its thrust is now so large that it needs 12 t, more than the truss. The best rise, 0.43 L, needs 2.5 t.</li>
+</ul></div>
+<div class="refs">References: G. Galilei, "Discorsi e dimostrazioni matematiche intorno a due nuove scienze" (Leiden, 1638), second day; J. C. Maxwell, "On reciprocal figures, frames, and diagrams of forces", Transactions of the Royal Society of Edinburgh 26 (1870); A. G. M. Michell, "The limits of economy of material in frame-structures", Philosophical Magazine 8 (1904), pp. 589–597; E. Allen and W. Zalewski, "Form and Forces" (Wiley, 2010); J. E. Gordon, "Structures: or Why Things Don't Fall Down" (Penguin, 1978); American Society of Civil Engineers, historic landmarks: "Quebec Bridge"; Structurae, "1915 Çanakkale Bridge".</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- volume of material V = k w L² / σ for five forms; own weight included ----
+const SIG = 160e3, GAMMA = 78.5;                                           // kN/m², kN/m³ (steel)
+const NP = 10;                                                             // truss: 10 square panels, so depth = L/10
+// Pratt truss hung from its top corners, load on the top chord; returns Σ|F|l in units of w L², split in tension and compression
+const TRUSS = (() => {
+  const n = NP, a = 1 / n, d = 1 / n, P = a, V = (j) => P * (n - 1) / 2 - j * P, M = (i) => i * a * (1 - i * a) / 2; let T = 0, C = 0; const bars = [];
+  const add = (x0, y0, x1, y1, F) => { const l = Math.hypot(x1 - x0, y1 - y0); if (F > 0) T += F * l; else C -= F * l; bars.push([x0, y0, x1, y1, F]); };
+  for (let j = 0; j < n; j++) { const left = j < n / 2, inner = left ? j + 1 : j, outer = left ? j : j + 1; add(j * a, 0, (j + 1) * a, 0, -M(inner) / d); if (M(outer) > 1e-12) add(j * a, -d, (j + 1) * a, -d, M(outer) / d); add(outer * a, 0, inner * a, -d, Math.abs(V(j)) * Math.SQRT2); }
+  for (let i = 1; i < n; i++) add(i * a, 0, i * a, -d, -(i === n / 2 ? P : Math.abs(V(i < n / 2 ? i - 1 : i))));
+  return { T, C, bars };
+})();
+const curved = (n) => 1 / (8 * n) + 2 * n / 3;
+const FORMS = [
+  { id: "beam", name: "solid beam", tone: "s8", k: () => 0.75 * 15 },
+  { id: "ibeam", name: "ideal I-beam", tone: "s2", k: () => 0.375 * 15 },
+  { id: "truss", name: "truss", tone: "s7", k: (c) => TRUSS.T + TRUSS.C / c.buck },
+  { id: "arch", name: "arch", tone: "s1", k: (c) => curved(c.n) / c.buck + (c.tie ? 1 / (8 * c.n) : 0) },
+  { id: "cable", name: "cable", tone: "s3", k: (c) => curved(c.n) + (c.tie ? 1 / (8 * c.n) / c.buck : 0) },
+];
+function size(f, c, Lm = c.L) { const k = f.k(c), Ls = SIG / (GAMMA * k), u = Lm / Ls, g = u < 1 ? c.w * u / (1 - u) : Infinity; return { k, Ls, g, vol: g * Lm / GAMMA, tons: g * Lm / 9.81, area: g / GAMMA }; }
+const P1 = new L.Plot("#c", { height: 400, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [0, 500], ylim: [0, 3], pad: { l: 50, b: 36, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  L: { label: "span L", min: 5, max: 500, step: 5, value: 50, fmt: (v) => v + " m" },
+  w: { label: "useful load w", min: 5, max: 100, step: 5, value: 20, fmt: (v) => v + " kN/m" },
+  n: { label: "rise of the arch, sag of the cable", min: 0.05, max: 0.5, step: 0.01, value: 0.2, fmt: (v) => L.fmt(v, 2) + " L" },
+  buck: { label: "stress allowed in compression (buckling)", min: 0.3, max: 1, step: 0.05, value: 0.6, fmt: (v) => Math.round(v * 100) + " %" },
+  tie: { type: "check", label: "arch and cable hold their own thrust (tie or strut)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Stretch the span", primary: true, id: "play" }] },
+}, () => draw());
+let R = [];
+const cfg = () => ({ L: ui.v.L, w: ui.v.w, n: ui.v.n, buck: ui.v.buck, tie: ui.v.tie });
+const tonTxt = (r) => (isFinite(r.tons) ? r.tons.toFixed(r.tons < 10 ? 1 : 0) + " t" : "impossible");
+function drawForms() {
+  const c = cfg(), W = P1.W, H = P1.H, rowH = (H - 26) / 5, x0 = 104, sw = Math.min(W * 0.42, 300), bx = x0 + sw + 26, bw = W - bx - 74; P1.clear();
+  const q = P1.ctx, ink2 = L.col("ink2"), fin = R.map((r) => r.vol).filter(isFinite), top = Math.max(...fin, 1e-9), k = sw;             // k = pixels per span
+  P1.text("form, to scale", x0, 10, { px: true, size: 11, color: ink2 }); P1.text("steel needed", bx, 10, { px: true, size: 11, color: ink2 });
+  FORMS.forEach((f, i) => {
+    const r = R[i], y = 22 + rowH * i + rowH / 2, col = L.col(f.tone), ln = (x1, y1, x2, y2, o) => P1.line([P1.ix(x1), P1.ix(x2)], [P1.iy(y1), P1.iy(y2)], o), poly = (pts, o) => P1.polyline(pts.map(([a, b]) => [P1.ix(a), P1.iy(b)]), o);
+    P1.text(f.name, 8, y, { px: true, size: 13, weight: 700, color: L.col("ink") }); const d15 = k / 15;
+    if (i > 0) ln(4, 22 + rowH * i, W - 4, 22 + rowH * i, { color: L.col("grid"), width: 1 });
+    if (f.id === "beam") { q.save(); q.fillStyle = col; q.fillRect(x0, y - d15 / 2, sw, d15); q.restore(); }
+    else if (f.id === "ibeam") { q.save(); q.fillStyle = L.rgba(col, 0.3); q.fillRect(x0, y - d15 / 2, sw, d15); q.fillStyle = col; q.fillRect(x0, y - d15 / 2, sw, 3); q.fillRect(x0, y + d15 / 2 - 3, sw, 3); q.restore(); }
+    else if (f.id === "truss") TRUSS.bars.forEach(([a, b, e, g, F]) => ln(x0 + a * k, y - k / 20 - b * k, x0 + e * k, y - k / 20 - g * k, { color: col, width: 0.8 + 3 * Math.abs(F) / 1.25 }));
+    else { const s = f.id === "arch" ? 1 : -1, hh = Math.min(rowH * 0.8, c.n * k), y0 = y + s * hh / 2; poly(L.linspace(0, 1, 50).map((u) => [x0 + u * k, y0 - s * hh * 4 * u * (1 - u)]), { color: col, width: 3 }); if (c.tie) ln(x0, y0, x0 + k, y0, { color: col, width: 2, dash: [5, 3] }); else [[x0, 1], [x0 + k, -1]].forEach(([X, dir]) => { const a = f.id === "arch" ? dir : -dir; P1.arrow(P1.ix(X - a * 20), P1.iy(y0), P1.ix(X - a * 3), P1.iy(y0), { color: ink2, width: 2, head: 7 }); }); if (hh < c.n * k - 1) P1.text("(drawn flatter)", x0 + k / 2, y, { px: true, size: 10.5, color: ink2, align: "center" }); }
+    ln(x0, y + rowH * 0.44, x0, y + rowH * 0.44, { width: 0.1, color: col });
+    if (isFinite(r.vol)) { const bl = Math.max(1.5, bw * r.vol / top); q.save(); q.fillStyle = col; q.fillRect(bx, y - 11, bl, 22); q.restore(); P1.text(tonTxt(r), bx + bl + 6, y, { px: true, size: 12.5, weight: 700 }); } else P1.text("cannot carry itself", bx, y, { px: true, size: 12.5, weight: 700, color: L.col("s8") });
+  });
+}
+function drawShare() {
+  const c = cfg(); P2.setLimits([0, 500], [0, 3]); P2.clear().axes({ xlabel: "span (m)", ylabel: "own weight ÷ useful load", yticks: [0, 0.5, 1, 1.5, 2, 2.5, 3] }); P2.hline(1, { color: L.col("ink2"), dash: [3, 4], width: 1 }); P2.text("own weight = useful load", 495, 1, { size: 11, color: L.col("ink2"), align: "right", dy: -9 });
+  P2.clip(true); FORMS.forEach((f) => { const Ls = SIG / (GAMMA * f.k(c)); P2.fn((x) => (x < Ls * 0.999 ? (x / Ls) / (1 - x / Ls) : NaN), { from: 0, to: 500, n: 400, color: L.col(f.tone), width: 2.6 }); }); P2.vline(c.L, { color: L.col("ink"), width: 1.4 });
+  FORMS.forEach((f, i) => { const y = R[i].g / c.w; if (y <= 3) P2.dot(c.L, y, { r: 5, color: L.col(f.tone) }); }); P2.clip(false);
+}
+function draw() {
+  const c = cfg(); R = FORMS.map((f) => size(f, c)); drawForms(); drawShare();
+  const lim = Object.fromEntries(FORMS.map((f, i) => ["limiting span, " + f.name, L.fmt(R[i].Ls, 0) + " m"])); L.readout("#ro", Object.assign({ "beam ÷ arch": isFinite(R[0].vol) ? L.fmt(R[0].vol / R[3].vol, 1) + " ×" : "–", "form number k: beam, I-beam, truss": R.slice(0, 3).map((r) => L.fmt(r.k, 1)).join(" / "), "form number k: arch, cable": R.slice(3).map((r) => L.fmt(r.k, 2)).join(" / ") }, lim));
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "bar length = steel needed at this span", color: L.col("ink2"), kind: "box" }, { label: "arrows: thrust held by the ground", color: L.col("ink2"), kind: "line" }]);
+L.legend("#leg2", FORMS.map((f) => ({ label: f.name, color: L.col(f.tone), kind: "line" })));
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 6); ui.set("L", Math.round((10 + 340 * tt * tt) / 5) * 5, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Stretch the span", "⏸ Pause"]);
+function init() { tt = 0; }
+// ---- mechanism flow: 50 m span, 20 kN/m, start settings of the lab ----
+(() => {
+  const c = { L: 50, w: 20, n: 0.2, buck: 0.6, tie: false }, Z = FORMS.map((f) => size(f, c)), t1 = (v) => L.fmt(v, v < 10 ? 1 : 0), unit = 20 * 2500 / SIG * GAMMA / 9.81;
+  const box = (g) => ({ x0: g.W * 0.13, w: g.W * 0.74 });
+  const load = (g, x0, w, y, a = 1) => { for (let i = 0; i <= 14; i++) g.arrow(x0 + w * i / 14, y - 26, x0 + w * i / 14, y - 4, { color: "s4", lw: 1.6, head: 6, alpha: a }); g.line([[x0, y - 26], [x0 + w, y - 26]], { color: "s4", lw: 1.6, alpha: a }); };
+  const sup = (g, x, y, a = 1) => g.line([[x, y], [x - 9, y + 15], [x + 9, y + 15]], { color: "ink", lw: 1.5, close: true, fill: g.a("ink2", 0.3), alpha: a });
+  // stress in a solid beam: grows with the moment along the span and with the distance from the middle of the depth
+  const fibres = (g, x0, y0, w, h, a = 1) => { const nx = 36, ny = 14; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = (i + 0.5) / nx, v = (j + 0.5) / ny * 2 - 1, s = 4 * x * (1 - x) * v; g.ctx.save(); g.ctx.globalAlpha = a; g.ctx.fillStyle = g.a(s < 0 ? "s1" : "s8", 0.06 + 0.9 * Math.abs(s)); g.ctx.fillRect(x0 + w * i / nx, y0 + h * j / ny, w / nx + 0.6, h / ny + 0.6); g.ctx.restore(); } g.line([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]], { color: "ink", lw: 1.5, close: true, alpha: a }); };
+  const trussAt = (g, x0, y0, w, a = 1, exag = 1.5) => TRUSS.bars.forEach(([p, q, r, s, F]) => g.line([[x0 + p * w, y0 - q * w * exag], [x0 + r * w, y0 - s * w * exag]], { color: F < 0 ? "s1" : "s8", lw: 1 + 6 * Math.abs(F) / 1.25, alpha: a }));
+  const key = (g) => { g.chip(10, g.H - 14, "squeezed", { tone: "s1", align: "left" }); g.chip(84, g.H - 14, "stretched", { tone: "s8", align: "left" }); };
+  const steps = [
+    { how: 0, title: "The solid beam: most of it loafs", dur: 4.5, text: "A solid steel beam over 50 m carries 20 kN on every metre. Strong colour shows where the steel works hard: only at the top and bottom edges near mid-span. On average the steel works at one third of what it could, and the beam weighs " + t1(Z[0].tons) + " t.",
+      draw(g, p) { const { x0, w } = box(g), h = g.H * 0.26, y = g.H * 0.36, a = g.seg(p, 0.1, 0.7); load(g, x0, w, y, g.seg(p, 0, 0.3)); g.ctx.save(); fibres(g, x0, y, w, h, Math.max(0.05, a)); g.ctx.restore(); sup(g, x0 + 4, y + h); sup(g, x0 + w - 4, y + h); g.chip(x0 + w / 2, y + h / 2, "idle middle", { tone: "ink2", alpha: g.seg(p, 0.7, 0.95) }); key(g); } },
+    { how: 1, title: "Remove the idle steel", dur: 5.5, text: "Take the steel out of the middle and put it at the top and bottom: an ideal I-beam needs " + t1(Z[1].tons) + " t. Go further, make it deeper and open the web into triangles, and the truss does the same job with " + t1(Z[2].tons) + " t. Every bar is simply pushed or pulled.",
+      draw(g, p) { const { x0, w } = box(g), a = g.seg(p, 0.05, 0.35), b = g.seg(p, 0.5, 0.9), y = g.H * 0.2, h = g.H * 0.17, y2 = g.H * 0.6;
+        g.ctx.save(); g.line([[x0, y], [x0 + w, y], [x0 + w, y + h], [x0, y + h]], { color: g.a("ink2", 0.5), lw: 1, close: true, fill: g.a("ink2", g.lerp(0.35, 0.1, a)) }); const f = g.lerp(3, 8, a); g.box(x0, y, w, f, { fill: "s1", stroke: "s1", r: 1 }); g.box(x0, y + h - f, w, f, { fill: "s8", stroke: "s8", r: 1 }); g.ctx.restore(); g.chip(x0 + w / 2, y + h / 2, "I-beam " + t1(Z[1].tons) + " t", { tone: "s2", alpha: a, size: 13 });
+        trussAt(g, x0, y2, w, b, Math.min(1.5, g.H * 0.22 / (w * 0.1))); g.chip(x0 + w / 2, y2 - 18, "truss " + t1(Z[2].tons) + " t", { tone: "s7", alpha: b, size: 13 }); key(g); } },
+    { how: 2, title: "Follow the shape of the load", dur: 5, text: "Now drop the diagonals and one chord, and bend what is left into a parabola. The arch is squeezed evenly over its whole section, the cable stretched evenly. They need " + t1(Z[3].tons) + " t and " + t1(Z[4].tons) + " t, but the ground must hold the ends sideways.",
+      draw(g, p) { const { x0, w } = box(g), a = g.seg(p, 0.05, 0.4), b = g.seg(p, 0.4, 0.75), t = g.seg(p, 0.75, 1), hh = g.H * 0.3, y1 = g.H * 0.44, y2 = g.H * 0.55, par = (y, s, k) => L.linspace(0, 1, 50).map((u) => [x0 + u * w, y - s * hh * k * 4 * u * (1 - u)]);
+        g.line(par(y1, 1, a), { color: "s1", lw: 7, alpha: Math.max(0.01, a) }); g.line(par(y2, -1, b), { color: "s8", lw: 5, alpha: Math.max(0.01, b) }); g.chip(x0 + w / 2, y1 - hh * 0.55, "arch " + t1(Z[3].tons) + " t", { tone: "s1", alpha: a, size: 13 }); g.chip(x0 + w / 2, y2 + hh * 0.55, "cable " + t1(Z[4].tons) + " t", { tone: "s8", alpha: b, size: 13 });
+        g.arrow(x0 - 48, y1, x0 - 6, y1, { p: t, color: "s3", lw: 4, head: 10 }); g.arrow(x0 + w + 48, y1, x0 + w + 6, y1, { p: t, color: "s3", lw: 4, head: 10 }); g.arrow(x0 - 6, y2, x0 - 48, y2, { p: t, color: "s3", lw: 4, head: 10 }); g.arrow(x0 + w + 6, y2, x0 + w + 48, y2, { p: t, color: "s3", lw: 4, head: 10 }); key(g); g.chip(g.W - 10, g.H - 14, "held by the ground", { tone: "s3", align: "right", alpha: t }); } },
+    { how: 3, title: "Add up force × length", dur: 5.5, text: "For every form the steel is k times the same amount: load × span² ÷ stress, here " + L.fmt(unit, 1) + " t. Only the form number k differs. The rest of each bar is the steel needed to carry the form's own weight.",
+      draw(g, p) { const x = g.W * 0.2, bw = g.W * 0.6, top = Z[0].tons, rh = (g.H - 40) / 5; FORMS.forEach((f, i) => { const y = 14 + rh * (i + 0.5), a = g.seg(p, 0.05 + i * 0.13, 0.35 + i * 0.13), base = Z[i].k * unit; g.text(x - 10, y, f.name, { align: "right", bold: true, size: 12.5 }); g.box(x, y - 11, Math.max(2, bw * a * Z[i].tons / top), 22, { fill: g.a(f.tone, 0.35), stroke: f.tone, r: 2, lw: 1 }); g.box(x, y - 11, Math.max(2, bw * a * base / top), 22, { fill: f.tone, stroke: f.tone, r: 2, lw: 1 }); g.text(x + bw * a * Z[i].tons / top + 8, y, "k = " + L.fmt(Z[i].k, 2) + ", " + t1(Z[i].tons) + " t", { align: "left", size: 12, alpha: a, bold: true }); });
+        g.text(g.W / 2, g.H - 12, "solid: k × " + L.fmt(unit, 1) + " t, pale: extra for its own weight", { size: 11.5, color: "ink2" }); } },
+    { how: 4, title: "Stretch the span", dur: 6, text: "Own weight for each kilonewton of useful load. At 50 m the solid beam adds " + L.fmt(Z[0].g / 20, 2) + ", at 100 m " + L.fmt(size(FORMS[0], c, 100).g / 20, 2) + ", at 150 m " + L.fmt(size(FORMS[0], c, 150).g / 20, 2) + ". At " + L.fmt(Z[0].Ls, 0) + " m it can carry nothing but itself. The arch is still at " + L.fmt(size(FORMS[3], c, 150).g / 20, 2) + " at 150 m.",
+      draw(g, p) { const yb = g.H - 46, H = g.H - 84, sp = [50, 100, 150], gw = g.W * 0.27, top = 5; g.line([[g.W * 0.07, yb], [g.W * 0.93, yb]], { color: "axis", lw: 1.5 }); const y1 = yb - H / top; g.line([[g.W * 0.07, y1], [g.W * 0.93, y1]], { color: "ink2", lw: 1.2, dash: [4, 4] }); g.text(g.W * 0.08, y1 - 10, "own weight = useful load", { align: "left", size: 11, color: "ink2" });
+        sp.forEach((S0, k) => { const a = g.seg(p, 0.05 + k * 0.28, 0.35 + k * 0.28), cx = g.W * (0.2 + 0.3 * k); FORMS.forEach((f, i) => { const v = size(f, c, S0).g / 20, bw = gw / 6, x = cx - gw * 0.42 + i * bw, h = H * v / top * a; g.box(x, yb - h, bw - 4, Math.max(1, h), { fill: f.tone, stroke: f.tone, r: 1, lw: 1, alpha: Math.max(0.01, a) }); if (i === 0) g.text(x + bw / 2 - 2, yb - h - 10, L.fmt(v, 2), { bold: true, size: 12, alpha: a }); }); g.text(cx, yb + 13, S0 + " m", { bold: true, size: 12.5 }); });
+        let x = g.W * 0.07; FORMS.forEach((f) => { x += g.chip(x, g.H - 12, f.name, { tone: f.tone, align: "left", size: 10.5 }) + 6; }); } },
+  ];
+  L.flow({ title: "Watch the loafers leave", steps, height: (w) => Math.max(290, Math.min(370, w * 0.54)) });
+})();
+init(); draw();
+</script>
+</body></html>

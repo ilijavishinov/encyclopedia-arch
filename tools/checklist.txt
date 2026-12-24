@@ -51,15 +51,15 @@ Robustness & progressive collapse | a good structure survives losing one member 
 Funicular shapes: hanging chains & inverted arches | a hanging chain takes the pure-tension shape for its loads, and turned upside down that shape is a pure-compression arch | funicular-shapes
 Arches & the line of thrust | a masonry arch stands while a line of thrust fits inside its thickness, and when a load pushes the thrust line out, hinges form and the arch collapses | arches-thrust-line
 Cables & suspension structures | a cable carries load in pure tension with a pull that grows as the sag shrinks, about load times span squared over eight times the sag | cables
-Cable nets & tensile membranes | prestressed nets and fabrics find their own shape between masts and anchors, and the force density method computes that shape as a linear problem
-Domes: meridians & hoop forces | a dome carries its weight by compression along meridians and by hoop forces around its circles, which turn from compression to tension below about 52 degrees from the crown
-Hyperbolic paraboloid shells | a doubly curved saddle made of straight lines carries uniform load as pure shear in a thin shell, so it can span far with a few centimetres of concrete on straight-board formwork
+Cable nets & tensile membranes | prestressed nets and fabrics find their own shape between masts and anchors, and the force density method computes that shape as a linear problem | tensile-membranes
+Domes: meridians & hoop forces | a dome carries its weight by compression along meridians and by hoop forces around its circles, which turn from compression to tension below about 52 degrees from the crown | domes
+Hyperbolic paraboloid shells | a doubly curved saddle made of straight lines carries uniform load as pure shear in a thin shell, so it can span far with a few centimetres of concrete on straight-board formwork | hypar-shells
 Folded plates & corrugation | folding a thin sheet moves material away from its centreline, multiplying its bending stiffness, which is how corrugated roofs and folded plates span
 Pneumatic structures | an air-supported roof is held up by a slight overpressure, and the fabric tension is pressure times radius, so flatter domes need stronger fabric
-Form and efficiency: material per span | for the same span and load a beam needs far more material than a truss, and a truss more than an arch or cable, because shape lets forces stay axial
+Form and efficiency: material per span | for the same span and load a beam needs far more material than a truss, and a truss more than an arch or cable, because shape lets forces stay axial | form-efficiency
 
 ## Foundations & soils
-Soils: grains, water & classification | soils are named by grain size and plasticity, and sand, silt and clay behave so differently under load and water that the name predicts the foundation
+Soils: grains, water & classification | soils are named by grain size and plasticity, and sand, silt and clay behave so differently under load and water that the name predicts the foundation | soil-classification
 Effective stress | soil grains carry the total stress minus the water pressure in the pores, and that effective stress, not the total, controls soil strength and settlement | effective-stress
 Stress under a footing: the pressure bulb | load from a footing spreads and fades with depth, so a wide footing stresses soil much deeper than a narrow one, and nearby footings' bulbs overlap
 Bearing capacity | soil under a footing fails by a wedge pushing soil sideways and up, and its capacity grows with soil friction, cohesion, footing width and depth | bearing-capacity

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soils: grains, water &amp; classification</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.soilname{font-size:20px;font-weight:700;margin:2px 0 6px}.soilname b{display:inline-block;min-width:74px;padding:2px 10px;margin-right:10px;border-radius:8px;border:2px solid var(--accent);text-align:center}.soilnote{font-size:14.5px;line-height:1.5;margin:0 0 4px}</style>
+</head>
+<body data-topic="soil-classification" data-noterms="creep">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pour water on a bucket of gravel and it is gone at once. Pour it on beach sand and it sinks in within seconds. Pour it on a lump of clay and it stays on top for days. Under a microscope the reason is size: a clay flake is to a grain of sand what a coin is to a house. Between big grains there are big gaps and water runs through; between clay flakes the gaps are so small that water creeps, and each flake is wrapped in a film of water that makes the clay sticky and mouldable. So two simple questions tell you most of what a foundation needs to know. How big are the grains? And if they are too small to see, how much water can the soil take while staying a paste? The answers fit in two letters, such as SP or CL.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Dry a sample and shake it through a stack of sieves, from coarse to fine. Weigh what stays on each: that is the gravel and the sand.</li>
+    <li>What falls through the finest sieve (0.075 mm) is too small to sieve. Stir it into water: silt sinks within minutes to hours, clay hangs in the water for a day or more.</li>
+    <li>Draw the grain-size curve. If more than half of the soil is coarser than 0.075 mm, it is named by its grains: gravel (G) or sand (S), well graded (W) or poorly graded (P).</li>
+    <li>If more than half is finer, the name comes from its behaviour with water. Find the water content at which it starts to flow (liquid limit) and at which it crumbles (plastic limit); the difference is the plasticity index.</li>
+    <li>Plot the two on the plasticity chart. Its lines separate clay (C) from silt (M) and low (L) from high (H) plasticity. The symbol then says how the soil will drain, settle, freeze and swell.</li>
+  </ol>
+</div>
+<h2>From farm soil to airfields</h2>
+<p>The water tests come from farming. In 1911 the Swedish chemist Albert Atterberg described the water contents at which a clay changes from liquid to plastic to solid. Karl Terzaghi, the founder of soil mechanics, saw their value for engineers, and his assistant Arthur Casagrande turned them into standard tests with a standard device in 1932. During the Second World War the US Army needed to judge the ground for airfields quickly, and Casagrande developed a system of two-letter symbols. In 1952 it became, with small changes, the Unified Soil Classification System, and since 1969 it has been an American standard, ASTM D2487. European practice follows ISO 14688, which uses the same ideas with slightly different size limits: sand from 0.063 to 2 mm instead of 0.075 to 4.75 mm.</p>
+$$ C_u = \frac{D_{60}}{D_{10}}, \qquad C_c = \frac{D_{30}^2}{D_{10}\,D_{60}} $$
+<span class="fx"><b>In words:</b> the first number says how wide the range of sizes is, the second whether the sizes in between are there too. Gravel with $C_u \ge 4$, or sand with $C_u \ge 6$, and with $C_c$ between 1 and 3, is called well graded: the small grains fill the gaps between the big ones and the soil packs tightly. If one of the conditions fails it is poorly graded, like dune sand, in which all grains are nearly the same size.<span class="sym">$D_{10}, D_{30}, D_{60}$ — grain sizes than which 10 %, 30 % and 60 % of the soil by weight is finer (mm); $C_u$ — coefficient of uniformity; $C_c$ — coefficient of curvature</span></span>
+$$ PI = LL - PL $$
+<span class="fx"><b>In words:</b> the plasticity index is the width of the range in which the soil can be moulded. Clean sand has none: it goes straight from damp grains to slurry. A clay that can take up a lot of water before it flows, and still holds together with little, has a wide range.<span class="sym">$PI$ — plasticity index (%); $LL$ — liquid limit: water content at which a groove in the soil closes over 12.7 mm after 25 taps of a standard cup; $PL$ — plastic limit: water content at which a thread rolled to 3.2 mm starts to crumble; water content = mass of water ÷ mass of dry soil</span></span>
+$$ PI_A = 0.73\,(LL - 20) $$
+<span class="fx"><b>In words:</b> this is Casagrande's A-line. When he plotted many natural soils, those that behave like clay lay above it and those that behave like silt lay below. A second line at $LL = 50$ separates low from high plasticity. Note what does <i>not</i> decide the name of a fine soil: the percentage of clay-sized grains. A rock flour of tiny quartz grains is a silt in this system, because it does not behave like clay.<span class="sym">$PI_A$ — plasticity index on the A-line for a given liquid limit (%)</span></span>
+<h2>What the letters tell a builder</h2>
+<p><b>Clean gravel and sand (GW, GP, SW, SP)</b> drain fast, squeeze together as soon as they are loaded, so most of the settlement is over when the building is finished, and do not heave in frost. Their strength comes from friction. Their weak point is loose, wet sand, which can <a href="../../05-foundations-soils/effective-stress/index.html">liquefy</a> in an earthquake, and any excavation below the water table.</p>
+<p><b>Silt and silty sand (ML, SM)</b> are the awkward middle. They have pores small enough to suck water up and large enough to let it flow, which makes them the worst soils for frost: ice lenses grow in them and lift footings and roads. They turn soft when wet and shaken, and running water carries them away.</p>
+<p><b>Clay (CL, CH)</b> hardly lets water through, which is good under a pond and bad under a house: when it is loaded the water leaves over months or years, and the building goes on settling (see <a href="../../05-foundations-soils/consolidation/index.html">consolidation</a>). Fat clays (CH) also swell in wet seasons and shrink in dry ones, enough to crack light houses on shallow footings.</p>
+<div class="callout"><b>Pitfalls</b>The name is made in the laboratory from a crumbled sample, so it says nothing about how dense or how stiff the soil is in the ground, how it is layered, or where the water stands: a soft and a stiff clay can both be CL. Peat and other organic soils (OL, OH, PT) need extra tests and are poor ground to build on. The name points to the right questions; the <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a> and the settlement must come from tests on the site and a geotechnical engineer.</div>
+<p><b>About the model.</b> The lab follows the main rules of the Unified Soil Classification System (ASTM D2487); organic soils, cobbles and the rarer footnotes are left out. The four amounts are scaled so that they add up to 100 %, and inside each group the sizes follow a simple assumed pattern. The ready-made soils (river gravel, dune sand, loess and the others) are typical mixtures made up for this page, not measured samples. You choose liquid limit and plasticity index freely, although in nature they depend on the amount and kind of clay. Permeability, strength and compressibility are the general ratings for compacted soil in the USDA National Engineering Handbook; real values scatter widely.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 60 % of the soil is finer than 0.075 mm, so it is named by its fines: CL, a sandy lean clay. Water needs years to seep through a metre of it. Do not change the grains, but drag the orange point down: as soon as the plasticity index drops from 11 to 10 at a liquid limit of 35, it crosses the A-line and the same grains are called a sandy silt.</li>
+  <li>Put the point back at 35 and 16 and raise the gravel to 26 parts: now less than half is fine and the name flips to clayey sand with gravel (SC). The fines are the same; there is just more between them.</li>
+  <li>Press ▶ to stir clay into clean dune sand. It stays SP up to 4 % clay, becomes SP-SC at 5 %, SC at 13 % and CL at 50 %. Watch the permeability: the rating for clayey sand is at least a thousand times lower than for clean sand (in nature the change is gradual).</li>
+  <li>Choose the river gravel: GW, well graded, with $C_u$ = 32 and $C_c$ = 1.3. Untick "many sizes": $C_u$ is even higher (38), but $C_c$ drops to 0.05 because the sizes between sand and gravel are missing, and it becomes GP.</li>
+</ul></div>
+<div class="refs">References: ASTM D2487, "Standard Practice for Classification of Soils for Engineering Purposes (Unified Soil Classification System)"; ASTM D4318, "Standard Test Methods for Liquid Limit, Plastic Limit, and Plasticity Index of Soils"; ISO 14688-1, "Geotechnical investigation and testing: identification and classification of soil"; US Department of Agriculture, National Engineering Handbook, Part 631, Chapter 3 "Engineering Classification of Earth Materials" (2nd ed., 2022); A. Casagrande, "Classification and identification of soils", Transactions of the ASCE 113 (1948), pp. 901–930; K. Terzaghi, R. B. Peck and G. Mesri, "Soil Mechanics in Engineering Practice" (Wiley, 3rd ed. 1996).</div>
+</article>
+<aside class="lab">
+<div class="soilname" id="sname"></div>
+<p class="soilnote" id="snote"></p>
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- grain-size curve and Unified Soil Classification (ASTM D2487, main rules) ----
+const LIM = [0.0002, 0.002, 0.075, 4.75, 75];                              // mm: clay | silt | sand | gravel
+// share of a group's own mass that is finer than position t (0..1 on the log scale inside the group)
+const part = (g, t, wide) => { t = L.clamp(t, 0, 1); if (g < 2) return t; if (wide) return g === 2 ? t * t : Math.pow(t, 1.2); const u = L.clamp((t - 0.35) / 0.2, 0, 1); return u * u * (3 - 2 * u); };
+function curveOf(mix, wide) {                                              // mix = [clay, silt, sand, gravel] in %, returns % finer than d (mm)
+  return (d) => { let s = 0; for (let g = 0; g < 4; g++) s += mix[g] * part(g, Math.log(d / LIM[g]) / Math.log(LIM[g + 1] / LIM[g]), wide); return s; };
+}
+function sizeAt(f, pct) { if (f(LIM[0] * 1.0001) >= pct) return NaN; let a = Math.log(LIM[0]), b = Math.log(LIM[4]); for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(Math.exp(m)) < pct) a = m; else b = m; } return Math.exp((a + b) / 2); }
+const aLine = (ll) => 0.73 * (ll - 20), uLine = (ll) => 0.9 * (ll - 8);
+function fineGroup(ll, pi) {
+  if (ll >= 50) return pi >= aLine(ll) ? "CH" : "MH";
+  if (pi < 4 || pi < aLine(ll)) return "ML";
+  return pi > 7 ? "CL" : "CL-ML";
+}
+const FNAME = { CH: "fat clay", MH: "elastic silt", ML: "silt", CL: "lean clay", "CL-ML": "silty clay" };
+function classify(mix, wide, ll, pi) {
+  const tot = L.sum(mix) || 1, m = mix.map((v) => 100 * v / tot), f = curveOf(m, wide), fines = m[0] + m[1], sand = m[2], grav = m[3];
+  const D10 = sizeAt(f, 10), D30 = sizeAt(f, 30), D60 = sizeAt(f, 60), Cu = D60 / D10, Cc = D30 * D30 / (D10 * D60), fg = fineGroup(ll, pi); let sym, name;
+  if (fines >= 50) { sym = fg; const c = 100 - fines, b = FNAME[fg];
+    name = c < 15 ? b : c < 30 ? b + (sand >= grav ? " with sand" : " with gravel") : sand >= grav ? "sandy " + b + (grav >= 15 ? " with gravel" : "") : "gravelly " + b + (sand >= 15 ? " with sand" : ""); }
+  else { const G = grav > sand, X = G ? "G" : "S", w = G ? "gravel" : "sand", o = G ? sand : grav, on = G ? "sand" : "gravel", well = Cu >= (G ? 4 : 6) && Cc >= 1 && Cc <= 3, W = X + (well ? "W" : "P"), wn = (well ? "well-graded " : "poorly graded ") + w, clay = fg[0] === "C";
+    if (fines < 5) { sym = W; name = wn + (o >= 15 ? " with " + on : ""); }
+    else if (fines <= 12) { sym = W + "-" + X + (clay ? "C" : "M"); name = wn + " with " + (clay ? "clay" : "silt") + (o >= 15 ? " and " + on : ""); }
+    else { sym = fg === "CL-ML" ? X + "C-" + X + "M" : X + (clay ? "C" : "M"); name = (fg === "CL-ML" ? "silty, clayey " : clay ? "clayey " : "silty ") + w + (o >= 15 ? " with " + on : ""); } }
+  return { m, f, fines, sand, grav, D10, D30, D60, Cu, Cc, fg, sym, name };
+}
+// USDA National Engineering Handbook part 631, fig. 3-22 (compacted soil): strength, compressibility, permeability in m/s [low, high]
+const PROP = { GW: ["excellent", "negligible", 1e-4, 0], GP: ["good", "negligible", 1e-4, 0], GM: ["good to fair", "negligible", 1e-8, 1e-5], GC: ["good", "very low", 1e-10, 1e-8], SW: ["excellent", "negligible", 1e-5, 0], SP: ["good", "very low", 1e-5, 0], SM: ["good to fair", "low", 1e-8, 1e-5], SC: ["good to fair", "low", 1e-10, 1e-8],
+  ML: ["fair", "medium to high", 1e-8, 1e-5], CL: ["fair", "medium", 1e-10, 1e-8], MH: ["fair to poor", "high", 1e-8, 1e-6], CH: ["poor", "high to very high", 1e-10, 1e-8] };
+const mainOf = (sym) => (sym === "CL-ML" ? "CL" : sym.includes("-") ? sym.split("-")[/^[GS][WP]/.test(sym) ? 1 : 0] : sym);
+const NOTE = { clean: "Drains quickly, settles as soon as it is loaded, does not heave in frost. Watch for loose wet sand in earthquakes.", GM: "Strong, but the fines slow the drainage and make it sensitive to frost.", GC: "Strong and nearly watertight; softens when it gets wet.", SM: "Drains slowly and sucks up water: sensitive to frost, easily washed out.", SC: "Drains very slowly; settles slowly under load; softer when wet.", ML: "The worst soil for frost heave; turns soft when wet and shaken; easily washed out.", CL: "Hardly drains: settlement goes on for months or years. Swells and shrinks a little.", MH: "Springy and compressible, drains slowly, sensitive to frost.", CH: "Hardly drains: settles for years, swells when wet and shrinks when dry. Hard on light houses." };
+const POW = (v) => "10" + String(Math.round(Math.log10(v))).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+const dur = (s) => { const [v, u] = s < 7200 ? [s / 60, "min"] : s < 86400 ? [s / 3600, "hour"] : s < 3e7 ? [s / 86400, "day"] : [s / 3.156e7, "year"], n = +v.toPrecision(1); return n + " " + u + (n > 1 && u !== "min" ? "s" : ""); };
+const perm = (k) => (k[3] ? POW(k[2]) + " to " + POW(k[3]) + " m/s" : "over " + POW(k[2]) + " m/s"), seep = (k) => (k[3] ? dur(1 / k[3]) + " to " + dur(1 / k[2]) : "under " + dur(1 / k[2]));
+
+const P1 = new L.Plot("#c", { height: 270, xlim: [-3.7, 1.876], ylim: [0, 100], pad: { l: 50, b: 36, r: 12, t: 26 } });
+const P2 = new L.Plot("#c2", { height: 260, xlim: [0, 100], ylim: [0, 60], pad: { l: 46, b: 36, r: 12, t: 12 } });
+const EX = { mixed: ["sandy clay from a building site", 5, 35, 35, 25, 35, 16, true], river: ["river gravel", 65, 32, 3, 0, 0, 0, true], dune: ["dune sand", 0, 98, 2, 0, 0, 0, false], silty: ["silty sand", 5, 70, 22, 3, 20, 2, true], loess: ["loess (wind-blown silt)", 0, 8, 80, 12, 28, 5, true], fat: ["fat clay", 0, 5, 30, 65, 70, 45, true] };
+const ui = L.controls("#ctl", {
+  ex: { type: "select", label: "start from an example", options: Object.fromEntries(Object.entries(EX).map(([k, v]) => [k, v[0]])), value: "mixed" },
+  G: { label: "gravel, 4.75 to 75 mm", min: 0, max: 100, step: 1, value: 5, fmt: (v) => v + " parts" },
+  S: { label: "sand, 0.075 to 4.75 mm", min: 0, max: 100, step: 1, value: 35, fmt: (v) => v + " parts" },
+  M: { label: "silt, 0.002 to 0.075 mm", min: 0, max: 100, step: 1, value: 35, fmt: (v) => v + " parts" },
+  C: { label: "clay size, under 0.002 mm", min: 0, max: 100, step: 1, value: 25, fmt: (v) => v + " parts" },
+  LL: { label: "liquid limit of the fines", min: 0, max: 100, step: 1, value: 35, fmt: (v) => v + " %" },
+  PI: { label: "plasticity index of the fines", min: 0, max: 60, step: 1, value: 16, fmt: (v) => (v ? v + " %" : "0 (non-plastic)") },
+  wide: { type: "check", label: "sand and gravel in many sizes (off: nearly one size)", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Add clay to clean sand", primary: true, id: "play" }] },
+}, (key) => { if (key === "ex") load(ui.v.ex); draw(); });
+function load(k) { const e = EX[k]; ["G", "S", "M", "C", "LL", "PI"].forEach((n, i) => ui.set(n, e[i + 1], false)); ui.set("wide", e[7], false); }
+let Q = null; const BAND = [["clay size", "s7"], ["silt", "s2"], ["sand", "s4"], ["gravel", "s3"]];
+const lg = Math.log10, tick = (v) => { const d = 10 ** v; return d >= 1 ? String(Math.round(d)) : String(+d.toFixed(4)); };
+function drawCurve() {
+  P1.clear(); const e = [-3.7, lg(0.002), lg(0.075), lg(4.75), 1.876]; BAND.forEach(([n, t], i) => { P1.rect(e[i], 0, e[i + 1], 100, { fill: L.col(t), alpha: 0.13 }); P1.text(n + " " + L.fmt(Q.m[i], 0) + " %", (e[i] + e[i + 1]) / 2, 100, { size: 12, weight: 700, align: "center", dy: -12 }); });
+  P1.axes({ xlabel: "grain size (mm)", ylabel: "finer than this size (%)", xticks: [-3, -2, -1, 0, 1], xfmt: tick, yticks: [0, 20, 40, 60, 80, 100], yfmt: (v) => v });
+  P1.vline(lg(0.075), { color: L.col("ink"), width: 1.6, dash: [6, 4] });
+  if (Q.fines <= 12) [[Q.D10, 10], [Q.D30, 30], [Q.D60, 60]].forEach(([d, p]) => { if (!(d > 0)) return; P1.line([-3.7, lg(d), lg(d)], [p, p, 0], { color: L.col("s8"), width: 1.2, dash: [4, 3] }); P1.dot(lg(d), p, { r: 4.5, color: L.col("s8") }); P1.text("D" + p + " = " + (d < 0.1 ? d.toFixed(3) : d.toFixed(d < 10 ? 2 : 0)), lg(d), p, { size: 11, weight: 700, color: L.col("s8"), align: "right", dx: -8, dy: -9 }); });
+  P1.fn((x) => Q.f(10 ** x), { from: -3.7, to: 1.876, n: 400, color: L.col("s1"), width: 3.2 });
+}
+function drawChart() {
+  const used = Q.fines >= 5, al = used ? 1 : 0.3, ink = L.col("ink"), ink2 = L.col("ink2"); P2.clear().axes({ xlabel: "liquid limit LL (%)", ylabel: "plasticity index PI (%)", xfmt: (v) => v, yfmt: (v) => v });
+  P2.line([4 / 0.73 + 20, 100], [4, aLine(100)], { color: L.col("s1"), width: 2.4, alpha: al }); P2.line([0, 4 / 0.73 + 20], [4, 4], { color: L.col("s1"), width: 1.4, alpha: al }); P2.line([0, 7 / 0.73 + 20], [7, 7], { color: L.col("s1"), width: 1.4, alpha: al, dash: [4, 3] });
+  P2.line([16, 16, 8 + 60 / 0.9], [0, 7, 60].map((v, i) => (i === 1 ? uLine(16) : v)), { color: ink2, width: 1.4, dash: [6, 4], alpha: al }); P2.line([50, 50], [0, 60], { color: L.col("s1"), width: 1.8, alpha: al });
+  [["CL", 40, 24], ["CH", 78, 50], ["ML", 41, 9], ["MH", 80, 22], ["CL-ML", 11, 5.5]].forEach(([s, x, y]) => P2.text(s, x, y, { size: s.length > 2 ? 11 : 16, weight: 700, color: Q.fg === s && used ? ink : ink2, align: "center" })); P2.text("A-line", 90, aLine(90), { size: 11, color: L.col("s1"), align: "right", dx: 6, dy: 16 });
+  if (used) P2.dot(ui.v.LL, piNow(), { r: 7, color: L.col("s2") }); else P2.text("under 5 % fines: this chart is not needed", 50, 34, { size: 13, weight: 700, color: ink, align: "center" });
+}
+const piNow = () => Math.max(0, Math.min(ui.v.PI, Math.floor(uLine(ui.v.LL))));  // natural soils lie below the U-line
+function draw() {
+  let mix = [ui.v.C, ui.v.M, ui.v.S, ui.v.G]; if (!L.sum(mix)) mix = [0, 0, 1, 0]; const pi = piNow(); Q = classify(mix, ui.v.wide, ui.v.LL, pi); drawCurve(); drawChart();
+  const k = mainOf(Q.sym), pr = PROP[k]; document.getElementById("sname").innerHTML = "<b>" + Q.sym + "</b>" + Q.name; document.getElementById("snote").textContent = NOTE[/^[GS][WP]$/.test(k) ? "clean" : k];
+  L.readout("#ro", { "finer than 0.075 mm": L.fmt(Q.fines, 0) + " %", "Cu / Cc": Q.fines <= 12 && Q.D10 > 0 ? L.fmt(Q.Cu, 1) + " / " + L.fmt(Q.Cc, 2) : "not needed", "PI on the A-line at this LL": Q.fines >= 5 ? L.fmt(Math.max(0, aLine(ui.v.LL)), 2) + " % (yours: " + pi + ")" : "not needed", "permeability": perm(pr), "1 m of water seeps through in": seep(pr), "strength, compacted": pr[0], "compressibility": pr[1] });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+const setPt = (x, y) => { ui.set("LL", Math.round(L.clamp(x, 0, 100)), false); ui.set("PI", Math.round(L.clamp(y, 0, 60)), false); ui.set("PI", piNow(), false); draw(); };
+P2.interact({ down: (x, y) => { setPt(x, y); return true; }, drag: setPt });
+L.legend("#leg", [{ label: "grain-size curve", color: L.col("s1"), kind: "line" }, { label: "finest sieve, 0.075 mm", color: L.col("ink"), kind: "dash" }, { label: "D10, D30, D60 (for clean soils)", color: L.col("s8"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "borders of the groups", color: L.col("s1"), kind: "line" }, { label: "upper limit of natural soils", color: L.col("ink2"), kind: "dash" }, { label: "your soil: click or drag", color: L.col("s2"), kind: "dot" }]);
+let tt = 0;
+const loop = L.loop((dt) => { if (tt === 0) { load("dune"); ui.set("LL", 35, false); ui.set("PI", 16, false); } tt = Math.min(1, tt + dt / 7); const c = Math.round(70 * tt); ui.set("C", c, false); ui.set("M", 0, false); ui.set("S", 100 - c, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Add clay to clean sand", "⏸ Pause"]);
+function init() { tt = 0; }
+// ---- mechanism flow: 1 kg of the lab's first example (5 % gravel, 35 % sand, 35 % silt, 25 % clay size) ----
+(() => {
+  const E = classify([25, 35, 35, 5], true, 35, 16), rnd = L.Random(7), K = L.range(150).map(() => ({ u: rnd.u(), v: rnd.u(), r: rnd.u() })), v20 = (d) => 0.2 / ((2650 - 1000) * 9.81 * d * d / (18 * 1e-3));   // Stokes: seconds to sink 20 cm in water
+  const sieve = (g, x, y, w, h, name, on) => { g.line([[x, y], [x, y + h], [x + w, y + h], [x + w, y]], { color: "ink", lw: 2 }); g.line([[x + 3, y + h], [x + w - 3, y + h]], { color: on ? "s1" : "ink2", lw: 3, dash: [3, 3] }); g.text(x - 10, y + h - 8, name, { align: "right", size: 11.5, color: "ink2" }); };
+  const drops = (g, list, x, y, w, h, r, tone, a) => list.forEach((k) => g.dot(x + 8 + k.u * (w - 16), y + h - r - 1 - k.v * Math.max(0, h * 0.35 - r), r * (0.7 + 0.5 * k.r), { tone, alpha: a, stroke: "surface", lw: 0.6 }));
+  const axesC = (g, x, y, w, h) => { const X = (d) => x + w * (Math.log10(d) + 3.7) / 5.576, Y = (p) => y + h - h * p / 100; [[2e-4, 2e-3, "s7", "clay size"], [2e-3, 0.075, "s2", "silt"], [0.075, 4.75, "s4", "sand"], [4.75, 75, "s3", "gravel"]].forEach(([a, b, t, n]) => { g.box(X(a), y, X(b) - X(a), h, { fill: g.a(t, 0.15), stroke: g.a(t, 0.15), r: 0, lw: 0.5 }); g.text((X(a) + X(b)) / 2, y - 10, n, { size: 11.5, bold: true, max: X(b) - X(a) + 8 }); }); g.line([[x, y], [x, y + h], [x + w, y + h]], { color: "axis", lw: 1.5 }); [0, 50, 100].forEach((p) => g.text(x - 6, Y(p), p + " %", { size: 11, align: "right", color: "ink2" })); [0.002, 0.075, 4.75].forEach((d) => g.text(X(d), y + h + 12, d + " mm", { size: 11, color: "ink2" })); return { X, Y }; };
+  const steps = [
+    { how: 0, title: "Shake it through sieves", dur: 5, text: "One kilogram of dry soil falls on the top sieve. Grains over 4.75 mm stay there: 50 g of gravel. The sieves below catch 350 g of sand. The remaining 600 g, more than half, slip through the finest sieve of 0.075 mm.",
+      draw(g, p) { const w = Math.min(230, g.W * 0.36), x = g.W * 0.36, h = (g.H - 60) / 4, y = 22; [["4.75 mm", 0], ["0.42 mm", 1], ["0.075 mm", 2]].forEach(([n, i]) => sieve(g, x, y + i * (h + 6), w, h - 8, n, i === 2)); g.line([[x, y + 3 * (h + 6)], [x, y + 3 * (h + 6) + h - 8], [x + w, y + 3 * (h + 6) + h - 8], [x + w, y + 3 * (h + 6)]], { color: "ink", lw: 2, close: false }); g.text(x - 10, y + 3 * (h + 6) + h - 18, "pan", { align: "right", size: 11.5, color: "ink2" });
+        const T = [[0, 8, 6.5, "s3", 0.05], [8, 34, 3.4, "s4", 0.25], [34, 70, 1.9, "s4", 0.45], [70, 150, 1.1, "s2", 0.62]]; T.forEach(([a, b, r, t, t0], i) => { const s = g.seg(p, t0, t0 + 0.25), yy = y + i * (h + 6); K.slice(a, b).forEach((k) => { const X = x + 8 + k.u * (w - 16), Y1 = yy + h - 8 - r - 1 - k.v * h * 0.28; g.dot(X, g.lerp(y - 14, Y1, s), r * (0.7 + 0.5 * k.r), { tone: t, alpha: s > 0 ? 1 : 0 }); }); });
+        [["50 g gravel", "s3", 0, 0.3], ["350 g sand", "s4", 1.5, 0.65], ["600 g fines", "s2", 3, 0.85]].forEach(([s, t, i, a]) => g.chip(x + w + 14, y + i * (h + 6) + h * 0.45, s, { tone: t, align: "left", size: 13, alpha: g.seg(p, a, a + 0.12) })); } },
+    { how: 1, title: "Let the fines sink in water", dur: 5.5, text: "Too fine for sieves, so let them fall through water: big grains sink faster. Through 20 cm of water the coarsest silt takes about " + L.fmt(v20(75e-6), 0) + " seconds, a grain of 0.002 mm about " + L.fmt(v20(2e-6) / 3600, 0) + " hours, and anything smaller stays up longer. So the 600 g split into 350 g of silt and 250 g of clay size.",
+      draw(g, p) { const times = [["at the start", 0], ["after 1 hour", 1], ["after 15 hours", 2]], w = g.W * 0.2, h = g.H * 0.62, y = 34; times.forEach(([n, i]) => { const x = g.W * (0.1 + 0.3 * i), a = i ? g.seg(p, 0.05 + 0.33 * i, 0.3 + 0.33 * i) : 1; if (a <= 0) return; g.box(x, y, w, h, { fill: g.a("s1", 0.1), stroke: "ink", r: 6, lw: 2, alpha: a }); g.text(x + w / 2, y - 14, n, { bold: true, size: 12.5, alpha: a });
+          const sed = [0, 0.75, 1][i], sh = h * 0.24 * sed; g.box(x + 2, y + h - sh - 2, w - 4, Math.max(0.5, sh), { fill: "s2", stroke: "s2", r: 2, alpha: sed ? a : 0 }); K.slice(0, 80).forEach((k, q) => { const silt = q % 12 < 7; if (silt && k.r < sed) return; g.dot(x + 8 + k.u * (w - 16), y + 10 + k.v * (h - 20 - sh), silt ? 2.6 : 1.5, { tone: silt ? "s2" : "s7", alpha: a }); }); });
+        g.chip(g.W * 0.1, g.H - 26, "silt: 350 g, settled", { tone: "s2", align: "left", alpha: g.seg(p, 0.8, 1) }); g.chip(g.W * 0.9, g.H - 26, "clay size: 250 g, still floating", { tone: "s7", align: "right", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 2, title: "Draw the grain-size curve", dur: 4.5, text: "Put all sizes on one curve: 60 % of this soil is finer than 0.075 mm. That is more than half, so it is a fine-grained soil, and its name will not come from its grains but from how it behaves with water.",
+      draw(g, p) { const x = g.W * 0.12, y = 34, w = g.W * 0.8, h = g.H - 76, { X, Y } = axesC(g, x, y, w, h), a = g.seg(p, 0.05, 0.65), b = g.seg(p, 0.7, 0.95), n = 90; g.line(L.range(Math.max(2, Math.round(n * a))).map((i) => { const d = 10 ** (-3.7 + 5.576 * i / (n - 1)); return [X(d), Y(E.f(d))]; }), { color: "s1", lw: 3.5 }); g.line([[X(0.075), y + h], [X(0.075), Y(60)], [x, Y(60)]], { color: "s8", lw: 2, dash: [5, 4], alpha: b }); g.dot(X(0.075), Y(60), 6, { tone: "s8", alpha: b }); g.chip(X(0.075) - 10, Y(60) - 18, "60 % finer", { tone: "s8", align: "right", alpha: b, size: 13 }); } },
+    { how: 3, title: "Find the two water limits", dur: 5.5, text: "Mix the fines with water. With 35 % water a groove in the standard cup closes after 25 taps: the liquid limit. Rolled into threads while it dries, the soil crumbles at 3.2 mm when 19 % is left: the plastic limit. In between it can be moulded: a plasticity index of 35 − 19 = 16.",
+      draw(g, p) { const x = g.W * 0.1, w = g.W * 0.8, y = g.H * 0.7, X = (v) => x + w * v / 50, a = g.seg(p, 0.05, 0.35), b = g.seg(p, 0.35, 0.65), c = g.seg(p, 0.7, 0.95); [[0, 19, "s4", "solid, crumbles"], [19, 35, "s3", "plastic"], [35, 50, "s1", "flows"]].forEach(([u, v, t, n], i) => { g.box(X(u), y, X(v) - X(u), 30, { fill: g.a(t, 0.3), stroke: t, r: 0 }); g.text((X(u) + X(v)) / 2, y + 15, n, { size: 12, bold: true, max: X(v) - X(u) - 6 }); }); [0, 10, 20, 30, 40, 50].forEach((v) => g.text(X(v), y + 44, v + " %", { size: 11, color: "ink2" })); g.text(x + w / 2, y + 62, "water content (mass of water ÷ mass of dry soil)", { size: 11, color: "ink2" });
+        const cx = X(35), cy = g.H * 0.27, R = Math.min(48, g.H * 0.14), gap = g.lerp(13, 1.5, a); g.line(L.linspace(0, Math.PI, 30).map((t) => [cx + R * 1.25 * Math.cos(t), cy + R * Math.sin(t)]), { color: "s4", lw: 4 }); [[-1], [1]].forEach(([s]) => g.line([...L.linspace(0.12, 1.45, 16).map((t) => [cx + s * R * 1.12 * Math.cos(t), cy + R * 0.86 * Math.sin(t)]), [cx + s * gap / 2, cy + R * 0.85], [cx + s * gap, cy + R * 0.12]], { color: "ink2", lw: 1, close: true, fill: g.a("s2", 0.6) })); g.chip(cx, cy - 20, "liquid limit 35 %", { tone: "s1", alpha: Math.max(0.3, a) }); g.line([[cx, cy + R + 8], [cx, y]], { color: "s1", lw: 1.5, dash: [4, 3], alpha: a });
+        const tx = X(19), ty = cy + 8, len = Math.min(56, g.W * 0.09); for (let i = 0; i < 6; i++) { const x0 = tx - len + i * len / 3, off = b > 0.6 ? (i % 2 ? 3 : -3) * (b - 0.6) / 0.4 : 0; g.line([[x0 + 1 + (b > 0.6 ? 2.5 : 0), ty + off], [x0 + len / 3 - (b > 0.6 ? 2.5 : 0), ty + off]], { color: "s2", lw: 7, alpha: Math.max(0.3, b) }); } g.chip(tx, cy - 20, "plastic limit 19 %", { tone: "s4", alpha: Math.max(0.3, b) }); g.line([[tx, ty + 14], [tx, y]], { color: "s4", lw: 1.5, dash: [4, 3], alpha: b });
+        g.line([[X(19), y - 12], [X(35), y - 12]], { color: "s3", lw: 3, alpha: c }); g.chip((X(19) + X(35)) / 2, y - 26, "PI = 16", { tone: "s3", alpha: c, size: 13 }); } },
+    { how: 4, title: "Look it up on the chart", dur: 5, text: "Plot liquid limit 35 and plasticity index 16. At 35 the A-line stands at 0.73 × (35 − 20) = " + L.fmt(aLine(35), 2) + ". The point lies above it and left of 50: CL, lean clay. With 35 % sand and 5 % gravel its full name is " + E.name + ".",
+      draw(g, p) { const x = g.W * 0.13, y = 20, w = g.W * 0.78, h = g.H - 66, X = (v) => x + w * v / 100, Y = (v) => y + h - h * v / 60, a = g.seg(p, 0.1, 0.55), b = g.seg(p, 0.65, 0.95); g.line([[x, y], [x, y + h], [x + w, y + h]], { color: "axis", lw: 1.5 }); [0, 20, 40, 60, 80, 100].forEach((v) => g.text(X(v), y + h + 12, v, { size: 11, color: "ink2" })); [20, 40, 60].forEach((v) => g.text(x - 6, Y(v), v, { size: 11, color: "ink2", align: "right" })); g.text(x + w, y + h + 28, "liquid limit (%)", { size: 11, color: "ink2", align: "right" }); g.text(x + 6, y + 6, "plasticity index (%)", { size: 11, color: "ink2", align: "left" });
+        g.line([[X(29.6), Y(7)], [X(50), Y(aLine(50))], [X(50), Y(60)], [X(74.7), Y(60)]].slice(0, 3).concat([[X(50), Y(37.8)], [X(15.8), Y(7)]]), { color: g.a("s3", 0), lw: 0.1, close: true, fill: g.a("s3", 0.25 * b) }); g.line([[X(25.5), Y(4)], [X(100), Y(aLine(100))]], { color: "s1", lw: 2.5 }); g.line([[X(0), Y(4)], [X(25.5), Y(4)]], { color: "s1", lw: 1.4 }); g.line([[X(0), Y(7)], [X(29.6), Y(7)]], { color: "s1", lw: 1.4, dash: [4, 3] }); g.line([[X(50), Y(0)], [X(50), Y(60)]], { color: "s1", lw: 2 }); g.text(X(93), Y(aLine(93)) + 18, "A-line", { size: 11.5, color: "s1", bold: true });
+        [["CL", 42, 25], ["CH", 72, 48], ["ML", 42, 8], ["MH", 80, 20]].forEach(([s, u, v]) => g.text(X(u), Y(v), s, { size: 16, bold: true, color: s === "CL" ? "ink" : "ink2" })); g.line([[X(35), y + h], [X(35), g.lerp(y + h, Y(16), a)]], { color: "s2", lw: 1.6, dash: [4, 3] }); g.line([[x, Y(16)], [g.lerp(x, X(35), a), Y(16)]], { color: "s2", lw: 1.6, dash: [4, 3] }); g.dot(X(35), Y(16), 7, { tone: "s2", alpha: g.seg(p, 0.45, 0.6), stroke: "surface" }); g.chip(X(35) - 8, Y(16) - 20, "CL: " + E.name, { tone: "s2", alpha: b, align: "right", size: 12.5 }); } },
+    { how: 4, title: "What the name tells you", dur: 5, text: "Two letters, and the foundation designer knows what to ask next. Compare this lean clay with clean sand (SP) and silt (ML): how fast water leaves, what frost does, and when the settling is over.",
+      draw(g, p) { const cols = [["SP, clean sand", "s4"], ["ML, silt", "s2"], ["CL, our clay", "s1"]], rows = [["drains", ["fast", "slowly", "hardly"]], ["frost heave", ["none", "worst", "some"]], ["settles", ["at once", "fairly soon", "for years"]], ["strength", ["good", "fair", "fair"]]], lx = g.W * 0.04, x0 = g.W * 0.2, cw = (g.W * 0.96 - x0) / 3, y0 = 16, rh = (g.H - 40) / 5; cols.forEach(([n, t], i) => g.chip(x0 + cw * (i + 0.5), y0 + rh * 0.4, n, { tone: t, size: 12.5 })); rows.forEach(([n, v], r) => { const a = g.seg(p, 0.05 + r * 0.2, 0.3 + r * 0.2), y = y0 + rh * (r + 1); g.text(lx, y + rh * 0.42, n, { align: "left", bold: true, size: 12.5, alpha: Math.max(0.2, a) }); v.forEach((s, i) => g.box(x0 + cw * i + 5, y + 3, cw - 10, rh - 10, { tone: cols[i][1], text: s, size: 13, alpha: a })); }); } },
+  ];
+  L.flow({ title: "Watch a soil get its name", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

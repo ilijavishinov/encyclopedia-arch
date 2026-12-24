@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable nets &amp; tensile membranes</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="tensile-membranes">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hold a handkerchief by its four corners with a friend, two corners high and two corners low, and pull. The cloth does not hang like a bag. It goes taut in a saddle: between the two high corners it sags like a hammock, between the two low corners it arches like a hill. Every thread is pulled, and at every point the threads that curve up hold down the threads that curve the other way. Push the cloth with a finger and one set of threads pushes back, whichever side you push from. A tent roof is that handkerchief at the scale of a stadium. Nobody draws its shape first. You choose where the corners are and how hard to pull, and the net finds the shape by itself.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Fix the anchor points: some high on masts, some low at the ground.</li>
+    <li>Connect them with a net and choose for every piece of cable a force density $q$: how many kilonewtons it pulls for each metre of its length.</li>
+    <li>At every free node the pulls must cancel. That makes each node the weighted average of its neighbours, with the force densities as weights.</li>
+    <li>Write this down for all nodes at once: a set of linear equations, solved in one go. Out comes the shape, curved in two opposite directions.</li>
+    <li>Multiply each force density by the length of its cable to get the forces the cables, masts and anchors must carry.</li>
+  </ol>
+</div>
+<h2>From soap films to linear equations</h2>
+<p>The Dorton Arena in Raleigh, North Carolina (1952), first sketched by Matthew Nowicki and engineered by Severud, hung a saddle-shaped net of steel cables, about 90 m (300 ft) across, between two leaning concrete arches; the American Society of Civil Engineers lists it as the first permanent cable-supported roof of its kind. In Germany Frei Otto searched for such shapes with soap films, stretched fabric and wire models. For the roofs of the 1972 Olympic park in Munich, some 75,000 m² of cable net covered with acrylic panels, his team measured forces in the wires of models at a scale of 1:125. A model could not give the thousands of cable lengths accurately enough to cut them. Working on that problem, Klaus Linkwitz and Hans-Jörg Schek found in 1971 that one change of viewpoint makes the calculation simple, and Schek published the general method in 1974.</p>
+$$ q = \frac{F}{\ell} $$
+<span class="fx"><b>In words:</b> the force density of a piece of cable is its pull divided by its length. If you choose the forces first, you cannot work out their directions until you know the shape, and the shape depends on the forces: a knot of non-linear equations. If you choose the force <i>per metre of length</i>, the lengths cancel out and the knot comes undone.<span class="sym">$q$ — force density (kN/m); $F$ — tension in the piece of cable (kN); $\ell$ — its length (m)</span></span>
+$$ \sum_j q_{ij}\,(\mathbf{x}_j - \mathbf{x}_i) + \mathbf{p}_i = 0 \;\;\Rightarrow\;\; \mathbf{x}_i = \frac{\sum_j q_{ij}\,\mathbf{x}_j}{\sum_j q_{ij}} \ \text{ when } \mathbf{p}_i = 0 $$
+<span class="fx"><b>In words:</b> the pull of each cable on a node is its force density times the step from the node to its neighbour. With no outside load the pulls must add up to zero, and that puts the node at the average position of its neighbours, where a neighbour on a stiffer pull counts for more. The rule is the same for the two plan coordinates and for the height, and in each one the unknowns appear only to the first power: a linear problem. So if you double the mast heights, every height in the net doubles.<span class="sym">$\mathbf{x}_i$ — position of node $i$ (x, y and height, in m); $\mathbf{x}_j$ — positions of the nodes joined to it; $q_{ij}$ — force density of the cable between them (kN/m); $\mathbf{p}_i$ — outside load on the node (kN), zero while finding the form</span></span>
+<h2>Why it must be a saddle</h2>
+<p>A flat trampoline is soft: under a load it has to sag before it can push back, in the same way that a <a href="../../04-arches-cables-shells/cables/index.html">cable</a> cannot carry anything while it is straight. A fabric roof weighs very little, wind lifts it as easily as snow presses it, and a flat patch collects rainwater, which presses it deeper and collects more (ponding). Curving the surface in two opposite directions and pulling it tight solves all three problems.</p>
+$$ \frac{n_1}{R_1} - \frac{n_2}{R_2} = p $$
+<span class="fx"><b>In words:</b> a stretched strip that curves presses towards the inside of its curve with a force equal to its tension divided by its radius. On a saddle the hanging strips press up and the arching strips press down. With no load ($p = 0$) the two cancel, so both can be tight at once: that is prestress. Snow pressing down raises $n_1$ in the hanging direction and slackens $n_2$; wind suction does the opposite. The prestress is chosen so that neither direction goes slack under normal loads. A smaller radius, meaning a more strongly curved roof, carries the same load with less tension.<span class="sym">$n_1, n_2$ — tension per metre width in the hanging and the arching direction (kN/m); $R_1, R_2$ — radii of curvature in those directions (m); $p$ — load pressing down on the surface (kN/m² = kPa)</span></span>
+<p>Fabric roofs work the same way as cable nets, with threads instead of cables. Polyester cloth coated with PVC is the common, cheaper choice; glass-fibre cloth coated with PTFE lasts longer and is stiffer and more brittle. The European design guide for tensile surface structures gives rules of thumb for the prestress: at least 1.3 % of the strip strength for PVC-polyester, and at least 2 kN/m, often around 5 kN/m, for PTFE-glass. The passenger terminal of Denver's airport, from the mid-1990s, hangs a PTFE-glass roof from 34 steel masts. All the pull has to go somewhere: the edge cables collect it, the masts are pushed into the ground, and the ground anchors are pulled out of it. As with a <a href="../../04-arches-cables-shells/funicular-shapes/index.html">hanging chain</a>, the shape is free, but the forces at the ends are not small.</p>
+<div class="callout"><b>Pitfalls</b>The shape is not a free choice: you can choose anchors and pulls, but not draw any surface you like. The shape found here is the starting shape under prestress; how it moves under snow and wind is a second, non-linear calculation, because the cables stretch and the net shifts. And a fabric roof is only as good as its tension: a patch that goes slack flaps in the wind and tears, and a patch that is too flat ponds. Tensioned cables and masts hold a lot of energy; only specialists should loosen or cut them.</div>
+<p><b>About the model.</b> The lab's net has 10 × 10 meshes and four anchor points on a 20 m square, solved with the force density method (117 free nodes, three sets of 117 linear equations, one for each coordinate). It finds the prestressed shape only: no weight, no wind, no snow, no stretch. All inner cables of one direction get the same force density, which gives a smooth saddle close to, but not exactly, a soap film. Masts and guys are a sketch. Real membranes are designed by a specialist engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: two masts of 8 m, two anchors at the ground. The middle of the net sits at exactly 4.0 m, the average of the four corners. The lower chart shows why it is stiff: from mast to mast it sags, from ground anchor to ground anchor it arches. Press ▶ to watch the saddle grow out of the flat net.</li>
+  <li>Double the net's force density from 2 to 4 kN/m: the shape does not move at all, and every force doubles (the pull on a mast top goes from 86 to 172 kN). Prestress changes the stiffness, not the form.</li>
+  <li>Turn the edge cables down from 10 times to 3 times the net: the edges are pulled in much further and the roof shrinks from 299 to 182 m² in plan. At 40 times they are almost straight (369 m²), but the mast top must hold 283 kN.</li>
+  <li>Lower mast C to 0 m: the middle drops to 2.0 m, a quarter of the height of the one mast that is left. Now drag corner A in the plan view: the net follows sideways, but the middle stays at 2.0 m, because the heights are solved separately from the plan.</li>
+</ul></div>
+<div class="refs">References: H.-J. Schek, "The force density method for form finding and computation of general networks", Computer Methods in Applied Mechanics and Engineering 3 (1974), pp. 115–134; L. Gründig, E. Moncrieff, P. Singer and D. Ströbel, "A history of the principal developments and applications of the force density method in Germany 1970–1999" (IASS-IACM, 2000); B. Forster and M. Mollaert (eds.), "European Design Guide for Tensile Surface Structures" (TensiNet, 2004); American Society of Civil Engineers, historic landmarks: "Dorton Arena"; schlaich bergermann partner, project page "Roof for Munich Olympic Stadium" (1972); Severud Associates, project page "Denver International Airport – Jeppesen Terminal Roof".</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- force density method on an n × n net with four fixed corners ----
+// corners: A (0,0) mast, B (n,0) ground, C (n,n) mast, D (0,n) ground
+function fdm(n, anch, q, ratio, edge) {                         // anch: [[x,y,z] A,B,C,D]; q in kN/m; ratio = q(second direction)/q(first); edge = edge q / net q
+  const id = (i, j) => j * (n + 1) + i, N = (n + 1) * (n + 1), fixed = new Map([[id(0, 0), anch[0]], [id(n, 0), anch[1]], [id(n, n), anch[2]], [id(0, n), anch[3]]]);
+  const free = [], idx = new Array(N).fill(-1); for (let k = 0; k < N; k++) if (!fixed.has(k)) { idx[k] = free.length; free.push(k); }
+  const br = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
+    if (i < n) { const e = j === 0 || j === n; br.push({ a: id(i, j), b: id(i + 1, j), q: e ? q * edge : q, edge: e }); }
+    if (j < n) { const e = i === 0 || i === n; br.push({ a: id(i, j), b: id(i, j + 1), q: e ? q * edge : q * ratio, edge: e }); } }
+  const m = free.length, D = L.zeros(m, m), rhs = [0, 1, 2].map(() => new Array(m).fill(0));
+  br.forEach(({ a, b, q: k }) => { const A = idx[a], B = idx[b]; if (A >= 0) D[A][A] += k; if (B >= 0) D[B][B] += k; if (A >= 0 && B >= 0) { D[A][B] -= k; D[B][A] -= k; }
+    else if (A >= 0) for (let c = 0; c < 3; c++) rhs[c][A] += k * fixed.get(b)[c]; else if (B >= 0) for (let c = 0; c < 3; c++) rhs[c][B] += k * fixed.get(a)[c]; });
+  const Lm = L.cholesky(D, 0), sol = rhs.map((r) => L.cholSolve(Lm, r));
+  const X = L.range(N).map((k) => (fixed.has(k) ? fixed.get(k).slice() : sol.map((s) => s[idx[k]])));
+  br.forEach((s) => { s.l = Math.hypot(...[0, 1, 2].map((c) => X[s.a][c] - X[s.b][c])); s.F = s.q * s.l; });
+  const pull = [id(0, 0), id(n, 0), id(n, n), id(0, n)].map((k) => { const f = [0, 0, 0]; br.forEach((s) => { if (s.a === k || s.b === k) { const o = s.a === k ? s.b : s.a; for (let c = 0; c < 3; c++) f[c] += s.q * (X[o][c] - X[k][c]); } }); return Math.hypot(...f); });
+  let area = 0; const rim = [...L.range(n).map((i) => id(i, 0)), ...L.range(n).map((j) => id(n, j)), ...L.range(n).map((i) => id(n - i, n)), ...L.range(n).map((j) => id(0, n - j))];
+  rim.forEach((k, i) => { const o = rim[(i + 1) % rim.length]; area += (X[k][0] * X[o][1] - X[o][0] * X[k][1]) / 2; });
+  const net = br.filter((s) => !s.edge), Fn = net.map((s) => s.F), Fe = br.filter((s) => s.edge).map((s) => s.F);
+  return { n, X, br, id, pull, area: Math.abs(area), Fmin: Math.min(...Fn), Fmax: Math.max(...Fn), Femax: Math.max(...Fe), zc: n % 2 ? NaN : X[id(n / 2, n / 2)][2], free: m };
+}
+const S = 20, HOME = [[0, 0], [S, 0], [S, S], [0, S]]; let plan = HOME.map((p) => p.slice()), az = -0.42, el = 0.42, Net = null;
+const P1 = new L.Plot("#c", { height: 300, xlim: [-18, 18], ylim: [-9, 14.5], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [-6, 26], ylim: [-6, 26], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const P3 = new L.Plot("#c3", { height: 190, xlim: [-18, 18], ylim: [0, 10], pad: { l: 46, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  hA: { label: "height of mast A", min: 0, max: 10, step: 0.5, value: 8, fmt: (v) => v + " m" },
+  hC: { label: "height of mast C", min: 0, max: 10, step: 0.5, value: 8, fmt: (v) => v + " m" },
+  q: { label: "force density of the net", min: 0.5, max: 6, step: 0.5, value: 2, fmt: (v) => v + " kN/m" },
+  edge: { label: "edge cables: times the net's force density", min: 2, max: 40, step: 1, value: 10, fmt: (v) => v + " ×" },
+  ratio: { label: "pull of the second cable direction", min: 0.25, max: 4, step: 0.25, value: 1, fmt: (v) => v + " × the first" },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the masts", primary: true, id: "play" }, { label: "Corners back to the square", onClick: () => { plan = HOME.map((p) => p.slice()); draw(); } }] },
+}, () => draw());
+const proj = (x, y, z) => { const u = x - S / 2, v = y - S / 2, a = u * Math.cos(az) - v * Math.sin(az), d = u * Math.sin(az) + v * Math.cos(az); return [a, z * Math.cos(el) + d * Math.sin(el), d]; };
+const heat = (t) => L.rgbStr(L.seq(0.18 + 0.82 * L.clamp(t, 0, 1)));
+const heatOf = (F) => heat((F - Net.Fmin) / Math.max(1e-9, Net.Fmax - Net.Fmin));
+function draw3d() {
+  const { X, br, n, id } = Net, ink2 = L.col("ink2"); P1.clear();
+  const g0 = [[-4, -4], [S + 4, -4], [S + 4, S + 4], [-4, S + 4], [-4, -4]].map(([x, y]) => proj(x, y, 0)); P1.polyline(g0, { color: L.col("axis"), width: 1 });
+  const Q = X.map((p) => proj(...p)), cells = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const c = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)]; cells.push({ c, d: L.mean(c.map((k) => Q[k][2])) }); }
+  const masts = () => [0, 2].forEach((k) => { const [x, y, z] = anchors()[k]; if (z <= 0) return; const a = proj(x, y, 0), b = proj(x, y, z), s = k ? 1 : -1, w = proj(x + s * 4, y + s * 4, 0); P1.line([b[0], w[0]], [b[1], w[1]], { color: ink2, width: 1.3 }); P1.line([a[0], b[0]], [a[1], b[1]], { color: L.col("ink"), width: 5 }); });
+  masts();
+  cells.sort((a, b) => b.d - a.d).forEach(({ c }) => { const x = P1.ctx; x.save(); x.beginPath(); c.forEach((k, i) => (i ? x.lineTo(P1.X(Q[k][0]), P1.Y(Q[k][1])) : x.moveTo(P1.X(Q[k][0]), P1.Y(Q[k][1])))); x.closePath(); x.fillStyle = L.rgba(L.col("s1"), 0.09); x.fill(); x.restore(); });
+  br.filter((s) => !s.edge).forEach((s) => P1.line([Q[s.a][0], Q[s.b][0]], [Q[s.a][1], Q[s.b][1]], { color: heatOf(s.F), width: 2.2 }));
+  br.filter((s) => s.edge).forEach((s) => P1.line([Q[s.a][0], Q[s.b][0]], [Q[s.a][1], Q[s.b][1]], { color: L.col("s2"), width: 4 }));
+  anchors().forEach((p, k) => { const [x, y] = proj(...p); P1.dot(x, y, { r: 5, color: L.col("ink") }); P1.text("ABCD"[k] + ": " + L.fmt(Net.pull[k], 0) + " kN", x, y, { size: 12, weight: 700, align: "center", dy: k % 2 ? 15 : -13 }); });
+  P1.text("drag to turn", P1.W - 8, P1.H - 10, { px: true, size: 11, color: ink2, align: "right" });
+}
+function drawPlan() {
+  const { X, br } = Net; P2.clear(); P2.polyline([...HOME, HOME[0]], { color: L.col("axis"), width: 1, dash: [4, 4] });
+  br.forEach((s) => P2.line([X[s.a][0], X[s.b][0]], [X[s.a][1], X[s.b][1]], { color: s.edge ? L.col("s2") : heatOf(s.F), width: s.edge ? 3.2 : 1.8 }));
+  anchors().forEach(([x, y, z], k) => { P2.dot(x, y, { r: 8, color: L.col("ink") }); const s = [-1, 1, 1, -1][k]; P2.text("ABCD"[k] + (z > 0 ? ", " + z + " m" : ", ground"), x, y, { size: 12, weight: 700, align: s < 0 ? "right" : "left", dx: s * 13 }); });
+  P2.text("plan: drag a corner", 8, 12, { px: true, size: 11, color: L.col("ink2") });
+}
+function drawSections() {
+  const { X, n, id } = Net, m = n / 2, cen = X[id(m, m)], sec = (f) => L.range(n + 1).map((i) => { const p = X[f(i)], s = i < m ? -1 : 1; return [s * Math.hypot(p[0] - cen[0], p[1] - cen[1]), p[2]]; });
+  const top = Math.max(2, ui.v.hA, ui.v.hC) * 1.12; P3.setLimits([-21, 21], [0, top]); P3.clear().axes({ xlabel: "distance from the middle (m)", ylabel: "height (m)", yfmt: (v) => L.fmt(v, 0) });
+  const a = sec((i) => id(i, i)), b = sec((i) => id(i, n - i));
+  P3.polyline([a[0], a[n]], { color: L.col("s1"), width: 1.2, dash: [4, 4] }); P3.polyline([b[0], b[n]], { color: L.col("s8"), width: 1.2, dash: [4, 4] });
+  P3.polyline(a, { color: L.col("s1"), width: 3 }); P3.polyline(b, { color: L.col("s8"), width: 3 }); P3.dot(0, cen[2], { r: 5, color: L.col("ink") }); P3.text(L.fmt(cen[2], 1) + " m", 0, cen[2], { size: 12, weight: 700, align: "center", dy: -14 });
+}
+const anchors = () => plan.map((p, k) => [p[0], p[1], k === 0 ? ui.v.hA : k === 2 ? ui.v.hC : 0]);
+function draw() {
+  Net = fdm(10, anchors(), ui.v.q, ui.v.ratio, ui.v.edge); draw3d(); drawPlan(); drawSections();
+  L.readout("#ro", { "height of the middle": L.fmt(Net.zc, 1) + " m", "net cables, lowest to highest pull": L.fmt(Net.Fmin, 1) + " to " + L.fmt(Net.Fmax, 1) + " kN", "largest pull in an edge cable": L.fmt(Net.Femax, 0) + " kN", "pull on mast top A": L.fmt(Net.pull[0], 0) + " kN", "pull on ground anchor B": L.fmt(Net.pull[1], 0) + " kN", "covered area in plan": L.fmt(Net.area, 0) + " m²" });
+}
+P1.ondraw = draw; P2.ondraw = draw; P3.ondraw = draw;
+let last = null; P1.interact({ down: (x, y) => { last = [x, y]; return true; }, drag: (x, y) => { az += (x - last[0]) * 0.05; el = L.clamp(el - (y - last[1]) * 0.03, 0.08, 1.35); last = [x, y]; draw3d(); } });
+let grab = -1; P2.interact({ down: (x, y) => { grab = P2.nearest(plan, x, y, 26); return grab >= 0; }, drag: (x, y) => { if (grab < 0) return; const h = HOME[grab]; plan[grab] = [L.clamp(x, h[0] - 5, h[0] + 5), L.clamp(y, h[1] - 5, h[1] + 5)].map((v) => Math.round(v * 2) / 2); draw(); }, up: () => { grab = -1; } });
+L.legend("#leg", [{ label: "net cable, lowest pull", color: heat(0), kind: "line" }, { label: "net cable, highest pull", color: heat(1), kind: "line" }, { label: "edge cable", color: L.col("s2"), kind: "line" }, { label: "mast", color: L.col("ink"), kind: "line" }]);
+L.legend("#leg2", [{ label: "20 m square", color: L.col("axis"), kind: "dash" }, { label: "corner anchor", color: L.col("ink"), kind: "dot" }]);
+L.legend("#leg3", [{ label: "section A to C (between the masts)", color: L.col("s1"), kind: "line" }, { label: "section B to D (between the ground anchors)", color: L.col("s8"), kind: "line" }, { label: "straight line between the anchors", color: L.col("ink2"), kind: "dash" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 3.5); const h = Math.round(16 * tt) / 2; ui.set("hA", h, false); ui.set("hC", h, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Raise the masts", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: a 4 × 4 net, the same method ----
+(() => {
+  const n = 4, A3 = (h) => [[0, 0, h], [S, 0, 0], [S, S, h], [0, S, 0]], N8 = fdm(n, A3(8), 2, 1, 5), N0 = fdm(n, A3(0), 2, 1, 5), id = N8.id, c0 = id(2, 2), nb = [id(1, 2), id(3, 2), id(2, 1), id(2, 3)], z = (k) => L.fmt(N8.X[k][2], 2);
+  const free = N8.free, cn = [id(1, 1), [id(0, 1), id(2, 1), id(1, 0), id(1, 2)]], f1 = (v) => L.fmt(v, 1);
+  const ca = Math.cos(-0.42), sa = Math.sin(-0.42);
+  const map = (g) => { const k = Math.min(g.W / 38, g.H / 22), cx = g.W / 2, cy = g.H * 0.63; return (p) => { const u = p[0] - S / 2, v = p[1] - S / 2, a = u * ca - v * sa, d = u * sa + v * ca; return [cx + a * k, cy - (p[2] * 0.92 + d * 0.38) * k]; }; };
+  const lerpNet = (t) => N8.X.map((p, i) => [p[0], p[1], p[2] * t]);
+  const mastsF = (g, M, t = 1) => [[0, 0, -1], [S, S, 1]].forEach(([x, y, s]) => { const b = M([x, y, 0]), a = M([x, y, 8 * t]), w = M([x + s * 4, y + s * 4, 0]); g.line([a, w], { color: "ink2", lw: 1.2, alpha: t }); g.line([b, a], { color: "ink", lw: 5 }); });
+  const ground = (g, M) => g.line([[-4, -4, 0], [S + 4, -4, 0], [S + 4, S + 4, 0], [-4, S + 4, 0]].map(M), { color: "axis", lw: 1, close: true, fill: g.a("ink2", 0.05) });
+  const net = (g, M, X, { alpha = 1, colour, frac = 1 } = {}) => { const list = N8.br; list.forEach((s, i) => { const u = L.clamp(frac * list.length - i, 0, 1); if (u <= 0) return; const a = M(X[s.a]), b = M(X[s.b]); g.line([a, [g.lerp(a[0], b[0], u), g.lerp(a[1], b[1], u)]], { color: colour ? colour(s) : s.edge ? "s2" : "s1", lw: s.edge ? 4 : 2.2, alpha }); }); };
+  const pins = (g, M, t = 1) => [[0, 0, 8 * t], [S, 0, 0], [S, S, 8 * t], [0, S, 0]].forEach((p) => { const [x, y] = M(p); g.dot(x, y, 5.5, { tone: "ink" }); });
+  const steps = [
+    { how: 0, title: "Fix the anchors", dur: 3.5, text: "Two masts of 8 m at opposite corners of a 20 m square, and two anchors at ground level at the other corners. These four points are all that is fixed.",
+      draw(g, p) { const M = map(g), t = g.seg(p, 0.1, 0.7), a = g.seg(p, 0.65, 0.95); ground(g, M); mastsF(g, M, t); pins(g, M, t); const q = M([0, 0, 8 * t]), r = M([S, S, 8 * t]); g.chip(q[0], q[1] - 20, "mast A, 8 m", { tone: "s1", alpha: a }); g.chip(r[0], r[1] - 20, "mast C, 8 m", { tone: "s1", alpha: a }); [[S, 0, "ground B"], [0, S, "ground D"]].forEach(([x, y, s]) => { const [u, v] = M([x, y, 0]); g.chip(u, v + 20, s, { tone: "s2", alpha: a }); }); } },
+    { how: 1, title: "Choose the force densities", dur: 4.5, text: "Join the anchors with a net of 4 × 4 meshes. Every inner cable gets 2 kN of pull per metre of its length, every edge cable 10 kN per metre. The shape is not known yet: here the net is just drawn flat.",
+      draw(g, p) { const M = map(g); ground(g, M); mastsF(g, M); net(g, M, N0.X, { frac: g.seg(p, 0.05, 0.75) * 1.0 }); pins(g, M, 0); const a = g.seg(p, 0.75, 1); const [x, y] = M(N0.X[c0]); g.chip(x, y - 16, "net: q = 2 kN/m", { tone: "s1", alpha: a }); const e = M(N0.X[id(4, 2)]); g.chip(Math.min(g.W - 62, e[0] + 20), e[1] + 20, "edge: 10 kN/m", { tone: "s2", alpha: a }); } },
+    { how: 2, title: "Each node: the average of its neighbours", dur: 5.5, text: "Take the node next to mast A. Its four cables all have 2 kN/m, so their pulls cancel only when it sits at the average height of its four neighbours: (" + cn[1].map(z).join(" + ") + ") / 4 = " + z(cn[0]) + " m. The same rule fixes its two plan coordinates.",
+      draw(g, p) { const M = map(g), X = N8.X, k0 = cn[0], [x, y] = M(X[k0]); ground(g, M); mastsF(g, M); net(g, M, X, { alpha: 0.22 }); pins(g, M);
+        cn[1].forEach((k, i) => { const a = g.seg(p, 0.05 + i * 0.14, 0.25 + i * 0.14), [u, v] = M(X[k]); g.arrow(x, y, u, v, { p: a, color: "s7", lw: 3, head: 9 }); g.dot(u, v, 5, { tone: "s7", alpha: a }); const out = [[-1, 0, "right"], [1, 0, "left"], [0, 1, "center"], [0, -1, "center"]][i]; g.chip(u + out[0] * 10, v + out[1] * 18, z(k) + " m", { tone: "s7", alpha: a, align: out[2] }); });
+        const b = g.seg(p, 0.7, 0.95); g.dot(x, y, 7, { tone: "s3" }); g.ring(x, y, 7 + 6 * b, { tone: "s3", alpha: b }); g.chip(g.W / 2, g.H - 16, "average = " + z(k0) + " m", { tone: "s3", alpha: b, size: 13 }); } },
+    { how: 3, title: "Solve all nodes at once", dur: 5.5, text: "The net has " + free + " free nodes, so there are " + free + " such equations for the heights (and as many for each plan direction). Solving them lifts the flat net into a saddle: it sags between the masts and arches between the ground anchors.",
+      draw(g, p) { const M = map(g), t = g.seg(p, 0.05, 0.6), X = lerpNet(t), a = g.seg(p, 0.65, 0.95); ground(g, M); mastsF(g, M); net(g, M, X, { alpha: 1 - 0.6 * a }); pins(g, M);
+        g.line(L.range(5).map((i) => M(X[id(i, i)])), { color: "s1", lw: 5, alpha: a }); g.line(L.range(5).map((i) => M(X[id(i, 4 - i)])), { color: "s8", lw: 5, alpha: a }); const [x, y] = M(X[c0]); g.dot(x, y, 6, { tone: "ink", alpha: a }); g.chip(x, y - 22, "middle " + z(c0) + " m", { tone: "ink2", alpha: a });
+        g.chip(12, 16, "sags from mast to mast", { tone: "s1", alpha: a, align: "left" }); g.chip(g.W - 12, g.H - 16, "arches from ground to ground", { tone: "s8", alpha: a, align: "right" }); } },
+    { how: 4, title: "Read off the forces", dur: 5, text: "Pull = force density × length. The inner cables pull " + f1(N8.Fmin) + " to " + f1(N8.Fmax) + " kN, the edge cables up to " + L.fmt(N8.Femax, 0) + " kN, and together they pull with " + L.fmt(N8.pull[0], 0) + " kN on each mast top. Double all force densities and the shape stays, with every force doubled.",
+      draw(g, p) { const M = map(g), a = g.seg(p, 0.05, 0.5), b = g.seg(p, 0.5, 0.9); ground(g, M); mastsF(g, M); net(g, M, N8.X, { colour: (s) => (s.edge ? "s2" : L.rgbStr(L.seq(0.18 + 0.82 * (s.F - N8.Fmin) / (N8.Fmax - N8.Fmin)))) }); pins(g, M);
+        [[0, 1], [2, -1]].forEach(([k, s]) => { const P = M(N8.X[k ? id(4, 4) : id(0, 0)]), Q = M(N8.X[k ? id(3, 3) : id(1, 1)]); const l = Math.hypot(Q[0] - P[0], Q[1] - P[1]); g.arrow(P[0], P[1], P[0] + (Q[0] - P[0]) / l * 62, P[1] + (Q[1] - P[1]) / l * 62, { p: a, color: "s3", lw: 4, head: 11 }); g.chip(P[0], P[1] - 20, L.fmt(N8.pull[k], 0) + " kN", { tone: "s3", alpha: a }); });
+        const m = N8.br.filter((s) => s.edge).reduce((u, v) => (v.F > u.F ? v : u)), u = M(N8.X[m.a]), v = M(N8.X[m.b]); g.chip((u[0] + v[0]) / 2, (u[1] + v[1]) / 2 + 22, "edge " + L.fmt(m.F, 0) + " kN", { tone: "s2", alpha: b }); const [x, y] = M(N8.X[c0]); g.chip(x, y - 16, "net " + f1(N8.Fmin) + "–" + f1(N8.Fmax) + " kN", { tone: "s1", alpha: b }); } },
+  ];
+  L.flow({ title: "Watch a net find its shape", steps, height: (w) => Math.max(300, Math.min(390, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

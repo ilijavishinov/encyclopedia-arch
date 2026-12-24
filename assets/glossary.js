@@ -451,8 +451,36 @@
   G("cable-stayed bridge", "A bridge whose deck is held by straight cables running from the towers directly to points along the deck.", "cables");
   G("backstay|backstays", "The part of a suspension or guyed structure's cable that runs from the top of a tower down to an anchorage, balancing the pull of the main span.", "cables");
   G("anchor block|cable anchorage", "A massive block of concrete, or anchoring into rock, that holds the end of a main cable against its full horizontal pull.", "cables");
-  G("cable-net roof|cable net", "A roof of crossing cables that curve in opposite directions and are pulled against each other, so the net is stiff despite its light weight.", "cables");
+  G("cable-net roof|cable net", "A roof of crossing cables that curve in opposite directions and are pulled against each other, so the net is stiff despite its light weight.", "tensile-membranes");
   G("guy wire|guy cable", "A tensioned cable that steadies a mast, pole or tower by tying it back to an anchor in the ground.", "cables");
+
+  G("force density|force densities|force density method", "The pull in a piece of cable divided by its length (kN/m). Choosing force densities instead of forces turns the search for a cable net's shape into a set of linear equations (Linkwitz and Schek, 1971–74).", "tensile-membranes");
+  G("form finding|form-finding", "Finding the shape in which a net, membrane or shell is in balance under chosen forces, by models or by calculation, instead of drawing the shape first.", "tensile-membranes");
+  G("anticlastic|saddle surface|saddle shape", "Curved in two opposite directions at every point, like a saddle; such a surface can be stretched tight in both directions at once.", "tensile-membranes");
+  G("tensile membrane|tensile membranes|membrane roof|fabric roof", "A roof of coated cloth or cable net pulled tight between masts, edge cables and anchors, which carries wind and snow only by tension.", "tensile-membranes");
+  G("edge cable|edge cables", "The cable along the free edge of a net or fabric roof; it collects the pull of the net in an inward curve and brings it to the corner anchors.", "tensile-membranes");
+  G("meridian|meridians", "On a dome, a line that runs from the crown straight down to the base, like a line of longitude; the main compression follows it.", "domes");
+  G("hoop force|hoop forces|hoop tension|hoop compression", "The force around the horizontal circles of a dome, tank or pipe; in a dome it is compression near the crown and tension lower down.", "domes");
+  G("oculus", "The round opening at the top of a dome; the ring around it is in compression and replaces the missing crown.", "domes");
+  G("tension ring|base ring", "The ring around the foot of a dome or cone that holds back its outward push by pulling along its own length.", "domes");
+  G("membrane theory|membrane force|membrane forces", "The simple theory of thin shells that counts only push, pull and shear within the thickness and leaves out bending.", "domes");
+  G("hyperbolic paraboloid|hypar|hypars", "A saddle-shaped surface made of two families of straight lines; it is an arch in one diagonal direction and a hanging curve in the other.", "hypar-shells");
+  G("thin shell|thin shells|concrete shell|concrete shells", "A curved structure that is very thin for its span and carries load mainly by forces within its surface instead of bending.", "hypar-shells");
+  G("pure shear", "A state in which a small square of material is only made to slide along its sides; the same as an equal push and pull along its diagonals.", "hypar-shells");
+  G("limiting span", "The span at which a structure of a given form and material can carry nothing but its own weight.", "form-efficiency");
+  G("form number|load-path volume", "The factor k in the volume of material k·w·L²/σ that a structural form needs for an even load: about 11 for a flat solid beam, below 1 for a good arch or cable.", "form-efficiency");
+  G("grain-size curve|grading curve|particle-size distribution", "A graph that shows, for every grain size, what percentage of a soil or aggregate by weight is finer.", "soil-classification");
+  G("well graded|well-graded", "Having grains of many sizes, so that the small ones fill the gaps between the big ones and the material packs densely.", "soil-classification");
+  G("poorly graded", "Having grains of nearly one size, or with some middle sizes missing.", "soil-classification");
+  G("coefficient of uniformity|coefficient of curvature", "Two numbers read from the grain-size curve (Cu = D60/D10 and Cc = D30²/(D10·D60)) that show whether a sand or gravel is well graded.", "soil-classification");
+  G("liquid limit|liquid limits", "The water content, in per cent of the dry mass, at which a fine soil changes from a mouldable paste to a slurry.", "soil-classification");
+  G("plastic limit|plastic limits", "The water content at which a fine soil gets too dry to be moulded: a thread of it rolled to about 3 mm crumbles.", "soil-classification");
+  G("plasticity index", "The liquid limit minus the plastic limit: how wide the range of water contents is in which a soil can be moulded.", "soil-classification");
+  G("Atterberg limits", "The water contents at which a fine soil passes from solid to plastic to liquid, described by Albert Atterberg in 1911.", "soil-classification");
+  G("A-line|plasticity chart", "Casagrande's chart of plasticity index against liquid limit; soils above its sloping A-line behave like clay, soils below it like silt.", "soil-classification");
+  G("Unified Soil Classification System|USCS", "The American system that names soils with letters, such as SW for well-graded sand or CH for fat clay, from their grain sizes and plasticity (ASTM D2487).", "soil-classification");
+  G("frost heave", "The lifting of the ground when ice layers grow in a frozen fine soil that can draw up water; silts are the worst.", "soil-classification");
+  G("lean clay|fat clay", "Clay of low plasticity (CL, liquid limit under 50 %) and of high plasticity (CH, 50 % or more); fat clays swell and shrink the most.", "soil-classification");
 
   window.GLOSSARY = out;
 })();
