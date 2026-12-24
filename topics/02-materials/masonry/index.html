@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masonry: units, mortar &amp; bond</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="masonry">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Build two towers of toy bricks. In the first, put every brick exactly on top of the one below, so the joints line up from top to bottom. In the second, let every brick sit across two bricks below. Press a finger on one brick at the top. In the first tower you push down a single thin column, and the towers beside it hardly notice. In the second, each brick passes the push to two bricks, those to three, and so on, and the whole wall helps. This overlapping is called <b>bond</b>. It matters because masonry is a pile of strong stones with weak glue: it can take a lot of squeezing, but very little pulling. A good bond makes sure that the pile is squeezed together and never has to rely on the glue alone.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A load lands on one brick, which presses on whatever lies below it through the flat <b>bed joint</b>.</li>
+    <li>If bricks overlap, each one rests on two, so the load divides at every course and fans out down the wall.</li>
+    <li>The fan also pushes the bricks apart sideways. The bricks of the next course lie across the upright joints and hold them shut by grip and friction in the bed joints.</li>
+    <li>Without overlap (stack bond) only the mortar in the upright joints can pass load sideways. It cracks early, and then one column carries everything alone.</li>
+    <li>A wall crushes at a stress between the strength of the brick and that of the mortar: the soft mortar squeezes outwards and pulls the bricks apart, so upright splitting cracks appear first.</li>
+  </ol>
+</div>
+<h2>The oldest building kit</h2>
+<p>People have stacked mud bricks, fired bricks and cut stones for thousands of years, and the rules of good bond were known long before anyone could calculate a stress. The limits show in the Monadnock Building in Chicago (1891): at 16 storeys it is among the tallest ever built with load-bearing brick walls, and they had to be 1.8 m (6 ft) thick at the base. A steel frame did the same work with slim columns, and tall masonry buildings came to an end. Today brick and block are used for the walls of houses and low-rise buildings, for cladding and for infill, and design codes treat them like any other structural material.</p>
+<div class="callout safety"><b>Safety first</b>Cutting, grinding or chasing brick, block, mortar or concrete releases fine silica dust, which causes silicosis and lung cancer. Britain's safety authority (HSE) asks for water on the blade during the whole cut, or a tool with a built-in vacuum extractor, <i>and</i> a well-fitting FFP3 mask; the mask alone is not enough. A freshly built or freestanding wall can also be blown over: keep people away from it in strong wind.</div>
+$$ f_k = K\, f_b^{\,0.7}\, f_m^{\,0.3} $$
+<span class="fx"><b>In words:</b> the strength of a wall grows with the strength of the unit and, much more slowly, with that of the mortar. Doubling the unit strength adds 62 %, doubling the mortar strength only 23 %. So a very strong mortar is of little use, and it makes the wall brittle, with fewer but wider cracks. This is an empirical design-code formula (EN 1996-1-1, general purpose mortar), fitted to tests.<span class="sym">$f_k$ — characteristic compressive strength of the masonry (MPa); $K$ — 0.55 for solid or nearly solid clay units (Group 1), a recommended value that countries may change; $f_b$ — strength of the unit, normalised (MPa); $f_m$ — strength of the mortar (MPa)</span></span>
+$$ \sigma \approx \frac{P}{t\,(a + 2h/\tan 60^\circ)} $$
+<span class="fx"><b>In words:</b> a quick estimate of the stress below a concentrated load, for example under the end of a beam. The load $P$ is taken to spread evenly within two lines that drop at 60° to the horizontal, the angle used in EN 1996-1-1; many older rules of thumb use 45°. The deeper you go, the wider the strip and the smaller the stress. This only holds if the units overlap.<span class="sym">$\sigma$ — vertical stress at depth $h$ (MPa); $P$ — load (N); $t$ — wall thickness (mm); $a$ — length of the loaded plate (mm); $h$ — depth below the load (mm)</span></span>
+<h2>Bond, and why tension is the weak side</h2>
+<p>In <b>stretcher bond</b> each brick overlaps its neighbours by half: the usual pattern for walls half a brick thick. In <b>Flemish bond</b> long faces (stretchers) and short ends (headers) alternate in every course. The overlap you see is only a quarter of a brick, but in a wall one brick thick the headers reach through and tie the front to the back. <b>Stack bond</b> has no overlap at all; it is a decorative pattern that needs reinforcement in the bed joints. EN 1996-1-1 asks that units up to 250 mm high overlap by at least 0.4 times their height and never less than 40 mm.</p>
+<p>Pulled apart, a wall is only as good as the grip of mortar on brick. The same code gives recommended bending strengths of just 0.1 MPa when a clay brick wall opens along its bed joints and up to 0.4 MPa when it must break across them, against 7.3 MPa in compression for 20 MPa bricks in M5 mortar. That is why masonry is shaped to stay in compression, as <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches</a> and <a href="../../14-history-styles/gothic-structure/index.html">vaults</a>, why a wall is stable while its load stays near the middle of its thickness (see <a href="../../01-forces-loads/toppling-sliding/index.html">toppling</a>), and why openings need a lintel or an arch to carry the wall above. It is also why long walls need <a href="../../02-materials/thermal-movement/index.html">movement joints</a>, and why settlement shows up as stepped cracks that follow the joints.</p>
+<div class="callout"><b>Pitfalls</b>Strong bricks do not make a strong wall if the joints are badly filled or the bond is broken: codes assume filled joints and proper overlap. A tall thin wall fails by bowing sideways well below the crushing stress, so codes reduce the strength for slenderness and off-centre loads. And repairing old, soft brickwork with hard cement mortar shifts the stress and the drying from the joints to the bricks, which then flake.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing or cutting openings in any load-bearing wall, taking out a chimney breast, and judging cracks that are wide, stepped or growing. This page explains how masonry carries load; such work needs a structural engineer, temporary support designed for the job and usually a permit.</div>
+<p><b>About the model.</b> A wall of nine brick lengths by 16 courses (about 2.0 × 1.2 m, one half-brick or 102.5 mm thick) stands on a firm base and carries a load through a 225 mm plate, plus its own weight (20 kN/m³). Every brick is a rigid block; the joints are springs that press, slide and rotate, a common simplification of brickwork. A joint cracks when its tension passes 0.1 MPa or its shear passes the initial shear strength of EN 1996-1-1 (0.1, 0.2 or 0.3 MPa depending on the mortar) plus 0.4 times the pressure on it. These are low, characteristic values, so real walls usually crack later. Crushing is not simulated; it is checked with the code formula, including the code's bonus for concentrated loads on overlapped solid units, with no safety factor and no reduction for slenderness. Flemish bond is shown in elevation only. Real walls are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 100 kN on stretcher bond. Under the plate the stress is 4.3 MPa; at the base it is down to 0.94 MPa and spread over the whole wall, wider at the edges than the simple 60° lines suggest. Some joints crack where the wall is pulled or sheared.</li>
+  <li>Choose stack bond: the upright joints beside the loaded column crack from top to bottom, and the base gets the full 4.36 MPa in one column. The cracking already starts at 30 kN, while stretcher bond has no crack at all at 60 kN.</li>
+  <li>Choose Flemish bond: the smaller overlap spreads the load a little less, 1.15 MPa at the base, and more joints crack (112 instead of 54).</li>
+  <li>In stretcher bond, change the mortar from M2 to M10: the cracked joints drop from 112 to 25, but the crushing load rises only from 191 to 309 kN although the mortar is five times stronger. With M5, doubling the bricks from 20 to 40 MPa lifts it from 251 to 408 kN.</li>
+</ul></div>
+<div class="refs">References: EN 1996-1-1 "Design of masonry structures: general rules for reinforced and unreinforced masonry structures" (CEN, 2005), sections 3.6.1 to 3.6.3, 6.1.3 and 8.1.4; Health and Safety Executive (UK), "Construction dust" (CIS36) and "What is construction dust?"; Chicago Architecture Center, "Monadnock Building"; J. Heyman, "The Stone Skeleton" (Cambridge University Press, 1995); A. W. Hendry, B. P. Sinha and S. R. Davies, "Design of Masonry Structures" (E &amp; FN Spon, 1997).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- wall of rigid units joined by springs (normal, shear, rotation); joints crack when overstressed. mm, N, MPa ----
+const PT = 225, CH = 75, TH = 102.5, WL = 9 * PT, NC = 16, HW = NC * CH, PLATE = 225, FT = 0.1;
+const MORTAR = { m2: { name: "M2: weak (2 MPa)", fm: 2, fv0: 0.1 }, m5: { name: "M5: medium (5 MPa)", fm: 5, fv0: 0.2 }, m10: { name: "M10: strong (10 MPa)", fm: 10, fv0: 0.3 } };
+const BOND = { stretcher: "stretcher bond (half-brick overlap)", flemish: "Flemish bond (quarter-brick overlap)", stack: "stack bond (no overlap)" };
+function build(bond) {
+  const units = [], rows = [], J = [], mid = WL / 2;
+  for (let r = 0; r < NC; r++) { let E = [0, WL];
+    if (bond === "stack") for (let x = PT; x < WL - 1; x += PT) E.push(x);
+    else if (bond === "stretcher") for (let x = r % 2 ? PT / 2 : PT; x < WL - 1; x += PT) E.push(x);
+    else for (let k = -9; k <= 9; k++) { const c0 = mid + k * 1.5 * PT + (r % 2 ? 0.75 * PT : 0); [c0 - PT / 2, c0 + PT / 2].forEach((x) => { if (x > 1 && x < WL - 1) E.push(x); }); }
+    E = E.sort((a, b) => a - b).filter((x, i, A) => i === 0 || x - A[i - 1] > 1);
+    const row = []; for (let i = 0; i < E.length - 1; i++) { const u = { id: units.length, r, x0: E[i], x1: E[i + 1], y0: r * CH, y1: (r + 1) * CH }; u.cx = (u.x0 + u.x1) / 2; u.cy = (u.y0 + u.y1) / 2; units.push(u); row.push(u); } rows.push(row); }
+  for (let r = 0; r < NC; r++) { const row = rows[r]; for (let i = 0; i < row.length - 1; i++) J.push({ t: "h", a: row[i], b: row[i + 1], x: row[i].x1, y: row[i].cy, l: CH });
+    if (r < NC - 1) for (const a of row) for (const b of rows[r + 1]) { const l0 = Math.max(a.x0, b.x0), l1 = Math.min(a.x1, b.x1); if (l1 - l0 > 1) J.push({ t: "b", a, b, x: (l0 + l1) / 2, x0: l0, x1: l1, y: a.y1, l: l1 - l0 }); } }
+  for (const a of rows[NC - 1]) J.push({ t: "f", a, b: null, x: a.cx, x0: a.x0, x1: a.x1, y: a.y1, l: a.x1 - a.x0 });
+  return { units, rows, J, bond };
+}
+const WALLS = {}, wallOf = (b) => WALLS[b] || (WALLS[b] = build(b));
+function solveWall(w, P, fv0, E) {                                                  // P in N ; cracks are opened step by step
+  const n = w.units.length * 3; let bw = 0; for (const j of w.J) if (j.b) bw = Math.max(bw, (Math.abs(j.a.id - j.b.id) + 1) * 3);
+  const st = w.J.map(() => 0); let u, res = null;
+  for (let it = 0; it < 26; it++) {
+    const K = Array.from({ length: n }, () => new Float64Array(bw)), f = new Float64Array(n), B3 = [];
+    w.J.forEach((j, q) => { const vert = j.t !== "h", dist = vert ? (j.b ? CH : CH / 2) : j.b.cx - j.a.cx; let kn = E / dist * TH * j.l, kt = 0.4 * kn, kr = kn * j.l * j.l / 12;
+      if (st[q]) { kt *= 1e-4; kr *= 1e-4; if (res[q].N >= 0) kn *= 1e-4; }
+      const nx = vert ? 0 : 1, ny = vert ? 1 : 0, tx = -ny, ty = nx, part = (X, s, ux, uy) => { const rx = j.x - X.cx, ry = j.y - X.cy; return [[X.id * 3, s * ux], [X.id * 3 + 1, s * uy], [X.id * 3 + 2, s * (uy * rx - ux * ry)]]; };
+      const bn = part(j.a, -1, nx, ny).concat(j.b ? part(j.b, 1, nx, ny) : []), bt = part(j.a, -1, tx, ty).concat(j.b ? part(j.b, 1, tx, ty) : []), br = [[j.a.id * 3 + 2, -1]].concat(j.b ? [[j.b.id * 3 + 2, 1]] : []);
+      [[bn, kn], [bt, kt], [br, kr]].forEach(([Q, k]) => { for (const [i, x] of Q) for (const [m, y] of Q) if (m <= i) K[i][i - m] += k * x * y; });
+      B3.push([bn, kn, bt, kt]); });
+    for (const a of w.units) f[a.id * 3 + 1] += 20e-6 * CH * (a.x1 - a.x0) * TH;
+    const p0 = (WL - PLATE) / 2, p1 = (WL + PLATE) / 2; for (const a of w.rows[0]) { const l0 = Math.max(a.x0, p0), l1 = Math.min(a.x1, p1); if (l1 > l0) { const F = P * (l1 - l0) / PLATE; f[a.id * 3 + 1] += F; f[a.id * 3 + 2] += F * ((l0 + l1) / 2 - a.cx); } }
+    for (let i = 0; i < n; i++) { const Ki = K[i], a0 = Math.max(0, i - bw + 1); for (let j = a0; j <= i; j++) { let s = Ki[i - j]; const Kj = K[j]; for (let k = Math.max(a0, j - bw + 1); k < j; k++) s -= Ki[i - k] * Kj[j - k]; if (i === j) Ki[0] = Math.sqrt(Math.max(s, 1e-9)); else Ki[i - j] = s / Kj[0]; } }
+    u = new Float64Array(n); for (let i = 0; i < n; i++) { let s = f[i]; for (let k = Math.max(0, i - bw + 1); k < i; k++) s -= K[i][i - k] * u[k]; u[i] = s / K[i][0]; }
+    for (let i = n - 1; i >= 0; i--) { let s = u[i]; for (let k = i + 1; k < Math.min(n, i + bw); k++) s -= K[k][k - i] * u[k]; u[i] = s / K[i][0]; }
+    const dot = (Q) => Q.reduce((s, [i, x]) => s + x * u[i], 0);
+    res = B3.map(([bn, kn, bt, kt]) => ({ N: kn * dot(bn), T: kt * dot(bt) }));               // N > 0: tension
+    const rat = w.J.map((j, q) => { if (st[q] || j.t === "f") return 0; const s = res[q].N / (TH * j.l), t = Math.abs(res[q].T) / (TH * j.l); return Math.max(s / FT, t / (fv0 + 0.4 * Math.max(0, -s))); });
+    const m = Math.max(...rat); if (m <= 1) break; rat.forEach((v, q) => { if (v > 1 && v > 0.75 * m) st[q] = 1; });
+  }
+  // vertical stress in every unit (mean of what enters from above and leaves below)
+  const inn = new Float64Array(w.units.length), out = new Float64Array(w.units.length); w.J.forEach((j, q) => { if (j.t === "h") return; out[j.a.id] -= res[q].N; if (j.b) inn[j.b.id] -= res[q].N; });
+  const mid = w.units.find((a) => a.r === 0 && a.x0 <= WL / 2 - 1 && a.x1 >= WL / 2 + 1); inn[mid.id] += P;
+  const sv = w.units.map((a) => { const A = (a.x1 - a.x0) * TH; return (a.r === 0 && a !== mid ? out[a.id] : (inn[a.id] + out[a.id]) / 2) / A; });
+  const base = w.J.map((j, q) => [j, q]).filter(([j]) => j.t === "f").map(([j, q]) => ({ x0: j.x0, x1: j.x1, s: -res[q].N / (TH * j.l) }));
+  return { w, P, u, res, st, sv, base, nc: st.reduce((a, b) => a + b, 0), nhead: w.J.filter((j, q) => j.t === "h" && st[q]).length };
+}
+const fkOf = (fb, fm) => 0.55 * fb ** 0.7 * Math.min(fm, 20, 2 * fb) ** 0.3;                 // EN 1996-1-1 (3.2), K = 0.55
+const lef = PLATE + 2 * (HW / 2) / Math.tan(Math.PI / 3), a1 = (WL - PLATE) / 2;
+const BETA = L.clamp((1 + 0.3 * a1 / HW) * (1.5 - 1.1 * Math.min(0.45, PLATE / lef)), 1, Math.min(1.25 + a1 / (2 * HW), 1.5));   // EN 1996-1-1 (6.11)
+const capOf = (bond, fb, fm) => (bond === "stack" ? 1 : BETA) * fkOf(fb, fm) * PLATE * TH;   // N
+const CACHE = new Map();
+function solveC(bond, P, mk, fb) { const key = [bond, P, mk, fb].join(); if (!CACHE.has(key)) { if (CACHE.size > 400) CACHE.clear(); CACHE.set(key, solveWall(wallOf(bond), P * 1000, MORTAR[mk].fv0, 1000 * fkOf(fb, MORTAR[mk].fm))); } return CACHE.get(key); }
+const P1 = new L.Plot("#c", { height: 412, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 210, xlim: [0, WL / 1000], ylim: [0, 1], pad: { l: 48, r: 10, t: 12, b: 34 } });
+const ui = L.controls("#ctl", {
+  bond: { type: "select", label: "bond pattern", options: BOND, value: "stretcher" },
+  mortar: { type: "select", label: "mortar", options: Object.fromEntries(Object.entries(MORTAR).map(([k, m]) => [k, m.name])), value: "m5" },
+  P: { label: "point load on a 225 mm plate", min: 0, max: 300, step: 5, value: 100, fmt: (v) => v + " kN" },
+  fb: { label: "strength of the bricks", min: 5, max: 75, step: 5, value: 20, fmt: (v) => v + " MPa" },
+  ang: { type: "check", label: "show the 60° and 45° spread lines", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Increase the load", primary: true, id: "play" }] },
+}, () => draw());
+let S = null, CAP = 0;
+function drawWall() {
+  const c = P1.ctx, W = P1.W, top = 66, k = Math.min((W - 60) / WL, 288 / HW), x0 = (W - WL * k) / 2, smax = Math.max(0.5, ...S.sv), crush = S.P > CAP, n3 = (id) => id * 3;
+  const mv = Math.min(14 / Math.max(1e-9, ...S.u.filter((_, i) => i % 3 !== 2).map(Math.abs)), 900) * Math.min(1, S.P / 6e4);      // px per mm of movement
+  P1.clear();
+  const T = (a, x, y) => { const i = n3(a.id), rx = x - a.cx, ry = y - a.cy; return [x0 + x * k + (S.u[i] - S.u[i + 2] * ry) * mv, top + y * k + (S.u[i + 1] + S.u[i + 2] * rx) * mv]; };
+  S.w.units.forEach((a) => { const g = 3.2 / k / 2, q = [T(a, a.x0 + g, a.y0 + g), T(a, a.x1 - g, a.y0 + g), T(a, a.x1 - g, a.y1 - g), T(a, a.x0 + g, a.y1 - g)];
+    c.beginPath(); q.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fillStyle = L.rgba(L.col("ink2"), 0.12); c.fill();
+    c.fillStyle = L.rgba(L.col("s1"), 0.95 * Math.sqrt(Math.min(1, Math.max(0, S.sv[a.id]) / smax))); c.fill(); });
+  c.save(); c.strokeStyle = L.col("s8"); c.lineCap = "round";
+  S.w.J.forEach((j, q) => { if (!S.st[q]) return; const a = j.t === "h" ? [T(j.a, j.x, j.a.y0), T(j.a, j.x, j.a.y1)] : [T(j.a, j.x0, j.y), T(j.a, j.x1, j.y)]; c.lineWidth = j.t === "h" ? 2.6 : 1.8; c.beginPath(); c.moveTo(a[0][0], a[0][1]); c.lineTo(a[1][0], a[1][1]); c.stroke(); });
+  c.restore();
+  if (ui.v.ang) [[60, "s2"], [45, "s4"]].forEach(([d, col]) => { const dx = HW / Math.tan(d * Math.PI / 180); c.save(); c.strokeStyle = L.col(col); c.lineWidth = 2; c.setLineDash([7, 5]); [-1, 1].forEach((s) => { const xs = WL / 2 + s * PLATE / 2, yy = Math.min(HW, a1 * Math.tan(d * Math.PI / 180)), xx = xs + s * yy / Math.tan(d * Math.PI / 180); c.beginPath(); c.moveTo(x0 + xs * k, top); c.lineTo(x0 + xx * k, top + yy * k); c.stroke(); }); c.restore(); });
+  const px = x0 + (WL - PLATE) / 2 * k, pw = PLATE * k, my = T(S.w.rows[0].find((a) => a.x1 > WL / 2), WL / 2, 0)[1];
+  c.fillStyle = L.col("ink2"); c.fillRect(px, my - 8, pw, 7); if (S.P > 0) P1.arrow(P1.ix(px + pw / 2), P1.iy(my - 44), P1.ix(px + pw / 2), P1.iy(my - 10), { color: L.col("s2"), width: 4, head: 11 });
+  P1.text(S.P / 1000 + " kN", px + pw + 12, my - 28, { px: true, size: 13, weight: 700, color: L.col("s2"), align: "left" });
+  const yb = top + HW * k; c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = 2; c.beginPath(); c.moveTo(x0 - 14, yb + 3); c.lineTo(x0 + WL * k + 14, yb + 3); c.stroke(); c.restore();
+  P1.text("movements drawn hugely enlarged", W / 2, yb + 37, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  const msg = crush ? "Above the code strength: the brickwork under the plate would crush" : S.nc === 0 ? "no cracks: the wall works as one piece" : S.w.bond === "stack" && S.nhead > 12 ? "the upright joints have cracked: one column is left alone" : S.nc + " of " + S.w.J.filter((j) => j.t !== "f").length + " joints cracked (red)";
+  P1.text(msg, W / 2, yb + 20, { px: true, size: 12, weight: 600, color: L.col(crush || S.nc ? "s8" : "s3"), align: "center" });
+}
+function drawBase() {
+  const all = Object.keys(BOND).map((b) => [b, solveC(b, ui.v.P, ui.v.mortar, ui.v.fb)]), top = Math.max(0.2, ...all.flatMap(([, s]) => s.base.map((q) => q.s))) * 1.12; P2.setLimits([0, WL / 1000], [0, top]);
+  P2.clear().axes({ xlabel: "position along the wall (m)", ylabel: "stress at the base (MPa)" });
+  const step = (s) => { const xs = [], ys = []; s.base.forEach((q) => { xs.push(q.x0 / 1000, q.x1 / 1000); ys.push(Math.max(0, q.s), Math.max(0, q.s)); }); return [xs, ys]; }, col = { stretcher: "s3", flemish: "s7", stack: "s5" };
+  all.forEach(([b, s]) => { if (b !== ui.v.bond) P2.line(...step(s), { color: L.col(col[b]), width: 1.5, dash: [5, 4] }); });
+  all.forEach(([b, s]) => { if (b === ui.v.bond) { P2.area(...step(s), { base: 0, color: L.col(col[b]), alpha: 0.25 }); P2.line(...step(s), { color: L.col(col[b]), width: 2.6 }); } });
+}
+function draw() {
+  const v = ui.v; S = solveC(v.bond, v.P, v.mortar, v.fb); const fm = MORTAR[v.mortar].fm, fk = fkOf(v.fb, fm); CAP = capOf(v.bond, v.fb, fm); drawWall(); drawBase();
+  L.readout("#ro", {
+    "wall strength (code formula)": L.fmt(fk, 1) + " MPa", "stress under the plate": L.fmt(v.P * 1000 / (PLATE * TH), 1) + " MPa", "crushing load (code formula)": L.fmt(CAP / 1000, 0) + " kN" + (v.bond === "stack" ? " (one column)" : ""),
+    "largest stress at the base": L.fmt(Math.max(...S.base.map((q) => q.s)), 2) + " MPa", "cracked joints": S.nc + " (" + S.nhead + " upright)",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "compression in the bricks (darker = more)", color: L.col("s1"), kind: "box" }, { label: "cracked joint", color: L.col("s8"), kind: "line" }, { label: "60° spread (code)", color: L.col("s2"), kind: "dash" }, { label: "45° spread", color: L.col("s4"), kind: "dash" },
+  { label: "stretcher", color: L.col("s3"), kind: "line" }, { label: "Flemish", color: L.col("s7"), kind: "line" }, { label: "stack", color: L.col("s5"), kind: "line" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt += dt * 40; const lim = Math.min(300, 5 * Math.ceil(CAP / 5000)); const P = Math.min(lim, 5 * Math.round(tt / 5)); if (P !== ui.v.P) { ui.set("P", P, false); draw(); } if (P >= lim) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Increase the load", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow ----
+(() => {
+  const RB = solveC("stretcher", 100, "m5", 20), ST = solveC("stack", 100, "m5", 20), bmax = (s) => Math.max(...s.base.map((q) => q.s));
+  // small wall: courses of bricks, share of 100 kN if every brick splits its load equally over the two below
+  const NRW = 5, share = [[100]]; for (let r = 1; r < NRW; r++) { const a = share[r - 1], b = Array(r + 1).fill(0); a.forEach((v, i) => { b[i] += v / 2; b[i + 1] += v / 2; }); share.push(b); }
+  const small = (g, stack, lev, o = {}) => { const bw = Math.min(g.W / 8.4, 84), bh = Math.min(g.H * 0.115, 34), top = g.H * 0.22, cx = g.W / 2, gap = 4;
+    for (let r = 0; r < NRW; r++) { const n = 7, off = !stack && r % 2 ? 0.5 : 0; for (let i = -3 - (off ? 1 : 0); i <= 3; i++) { const x = cx + (i + off) * (bw + gap), idx = stack ? (i === 0 ? 0 : -1) : i + off + r / 2, val = stack ? (i === 0 ? 100 : 0) : (Number.isInteger(idx) && idx >= 0 && idx <= r ? share[r][idx] : 0), al = val && r <= lev ? Math.min(1, lev - r + 0.0001 >= 1 ? 1 : lev - r) : 0;
+      const y = top + r * (bh + gap); g.box(x - bw / 2, y, bw, bh, { fill: g.a("s2", 0.12), stroke: "axis", r: 2 }); if (al > 0) g.box(x - bw / 2, y, bw, bh, { fill: g.a("s1", (0.15 + 0.6 * val / 100) * al), stroke: "s1", r: 2 }); if (al > 0.6) g.text(x, y + bh / 2, (val % 1 ? val.toFixed(val < 10 ? 1 : 1) : val) + (o.unit === false ? "" : " kN"), { size: 11, bold: true, align: "center" }); } }
+    g.arrow(cx, top - 38, cx, top - 3, { color: "s2", lw: 4, head: 11 }); g.text(cx + 14, top - 26, "100 kN", { size: 12, bold: true, color: "s2", align: "left" }); return { bw, bh, top, cx, gap }; };
+  const wall = (g, s, al) => { const k = Math.min(g.W * 0.86 / WL, g.H * 0.68 / HW), x0 = (g.W - WL * k) / 2, top = g.H * 0.15, mx = Math.max(...s.sv);
+    s.w.units.forEach((a) => { const x = x0 + a.x0 * k + 1, y = top + a.y0 * k + 1, w = (a.x1 - a.x0) * k - 2, h = CH * k - 2; g.ctx.fillStyle = g.a("ink2", 0.12); g.ctx.fillRect(x, y, w, h); g.ctx.fillStyle = g.a("s1", 0.95 * Math.sqrt(Math.max(0, s.sv[a.id]) / mx) * al); g.ctx.fillRect(x, y, w, h); });
+    g.arrow(g.W / 2, top - 30, g.W / 2, top - 3, { color: "s2", lw: 4, head: 11 }); return { k, x0, top, bot: top + HW * k }; };
+  const cracks = (g, s, W0, al) => s.w.J.forEach((j, q) => { if (!s.st[q]) return; const X = (x) => W0.x0 + x * W0.k, Y = (y) => W0.top + y * W0.k; g.line(j.t === "h" ? [[X(j.x), Y(j.a.y0)], [X(j.x), Y(j.a.y1)]] : [[X(j.x0), Y(j.y)], [X(j.x1), Y(j.y)]], { color: g.a("s8", al), lw: 2.4 }); });
+  const steps = [
+    { how: 0, title: "A load lands on one brick", dur: 3, text: "A beam end puts 100 kN on a single brick. The brick can only pass it on downwards, through its bed joint.",
+      draw(g, p) { small(g, false, g.seg(p, 0.1, 0.8) * 0.999); } },
+    { how: 1, title: "Overlap: every brick shares with two", dur: 5, text: "In stretcher bond each brick rests on two. If each splits its load equally, five courses down no brick carries more than 37.5 of the 100 kN. (Real walls share less neatly, but the fan is the same.)",
+      draw(g, p) { small(g, false, 1 + 4 * p * 1.05, { unit: false }); } },
+    { how: 2, title: "Friction holds the fan together", dur: 5, text: "The lab's stretcher-bond wall under 100 kN: the load has spread along the whole wall, and the largest stress at the base is " + bmax(RB).toFixed(2) + " MPa. Some joints crack (red), but the bricks lying across them keep the wall in one piece.",
+      draw(g, p) { const w = wall(g, RB, g.seg(p, 0, 0.6)); cracks(g, RB, w, g.seg(p, 0.6, 0.9)); g.text(g.W / 2, w.bot + 16, "base: at most " + bmax(RB).toFixed(2) + " MPa", { size: 12, bold: true, color: "s1", align: "center" }); } },
+    { how: 3, title: "Stack bond: the column stands alone", dur: 5, text: "The same load on stack bond. Only the mortar in the upright joints can share it; it cracks from the top down, and one column brings the load to the base almost undiminished: " + bmax(ST).toFixed(2) + " MPa.",
+      draw(g, p) { const w = wall(g, ST, g.seg(p, 0, 0.6)); cracks(g, ST, w, g.seg(p, 0.4, 0.8)); g.text(g.W / 2, w.bot + 16, "base: " + bmax(ST).toFixed(2) + " MPa on one column", { size: 12, bold: true, color: "s8", align: "center" }); } },
+    { how: 4, title: "How brickwork crushes", dur: 5, text: "Squeezed hard, the soft mortar wants to bulge out and drags the bricks with it. The bricks split upright. With 20 MPa bricks and M5 mortar the code formula gives $f_k = 0.55 \\times 20^{0.7} \\times 5^{0.3} = " + fkOf(20, 5).toFixed(1) + "$ MPa, far below the strength of the brick.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.7), w = g.W * 0.34, h = g.H * 0.15, x = g.W * 0.33, top = g.H * 0.2, m = g.H * 0.055, b = 10 * a; for (let i = 0; i < 3; i++) { const y = top + i * (h + m); g.box(x - w / 2, y, w, h, { fill: g.a("s2", 0.3), stroke: "ink2", r: 2 }); if (i < 2) g.box(x - w / 2 - b, y + h, w + 2 * b, m, { fill: g.a("ink2", 0.35), stroke: "ink2", r: 5 });
+          if (i < 2) [-1, 1].forEach((s) => g.arrow(x + s * w * 0.25, y + h + m / 2, x + s * (w * 0.25 + 40 * a), y + h + m / 2, { color: "s8", lw: 2.4, head: 8 })); }
+        const bot = top + 3 * h + 2 * m; [-0.6, 0, 0.6].forEach((u) => { g.arrow(x + u * w / 2, top - 30, x + u * w / 2, top - 4, { color: "s1", lw: 3, head: 9 }); g.arrow(x + u * w / 2, bot + 30, x + u * w / 2, bot + 4, { color: "s1", lw: 3, head: 9 }); });
+        const cr = g.seg(p, 0.55, 0.9); if (cr > 0) [-0.22, 0.18].forEach((u) => { const X = x + u * w; g.line([[X, bot], [X + 3, bot - (bot - top) * 0.5 * cr], [X - 2, bot - (bot - top) * cr]], { color: "s8", lw: 2.4 }); });
+        const bx = g.W * 0.64, bw = g.W * 0.26, by = g.H * 0.26; [["brick", 20, "s2"], ["wall", fkOf(20, 5), "s1"], ["mortar", 5, "ink2"]].forEach(([n, v, t], i) => { const y = by + i * g.H * 0.17; g.text(bx, y - 11, n + ": " + (v % 1 ? v.toFixed(1) : v) + " MPa", { size: 12, bold: true, align: "left" }); g.box(bx, y, bw * v / 20 * a, 14, { fill: g.a(t, 0.7), stroke: t, r: 2 }); }); } },
+  ];
+  L.flow({ title: "Watch a load travel through brickwork", steps, height: (w) => Math.max(290, Math.min(370, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

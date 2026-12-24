@@ -203,6 +203,21 @@ window.TOPICS = [
   { slug: "sound-decibels", cat: "lux", year: 1929, title: "Sound: decibels, frequency & adding sources",
     who: "", paper: "W. H. Martin, \"Decibel — the name for the transmission unit\" (1929)",
     blurb: "Sound levels are logarithmic: two equal sources add only 3 decibels, and every doubling of distance in the open takes 6 away." },
+  { slug: "prestressed-concrete", cat: "mat", year: 1928, title: "Prestressed concrete",
+    who: "Eugène Freyssinet (1928)", paper: "French patent 680547 (1928)",
+    blurb: "Squeeze a beam with stretched steel before it is loaded, and the load has to undo the squeeze before the concrete can crack." },
+  { slug: "beam-shear", cat: "elem", year: 1855, title: "Shear in beams: why stacked planks slip",
+    who: "Dmitrii Zhuravskii (Jourawski), formula of 1855", paper: "",
+    blurb: "Loose planks slide over each other as they bend; glue stops the sliding and makes the stack many times stiffer, and that sliding force is the shear inside every beam." },
+  { slug: "continuous-beams", cat: "elem", year: 1857, title: "Continuous beams & indeterminacy",
+    who: "Émile Clapeyron (1857)", paper: "Calcul d'une poutre élastique reposant librement sur des appuis inégalement espacés (Comptes rendus, 1857)",
+    blurb: "A beam that runs on over its supports shares the load between spans and sags less, but it bends the other way over each support and feels every settlement." },
+  { slug: "masonry", cat: "mat", year: null, title: "Masonry: units, mortar & bond",
+    who: "", paper: "",
+    blurb: "Bricks and blocks are strong when squeezed and weak when pulled; overlapping them lets a wall spread its load and hold itself together." },
+  { slug: "glass", cat: "mat", year: 1959, title: "Glass: annealed, toughened & laminated",
+    who: "Alastair Pilkington (float process, announced 1959)", paper: "",
+    blurb: "Glass breaks at tiny surface flaws; toughening squeezes the surface so the flaws stay shut, and laminating holds the pieces when it breaks anyway." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

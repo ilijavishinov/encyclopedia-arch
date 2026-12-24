@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous beams &amp; indeterminacy</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="continuous-beams">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Lay a long flexible ruler over three pencils and press down in the middle of one span. The other span lifts: the two spans are one piece, and they talk to each other over the middle pencil. Cut the ruler at that pencil and the conversation stops; the loaded half simply sags, and deeper than before. A <b>continuous beam</b> gains from this conversation. The beam cannot kink over the support, so the neighbouring span holds it back there, which lowers the bending in the middle of the span. The price is a new bending moment over the support, in the opposite direction, and a beam that notices when one of its supports sinks.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Cut the beam over the middle support in your mind: two simple beams. Each sags, and the two ends at the cut tilt in opposite directions, leaving a kink.</li>
+    <li>The real beam has no kink, so a pair of equal and opposite moments must act over the support and turn the two ends back until they line up.</li>
+    <li>That <b>hogging moment</b> stretches the top of the beam over the support, and it lifts the whole moment diagram, so the sagging moment in the spans gets smaller.</li>
+    <li>The middle support now carries more than its fair share, and the end supports carry less.</li>
+    <li>If the middle support sinks, it holds the beam up less: the hogging moment shrinks, the sagging moments grow and the reaction moves to the end supports. A simple beam would not even notice.</li>
+  </ol>
+</div>
+<h2>When equilibrium is not enough</h2>
+<p>A beam on two supports is <a href="../../01-forces-loads/supports-determinacy/index.html">statically determinate</a>: two equations of <a href="../../01-forces-loads/equilibrium/index.html">equilibrium</a> give its two reactions. Add a third support and there are three unknown reactions but still two equations. Infinitely many sets of reactions would balance the load; the right one is the one that fits the beam's bent shape. This was a pressing problem when railways brought long iron bridges over several piers. In 1857 Émile Clapeyron published in the reports of the French Academy an elegant way out, now called the <b>three-moment equation</b>; the engineer Bertot had found the same relation shortly before, and today the method carries Clapeyron's name.</p>
+$$ M_A L_1 + 2 M_B (L_1 + L_2) + M_C L_2 = -\frac{w_1 L_1^3 + w_2 L_2^3}{4} + 6EI\left(\frac{\delta_B - \delta_A}{L_1} + \frac{\delta_B - \delta_C}{L_2}\right) $$
+<span class="fx"><b>In words:</b> for any two neighbouring spans, the slopes of the two bent beams must match over the shared support $B$. The equation links the moments at three supports in a row to the loads and to how far the supports have sunk. Write it once for each inner support and you have as many equations as unknowns, however many spans there are.<span class="sym">$M_A, M_B, M_C$ — moments over the three supports, sagging positive (kNm); $L_1, L_2$ — the two spans (m); $w_1, w_2$ — uniform loads on them (kN/m); $EI$ — bending stiffness, the same in both spans (kNm²); $\delta$ — settlement of each support, downwards (m)</span></span>
+$$ M_B = -\frac{w L^2}{8} + \frac{3EI\,\delta}{L^2}, \qquad R_B = \frac{5}{4}\,w L - \frac{6EI\,\delta}{L^3} $$
+<span class="fx"><b>In words:</b> the simplest case, two equal spans with the same load. Without settlement the moment over the support is as large as the mid-span moment of a simple beam, but of the opposite sign; the largest sagging moment drops to $9wL^2/128$, a little over half of $wL^2/8$; and the middle support takes 1.25 $wL$ instead of $wL$. A settlement $\delta$ takes hogging moment away. The stiffer the beam and the shorter the span, the more a given settlement matters.<span class="sym">$M_B$ — moment over the middle support (kNm); $R_B$ — its reaction (kN); $w$ — load on both spans (kN/m); $L$ — each span (m); $\delta$ — how far the middle support has sunk (m)</span></span>
+<h2>Why builders use it, and what to watch</h2>
+<p>Concrete floors are cast in one piece over many supports, so they are continuous whether the designer likes it or not. Joists and purlins are often laid across two spans because they then sag much less: with equal loads on both spans the largest deflection is only about 40 % of a simple beam's. In <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a> the hogging moment is why the main bars run at the <i>top</i> over supports and at the bottom in the spans.</p>
+<p>Because the spans influence each other, the worst case is not always the full load. The largest sagging moment in a span appears when that span and every second one beyond it are loaded and the ones between are empty; the largest hogging moment over a support when the two spans beside it are loaded. Designers check such <b>pattern loads</b> for the <a href="../../01-forces-loads/live-loads/index.html">live load</a>.</p>
+<p>An indeterminate structure also has a reserve. If a <a href="../../02-materials/stress-strain-curves/index.html">ductile</a> beam begins to yield over the support, that section turns into a <b>plastic hinge</b> and extra load moves to the spans, instead of the beam failing at once. This <b>moment redistribution</b> is one reason why continuous buildings are more <a href="../../03-beams-columns-trusses/robustness/index.html">robust</a> than ones made of simple beams.</p>
+<div class="callout"><b>Pitfalls</b>"More supports are always safer" is not quite true: each extra support makes the beam sensitive to settlement, to temperature and to a support packed slightly too high. Also, do not take <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas</a> as exact for continuous beams: the first inner support gets clearly more load than half of each neighbouring span.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Cutting a joist or beam that runs over a support, removing or lowering a post or wall under it, or adding a new prop. Cutting a continuous beam over its middle support turns it into two simple beams: with equal loads the largest sagging moment jumps by 78 %. A new prop in the middle of a simple beam brings hogging where nobody planned for it, for example where a concrete beam has no top bars. This page explains the behaviour; such changes need a structural engineer, and usually a permit.</div>
+<p><b>About the model.</b> Two or three equal spans of 6 m, a steel I-beam of constant section (IPE 300, 400 or 500, E 210 GPa), knife-edge supports and a uniform load on each span that includes the self-weight. The beam is linear elastic, its supports can both push and pull, and deflection from shear is ignored. The settlement is given to support B, the first inner support. Real beams and floors are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: two spans with 20 kN/m. The moment over the support is −90 kNm and the largest sagging moment 50.6 kNm, against 90 kNm for separate simple beams (dashed). The middle support carries 150 kN, each end 45 kN.</li>
+  <li>Set the load on span 2 to 0. Span 1 now has a larger sagging moment, 68.9 kNm, although the total load is halved, and the right end is pulled <i>up</i>: its reaction is −7.5 kN, so it must be held down.</li>
+  <li>Reload both spans and let support B sink (use the slider, or drag it). At 10 mm the hogging moment is down from 90 to 49.5 kNm; at 22 mm it is almost gone and each span works like a simple beam. Choose the stiffer IPE 500 and a settlement of only 11 mm does the same.</li>
+  <li>Switch to three spans and load only the outer two with 20 kN/m: the empty middle span is bent upwards along its whole length, with −36 kNm everywhere.</li>
+</ul></div>
+<div class="refs">References: É. Clapeyron, "Calcul d'une poutre élastique reposant librement sur des appuis inégalement espacés", Comptes rendus des séances de l'Académie des sciences 45 (1857); S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953); J. M. Gere and B. J. Goodno, "Mechanics of Materials" (Cengage), chapter on statically indeterminate beams; R. C. Hibbeler, "Structural Analysis" (Pearson), chapters on the force method and slope-deflection equations.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- continuous beam with equal spans, uniform load per span, settlement of support B: three-moment equations ----
+const SPN = 6, SEC = { i300: { name: "IPE 300 (I = 8,360 cm⁴)", I: 8.36e-5 }, i400: { name: "IPE 400 (I = 23,130 cm⁴)", I: 2.313e-4 }, i500: { name: "IPE 500 (I = 48,200 cm⁴)", I: 4.82e-4 } };
+function solveBeam(ws, dB, EI) {                                              // ws kN/m, dB m (down), EI kNm2; sagging positive
+  const n = ws.length, lsp = SPN, d = Array(n + 1).fill(0); d[1] = dB;
+  const A = L.zeros(n - 1, n - 1), r = Array(n - 1).fill(0);
+  for (let j = 1; j < n; j++) { A[j - 1][j - 1] = 4 * lsp; if (j > 1) A[j - 1][j - 2] = lsp; if (j < n - 1) A[j - 1][j] = lsp;
+    r[j - 1] = -(ws[j - 1] + ws[j]) * lsp ** 3 / 4 + 6 * EI * ((d[j] - d[j - 1]) / lsp + (d[j] - d[j + 1]) / lsp); }
+  const Ms = [0, ...L.solve(A, r), 0], R = Array(n + 1).fill(0), spans = [];
+  for (let i = 0; i < n; i++) { const V0 = ws[i] * lsp / 2 + (Ms[i + 1] - Ms[i]) / lsp, w = ws[i]; R[i] += V0; R[i + 1] += w * lsp - V0;
+    const Mx = (x) => Ms[i] + V0 * x - w * x * x / 2;
+    // deflection downwards: EI v'' = -M ; v(0) = d[i], v(L) = d[i+1]
+    const I2 = (x) => Ms[i] * x * x / 2 + V0 * x ** 3 / 6 - w * x ** 4 / 24, c1 = (d[i + 1] - d[i] + I2(lsp) / EI) / lsp;
+    spans.push({ w, V0, Mx, v: (x) => d[i] + c1 * x - I2(x) / EI }); }
+  let Mp = { v: -1e9 }, Mn = { v: 1e9 }, dm = { v: 0 };
+  for (let i = 0; i < n; i++) for (let k = 0; k <= 240; k++) { const x = lsp * k / 240, m = spans[i].Mx(x), v = spans[i].v(x) - d[i] - (d[i + 1] - d[i]) * x / lsp; if (m > Mp.v) Mp = { v: m, x: i * lsp + x }; if (m < Mn.v) Mn = { v: m, x: i * lsp + x }; if (Math.abs(v) > Math.abs(dm.v)) dm = { v, x: i * lsp + x }; }
+  return { n, ws, d, EI, Ms, R, spans, Mp, Mn, dm };
+}
+const P1 = new L.Plot("#c", { height: 270, xlim: [-0.9, 2 * SPN + 0.9], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [-0.9, 2 * SPN + 0.9], ylim: [-120, 120], pad: { l: 48, r: 8, t: 14, b: 34 } });
+const ui = L.controls("#ctl", {
+  n: { type: "select", label: "spans of 6 m", options: { 2: "two spans", 3: "three spans" }, value: "2" },
+  sec: { type: "select", label: "beam", options: Object.fromEntries(Object.entries(SEC).map(([k, s]) => [k, s.name])), value: "i400" },
+  w1: { label: "load on span 1", min: 0, max: 40, step: 1, value: 20, fmt: (v) => v + " kN/m" },
+  w2: { label: "load on span 2", min: 0, max: 40, step: 1, value: 20, fmt: (v) => v + " kN/m" },
+  w3: { label: "load on span 3 (three spans only)", min: 0, max: 40, step: 1, value: 20, fmt: (v) => v + " kN/m" },
+  dB: { label: "support B sinks by", min: 0, max: 40, step: 0.5, value: 0, fmt: (v) => v + " mm" },
+  btns: { type: "buttons", items: [{ label: "▶ Let support B sink", primary: true, id: "play" }] },
+}, () => draw());
+let S = null;
+const NAMES = ["A", "B", "C", "D"], EXD = 2.2;                               // px per mm of movement
+function cur() { const n = +ui.v.n; return solveBeam([ui.v.w1, ui.v.w2, ui.v.w3].slice(0, n), ui.v.dB / 1000, 210e6 * SEC[ui.v.sec].I); }
+function drawBeam() {
+  const c = P1.ctx, W = P1.W, Y0 = 108, X = (x) => P1.X(x), n = S.n, vmax = Math.max(...S.spans.flatMap((s) => L.range(13).map((k) => Math.abs(s.v(SPN * k / 12))))) * 1000, ex = Math.min(EXD * 2, 62 / Math.max(vmax, 1));
+  P1.clear();
+  const yv = (v) => Y0 + v * 1000 * ex;
+  // simple beams, dashed
+  c.save(); c.strokeStyle = L.col("ink2"); c.setLineDash([5, 4]); c.lineWidth = 1.4;
+  for (let i = 0; i < n; i++) { c.beginPath(); for (let k = 0; k <= 30; k++) { const x = SPN * k / 30, w = S.ws[i], u = x / SPN, v = w * SPN ** 4 / (24 * S.EI) * (u - 2 * u ** 3 + u ** 4) + S.d[i] + (S.d[i + 1] - S.d[i]) * u, y = Math.min(yv(v), 202); k ? c.lineTo(X(i * SPN + x), y) : c.moveTo(X(i * SPN + x), y); } c.stroke(); }
+  c.restore();
+  for (let i = 0; i < n; i++) { const w = S.ws[i]; P1.text(w + " kN/m", (i + 0.5) * SPN, P1.iy(24), { size: 12, weight: 600, color: L.col("s2"), align: "center" }); if (!w) continue;
+    const a = 8 + 26 * w / 40; for (let k = 0; k <= 12; k++) { const x = i * SPN + 0.12 + (SPN - 0.24) * k / 12, y = yv(S.spans[i].v(x - i * SPN)) - 7; P1.arrow(x, P1.iy(y - a), x, P1.iy(y), { color: L.col("s2"), width: 1.3, head: 5 }); } }
+  // beam coloured by the sign of the moment on its top and bottom faces
+  for (let i = 0; i < n; i++) for (let k = 0; k < 60; k++) { const x0 = SPN * k / 60, x1 = SPN * (k + 1) / 60, m = S.spans[i].Mx((x0 + x1) / 2), a = Math.min(0.9, 0.15 + Math.abs(m) / 110), ya = yv(S.spans[i].v(x0)), yb = yv(S.spans[i].v(x1));
+    [[-5, 0, m > 0 ? "s1" : "s8"], [0, 5, m > 0 ? "s8" : "s1"]].forEach(([o0, o1, col]) => { c.fillStyle = L.rgba(L.col(col), a); c.beginPath(); c.moveTo(X(i * SPN + x0), ya + o0); c.lineTo(X(i * SPN + x1) + 0.5, yb + o0); c.lineTo(X(i * SPN + x1) + 0.5, yb + o1); c.lineTo(X(i * SPN + x0), ya + o1); c.fill(); }); }
+  c.save(); c.strokeStyle = L.col("ink"); c.lineWidth = 1.2; [-5, 5].forEach((o) => { c.beginPath(); for (let i = 0; i < n; i++) for (let k = 0; k <= 40; k++) { const x = SPN * k / 40, y = yv(S.spans[i].v(x)) + o; i || k ? c.lineTo(X(i * SPN + x), y) : c.moveTo(X(x), y); } c.stroke(); }); c.restore();
+  const wt = S.ws.reduce((a, b) => a + b, 0) * SPN || 1;
+  for (let j = 0; j <= n; j++) { const x = j * SPN, y = yv(S.d[j]) + 5; c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = j === 1 ? L.rgba(L.col("s4"), 0.6) : L.col("surface"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(x), y); c.lineTo(X(x) - 9, y + 14); c.lineTo(X(x) + 9, y + 14); c.closePath(); c.fill(); c.stroke(); c.restore();
+    const R = S.R[j], len = 10 + 34 * Math.min(1, Math.abs(R) / wt * 1.4), ya = Math.max(y + 18, 182);
+    if (Math.abs(R) > 0.05) { if (R > 0) P1.arrow(x, P1.iy(ya + 44), x, P1.iy(ya + 44 - len), { color: L.col("s3"), width: 3, head: 9 }); else P1.arrow(x, P1.iy(ya + 44 - len), x, P1.iy(ya + 44), { color: L.col("s8"), width: 3, head: 9 }); }
+    P1.text(NAMES[j] + ": " + L.fmt(R, 1) + " kN", x, P1.iy(ya + 58), { size: 11.5, weight: 600, color: L.col(R < -0.05 ? "s8" : "ink"), align: j === 0 ? "left" : j === n ? "right" : "center", dx: j === 0 ? -22 : j === n ? 22 : 0 }); }
+  P1.text("deflections drawn about " + L.fmt(ex * SPN / (X(SPN) - X(0)) * 1000, 0) + " times too large", W / 2, 8, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function drawMoment() {
+  const n = S.n, m0 = S.ws.map((w) => w * SPN * SPN / 8), lim = Math.max(40, 1.25 * Math.max(...m0, S.Mp.v, -S.Mn.v)); P2.setLimits([-0.9, n * SPN + 0.9], [-lim, lim]);
+  P2.clear().axes({ xlabel: "position along the beam (m)", ylabel: "bending moment (kNm)", xAxisAt0: true });
+  const xs = [], ms = []; for (let i = 0; i < n; i++) { const ax = L.linspace(0, SPN, 61); P2.line(ax.map((x) => x + i * SPN), ax.map((x) => S.ws[i] * x * (SPN - x) / 2), { color: L.col("ink2"), width: 1.5, dash: [5, 4] }); ax.forEach((x) => { xs.push(x + i * SPN); ms.push(S.spans[i].Mx(x)); }); }
+  P2.area(xs, ms.map((m) => Math.max(0, m)), { base: 0, color: L.col("s1"), alpha: 0.25 }); P2.area(xs, ms.map((m) => Math.min(0, m)), { base: 0, color: L.col("s8"), alpha: 0.25 });
+  P2.line(xs, ms, { color: L.col("s1"), width: 2.5 });
+  for (let j = 1; j < n; j++) P2.vline(j * SPN, { color: L.col("ink2"), dash: [2, 4] });
+  const tag = (q, dy) => { P2.dot(q.x, q.v, { r: 5, color: L.col(q.v >= 0 ? "s1" : "s8") }); P2.text(L.fmt(q.v, 1) + " kNm", q.x, q.v, { size: 12, weight: 700, color: L.col(q.v >= 0 ? "s1" : "s8"), dy, align: "center" }); };
+  if (S.Mp.v > 0.5) tag(S.Mp, -13); if (S.Mn.v < -0.5) tag(S.Mn, 15);
+  P2.text("sagging", 0, lim * 0.88, { size: 11, color: L.col("ink2"), align: "left", dx: -12 }); P2.text("hogging", 0, -lim * 0.88, { size: 11, color: L.col("ink2"), align: "left", dx: -12 });
+}
+function draw() {
+  const n = +ui.v.n; P1.setLimits([-0.9, n * SPN + 0.9], [0, 1]); S = cur(); drawBeam(); drawMoment();
+  const m0 = Math.max(...S.ws) * SPN * SPN / 8, defl0 = 5 * Math.max(...S.ws) * SPN ** 4 / (384 * S.EI) * 1000;
+  L.readout("#ro", {
+    "moment over support B": L.fmt(S.Ms[1], 1) + " kNm", "largest sagging moment": L.fmt(Math.max(0, S.Mp.v), 1) + " kNm", "same spans as simple beams": L.fmt(m0, 1) + " kNm",
+    "reaction at B": L.fmt(S.R[1], 1) + " kN", "largest bow between supports": L.fmt(Math.abs(S.dm.v) * 1000, 1) + " mm", "bow as a simple beam": L.fmt(defl0, 1) + " mm",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+let dragY = null;
+P1.interact({ down: (x, y) => { if (Math.abs(x - SPN) > 0.8) return false; dragY = { py: P1.Y(y), d: ui.v.dB }; return true; }, drag: (x, y) => { if (!dragY) return; ui.set("dB", L.clamp(Math.round((dragY.d + (P1.Y(y) - dragY.py) / 2) * 2) / 2, 0, 40), false); draw(); }, up: () => { dragY = null; } });
+L.legend("#leg", [{ label: "squeezed face", color: L.col("s1"), kind: "box" }, { label: "stretched face", color: L.col("s8"), kind: "box" }, { label: "same spans as simple beams", color: L.col("ink2"), kind: "dash" }, { label: "reactions", color: L.col("s3"), kind: "line" }, { label: "support B: drag it down", color: L.col("s4"), kind: "box" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(30, tt + dt * 6); ui.set("dB", Math.round(tt * 2) / 2, false); draw(); if (tt >= 30) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Let support B sink", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: two spans of 6 m with 20 kN/m, IPE 400 ----
+(() => {
+  const EI = 210e6 * SEC.i400.I, w = 20, A = solveBeam([w, w], 0, EI), B = solveBeam([w, w], 0.01, EI), th = w * SPN ** 3 / (24 * EI) * 1000;
+  const f1 = (v) => v.toFixed(1);
+  const base = (g, q) => { // q.f(x) deflection in m, x over 12 m
+    const x0 = g.W * 0.08, x1 = g.W * 0.92, y0 = g.H * 0.25, X = (x) => x0 + (x1 - x0) * x / 12, Y = (v) => y0 + v * 1000 * 3.6;
+    for (let i = 0; i <= 20; i++) { const x = 12 * i / 20, y = Y(q.f(x)) - 4; g.arrow(X(x), y - 22, X(x), y, { color: "s2", lw: 1.2, head: 5 }); }
+    const pts = []; for (let i = 0; i <= 96; i++) pts.push([X(i / 8), Y(q.f(i / 8))]); g.line(pts, { color: "ink", lw: 4 });
+    [0, 6, 12].forEach((x, j) => { const y = Y(j === 1 ? q.dB || 0 : 0) + 3; g.line([[X(x), y], [X(x) - 9, y + 14], [X(x) + 9, y + 14]], { color: "ink2", fill: j === 1 && q.dB ? g.a("s4", 0.6) : g.a("surface", 1), close: true }); });
+    return { X, Y }; };
+  const mom = (g, m, o = {}) => { const x0 = g.W * 0.08, x1 = g.W * 0.92, y0 = g.H * 0.72, k = g.H * 0.2 / 95, pts = []; for (let i = 0; i <= 96; i++) pts.push([x0 + (x1 - x0) * i / 96, y0 - m(i / 8) * k]);
+    g.line([[x0, y0], [x1, y0]], { color: "axis" }); g.line([[x0, y0], ...pts, [x1, y0]], { fill: g.a("s1", 0.16), color: "s1", lw: 0.5, close: true }); g.line(pts, { color: "s1", lw: 2.4, dash: o.dash });
+    g.text(x0, y0 - g.H * 0.2, "bending moment", { size: 11, color: "ink2", align: "left" }); return { X: (x) => x0 + (x1 - x0) * x / 12, Y: (v) => y0 - v * k }; };
+  const simpleM = (x) => { const y = x % 6; return w * y * (6 - y) / 2; }, simpleV = (x) => { const u = (x > 6 ? 12 - x : x) / 6; return w * 6 ** 4 / (24 * EI) * (u - 2 * u ** 3 + u ** 4); };
+  const cM = (S0) => (x) => S0.spans[x > 6 ? 1 : 0].Mx(x > 6 ? x - 6 : x), cV = (S0) => (x) => S0.spans[x > 6 ? 1 : 0].v(x > 6 ? x - 6 : x);
+  const mix = (f, h, a) => (x) => f(x) * (1 - a) + h(x) * a;
+  const steps = [
+    { how: 0, title: "Cut it: two simple beams", dur: 4, text: "Two spans of 6 m with 20 kN/m, cut over the middle support. Each sags on its own with 90 kNm at mid-span, and the two ends at the cut tilt by " + f1(th) + " mm per metre in opposite directions: a kink.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), b = base(g, { f: (x) => simpleV(x) * a }); mom(g, (x) => simpleM(x) * a); g.ring(b.X(6), b.Y(0), 14, { tone: "s8", lw: 2 }); g.chip(b.X(6), b.Y(0) - 44, "kink", { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 1, title: "Close the kink", dur: 4.5, text: "The real beam runs on without a kink. Equal and opposite moments over the support turn the two ends back until they line up. Here it takes 90 kNm.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.85), b = base(g, { f: mix(simpleV, cV(A), a) }); mom(g, mix(simpleM, cM(A), a)); [-1, 1].forEach((s) => g.arrow(b.X(6) + s * 26, b.Y(0) + 30, b.X(6) + s * 26, b.Y(0) - 14, { bend: s * 0.55, color: "s7", lw: 3, head: 9, p: g.seg(p, 0, 0.4) })); g.chip(b.X(6), b.Y(0) - 44, Math.round(90 * a) + " kNm on each side", { tone: "s7" }); } },
+    { how: 2, title: "Hogging over the support, less sagging in the spans", dur: 5, text: "The top of the beam is now stretched over the support (−90 kNm), and the largest sagging moment is down from 90 to " + f1(A.Mp.v) + " kNm.",
+      draw(g, p) { base(g, { f: cV(A) }); const m = mom(g, cM(A)), a = g.seg(p, 0.2, 0.6); const pts = []; for (let i = 0; i <= 96; i++) pts.push([m.X(i / 8), m.Y(simpleM(i / 8))]); g.line(pts, { color: "ink2", lw: 1.4, dash: [5, 4] });
+        g.dot(m.X(6), m.Y(-90), 5, { tone: "s8", alpha: a }); g.chip(m.X(6) + 12, m.Y(-90) - 2, "−90 kNm", { tone: "s8", align: "left", alpha: a }); g.dot(m.X(2.25), m.Y(A.Mp.v), 5, { tone: "s1", alpha: a }); g.chip(m.X(2.25), m.Y(0) + 16, f1(A.Mp.v) + " kNm", { tone: "s1", alpha: a }); g.text(m.X(9), m.Y(90) - 10, "dashed: simple beams, 90 kNm", { size: 11, color: "ink2", align: "center" }); } },
+    { how: 3, title: "The middle support works harder", dur: 4.5, text: "The supports share the 240 kN as 45, 150 and 45 kN. Two simple beams would have given 60, 120 and 60 kN.",
+      draw(g, p) { const b = base(g, { f: cV(A) }), a = g.seg(p, 0.1, 0.8), yb = g.H * 0.86; [[0, 60, 45], [6, 120, 150], [12, 60, 45]].forEach(([x, r0, r1]) => { const r = r0 + (r1 - r0) * a; g.arrow(b.X(x), yb, b.X(x), yb - r * g.H * 0.0028, { color: "s3", lw: 5, head: 13 }); g.chip(b.X(x), yb + 14, Math.round(r) + " kN", { tone: "s3" }); }); } },
+    { how: 4, title: "The support sinks 10 mm", dur: 5, text: "Now support B settles by 10 mm. It holds up less: its reaction falls from 150 to " + f1(B.R[1]) + " kN, the hogging moment from 90 to " + f1(-B.Ms[1]) + " kNm, and the sagging moment grows to " + f1(B.Mp.v) + " kNm.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.85), b = base(g, { f: mix(cV(A), cV(B), a), dB: 0.01 * a + 1e-6 }); const m = mom(g, mix(cM(A), cM(B), a)); g.chip(b.X(6), b.Y(0) - 44, "B sinks " + f1(10 * a) + " mm", { tone: "s2" }); g.dot(m.X(6), m.Y(-90 + (B.Ms[1] + 90) * a), 5, { tone: "s8" }); g.chip(m.X(6) + 12, m.Y(-90 + (B.Ms[1] + 90) * a), "−" + f1(90 - (B.Ms[1] + 90) * a) + " kNm", { tone: "s8", align: "left" }); g.chip(m.X(2.25), m.Y(0) + 16, "+" + f1(A.Mp.v + (B.Mp.v - A.Mp.v) * a) + " kNm", { tone: "s1" }); } },
+  ];
+  L.flow({ title: "Watch two spans share a load", steps, height: (w) => Math.max(300, Math.min(370, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

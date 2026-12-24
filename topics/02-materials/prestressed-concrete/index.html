@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestressed concrete</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="prestressed-concrete">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pick up a row of books by pressing hard on the two end books. Nothing glues the books together, yet the row behaves like a beam: your push holds every joint shut. <a href="../../02-materials/concrete/index.html">Concrete</a> has the same weakness as the row of books, since it breaks under a small pull, and the same trick helps it. Steel <b>tendons</b> are stretched and anchored against the ends of the beam, and as they try to shorten they squeeze the concrete. When the load comes and tries to stretch the underside, it first has to use up that stored squeeze. Until it has, there is no tension at all and nothing can crack.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Strong steel tendons are stretched and anchored, so they press on the beam's ends with a force $P$: the whole section is squeezed by $P/A$.</li>
+    <li>The tendons sit a distance $e$ below the middle of the section, so the squeeze also bends the beam upwards: extra compression at the bottom, less at the top.</li>
+    <li>The beam's own weight and the load bend it down: the bottom is stretched, but this only takes away part of the stored compression.</li>
+    <li>The three effects add up. While both faces stay in compression, or below the small tensile strength of concrete, the beam stays uncracked and stiff.</li>
+    <li>Over the years concrete creeps and shrinks and the steel relaxes, so part of the force is lost. The steel has to be stretched so far that this loss hardly matters.</li>
+  </ol>
+</div>
+<h2>An old idea that needed better steel</h2>
+<p>Several inventors tried to tighten the bars in concrete before 1900; Doehring in Germany had a patent in 1888. The effect faded away within months, and nobody knew why. The French engineer Eugène Freyssinet found the reason: concrete keeps shortening under a lasting squeeze (<b>creep</b>) and as it dries, and an ordinary bar, stretched only a little, goes slack. His answer was steel stretched so far that the shortening uses up only a small part. On 2 October 1928 he applied, with his friend Jean Séailles, for the patent that founded the modern method. After a first factory that made prestressed poles, he used it in 1934 to rescue the sinking maritime station at Le Havre, and in the 1940s for the very flat 54 m bridge at Luzancy on the Marne. Today it is found in long bridge girders, thin office floors, hollow-core planks, railway sleepers and tanks.</p>
+$$ \sigma_{bot} = \frac{P}{A} + \frac{P\,e}{Z} - \frac{M}{Z}, \qquad \sigma_{top} = \frac{P}{A} - \frac{P\,e}{Z} + \frac{M}{Z} $$
+<span class="fx"><b>In words:</b> on this page compression counts as positive. The push $P$ gives the same squeeze everywhere; its offset $e$ adds more at the bottom and takes some from the top; the loads do the opposite. A good design chooses $P$ and $e$ so that neither face is stretched too much, either on the day of stressing, when only the beam's weight acts, or later under full load. Each term is ordinary <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress</a>.<span class="sym">$\sigma$ — stress, compression positive (MPa); $P$ — tendon force (N); $A$ — area of the section (mm²); $e$ — distance of the tendon below the centroid, the eccentricity (mm); $Z$ — section modulus, $bh^2/6$ for a rectangle (mm³); $M$ — bending moment from self-weight and load (N·mm)</span></span>
+$$ w_{up} = \frac{8\,P\,e}{L^2} $$
+<span class="fx"><b>In words:</b> another way to see it. A tendon draped in a shallow curve, high at the ends and low in the middle, wants to straighten, so it pushes the beam up all along its length, just as a <a href="../../04-arches-cables-shells/funicular-shapes/index.html">hanging cable</a> carries a load in reverse. A tendon force of 2400 kN with a sag of 300 mm over 16 m lifts with 22.5 kN/m. The engineer can choose which part of the load to "balance"; T. Y. Lin made this load-balancing method popular in 1963.<span class="sym">$w_{up}$ — upward push of the tendon (kN/m); $e$ — sag of the draped tendon (m); $L$ — span (m)</span></span>
+$$ \Delta\sigma_p = E_p\,\Delta\varepsilon $$
+<span class="fx"><b>In words:</b> why ordinary bars do not work. If creep and shrinkage shorten the concrete by, say, 0.7 mm per metre, any steel anchored to it loses 0.0007 × 195,000 ≈ 137 MPa. A mild steel bar tightened to 150 MPa is left with almost nothing. A modern strand tightened to 1300 MPa loses about a tenth.<span class="sym">$\Delta\sigma_p$ — loss of stress in the steel (MPa); $E_p$ — stiffness of the strand, about 195 GPa (EN 1992-1-1); $\Delta\varepsilon$ — shortening of the concrete per unit length</span></span>
+<h2>Two ways to stretch the steel</h2>
+<p>In <b>pre-tensioning</b> the strands are stretched between strong blocks in a factory, the concrete is cast around them, and when it is hard the strands are released: they grip the concrete along their length and squeeze it. This is how hollow-core planks, lintels and sleepers are made. In <b>post-tensioning</b> the concrete is cast on site with empty ducts; when it is strong enough, jacks pull the tendons through the ducts and wedges lock them at the ends. The tendons can then follow a curve, low at mid-span and high over the supports, to follow the <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">bending moment diagram</a>.</p>
+<p>Compared with <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a>, where the steel only starts to work after the concrete has cracked, the whole prestressed section works all the time. So the beam is stiffer, can be thinner for the same span, and keeps water out better. Beyond the cracking load a prestressed beam does not suddenly fail: it cracks and then behaves much like a reinforced one, with the tendons as its bars.</p>
+<div class="callout"><b>Pitfalls</b>More prestress is not always better. The worst moment for the top face is often the day of stressing, when the force is highest and the load is not there yet: a tendon too low or too strong cracks the <i>top</i> of the beam. The beam also cambers upwards, and creep makes that camber grow for years, which can leave a floor visibly humped. And the ends need extra bars, because the anchors press an enormous force into a small area.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Stressing tendons, and any drilling, coring or cutting in a prestressed or post-tensioned slab or beam. A cut tendon releases its stored energy violently and the member can lose much of its strength at once. Post-tensioned floors often look like any other concrete floor, so check the building's drawings or signs, and ask a structural engineer to have the tendons located before anyone makes a hole.</div>
+<p><b>About the model.</b> A simply supported rectangular beam, 400 × 900 mm, spanning 16 m, in concrete C40/50 (tensile strength 3.5 MPa, E 35 GPa, table 3.1 of EN 1992-1-1) weighing 25 kN/m³, so 9 kN/m. The section is linear elastic and uncracked; when the tension passes 3.5 MPa the page says "cracks" and the stresses shown no longer apply. The tendon force is the same along the beam (no friction), and the late state simply takes off 15 %, a typical size for all long-term losses together; real losses are calculated. The compression limit shown, 0.6 times the concrete's strength at stressing, is a design-code value (EN 1992-1-1, 5.10.2.2). Real prestressed members are designed by a licensed engineer to the local code, including their strength after cracking, shear and the anchorage zones.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Set the prestress to 0 and the load to 0. The beam's own weight alone stretches the bottom by 5.3 MPa, more than the 3.5 MPa concrete can take: a plain beam of this span cannot even carry itself.</li>
+  <li>Start values again (2400 kN, 300 mm below the middle, 12 kN/m): the bottom is squeezed by 7.6 MPa, the top by 5.8 MPa, and the beam still bows up by 1.5 mm although it carries 21 kN/m. Press ▶ to add load: the bottom goes into tension above 24.8 kN/m and cracks at 30.7 kN/m.</li>
+  <li>Remove the load, as on the day of stressing: now the <i>top</i> is in tension, 1.3 MPa. Raise the force to 4000 kN and the top reaches 5.8 MPa: it cracks, with no load on the beam.</li>
+  <li>With no load and 3000 kN at 300 mm, switch from the draped to the straight tendon. Mid-span does not change, but near the supports, where the weight gives no moment, the top is now stretched by 8.3 MPa. This is why tendons are draped.</li>
+</ul></div>
+<div class="refs">References: E. Freyssinet and J. Séailles, French patent 680547 (filed 2 October 1928); D. Fernández-Ordóñez, "Eugène Freyssinet: I was born a builder", 28th Dresdner Brückenbausymposium (TU Dresden, 2018); EN 1992-1-1 "Design of concrete structures: general rules and rules for buildings" (CEN, 2004), table 3.1, sections 3.3.6 and 5.10; T. Y. Lin, "Load-balancing method for design and analysis of prestressed concrete structures", ACI Journal (1963); A. H. Nilson, "Design of Prestressed Concrete" (Wiley, 1987).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- simply supported prestressed rectangular beam, linear elastic, uncracked; compression positive ----
+const B = 0.4, H = 0.9, SPAN = 16, GC = 25, ECON = 35e6, FCT = 3.5, FCK = 40;              // m, kN/m3, kPa, MPa
+const AREA = B * H, ZS = B * H * H / 6, INER = B * H ** 3 / 12, WSW = GC * AREA;           // WSW = 9 kN/m
+const eAt = (x, e, prof) => (prof === "drape" ? 4 * e * x * (SPAN - x) / SPAN ** 2 : e);
+function stress(x, o) {                                                                     // MPa at section x
+  const M = (o.w + WSW) * x * (SPAN - x) / 2, ex = eAt(x, o.e, o.prof), ax = o.P / AREA / 1000, pb = o.P * ex / ZS / 1000, mb = M / ZS / 1000;
+  return { ax, pb, mb, M, top: ax - pb + mb, bot: ax + pb - mb };
+}
+function deflUp(o) {                                                                        // mid-span movement in mm, up positive
+  const up = o.prof === "drape" ? 5 * o.P * o.e * SPAN ** 2 / (48 * ECON * INER) : o.P * o.e * SPAN ** 2 / (8 * ECON * INER);
+  return 1000 * (up - 5 * (o.w + WSW) * SPAN ** 4 / (384 * ECON * INER));
+}
+const P1 = new L.Plot("#c", { height: 250, xlim: [-0.8, SPAN + 0.8], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  P: { label: "prestress force at stressing", min: 0, max: 4000, step: 50, value: 2400, fmt: (v) => v + " kN" },
+  e: { label: "tendon below mid-depth at mid-span (e)", min: 0, max: 380, step: 10, value: 300, fmt: (v) => v + " mm" },
+  w: { label: "load on top of the self-weight (9 kN/m)", min: 0, max: 50, step: 0.5, value: 12, fmt: (v) => v + " kN/m" },
+  prof: { type: "select", label: "tendon shape", options: { drape: "draped: a shallow curve", straight: "straight" }, value: "drape" },
+  age: { type: "select", label: "time", options: { now: "just stressed (full force)", late: "years later (15 % of the force lost)" }, value: "now" },
+  btns: { type: "buttons", items: [{ label: "▶ Load until it cracks", primary: true, id: "play" }] },
+}, () => draw());
+const cfg = () => ({ P: ui.v.P * (ui.v.age === "late" ? 0.85 : 1), e: ui.v.e / 1000, w: ui.v.w, prof: ui.v.prof });
+const NX = 81;
+function worst(o) {                                                                         // smallest (most tensile) stress on each face
+  let t = { v: 1e9, x: 0 }, b = { v: 1e9, x: 0 }, c = { v: -1e9, x: 0 };
+  for (let i = 0; i < NX; i++) { const x = SPAN * i / (NX - 1), s = stress(x, o);
+    if (s.top < t.v - 1e-9) t = { v: s.top, x }; if (s.bot < b.v - 1e-9) b = { v: s.bot, x }; if (Math.max(s.top, s.bot) > c.v) c = { v: Math.max(s.top, s.bot), x }; }
+  return { t, b, c };
+}
+// load at which the mid-span bottom stress falls to `lim` (0: first tension, -FCT: cracks)
+const loadAt = (o, lim) => { const s = stress(SPAN / 2, { ...o, w: 0 }); return (s.bot - lim) * 1000 * ZS * 8 / SPAN ** 2; };
+const tone = (s) => (s >= 0 ? L.rgba(L.col("s1"), Math.min(0.9, 0.08 + s / 22)) : L.rgba(L.col("s8"), Math.min(0.9, 0.2 + -s / 7)));
+let S = null;
+function drawBeam() {
+  const c = P1.ctx, { o, wst, up } = S, hp = 78, top0 = 88, X = (x) => P1.X(x), bow = (x) => -up * 1.1 * 4 * x * (SPAN - x) / SPAN ** 2;     // px, exaggerated
+  P1.clear();
+  const nl = 20, ah = o.w > 0 ? 10 + 26 * Math.min(1, o.w / 40) : 0;
+  if (o.w > 0) for (let i = 0; i <= nl; i++) { const x = i * SPAN / nl, y = top0 + bow(x) - 3; P1.arrow(x, P1.iy(y - ah), x, P1.iy(y), { color: L.col("s2"), width: 1.2, head: 5 }); }
+  P1.text(o.w > 0 ? "load " + o.w + " kN/m + self-weight 9 kN/m" : "self-weight only: 9 kN/m", P1.W / 2, 18, { px: true, size: 12, weight: 600, color: L.col("s2"), align: "center" });
+  const nx = 80, ny = 18, dx = (X(SPAN) - X(0)) / nx;
+  for (let i = 0; i < nx; i++) { const x = (i + 0.5) * SPAN / nx, s = stress(x, o), y0 = top0 + bow(x);
+    for (let j = 0; j < ny; j++) { const f = (j + 0.5) / ny; c.fillStyle = tone(s.top + (s.bot - s.top) * f); const xa = Math.round(X(0) + i * dx), xb = Math.round(X(0) + (i + 1) * dx), ya = Math.round(y0 + hp * j / ny), yb = Math.round(y0 + hp * (j + 1) / ny); c.fillRect(xa, ya, xb - xa, yb - ya); } }
+  c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = 1.2; c.beginPath();
+  for (let i = 0; i <= 40; i++) { const x = SPAN * i / 40; i ? c.lineTo(X(x), top0 + bow(x)) : c.moveTo(X(x), top0 + bow(x)); }
+  for (let i = 40; i >= 0; i--) { const x = SPAN * i / 40; c.lineTo(X(x), top0 + hp + bow(x)); }
+  c.closePath(); c.stroke();
+  // tendon and anchors
+  if (o.P > 0) { c.strokeStyle = L.col("s7"); c.lineWidth = 1.5 + o.P / 1200; c.beginPath();
+    const yT = (x) => top0 + bow(x) + hp * (0.5 + eAt(x, o.e, o.prof) / H);
+    for (let i = 0; i <= 40; i++) { const x = SPAN * i / 40; i ? c.lineTo(X(x), yT(x)) : c.moveTo(X(x), yT(x)); } c.stroke();
+    const al = 14 + o.P / 180;
+    P1.arrow(P1.ix(X(0) - al), P1.iy(yT(0)), 0, P1.iy(yT(0)), { color: L.col("s7"), width: 3, head: 8 });
+    P1.arrow(P1.ix(X(SPAN) + al), P1.iy(yT(0)), SPAN, P1.iy(yT(0)), { color: L.col("s7"), width: 3, head: 8 }); }
+  // supports
+  c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.5;
+  [0.15, SPAN - 0.15].forEach((x) => { const Y = top0 + hp + bow(x); c.beginPath(); c.moveTo(X(x), Y); c.lineTo(X(x) - 9, Y + 14); c.lineTo(X(x) + 9, Y + 14); c.closePath(); c.fill(); c.stroke(); });
+  // cracks where tension passes the tensile strength
+  c.strokeStyle = L.col("s8"); c.lineWidth = 1.8;
+  for (let i = 0; i < 30; i++) { const x = (i + 0.5) * SPAN / 30, s = stress(x, o), y0 = top0 + bow(x);
+    const d = Math.abs(s.bot - s.top) || 1;
+    if (s.bot < -FCT) { const h = Math.min(0.75, -s.bot / d) * hp; c.beginPath(); c.moveTo(X(x), y0 + hp); c.lineTo(X(x) + 2, y0 + hp - h / 2); c.lineTo(X(x) - 1, y0 + hp - h); c.stroke(); }
+    if (s.top < -FCT) { const h = Math.min(0.75, -s.top / d) * hp; c.beginPath(); c.moveTo(X(x), y0); c.lineTo(X(x) - 2, y0 + h / 2); c.lineTo(X(x) + 1, y0 + h); c.stroke(); } }
+  c.restore();
+  const cr = Math.min(wst.t.v, wst.b.v) < -FCT, ten = Math.min(wst.t.v, wst.b.v) < -0.005, crush = wst.c.v > 0.6 * FCK;
+  const face = wst.t.v < wst.b.v ? "top" : "bottom", at = wst[face === "top" ? "t" : "b"];
+  const msg = cr ? "CRACKS at the " + face + " face: tension " + L.fmt(-at.v, 1) + " MPa, more than 3.5 MPa" : crush ? "too much squeeze: " + L.fmt(wst.c.v, 1) + " MPa, above 0.6 × 40 = 24 MPa"
+    : ten ? "tension of " + L.fmt(-at.v, 1) + " MPa at the " + face + " face, but below 3.5 MPa: no crack" : "the whole beam is in compression";
+  P1.text(msg, P1.W / 2, P1.H - 34, { px: true, size: 12, weight: cr || crush ? 700 : 600, color: L.col(cr || crush ? "s8" : ten ? "s2" : "s1"), align: "center" });
+  P1.text("16 m span; depth drawn larger than true, bowing about 30 times", P1.W / 2, P1.H - 15, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function drawSum() {
+  const c = P2.ctx, W = P2.W, m = stress(SPAN / 2, S.o), msw = WSW * SPAN ** 2 / 8 / ZS / 1000, top = 58, hp = P2.H - 58 - 46;
+  const items = [["squeeze P/A", m.ax, m.ax], ["offset Pe/Z", -m.pb, m.pb], ["self-weight", msw, -msw], ["load", m.mb - msw, -(m.mb - msw)], ["total", m.top, m.bot]];
+  const cw = (W - 16) / 5, smax = Math.max(16, ...items.map((q) => Math.max(Math.abs(q[1]), Math.abs(q[2])))), k = (cw / 2 - 12) / smax;
+  P2.clear(); P2.text("stresses at mid-span in MPa (compression +, tension −)", W / 2, 14, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  items.forEach(([nm, a, b], i) => { const z = 8 + cw * (i + 0.5), xa = z + a * k, xb = z + b * k;
+    if (i === 4) { c.save(); c.fillStyle = L.col("ink2"); c.globalAlpha = 0.08; c.fillRect(z - cw / 2 + 2, 26, cw - 4, P2.H - 34); c.restore(); }
+    P2.text(nm, z, 34, { px: true, size: 11, weight: 600, color: L.col("ink"), align: "center" });
+    const poly = (pts, col) => { c.save(); c.fillStyle = L.col(col); c.globalAlpha = 0.45; c.beginPath(); pts.forEach((q, j) => (j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fill(); c.restore(); };
+    if (a * b >= 0) { if (a || b) poly([[z, top], [xa, top], [xb, top + hp], [z, top + hp]], a + b > 0 ? "s1" : "s8"); }
+    else { const yz = top + hp * a / (a - b); poly([[z, top], [xa, top], [z, yz]], a > 0 ? "s1" : "s8"); poly([[z, yz], [xb, top + hp], [z, top + hp]], b > 0 ? "s1" : "s8"); }
+    c.save(); c.strokeStyle = L.col("axis"); c.lineWidth = 1; c.beginPath(); c.moveTo(z, top); c.lineTo(z, top + hp); c.stroke();
+    c.strokeStyle = L.col("ink"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(xa, top); c.lineTo(xb, top + hp); c.stroke(); c.restore();
+    const lab = (v, y) => P2.text((v > 0.05 ? "+" : v < -0.05 ? "−" : "") + L.fmt(Math.abs(v), 1), z, y, { px: true, size: 11.5, weight: 600, color: L.col(v >= -0.05 ? "s1" : "s8"), align: "center" });
+    lab(a, top - 8); lab(b, top + hp + 13);
+    if (i < 4) P2.text(i === 3 ? "=" : "+", z + cw / 2, top + hp / 2, { px: true, size: 16, weight: 700, color: L.col("ink2"), align: "center" }); });
+  P2.text("top values above, bottom values below each diagram", W / 2, P2.H - 10, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function draw() {
+  const o = cfg(); S = { o, wst: worst(o), up: deflUp(o) }; drawBeam(); drawSum();
+  const m = stress(SPAN / 2, o), w0 = loadAt(o, 0), wc = loadAt(o, -FCT), sg = (v) => (v >= 0 ? L.fmt(v, 1) + " MPa compression" : L.fmt(-v, 1) + " MPa tension");
+  L.readout("#ro", {
+    "bottom at mid-span": sg(m.bot), "top at mid-span": sg(m.top), "movement at mid-span": L.fmt(Math.abs(S.up), 1) + " mm " + (S.up >= 0 ? "up" : "down"),
+    "load at first bottom tension": w0 > 0 ? L.fmt(w0, 1) + " kN/m" : "none: already in tension", "load that cracks the bottom": wc > 0 ? L.fmt(wc, 1) + " kN/m" : "none: cracks under its own weight",
+    "top face at the supports": sg(stress(0, o).top),
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "compression", color: L.col("s1"), kind: "box" }, { label: "tension", color: L.col("s8"), kind: "box" }, { label: "tendon and its force", color: L.col("s7"), kind: "line" }, { label: "load", color: L.col("s2"), kind: "line" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt += dt * 6; const lim = Math.min(50, Math.max(0, loadAt(cfg(), -FCT)) + 0.6); ui.set("w", Math.min(lim, Math.round(tt * 2) / 2), false); draw(); if (tt >= lim) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Load until it cracks", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: the lab's start values ----
+(() => {
+  const o = { P: 2400, e: 0.3, w: 12, prof: "drape" }, m = stress(SPAN / 2, o), sw = stress(SPAN / 2, { ...o, w: 0 }), ls = stress(SPAN / 2, { ...o, P: o.P * 0.85 });
+  const f1 = (v) => v.toFixed(1), msw = WSW * SPAN ** 2 / 8 / ZS / 1000, sgn = (v) => (v < -0.05 ? "−" : "+") + f1(Math.abs(v));
+  // beam on the left, stress diagram at mid-span on the right
+  const beam = (g, q) => { const x0 = g.W * 0.08, x1 = g.W * 0.6, hp = g.H * 0.26, top = g.H * 0.34, n = 40, X = (u) => x0 + (x1 - x0) * u, bow = (u) => -(q.bow || 0) * 4 * u * (1 - u);
+    const pts = []; for (let i = 0; i <= n; i++) pts.push([X(i / n), top + bow(i / n)]); for (let i = n; i >= 0; i--) pts.push([X(i / n), top + hp + bow(i / n)]);
+    g.line(pts, { fill: g.a("ink2", 0.14), color: "ink2", lw: 1.3, close: true });
+    const yT = (u) => top + bow(u) + hp * (0.5 + 4 * u * (1 - u) * o.e / H), tp = []; for (let i = 0; i <= n; i++) tp.push([X(i / n), yT(i / n)]);
+    g.line(tp, { color: "s7", lw: 1.5 + 2 * (q.pull || 0) });
+    if (q.pull) { const y = yT(0), a = 34 * q.pull; g.arrow(x0 - 8 - a * 0.7, y, x0 - 2, y, { color: "s7", lw: 3, head: 9 }); g.arrow(x1 + 8 + a * 0.7, y, x1 + 2, y, { color: "s7", lw: 3, head: 9 }); }
+    [0.02, 0.98].forEach((u) => g.line([[X(u), top + hp + bow(u)], [X(u) - 9, top + hp + 14 + bow(u)], [X(u) + 9, top + hp + 14 + bow(u)]], { color: "ink2", fill: g.a("surface", 1), close: true }));
+    if (q.load) for (let i = 0; i <= 12; i++) { const u = i / 12, y = top + bow(u) - 3; g.arrow(X(u), y - 30 * q.load, X(u), y, { color: "s2", lw: 1.4, head: 6 }); }
+    return { x0, x1, top, hp, mid: X(0.5) }; };
+  const diag = (g, a, b, name, al = 1) => { const z = g.W * 0.8, top = g.H * 0.24, hp = g.H * 0.46, k = g.W * 0.15 / 20; g.ctx.save(); g.ctx.globalAlpha *= al;
+    g.text(z, top - 30, name, { size: 11.5, bold: true, color: "ink2", align: "center" });
+    const poly = (p, t) => g.line(p, { fill: g.a(t, 0.4), color: t, lw: 1, close: true });
+    if (a * b >= 0) poly([[z, top], [z + a * k, top], [z + b * k, top + hp], [z, top + hp]], a + b >= 0 ? "s1" : "s8");
+    else { const yz = top + hp * a / (a - b); poly([[z, top], [z + a * k, top], [z, yz]], a > 0 ? "s1" : "s8"); poly([[z, yz], [z + b * k, top + hp], [z, top + hp]], b > 0 ? "s1" : "s8"); }
+    g.line([[z, top - 6], [z, top + hp + 6]], { color: "axis" });
+    g.text(z, top - 13, "top " + sgn(a) + " MPa", { size: 11.5, bold: true, color: a >= -0.05 ? "s1" : "s8", align: "center" }); g.text(z, top + hp + 17, "bottom " + sgn(b) + " MPa", { size: 11.5, bold: true, color: b >= -0.05 ? "s1" : "s8", align: "center" }); g.ctx.restore(); };
+  const ax = m.ax, pb = m.pb;
+  const steps = [
+    { how: 0, title: "Stretch the steel, squeeze the beam", dur: 4, text: "The tendon is pulled to 2400 kN and anchored. It presses on both ends of the 400 × 900 mm beam: $2400 / 0.36 = 6.7$ MPa of compression everywhere.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.7), b = beam(g, { pull: a }); g.chip(b.mid, g.H * 0.84, "P = " + Math.round(2400 * a) + " kN", { tone: "s7" }); diag(g, ax * a, ax * a, "squeeze P/A"); } },
+    { how: 1, title: "The low tendon bends the beam up", dur: 4.5, text: "At mid-span the tendon sits 300 mm below the middle. The offset push adds " + f1(pb) + " MPa at the bottom and takes " + f1(pb) + " MPa from the top, and the beam lifts.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), b = beam(g, { pull: 1, bow: 26 * a }); g.chip(b.mid, g.H * 0.84, "P e = 720 kNm, bending up", { tone: "s7", alpha: a }); diag(g, ax - pb * a, ax + pb * a, "squeeze + offset"); } },
+    { how: 2, title: "Weight and load bend it down", dur: 5, text: "The beam's weight (9 kN/m) and a load of 12 kN/m make a moment of 672 kNm at mid-span. That stretches the bottom by " + f1(m.mb) + " MPa, but it only uses up part of the stored squeeze.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), b = beam(g, { pull: 1, bow: 26 - 24 * a, load: Math.max(0.05, a) }); g.chip(b.mid, g.H * 0.84, "M = " + Math.round(672 * a) + " kNm, bending down", { tone: "s2" }); diag(g, ax - pb + m.mb * a, ax + pb - m.mb * a, "running total"); } },
+    { how: 3, title: "The sum: no tension, no crack", dur: 4.5, text: "Under full load the top is squeezed by " + f1(m.top) + " MPa and the bottom by " + f1(m.bot) + " MPa. Without the tendon the bottom would be in tension by " + f1(m.mb) + " MPa, more than three times what this concrete can take.",
+      draw(g, p) { const a = g.seg(p, 0.5, 0.7), b = beam(g, { pull: 1, bow: 2, load: 1 }); if (a > 0) { g.ctx.save(); g.ctx.globalAlpha = a; g.box(b.mid - 82, g.H * 0.79, 164, 28, { tone: "good", text: "all in compression" }); g.ctx.restore(); } diag(g, m.top, m.bot, "total"); } },
+    { how: 4, title: "Time takes a share of the force", dur: 5, text: "Creep, shrinkage and steel relaxation cost about 15 % of the force over the years (2400 → 2040 kN). The bottom keeps " + f1(ls.bot) + " MPa of compression: still no crack, because the steel was stretched so far to begin with.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.85), q = stress(SPAN / 2, { ...o, P: o.P * (1 - 0.15 * a) }), b = beam(g, { pull: 1 - 0.3 * a, bow: 2 - 4 * a, load: 1 }); g.chip(b.mid, g.H * 0.84, "P = " + Math.round(2400 * (1 - 0.15 * a)) + " kN after losses", { tone: "s7" }); diag(g, q.top, q.bot, "total, years later"); } },
+  ];
+  L.flow({ title: "Watch prestress cancel the tension", steps, height: (w) => Math.max(290, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

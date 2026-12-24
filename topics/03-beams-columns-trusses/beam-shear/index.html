@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shear in beams: why stacked planks slip</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="beam-shear">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Bend a paperback book. The pages slide over each other, and the edge opposite the spine turns into a slant. Now clamp the open edge so the pages cannot slide: the book suddenly feels like a board. Nothing was added to it except resistance to sliding. A beam made of planks is the same. Every plank that bends gets longer at the bottom and shorter at the top, so where two planks touch, the upper one wants to be longer and the lower one shorter. If nothing holds them, they slip. If glue or screws hold them, the stack must bend as one deep beam, and deep beams are very stiff. In a solid beam the same sliding force acts between imaginary layers: this is <b>horizontal shear</b>.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The load bends every plank. The bottom face of each plank gets longer, the top face of the plank below it gets shorter.</li>
+    <li>If the planks are loose, the two faces slide past each other. The slip is largest at the ends of the beam and zero at mid-span.</li>
+    <li>Glue, screws or keys resist the slip, so a <b>shear flow</b> acts along the joint: the upper plank is pushed one way, the lower one the other way.</li>
+    <li>That force squeezes the upper planks and stretches the lower ones along their whole length. The stack now bends about one common neutral axis, and it is up to $n^2$ times stiffer.</li>
+    <li>A solid beam has the same shear between its layers. It is zero at the top and bottom faces and largest at mid-depth, and the web of a steel beam has to carry nearly all of it.</li>
+  </ol>
+</div>
+<h2>Timbers that split where the bending stress was zero</h2>
+<p>In 1844, two years after leaving engineering school, Dmitrii Zhuravskii (often written Jourawski) was given a large bridge to design on the new railway from Moscow to St Petersburg. He noticed that some of its big timbers had split lengthwise in the middle of their depth, exactly where <a href="../../03-beams-columns-trusses/bending-stress/index.html">bending stress</a> is zero. So something else had to be acting there. He cut the beam in thought, asked what held the upper part back, and found the force between the layers. His formula, dated to 1855, is still the one every engineer learns.</p>
+$$ \frac{I_{glued}}{I_{loose}} = \frac{b\,(n t)^3/12}{n\,b\,t^3/12} = n^2 $$
+<span class="fx"><b>In words:</b> stiffness grows with the cube of the depth. $n$ loose planks are just $n$ thin beams side by side; glued, they are one beam $n$ times as deep. Two planks become 4 times stiffer, four planks 16 times. The bending stress also drops, by a factor $n$.<span class="sym">$I$ — second moment of area (mm⁴); $b$ — width (mm); $t$ — thickness of one plank (mm); $n$ — number of planks</span></span>
+$$ \tau = \frac{V\,Q}{I\,b}, \qquad q = \tau\,b = \frac{V\,Q}{I} $$
+<span class="fx"><b>In words:</b> look at the part of the section above a chosen level. Its bending stresses grow along the beam as the <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">moment</a> grows, and the difference has to be handed over to the rest of the beam through that level. The larger the shear force $V$ and the more area lies beyond the level, far from the neutral axis ($Q$), the larger the stress. The product $q$, the shear flow, is what glue, screws, nails or welds must carry per metre.<span class="sym">$\tau$ — shear stress (MPa); $V$ — shear force at the section (N); $Q$ — first moment of the area beyond the level: area times its distance from the neutral axis (mm³); $I$ — second moment of area of the whole section (mm⁴); $b$ — width at that level (mm); $q$ — shear flow (N/mm, the same number as kN/m)</span></span>
+$$ \tau_{max} = \frac{3}{2}\,\frac{V}{A} \quad \text{(rectangle)} $$
+<span class="fx"><b>In words:</b> in a rectangle the shear stress follows a parabola: nothing at the faces, and at mid-depth one and a half times the average.<span class="sym">$A$ — area of the section (mm²)</span></span>
+<h2>Where shear decides the design</h2>
+<p>In long, slender beams bending and <a href="../../03-beams-columns-trusses/beam-deflection/index.html">deflection</a> usually decide the size, and shear is only checked. It matters in short beams with heavy loads, and in materials that are weak along one direction. <a href="../../02-materials/timber/index.html">Timber</a> splits easily along the grain: strength class C24 is given 24 MPa in bending but only 4 MPa in shear. In a rolled steel I-beam the web carries nearly all the shear; for an IPE 300 this formula gives 97 %, while the flanges carry most of the bending. In <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a> shear and bending together make diagonal cracks near the supports, which stirrups hold together. <a href="../../02-materials/engineered-timber/index.html">Glulam</a>, plywood box beams, welded plate girders and concrete slabs joined to steel beams by studs all depend on a joint that resists slip.</p>
+<p>Real screws and nails give a little before they push back, so a screwed stack lies between loose and glued. How far it gets depends on the stiffness of the fasteners, their spacing and the span. Codes have special rules for such "partly composite" beams.</p>
+<div class="callout"><b>Pitfalls</b>Shear in a beam is not only "up and down": wherever there is vertical shear on a cut, there is an equally large horizontal shear along the layers. And stacking planks without connecting them is not useless, but it only adds up their separate strengths; it does not make a deep beam. A notch cut in the end of a joist, at the support where shear is largest, removes depth and starts a split along the grain.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Notching, drilling or strengthening existing joists and beams, and cutting openings in the web of a steel or timber I-beam. This page explains why the web and the joints matter; whether a member can be altered needs a structural engineer, and usually a permit.</div>
+<p><b>About the model.</b> Planks 200 mm wide and 40 mm thick of C24 timber (mean E 11 GPa, characteristic values, no safety factors), simply supported, with a uniform load; self-weight is ignored. All planks share one curvature, and each joint has a slip stiffness: zero when loose, practically rigid when glued. "Screwed" means pairs of screws with a stiffness of 2 kN per mm of slip each, the right order of magnitude for a 6 mm wood screw; real values depend on screw and timber. The slip problem is solved for a half-sine curve, which is within 1 % for a uniform load. Friction and the small extra deflection from shear strain are left out. Real beams are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: four loose planks over 3 m with 2 kN/m sag 44.9 mm and slide by 1.9 mm at the ends. The pencil lines, straight before loading, have turned into steps. Choose "glued": the sag drops to 2.8 mm, 16 times less, and the lines are straight again.</li>
+  <li>Compare the stresses: the bending stress falls from 10.5 to 2.6 MPa, four times less. The largest shear stress stays the same, 0.14 MPa, but now it also acts in the glue joints, where the loose planks had none.</li>
+  <li>Try screws. Pairs every 300 mm make the stack only 2.1 times stiffer than loose planks; pairs every 75 mm reach 4.7 times, still far from the 16 of glue.</li>
+  <li>Glue six planks and shorten the span to 1 m with 6 kN/m. The bending stress is only 0.4 MPa, but the shear stress is 0.09 MPa, about a quarter of it; at 5 m it is less than a twentieth. Shear matters most in short, deep beams.</li>
+</ul></div>
+<div class="refs">References: "D. J. Jourawski", history pages of the mechanics of materials course (Missouri University of Science and Technology); S. P. Timoshenko, "History of Strength of Materials" (McGraw-Hill, 1953); J. M. Gere and B. J. Goodno, "Mechanics of Materials" (Cengage), chapters on shear stresses in beams, built-up beams and shear flow; EN 338, "Structural timber: strength classes" (CEN, 2016); EN 1995-1-1, "Design of timber structures" (CEN, 2004), annex B on mechanically jointed beams.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- n planks bending together with slip stiffness K (N/m per m) in every joint; first sine mode, common curvature ----
+const TW = 0.2, TT = 0.04, EW = 11e9, KSC = 2e6;                                       // plank width, thickness (m), E (Pa), one screw (N/m)
+const JOINT = { loose: { name: "loose: nothing holds them", K: 0 }, s300: { name: "screwed: pairs every 300 mm", K: 2 * KSC / 0.3, sp: 0.3 },
+  s75: { name: "screwed: pairs every 75 mm", K: 2 * KSC / 0.075, sp: 0.075 }, glued: { name: "glued: no slip", K: 1e14 } };
+const LP = 3;
+function stack(n, K, span) {
+  // axial strain of plank i = curvature * c[i]; minimise  EA sum c^2 + kk sum (t - (c[i+1] - c[i]))^2 ,  kk = K (span/pi)^2
+  const EA = EW * TW * TT, kk = K * (span / Math.PI) ** 2, A = L.zeros(n, n), r = Array(n).fill(0);
+  for (let i = 0; i < n; i++) A[i][i] = EA;
+  for (let j = 0; j < n - 1; j++) { A[j][j] += kk; A[j + 1][j + 1] += kk; A[j][j + 1] -= kk; A[j + 1][j] -= kk; r[j] -= kk * TT; r[j + 1] += kk * TT; }
+  const c = L.solve(A, r), yc = L.range(n).map((i) => (i - (n - 1) / 2) * TT);          // y measured downwards from mid-depth
+  let EI = n * EW * TW * TT ** 3 / 12; for (let i = 0; i < n; i++) EI += EA * c[i] * yc[i];
+  return { n, c, yc, EI, h: n * TT };
+}
+function solveBeam(n, joint, span, w) {                                                  // w in N/m
+  const s = stack(n, JOINT[joint].K, span), M = w * span ** 2 / 8, V = w * span / 2;
+  const defl = 5 * w * span ** 4 / (384 * s.EI), th = w * span ** 3 / (24 * s.EI);
+  const slips = L.range(n - 1).map((j) => (TT - (s.c[j + 1] - s.c[j])) * th);
+  // bending stress in plank i at height eta from its middle, and shear stress profile from the top
+  const sig = (i, eta) => EW * M / s.EI * (s.c[i] + eta);
+  const prof = []; let F = 0; const m = 16;
+  for (let i = 0; i < n; i++) { prof.push([i * TT, Math.abs(F)]); for (let k = 0; k < m; k++) { F += EW * V / s.EI * (s.c[i] + ((k + 0.5) / m - 0.5) * TT) * TT / m; prof.push([(i + (k + 1) / m) * TT, Math.abs(F)]); } }
+  const qj = L.range(n - 1).map((j) => prof[(j + 1) * (m + 1)][1] * TW);                 // N/m, shear flow in joint j at the support
+  const smax = Math.max(...L.range(n).map((i) => Math.max(Math.abs(sig(i, TT / 2)), Math.abs(sig(i, -TT / 2)))));
+  return { ...s, joint, span, w, M, V, defl, th, slips, sig, prof, qj, smax, tmax: Math.max(...prof.map((q) => q[1])) };
+}
+const P1 = new L.Plot("#c", { height: 270, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  n: { label: "number of planks (each 200 × 40 mm)", min: 1, max: 6, step: 1, value: 4, fmt: (v) => v },
+  joint: { type: "select", label: "joints between the planks", options: Object.fromEntries(Object.entries(JOINT).map(([k, j]) => [k, j.name])), value: "loose" },
+  w: { label: "load", min: 0, max: 6, step: 0.1, value: 2, fmt: (v) => L.fmt(v, 1) + " kN/m" },
+  span: { label: "span", min: 1, max: 5, step: 0.25, value: 3, fmt: (v) => v + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Load the stack", primary: true, id: "play" }] },
+}, () => draw());
+let S = null, loadF = 1;
+const EXG = 6;                                                                            // movements drawn six times too large
+const toneOf = (s) => (s >= 0 ? L.rgba(L.col("s8"), Math.min(0.85, 0.08 + s / 14e6)) : L.rgba(L.col("s1"), Math.min(0.85, 0.08 - s / 14e6)));
+function drawBeam() {
+  const c = P1.ctx, W = P1.W, x0 = 60, x1 = W - 60, k = (x1 - x0) / S.span, tp = Math.min(22, 100 / S.n), kd = tp / TT, top0 = 82, cap = S.defl * EXG * k > 78 ? 78 / (S.defl * EXG * k) : 1, ex = EXG * cap;
+  P1.clear();
+  const wy = (u) => 16 / 5 * S.defl * (u - 2 * u ** 3 + u ** 4) * ex * k, ws = (u) => 16 / 5 * S.defl * (1 - 6 * u * u + 4 * u ** 3) * ex / S.span;    // px, slope
+  const pt = (u, i, eta) => { const sl = ws(u); return [x0 + u * (x1 - x0) - (S.c[i] + eta) * kd * sl, top0 + (i + 0.5) * tp + eta * kd + wy(u)]; };
+  if (S.w > 0) for (let i = 0; i <= 16; i++) { const u = i / 16, y = pt(u, 0, -TT / 2)[1] - 3, a = 8 + 5 * S.w / 1000; c.save(); c.strokeStyle = c.fillStyle = L.col("s2"); c.lineWidth = 1.3; const X = x0 + u * (x1 - x0);
+    c.beginPath(); c.moveTo(X, y - a); c.lineTo(X, y); c.moveTo(X - 3, y - 5); c.lineTo(X, y); c.lineTo(X + 3, y - 5); c.stroke(); c.restore(); }
+  P1.text("load " + L.fmt(S.w / 1000, 1) + " kN/m", W / 2, 16, { px: true, size: 12, weight: 600, color: L.col("s2"), align: "center" });
+  for (let i = 0; i < S.n; i++) {
+    const N = 48, M8 = 8;
+    for (let a = 0; a < N; a++) for (let b = 0; b < M8; b++) { const u0 = a / N, u1 = (a + 1) / N, e0 = (b / M8 - 0.5) * TT, e1 = ((b + 1) / M8 - 0.5) * TT, um = (u0 + u1) / 2;
+      const p = [pt(u0, i, e0), pt(u1, i, e0), pt(u1, i, e1), pt(u0, i, e1)]; c.fillStyle = toneOf(S.sig(i, (e0 + e1) / 2) * 4 * um * (1 - um)); c.beginPath(); p.forEach((q, z) => (z ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fill(); }
+    c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = S.joint === "glued" && i > 0 ? 0.6 : 1.2; c.beginPath();
+    for (let a = 0; a <= N; a++) { const q = pt(a / N, i, -TT / 2); a ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } for (let a = N; a >= 0; a--) { const q = pt(a / N, i, TT / 2); c.lineTo(q[0], q[1]); } c.closePath(); c.stroke();
+    c.strokeStyle = L.col("ink"); c.lineWidth = 2; [0.06, 0.18, 0.3, 0.42, 0.58, 0.7, 0.82, 0.94].forEach((u) => { const a = pt(u, i, -TT / 2), b = pt(u, i, TT / 2); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); });
+    c.restore(); }
+  const sp = JOINT[S.joint].sp; if (sp && S.n > 1) { c.save(); c.strokeStyle = L.col("s7"); c.lineWidth = 1.6; const ns = Math.round(S.span / sp); for (let j = 0; j < ns; j++) { const u = (j + 0.5) / ns, a = pt(u, 0, -TT / 2), b = pt(u, S.n - 1, TT * 0.2); c.beginPath(); c.moveTo(a[0] - 3, a[1]); c.lineTo(a[0] + 3, a[1]); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } c.restore(); }
+  c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.5; [0, 1].forEach((u) => { const X = x0 + u * (x1 - x0), Y = top0 + S.n * tp; c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 9, Y + 14); c.lineTo(X + 9, Y + 14); c.closePath(); c.fill(); c.stroke(); }); c.restore();
+  const sl = S.slips.length ? Math.max(...S.slips) * 1000 : 0;
+  P1.text(S.n === 1 ? "one plank: nothing to slip" : sl < 0.005 ? "no slip: the pencil lines stay straight and the stack bends as one beam" : "the planks slide " + L.fmt(sl, 2) + " mm at the ends: the pencil lines turn into steps", W / 2, P1.H - 32, { px: true, size: 12, weight: 600, color: L.col(sl < 0.005 ? "s3" : "s8"), align: "center" });
+  P1.text("movements drawn about " + L.fmt(ex, 0) + " times too large, depth not to scale", W / 2, P1.H - 13, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function drawProfiles() {
+  const c = P2.ctx, W = P2.W, top = 44, hp = P2.H - 44 - 34, ky = hp / S.h, zs = W * 0.13, zb = W * 0.45, zt = W * 0.7;
+  P2.clear();
+  P2.text("section", zs, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  P2.text("bending stress at mid-span", zb, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  P2.text("shear stress at the support", zt + W * 0.12, 16, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  const sw = Math.min(W * 0.16, TW * ky, 120), kb = W * 0.13 / Math.max(S.smax, 2e6), kt = W * 0.24 / Math.max(S.tmax, 0.05e6);
+  for (let i = 0; i < S.n; i++) { const y0 = top + i * TT * ky, y1 = y0 + TT * ky; c.save(); c.fillStyle = L.rgba(L.col("s4"), 0.25); c.fillRect(zs - sw / 2, y0, sw, y1 - y0); c.strokeStyle = L.col("ink2"); c.strokeRect(zs - sw / 2, y0, sw, y1 - y0); c.restore();
+    const a = S.sig(i, -TT / 2), b = S.sig(i, TT / 2), tri = (p, col) => { c.save(); c.fillStyle = L.col(col); c.globalAlpha = 0.4; c.beginPath(); p.forEach((q, z) => (z ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); c.fill(); c.restore(); };
+    if (a * b < 0) { const ym = y0 + (y1 - y0) * a / (a - b); tri([[zb, y0], [zb + a * kb, y0], [zb, ym]], a > 0 ? "s8" : "s1"); tri([[zb, ym], [zb + b * kb, y1], [zb, y1]], b > 0 ? "s8" : "s1"); } else tri([[zb, y0], [zb + a * kb, y0], [zb + b * kb, y1], [zb, y1]], a + b > 0 ? "s8" : "s1");
+    c.save(); c.strokeStyle = L.col("ink"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(zb + a * kb, y0); c.lineTo(zb + b * kb, y1); c.stroke(); c.restore(); }
+  c.save(); c.strokeStyle = L.col("axis"); c.beginPath(); c.moveTo(zb, top - 4); c.lineTo(zb, top + hp + 4); c.moveTo(zt, top - 4); c.lineTo(zt, top + hp + 4); c.stroke();
+  c.fillStyle = L.col("s7"); c.globalAlpha = 0.3; c.beginPath(); c.moveTo(zt, top); S.prof.forEach(([y, t]) => c.lineTo(zt + t * kt, top + y * ky)); c.lineTo(zt, top + hp); c.closePath(); c.fill(); c.globalAlpha = 1; c.strokeStyle = L.col("s7"); c.lineWidth = 2; c.beginPath(); S.prof.forEach(([y, t], i) => (i ? c.lineTo(zt + t * kt, top + y * ky) : c.moveTo(zt + t * kt, top + y * ky))); c.stroke();
+  c.strokeStyle = L.col("ink2"); c.setLineDash([3, 4]); c.lineWidth = 0.8; for (let i = 1; i < S.n; i++) { const y = top + i * TT * ky; c.beginPath(); c.moveTo(zb - W * 0.13, y); c.lineTo(W - 12, y); c.stroke(); } c.restore();
+  P2.text("−" + L.fmt(S.smax / 1e6, 1) + " MPa", zb - 6, top - 10, { px: true, size: 11, weight: 600, color: L.col("s1"), align: "right" }); P2.text("+" + L.fmt(S.smax / 1e6, 1) + " MPa", zb + 6, top + hp + 15, { px: true, size: 11, weight: 600, color: L.col("s8"), align: "left" });
+  P2.text("max " + (S.tmax / 1e6).toFixed(2) + " MPa", zt + W * 0.12, top + hp + 15, { px: true, size: 11, weight: 600, color: L.col("s7"), align: "center" });
+}
+function draw() {
+  const v = ui.v; S = solveBeam(v.n, v.joint, v.span, v.w * 1000 * loadF); const lo = stack(v.n, 0, v.span).EI, qm = v.joint !== "loose" && S.qj.length ? Math.max(...S.qj) : 0, sp = JOINT[v.joint].sp;
+  drawBeam(); drawProfiles();
+  L.readout("#ro", {
+    "sag at mid-span": L.fmt(S.defl * 1000, 1) + " mm", "stiffness against loose planks": L.fmt(S.EI / lo, 1) + " ×", "largest bending stress": L.fmt(S.smax / 1e6, 1) + " MPa",
+    "largest shear stress": (S.tmax / 1e6).toFixed(2) + " MPa", "slip at the ends": L.fmt((S.slips.length ? Math.max(...S.slips) : 0) * 1000, 2) + " mm",
+    "shear flow in the busiest joint": L.fmt(qm / 1000, 1) + " kN/m" + (sp ? " (" + L.fmt(qm * sp / 2000, 2) + " kN per screw)" : ""),
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "compression", color: L.col("s1"), kind: "box" }, { label: "tension", color: L.col("s8"), kind: "box" }, { label: "shear stress, screws", color: L.col("s7"), kind: "line" }, { label: "pencil lines, straight before loading", color: L.col("ink"), kind: "line" }]);
+const loop = L.loop((dt) => { loadF = Math.min(1, loadF + dt / 2.5); draw(); if (loadF >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Load the stack", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (loadF >= 1) loadF = 0; }, true);
+function init() { loadF = 1; }
+
+// ---- mechanism flow: two planks, loose and glued, then the profile of a solid beam ----
+(() => {
+  const A = solveBeam(4, "loose", LP, 2000), G = solveBeam(4, "glued", LP, 2000);
+  const mm = (v, d = 1) => (v * 1000).toFixed(d);
+  // two planks drawn in pixels; comp = 0 loose .. 1 glued; bend = px of sag
+  const duo = (g, q) => { const x0 = g.W * 0.12, x1 = g.W * 0.88, t = g.H * 0.14, top = g.H * 0.26, sag = q.sag, Lp = x1 - x0;
+    const pt = (u, i, eta) => { const sl = 3.2 * sag * (1 - 6 * u * u + 4 * u ** 3) / Lp, ci = (i ? 0.5 : -0.5) * t * q.comp; return [x0 + u * Lp - (ci + eta) * sl * (q.gain || 2.2), top + (i + 0.5) * t + eta + 3.2 * sag * (u - 2 * u ** 3 + u ** 4)]; };
+    [0, 1].forEach((i) => { const P = []; for (let a = 0; a <= 40; a++) P.push(pt(a / 40, i, -t / 2)); for (let a = 40; a >= 0; a--) P.push(pt(a / 40, i, t / 2)); g.line(P, { fill: g.a("s4", 0.22), color: "ink2", lw: 1.3, close: true });
+      [0.05, 0.2, 0.35, 0.65, 0.8, 0.95].forEach((u) => g.line([pt(u, i, -t / 2), pt(u, i, t / 2)], { color: "ink", lw: 2 })); });
+    [0, 1].forEach((u) => { const X = x0 + u * Lp, Y = top + 2 * t; g.line([[X, Y], [X - 9, Y + 14], [X + 9, Y + 14]], { color: "ink2", fill: g.a("surface", 1), close: true }); });
+    if (q.load !== 0) for (let a = 0; a <= 12; a++) { const p = pt(a / 12, 0, -t / 2), X = x0 + a / 12 * Lp; g.arrow(X, p[1] - 24, X, p[1] - 2, { color: "s2", lw: 1.4, head: 6 }); }
+    return { x0, x1, top, t, pt, joint: (u) => pt(u, 0, t / 2) }; };
+  const SG = 34;
+  const steps = [
+    { how: 0, title: "Each plank bends", dur: 4, text: "Two planks from the stack. Under load each one curves: its bottom face gets longer (red) and its top face shorter (blue).",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), b = duo(g, { sag: SG * a, comp: 0, gain: 2.2 }); [0, 1].forEach((i) => { const L1 = [], L2 = []; for (let k = 0; k <= 30; k++) { L1.push(b.pt(0.12 + 0.76 * k / 30, i, -b.t * 0.38)); L2.push(b.pt(0.12 + 0.76 * k / 30, i, b.t * 0.38)); }
+        g.line(L1, { color: "s1", lw: 1 + 3 * a }); g.line(L2, { color: "s8", lw: 1 + 3 * a }); }); g.chip(g.W / 2, g.H * 0.92, "at the joint: longer meets shorter", { tone: "s2", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 1, title: "Loose planks slip", dur: 4.5, text: "Nothing holds the faces together, so they slide. In the lab's stack of four loose planks the slip at the ends is " + mm(Math.max(...A.slips)) + " mm, and the beam sags " + mm(A.defl) + " mm.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), b = duo(g, { sag: SG * a, comp: 0, gain: 3 }); [0.05, 0.95].forEach((u) => { const q = b.joint(u); g.ring(q[0], q[1], 15, { tone: "s8", lw: 2 }); }); g.chip(g.W / 2, g.H * 0.92, "steps in the pencil lines = slip (" + mm(Math.max(...A.slips)) + " mm)", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 2, title: "Glue pushes back", dur: 4.5, text: "Glue the joint and it has to stop the slip: it pushes the upper plank towards the middle and the lower plank towards the ends. This shear flow is largest at the supports, here " + (Math.max(...G.qj) / 1000).toFixed(1) + " kN per metre in the middle joint.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.7), b = duo(g, { sag: 7, comp: 1, gain: 3 }); [0.08, 0.2, 0.32].forEach((u, k) => { const l = (46 - 13 * k) * a; [1, -1].forEach((s) => { const uu = s > 0 ? u : 1 - u, q = b.joint(uu); g.arrow(q[0] - s * l / 2, q[1] - 8, q[0] + s * l / 2, q[1] - 8, { color: "s7", lw: 2.6, head: 8 }); g.arrow(q[0] + s * l / 2, q[1] + 8, q[0] - s * l / 2, q[1] + 8, { color: "s7", lw: 2.6, head: 8 }); }); });
+        g.chip(g.W / 2, g.H * 0.92, "shear flow along the joint, zero at mid-span", { tone: "s7", alpha: a }); } },
+    { how: 3, title: "The stack acts as one deep beam", dur: 5, text: "Now the upper planks are squeezed and the lower ones stretched as a whole, about one neutral axis. The sag of the four-plank stack falls from " + mm(A.defl) + " to " + mm(G.defl) + " mm: $4^2 = 16$ times stiffer.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.7), b = duo(g, { sag: SG * (1 - 0.86 * a), comp: a, gain: 3 }); const U = [], D = [], N = []; for (let k = 0; k <= 30; k++) { const u = 0.1 + 0.8 * k / 30; U.push(b.pt(u, 0, -b.t * 0.1)); D.push(b.pt(u, 1, b.t * 0.1)); N.push(b.joint(k / 30)); }
+        g.line(U, { color: "s1", lw: 1 + 7 * a }); g.line(D, { color: "s8", lw: 1 + 7 * a }); g.line(N, { color: "ink", lw: 1.2, dash: [5, 4] }); g.chip(g.W / 2, g.H * 0.92, "sag " + mm(A.defl) + " mm → " + mm(G.defl) + " mm", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "The same shear in a solid beam", dur: 5, text: "Slide a cut down through the section. At the faces the shear stress is zero; at mid-depth it peaks at $1.5\\,V/A = " + (G.tmax / 1e6).toFixed(2) + "$ MPa for this stack. That is where timbers split, and why an I-beam's web must carry the shear.",
+      draw(g, p) { const x = g.W * 0.2, w = g.W * 0.18, top = g.H * 0.12, h = g.H * 0.68, z = g.W * 0.52, a = g.seg(p, 0.05, 0.9), km = g.W * 0.3; g.box(x, top, w, h, { fill: g.a("s4", 0.22), stroke: "ink2", r: 1 }); g.line([[z, top - 8], [z, top + h + 8]], { color: "axis" });
+        const P = [[z, top]]; const n = 40; for (let k = 0; k <= n * a; k++) { const f = k / n; P.push([z + km * 4 * f * (1 - f), top + h * f]); } const e = P[P.length - 1]; g.line(P.concat([[z, e[1]]]), { fill: g.a("s7", 0.25), close: true, color: "s7", lw: 0.5 }); g.line(P, { color: "s7", lw: 2.6 });
+        g.line([[x - 14, e[1]], [e[0], e[1]]], { color: "ink", lw: 1.3, dash: [5, 4] }); g.text(z, top + h + 22, "0 at the faces", { size: 11.5, color: "ink2", align: "left" }); if (a > 0.55) g.chip(z + km + 8, top + h / 2, "max", { tone: "s7", align: "left", alpha: g.seg(p, 0.5, 0.7) }); g.text(x + w / 2, top + h + 22, "solid section", { size: 11.5, color: "ink2", align: "center" }); } },
+  ];
+  L.flow({ title: "Watch the planks slip, then hold", steps, height: (w) => Math.max(270, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

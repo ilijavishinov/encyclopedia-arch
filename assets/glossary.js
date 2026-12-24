@@ -390,5 +390,37 @@
   G("equal-loudness contour|equal-loudness curve", "A curve of the sound levels at which tones of different frequency sound equally loud, first measured by Fletcher and Munson in 1933.", "sound-decibels");
   G("free field", "Open space with no reflecting surfaces, where sound from a source simply spreads outwards and the level falls by 6 dB per doubling of distance.", "sound-decibels");
 
+  G("prestressed concrete|prestressed beam|prestressed member", "Concrete that is squeezed by stretched high-strength steel before it is loaded, so the load must first undo the squeeze before the concrete is stretched.", "prestressed-concrete");
+  G("prestressing tendon|tendon|prestressing strand", "A bundle of high-strength steel wires, stretched and anchored so that it presses the concrete together.", "prestressed-concrete");
+  G("pre-tensioning|pre-tensioned", "Prestressing in which the steel is stretched first and the concrete is cast around it; when the steel is released it grips and squeezes the concrete.", "prestressed-concrete");
+  G("post-tensioning|post-tensioned", "Prestressing in which tendons are pulled through ducts in the hardened concrete and locked with anchors at the ends.", "prestressed-concrete");
+  G("camber", "An upward bow of a beam or slab, built in on purpose or caused by prestress, that offsets part of the sag under load.", "prestressed-concrete");
+  G("loss of prestress|prestress loss|prestress losses", "The part of the tendon force that disappears as concrete creeps and shrinks, steel relaxes, tendons rub in their ducts and anchors slip.", "prestressed-concrete");
+  G("load-balancing method", "A way to design prestressed beams: the curved tendon is seen as an upward load that cancels a chosen part of the downward load.", "prestressed-concrete");
+  G("masonry|brickwork|blockwork", "Building with units such as bricks, blocks or stones, usually laid in mortar; strong in compression and weak in tension.", "masonry");
+  G("bed joint|bed joints", "The horizontal layer of mortar between two courses of bricks or blocks.", "masonry");
+  G("perpend|head joint|perpend joint", "The upright mortar joint between two neighbouring units in the same course.", "masonry");
+  G("stretcher bond|running bond", "A brick pattern in which every unit overlaps the two below by half; usual for walls half a brick thick.", "masonry");
+  G("Flemish bond", "A brick pattern in which long faces (stretchers) and short ends (headers) alternate in every course.", "masonry");
+  G("stack bond", "A pattern in which the units sit exactly on top of each other, so the upright joints line up and nothing ties the columns together.", "masonry");
+  G("load-bearing wall|loadbearing wall", "A wall that carries floors, roof or walls above it down to the foundation, not only its own weight.", "masonry");
+  G("silica dust|crystalline silica", "Fine dust released when brick, stone, mortar or concrete is cut or ground; breathing it causes silicosis and lung cancer.", "masonry");
+  G("shear stress", "Force per unit area acting along a surface, trying to slide one layer of material past the next, in megapascals.", "beam-shear");
+  G("shear flow", "The shear force per metre along a joint or web, which glue, welds, screws or nails must carry to make the parts of a beam act together.", "beam-shear");
+  G("first moment of area|statical moment", "An area multiplied by the distance of its centre from an axis; used in the shear formula, in mm³.", "beam-shear");
+  G("composite action", "Two or more parts bending as one member because the joint between them resists slipping, such as a concrete slab studded to a steel beam.", "beam-shear");
+  G("continuous beam|continuous beams", "A beam that runs over three or more supports without a joint, so its spans share the bending.", "continuous-beams");
+  G("three-moment equation|theorem of three moments|Clapeyron's theorem", "Clapeyron's relation between the bending moments over three neighbouring supports of a continuous beam, from the condition that the beam has no kink at a support.", "continuous-beams");
+  G("pattern loading|pattern load|pattern loads", "Checking a continuous beam or floor with the live load on some spans only, because that can bend it more than full load everywhere.", "continuous-beams");
+  G("moment redistribution", "The shift of bending moment from a section that has started to yield to other parts of an indeterminate, ductile structure.", "continuous-beams");
+  G("annealed glass|float glass", "Ordinary glass, cooled slowly so that almost no stress is locked in; it can be cut, and it breaks into large sharp pieces.", "glass");
+  G("toughened glass|tempered glass", "Glass heated and quickly chilled so that its surface is locked in compression; several times stronger than annealed glass, and it breaks into small blunt dice.", "glass");
+  G("heat-strengthened glass|heat-strengthened", "Glass with a moderate surface compression: about one and a half times as strong as annealed glass, but it breaks into large pieces and is not a safety glass by itself.", "glass");
+  G("laminated glass|laminated safety glass", "Two or more panes bonded to a plastic film that holds the pieces when the glass breaks.", "glass");
+  G("fracture toughness", "A material's resistance to the spread of a crack, in MPa·√m; about 0.75 for window glass and tens to hundreds for structural steel.", "glass");
+  G("nickel sulphide|nickel sulfide|nickel sulphide inclusion", "A tiny impurity in glass that can slowly grow and make a toughened pane shatter without warning; a heat-soak test finds most of them.", "glass");
+  G("float process", "The way flat glass is made: molten glass spreads on a bath of liquid tin and comes out flat on both sides.", "glass");
+  G("membrane action", "The extra stiffness and strength of a thin plate that has bowed so far that it also stretches, like a drum skin.", "glass");
+
   window.GLOSSARY = out;
 })();

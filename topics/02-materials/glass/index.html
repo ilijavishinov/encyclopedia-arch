@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass: annealed, toughened &amp; laminated</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="glass">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>To open a packet of crisps you look for the little notch in the edge: the foil tears easily from there, and hardly at all where the edge is smooth. Glass works like a sheet full of invisible notches. Its surface is covered with scratches and flaws thinner than a hair, and when the surface is stretched, the pull piles up at the tip of the worst one until it runs through the pane in an instant. Glass cannot bend a little and warn you, because it is <a href="../../02-materials/stress-strain-curves/index.html">brittle</a>. There are two cures. Keep the surface permanently squeezed, so the notches cannot open: that is <b>toughened</b> (tempered) glass. Or accept that glass may break, and glue two panes to a plastic film that holds the pieces: that is <b>laminated</b> glass.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The surface has microscopic flaws. A pull across a flaw is concentrated at its tip, and above a critical value the crack runs.</li>
+    <li>Wind bends the pane. One face is squeezed and does not mind; the other is stretched, and its worst flaw decides.</li>
+    <li>Toughening: the pane is heated to more than 600 °C and chilled with jets of air. The faces harden first; when the core cools and shrinks later, it pulls them into <b>compression</b>.</li>
+    <li>In a toughened pane bending must first use up that compression before any flaw is pulled at all. The pane carries far more, but when it does break, the stored energy shatters all of it into small dice.</li>
+    <li>In laminated glass a plastic film between two panes keeps the fragments stuck, so a broken pane still closes the opening and nobody falls through at once.</li>
+  </ol>
+</div>
+<h2>From glass drops to floating glass</h2>
+<p>In the 17th century people marvelled at Prince Rupert's drops: tadpoles of molten glass dropped into water, whose heads survive a hammer blow but which burst into powder when the thin tail is snapped. Both effects come from a surface locked in compression (measurements in 2016 found 400 to 700 MPa). François de la Bastie turned the idea into a process for toughening glass, patented in 1874, and the chemist Édouard Bénédictus found laminated glass in 1903, when a flask with a dried plastic film inside fell, cracked and kept its shape. In 1921 A. A. Griffith explained why glass is a hundred times weaker than its atomic bonds suggest: flaws. And in 1959 Pilkington announced the <b>float process</b>, in which the molten glass spreads on a bath of liquid tin and comes out flat on both sides without grinding. Nearly all window glass is made this way today, and toughened and laminated glass start from it.</p>
+<div class="callout safety"><b>Safety first</b>Broken ordinary glass falls as heavy, razor-sharp blades. Only toughened or laminated safety glass belongs in doors, beside doors, in low windows, in balustrades and overhead. England's Approved Document K, for example, treats glass in and beside doors up to 1.5 m above the floor, and in windows and walls below 0.8 m, as critical places where the glass must break safely, be robust, be in small panes or be guarded. Overhead, laminated glass is the usual choice, because toughened dice can fall in heavy clumps.</div>
+$$ \sigma_f = \frac{K_{Ic}}{Y\sqrt{\pi c}} $$
+<span class="fx"><b>In words:</b> the deeper the worst flaw, the smaller the pull that breaks the glass. A surface flaw 0.07 mm deep, about the thickness of a hair, brings the strength down to 45 MPa; one of half a millimetre to 17 MPa. So the strength of glass is a matter of luck and handling, and codes use a value that 95 % of panes exceed.<span class="sym">$\sigma_f$ — stress at which the flaw runs (MPa); $K_{Ic}$ — fracture toughness, about 0.75 MPa·m<sup>½</sup> for window glass; $Y$ — shape factor, 1.12 for a long straight scratch; $c$ — depth of the flaw (m)</span></span>
+$$ \sigma_{surface} = \sigma_{bend} - \sigma_{res} \;\le\; 45\ \text{MPa} $$
+<span class="fx"><b>In words:</b> the flaws only feel what is left after the locked-in compression has been used up. The standards give characteristic bending strengths of 45 MPa for annealed glass, 70 MPa for heat-strengthened and 120 MPa for toughened. Read this way, the treatment adds at least 25 or 75 MPa of useful compression.<span class="sym">$\sigma_{bend}$ — bending stress from the load (MPa); $\sigma_{res}$ — compression locked into the surface (MPa)</span></span>
+$$ \sigma_{bend} = \beta\,\frac{p\,a^2}{t^2} $$
+<span class="fx"><b>In words:</b> for a pane held on four sides, twice the size means four times the stress, and twice the thickness a quarter. The shape matters too: $\beta$ is 0.27 for a square pane and 0.71 for one three times as long as wide. This simple rule holds while the pane bows by less than about half its thickness. Beyond that it also stretches like a membrane, which helps it a lot, and the lab takes that into account.<span class="sym">$p$ — pressure (MPa; 1 kPa = 0.001 MPa); $a$ — short side (mm); $t$ — thickness (mm); $\beta$ — shape factor</span></span>
+<h2>Choosing the right glass</h2>
+<p><b>Annealed</b> glass is float glass cooled slowly so that hardly any stress is locked in. It can be cut and drilled. <b>Toughened</b> glass cannot: every hole and edge must be finished before the heat treatment, and a deep scratch afterwards can set it off. Very rarely a toughened pane breaks by itself, because a tiny inclusion of nickel sulphide slowly grows inside it; a "heat soak" test in the factory weeds out most of these panes. <b>Heat-strengthened</b> glass lies in between: stronger than annealed, but it breaks into large pieces, so on its own it is not a safety glass. <b>Laminated</b> glass is not stronger than solid glass of the same thickness, but its broken pieces stay on the film, which also blocks sound and nearly all ultraviolet light.</p>
+<p>None of these treatments makes glass <i>stiffer</i>. Young's modulus stays 70 GPa, so a toughened pane bows exactly as far as an annealed one of the same thickness, and large thin panes are often limited by that. Time matters as well: under a lasting pull, moisture helps flaws to grow slowly, so annealed glass carries only about 30 % of its short-term strength under a permanent load. For that reason glass floors and aquariums are far thicker than windows.</p>
+<div class="callout"><b>Pitfalls</b>Wired glass is not automatically safety glass: the wire holds it in a fire, but it weakens the pane. A pane rarely breaks from wind alone; more often from an impact, a damaged edge, a hard contact with the frame, or the sun heating the middle while the edge stays cool in its frame. And safety glass carries a small permanent mark in a corner: no mark means you should assume it is ordinary glass.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Glass floors, roofs, balustrades and façades, and replacing large or overhead panes. Glass is designed so that one broken pane does not bring down others or let someone fall. This page explains the principles; the thickness, type and fixing need a structural or façade engineer and an experienced glazier.</div>
+<p><b>About the model.</b> One pane, simply supported on all four edges and free to slide in its frame, under even pressure; E 70 GPa, Poisson's ratio 0.23. The stresses come from a table computed for this page with the large-deflection plate equations of von Kármán (finite differences, within a few per cent, and up to about 10 % for very thin panes close to breaking). The laminated pane is taken as two plies that share the load without help from the film, the cautious limit for a warm or long-loaded film; a short gust on a cool pane is resisted better. A pane "breaks" when its peak stress passes the characteristic short-term strength: in reality 95 % of new panes hold more, and designers use much lower stresses with safety factors. The crack patterns are drawings, not simulations. Double glazing, impact, heat and holes are left out. Real glazing is designed by a qualified engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: at 1.5 kPa, the push of a gust of about 180 km/h, the 6 mm pane bows 12.2 mm and its peak tension is 18.6 MPa, 41 % of the strength. Choose 12 mm glass and the pane bows only 2.2 mm, with 7.2 MPa.</li>
+  <li>Set the pane to 1.6 × 2.4 m, 6 mm, and press ▶. Annealed glass breaks at 3.1 kPa, into blades. Toughened glass holds until 8.6 kPa, then turns into dice.</li>
+  <li>Now look at the bow at 1.5 kPa for both types: 23.2 mm each time. Toughening adds strength, not stiffness.</li>
+  <li>Back at 1.2 × 1.8 m, compare solid 6 mm with laminated 6 mm (two 3 mm plies): the laminated pane breaks earlier, at 2.8 instead of 5.2 kPa, but its pieces stay up. With 8 mm it reaches 4.9 kPa, nearly the strength of the thinner solid pane.</li>
+</ul></div>
+<div class="refs">References: A. A. Griffith, "The phenomena of rupture and flow in solids", Philosophical Transactions of the Royal Society A 221 (1921); L. A. B. Pilkington, "The float glass process", Proceedings of the Royal Society A 314 (1969); H. Aben et al., "On the extraordinary strength of Prince Rupert's drops", Applied Physics Letters 109 (2016); EN 572 "Basic soda lime silicate glass products", EN 1863 "Heat strengthened soda lime silicate glass", EN 12150 "Thermally toughened soda lime silicate safety glass" and EN 16612 "Determination of the lateral load resistance of glass panes by calculation" (CEN); HM Government, "Approved Document K: protection from falling, collision and impact" (2013), section 5; M. Overend and K. Zammit, "A computer algorithm for determining the tensile strength of float glass", Engineering Structures (2012); S. Timoshenko and S. Woinowsky-Krieger, "Theory of Plates and Shells" (McGraw-Hill, 1959).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- pane on four supported edges, large deflections: dimensionless table from a finite-difference von Karman solution ----
+// Q = p a^4 / (E t^4) ; w = deflection / t ; s = peak principal stress * a^2 / (E t^2) ; c = 1 if the peak is near the middle, 0 if at the corners ; keys = long side / short side
+const TAB = {"Q":[1,2,5,10,20,35,60,90,150,250,400,600,900,1400,2000],"T":{"1":{"w":[0.046,0.092,0.229,0.445,0.819,1.253,1.779,2.249,2.95,3.806,4.766,5.754,6.912,8.396,9.786],"s":[0.27,0.55,1.39,2.77,5.21,7.97,11.53,15.34,23.81,37.21,57.0,83.49,123.03,188.33,265.08],"c":[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]},"1.25":{"w":[0.068,0.137,0.336,0.64,1.131,1.667,2.303,2.871,3.727,4.777,5.952,7.153,8.551,10.332,11.995],"s":[0.38,0.77,1.93,3.72,6.55,9.41,12.94,17.9,27.94,44.29,68.87,101.56,150.2,229.45,328.38],"c":[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]},"1.5":{"w":[0.088,0.175,0.429,0.809,1.409,2.057,2.828,3.52,4.562,5.837,7.253,8.69,10.354,12.463,14.424],"s":[0.48,0.96,2.36,4.47,7.66,10.79,14.43,20.1,31.67,51.0,79.95,118.25,174.54,271.44,388.93],"c":[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]},"2":{"w":[0.115,0.23,0.564,1.073,1.896,2.806,3.898,4.877,6.341,8.112,10.062,12.028,14.293,17.146,19.785],"s":[0.6,1.2,2.96,5.62,9.77,14.11,18.94,23.64,38.22,62.73,99.38,147.21,221.6,347.2,515.76],"c":[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]},"2.5":{"w":[0.131,0.261,0.646,1.251,2.286,3.478,4.926,6.222,8.149,10.466,13.006,15.56,18.497,22.189,25.594],"s":[0.67,1.34,3.32,6.42,11.66,17.5,24.19,29.74,43.62,72.64,115.46,174.98,265.38,436.29,656.48],"c":[1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]},"3":{"w":[0.139,0.278,0.692,1.363,2.574,4.039,5.862,7.503,9.935,12.845,16.024,19.216,22.884,27.497,31.748],"s":[0.71,1.42,3.53,6.95,13.1,20.39,29.07,36.43,47.53,80.6,129.67,197.93,302.96,504.06,764.05],"c":[1,1,1,1,1,1,1,1,0,0,0,0,0,0,0]}}};
+const EG = 70000, LAMS = Object.keys(TAB.T).map(Number).sort((a, b) => a - b);                       // MPa
+function lookup(lam, q) {
+  const Q = TAB.Q, at = (L0, key) => { const y = TAB.T[L0][key]; if (q <= Q[0]) return y[0] * q / Q[0]; let i = Q.findIndex((v) => v >= q); if (i < 0) i = Q.length - 1; if (i === 0) i = 1; const f = Math.log(q / Q[i - 1]) / Math.log(Q[i] / Q[i - 1]); return Math.exp(Math.log(y[i - 1]) + f * Math.log(y[i] / y[i - 1])); };
+  lam = L.clamp(lam, 1, 3); let j = LAMS.findIndex((v) => v >= lam); if (j < 1) j = 1; const a = LAMS[j - 1], b = LAMS[j], g = (lam - a) / (b - a), near = LAMS[g < 0.5 ? j - 1 : j], iq = Math.max(0, Q.findIndex((v) => v >= q));
+  return { w: at(a, "w") * (1 - g) + at(b, "w") * g, s: at(a, "s") * (1 - g) + at(b, "s") * g, mid: q <= Q[0] ? 1 : q > Q[Q.length - 1] ? 0 : TAB.T[near].c[iq] };
+}
+const KIND = { ann: { name: "annealed (ordinary float)", f: 45, plies: 1 }, hs: { name: "heat-strengthened", f: 70, plies: 1 }, tgh: { name: "toughened (tempered)", f: 120, plies: 1 }, lam: { name: "laminated: two annealed plies", f: 45, plies: 2 } };
+function pane(bm, hm, t, p, kind) {                                                                   // m, m, mm, kPa -> MPa, mm
+  const a = Math.min(bm, hm) * 1000, lam = Math.max(bm, hm) / Math.min(bm, hm), n = KIND[kind].plies, tp = t / n, pp = p / 1000 / n, r = lookup(lam, pp * a ** 4 / (EG * tp ** 4));
+  return { sig: p > 0 ? r.s * EG * tp * tp / (a * a) : 0, w: p > 0 ? r.w * tp : 0, mid: r.mid, f: KIND[kind].f, a, tp };
+}
+function breakAt(bm, hm, t, kind) { let lo = 0, hi = 60; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (pane(bm, hm, t, m, kind).sig > KIND[kind].f) hi = m; else lo = m; } return lo; }
+const P1 = new L.Plot("#c", { height: 330, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, 10], ylim: [0, 140], pad: { l: 48, r: 12, t: 12, b: 34 } });
+const P3 = new L.Plot("#c3", { height: 190, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  kind: { type: "select", label: "type of glass", options: Object.fromEntries(Object.entries(KIND).map(([k, v]) => [k, v.name])), value: "ann" },
+  t: { type: "select", label: "total thickness", options: { 6: "6 mm", 8: "8 mm", 10: "10 mm", 12: "12 mm" }, value: "6" },
+  b: { label: "width", min: 0.8, max: 1.6, step: 0.1, value: 1.2, fmt: (v) => L.fmt(v, 1) + " m" },
+  h: { label: "height", min: 0.8, max: 2.4, step: 0.1, value: 1.8, fmt: (v) => L.fmt(v, 1) + " m" },
+  p: { label: "wind pressure", min: 0, max: 10, step: 0.1, value: 1.5, fmt: (v) => L.fmt(v, 1) + " kPa" },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the wind until it breaks", primary: true, id: "play" }] },
+}, () => draw());
+let S = null;
+// crack pattern pieces in unit coordinates of the pane, origin (ox, oy)
+function shards(ox, oy, seed, nr) {
+  const R = L.Random(seed), ang = L.range(nr).map((i) => (i + 0.25 + 0.5 * R.u()) / nr * 2 * Math.PI), out = [];
+  const edge = (a) => { const cx = Math.cos(a), sy = Math.sin(a), tx = cx > 0 ? (1 - ox) / cx : cx < 0 ? -ox / cx : 1e9, ty = sy > 0 ? (1 - oy) / sy : sy < 0 ? -oy / sy : 1e9, r = Math.min(tx, ty); return [L.clamp(ox + cx * r, 0, 1), L.clamp(oy + sy * r, 0, 1)]; };
+  const corners = [[1, 1], [0, 1], [0, 0], [1, 0]].map((q) => ({ q, a: (Math.atan2(q[1] - oy, q[0] - ox) + 2 * Math.PI) % (2 * Math.PI) }));
+  const rad = ang.map(() => [0.22 + 0.12 * R.u(), 0.55 + 0.15 * R.u()]);
+  ang.forEach((a0, i) => { const j = (i + 1) % nr; let a1 = ang[j]; if (a1 < a0) a1 += 2 * Math.PI; const e0 = edge(a0), e1 = edge(a1), O = [ox, oy], m = (e, f) => [ox + (e[0] - ox) * f, oy + (e[1] - oy) * f];
+    const cs = corners.map((c) => ({ q: c.q, a: c.a < a0 ? c.a + 2 * Math.PI : c.a })).filter((c) => c.a > a0 && c.a < a1).sort((x, y) => x.a - y.a).map((c) => c.q);
+    out.push([O, m(e0, rad[i][0]), m(e1, rad[j][0])]); out.push([m(e0, rad[i][0]), m(e0, rad[i][1]), m(e1, rad[j][1]), m(e1, rad[j][0])]); out.push([m(e0, rad[i][1]), e0, ...cs, e1, m(e1, rad[j][1])]); });
+  return out;
+}
+function drawBroken(c, x, y, w, h, kind, ox, oy, frac) {                                                // frac 0..1: how far the pieces have moved
+  const glassFill = L.rgba(L.col("s1"), 0.2), R = L.Random(5);
+  c.save(); c.lineJoin = "round";
+  if (kind === "tgh") { const g = 11, nx = Math.max(4, Math.round(w / g)), ny = Math.max(4, Math.round(h / g)), V = (i, j) => { const q = L.Random(1 + i * 131 + j * 977); return [x + w * (i + (i > 0 && i < nx ? 0.7 * (q.u() - 0.5) : 0)) / nx, y + h * (j + (j > 0 && j < ny ? 0.7 * (q.u() - 0.5) : 0)) / ny]; };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const fall = frac * (R.u() < 0.75 - 0.6 * j / ny ? 1 : 0), dy = fall ? (h * (1 - j / ny) - 4 - 34 * R.u() * (1 - Math.abs(i / nx - 0.5))) : 0, dx = fall * 14 * (R.u() - 0.5), q = [V(i, j), V(i + 1, j), V(i + 1, j + 1), V(i, j + 1)];
+      c.beginPath(); q.forEach((v, z) => (z ? c.lineTo(v[0] + dx, v[1] + dy) : c.moveTo(v[0] + dx, v[1] + dy))); c.closePath(); c.fillStyle = L.rgba(L.col("s1"), 0.22); c.fill(); c.strokeStyle = L.col("ink2"); c.lineWidth = 0.8; c.stroke(); } }
+  else { const pcs = shards(ox, oy, 11, kind === "hs" ? 7 : 11);
+    pcs.forEach((q, i) => { let cx = 0, cy = 0; q.forEach((v) => { cx += v[0] / q.length; cy += v[1] / q.length; }); const held = kind === "lam", stay = kind === "hs" ? 1 : i % 3 === 2 ? 1 : 0, sh = held ? 0 : stay ? 0.012 : 0.05, a = held || stay ? 0 : frac * (R.u() - 0.5) * 0.5, dy = held || stay ? 0 : frac * h * (0.1 + 0.35 * R.u()), ca = Math.cos(a), sa = Math.sin(a);
+      c.beginPath(); q.forEach((v, z) => { const px = (v[0] - cx) * w, py = (v[1] - cy) * h, X = x + (cx + (cx - ox) * sh * frac) * w + px * ca - py * sa, Y = Math.min(y + h + 6, y + (cy + (cy - oy) * sh * frac) * h + px * sa + py * ca + dy); z ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); c.fillStyle = glassFill; c.fill(); c.strokeStyle = L.col("ink"); c.lineWidth = held ? 1 : 1.3; c.stroke(); });
+    if (kind === "lam") { c.strokeStyle = L.col("ink2"); c.lineWidth = 0.7; shards(L.clamp(ox + 0.03, 0.05, 0.95), oy, 29, 9).forEach((q) => { c.beginPath(); q.forEach((v, z) => (z ? c.lineTo(x + v[0] * w, y + v[1] * h) : c.moveTo(x + v[0] * w, y + v[1] * h))); c.closePath(); c.stroke(); }); } }
+  c.restore();
+}
+function drawPane() {
+  const c = P1.ctx, W = P1.W, H = P1.H, v = ui.v, k = Math.min((H - 84) / 2.4, W * 0.42 / 1.6), w = v.b * k, h = v.h * k, x = W * 0.28 - w / 2, y = 34 + (2.4 * k - h) / 2, broken = S.sig > S.f;
+  P1.clear(); P1.text("front", x + w / 2, 14, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = 7; c.strokeRect(x - 4, y - 4, w + 8, h + 8); c.restore();
+  const ox = S.mid ? 0.5 : 0.1, oy = S.mid ? 0.5 : 0.1;
+  if (broken) drawBroken(c, x, y, w, h, v.kind, ox, oy, 1);
+  else { const nx = 24, ny = 30; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const u = (i + 0.5) / nx, z = (j + 0.5) / ny, d = Math.sin(Math.PI * u) * Math.sin(Math.PI * z) * Math.min(1, S.w / 40); const xa = Math.round(x + w * i / nx), xb = Math.round(x + w * (i + 1) / nx), ya = Math.round(y + h * j / ny), yb = Math.round(y + h * (j + 1) / ny); c.fillStyle = L.rgba(L.col("s1"), 0.1 + 0.6 * d); c.fillRect(xa, ya, xb - xa, yb - ya); }
+    if (v.p > 0) (S.mid ? [[0.5, 0.5]] : [[0.05, 0.04], [0.95, 0.04], [0.05, 0.96], [0.95, 0.96]]).forEach((q) => { c.save(); c.strokeStyle = L.col("s8"); c.lineWidth = 2; c.beginPath(); c.arc(x + q[0] * w, y + q[1] * h, 7, 0, 7); c.stroke(); c.restore(); }); }
+  P1.text(L.fmt(v.b, 1) + " × " + L.fmt(v.h, 1) + " m", x + w / 2, y + h + 20, { px: true, size: 11.5, color: L.col("ink2"), align: "center" });
+  // side view, bow enlarged
+  const sx = W * 0.72, bw = broken ? 0 : S.w * 1.6, tpx = 3 + (+v.t) * 0.5;
+  P1.text("side view (bow enlarged)", sx, 14, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  if (v.p > 0) for (let i = 1; i < 10; i++) { const Y = y + h * i / 10, l = 14 + 5 * v.p, X = sx - 10 + (broken ? 0 : Math.sin(Math.PI * i / 10) * bw); P1.arrow(P1.ix(X - l), P1.iy(Y), P1.ix(X), P1.iy(Y), { color: L.col("s2"), width: 1.6, head: 6 }); }
+  const n = 40, plies = KIND[v.kind].plies; c.save();
+  if (!broken || v.kind === "lam") for (let q = 0; q < plies; q++) { const off = plies === 2 ? (q ? 1 : -1) * tpx * 0.3 : 0, th = plies === 2 ? tpx * 0.42 : tpx, bb = broken ? 26 : bw; c.strokeStyle = L.col("s1"); c.lineWidth = th; c.beginPath(); for (let i = 0; i <= n; i++) { const X = sx + off + bb * Math.sin(Math.PI * i / n), Y = y + h * i / n; i ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+  c.fillStyle = L.col("ink2"); c.fillRect(sx - 9, y - 9, 18, 9); c.fillRect(sx - 9, y + h, 18, 9);
+  c.restore();
+  if (!broken) P1.text("bows " + L.fmt(S.w, 1) + " mm", sx + bw + 14, y + h / 2, { px: true, size: 12, weight: 600, color: L.col("s1"), align: "left" });
+  const how = { ann: "BROKEN: long sharp shards fall out", hs: "BROKEN into large pieces that mostly stay in the frame", tgh: "BROKEN: the whole pane turns into small dice", lam: "BROKEN, but the film holds the pieces in place" }[v.kind];
+  P1.text(broken ? how : v.p === 0 ? "no wind" : "holds: the circles mark the largest tension", W / 2, H - 12, { px: true, size: 12.5, weight: 700, color: L.col(broken ? "s8" : "s3"), align: "center" });
+}
+function drawCurve() {
+  const v = ui.v, xs = L.linspace(0, 10, 81); P2.clear().axes({ xlabel: "wind pressure (kPa)", ylabel: "peak tension (MPa)" });
+  P2.clip(true); P2.line(xs, xs.map((p) => pane(v.b, v.h, +v.t, p, "ann").sig), { color: L.col("s1"), width: v.kind === "lam" ? 1.4 : 2.6 }); P2.line(xs, xs.map((p) => pane(v.b, v.h, +v.t, p, "lam").sig), { color: L.col("s7"), width: v.kind === "lam" ? 2.6 : 1.4 }); P2.clip(false);
+  [["annealed, laminated 45", 45], ["heat-strengthened 70", 70], ["toughened 120", 120]].forEach(([n, f]) => { const on = f === S.f; P2.hline(f, { color: L.col(on ? "s8" : "ink2"), width: on ? 2 : 1, dash: [6, 4] }); P2.text(n, 10, f, { size: 11, weight: on ? 700 : 400, color: L.col(on ? "s8" : "ink2"), align: "right", dy: -9 }); });
+  P2.dot(v.p, Math.min(138, S.sig), { r: 6, color: L.col("s2") });
+}
+function drawThick() {
+  const c = P3.ctx, W = P3.W, H = P3.H, v = ui.v, res = S.f - 45, top = 46, hp = H - 46 - 30, sb = S.sig, sm = Math.max(80, sb, res), items = [["locked in", (e) => res * (0.5 - 6 * e * e)], ["from bending", (e) => sb * 2 * e], ["together", (e) => res * (0.5 - 6 * e * e) + sb * 2 * e]], cw = (W - 20) / 3, k = (cw / 2 - 16) / (sm + 10);
+  P3.clear(); P3.text(v.kind === "lam" ? "stress through one ply (tension to the right)" : "stress through the thickness (tension to the right)", W / 2, 12, { px: true, size: 11.5, weight: 600, color: L.col("ink2"), align: "center" });
+  items.forEach(([nm, f], i) => { const z = 10 + cw * (i + 0.5); c.save(); c.fillStyle = L.rgba(L.col("s1"), 0.07); c.fillRect(z - cw / 2 + 8, top, cw - 16, hp); const N = 60;
+    for (let j = 0; j < N; j++) { const e = (j + 0.5) / N - 0.5, s = f(e); c.fillStyle = L.rgba(L.col(s > 0 ? "s8" : "s1"), 0.45); const ya = Math.round(top + hp * j / N), yb = Math.round(top + hp * (j + 1) / N); c.fillRect(s > 0 ? z : z + s * k, ya, Math.abs(s) * k, yb - ya); }
+    c.strokeStyle = L.col("axis"); c.lineWidth = 1; c.beginPath(); c.moveTo(z, top); c.lineTo(z, top + hp); c.stroke(); c.strokeStyle = L.col("ink"); c.lineWidth = 1.6; c.beginPath(); for (let j = 0; j <= N; j++) { const e = j / N - 0.5, X = z + f(e) * k; j ? c.lineTo(X, top + hp * j / N) : c.moveTo(X, top); } c.stroke();
+    if (i === 2) { c.strokeStyle = L.col("s8"); c.setLineDash([4, 3]); c.lineWidth = 1.6; c.beginPath(); c.moveTo(z + 45 * k, top + hp * 0.55); c.lineTo(z + 45 * k, top + hp + 4); c.stroke(); } c.restore();
+    const lo = f(0.5); P3.text(nm, z, 32, { px: true, size: 11, weight: 600, color: L.col("ink"), align: "center" }); P3.text((lo > 0.5 ? "+" : lo < -0.5 ? "−" : "") + L.fmt(Math.abs(lo), 0) + " MPa" + (i === 2 ? " of 45" : ""), z, H - 14, { px: true, size: 11.5, weight: 700, color: L.col(i === 2 && lo > 45 ? "s8" : lo > 0.5 ? "s8" : "s1"), align: "center" });
+    if (i < 2) P3.text(i ? "=" : "+", z + cw / 2, top + hp / 2, { px: true, size: 16, weight: 700, color: L.col("ink2"), align: "center" }); });
+}
+function draw() {
+  const v = ui.v; S = pane(v.b, v.h, +v.t, v.p, v.kind); drawPane(); drawCurve(); drawThick(); const pb = breakAt(v.b, v.h, +v.t, v.kind), br = S.sig > S.f;
+  L.readout("#ro", { "peak tension from bending": L.fmt(S.sig, 1) + " MPa", "strength (5 % of panes are weaker)": S.f + " MPa", "used": L.fmt(100 * S.sig / S.f, 0) + " %", "bow in the middle": br ? "broken" : L.fmt(S.w, 1) + " mm", "breaks at": (pb > 30 ? "more than 30" : L.fmt(pb, 1)) + " kPa", "wind speed for this pressure": L.fmt(Math.sqrt(2 * v.p * 1000 / 1.25) * 3.6, 0) + " km/h" });
+}
+P1.ondraw = draw; P2.ondraw = draw; P3.ondraw = draw;
+L.legend("#leg", [{ label: "solid pane", color: L.col("s1"), kind: "line" }, { label: "laminated pane", color: L.col("s7"), kind: "line" }, { label: "wind", color: L.col("s2"), kind: "line" }, { label: "tension, strength", color: L.col("s8"), kind: "line" }]);
+let tt = 0;
+const loop = L.loop((dt) => { const pb = Math.min(10, breakAt(ui.v.b, ui.v.h, +ui.v.t, ui.v.kind)); tt += dt * Math.max(0.6, pb / 4); const p = Math.min(10, Math.round(tt * 10) / 10); ui.set("p", p, false); draw(); if (S.sig > S.f || p >= 10) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Raise the wind until it breaks", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow ----
+(() => {
+  const P0 = pane(1.2, 1.8, 6, 1.5, "ann"), pbA = breakAt(1.2, 1.8, 6, "ann"), pbT = breakAt(1.2, 1.8, 6, "tgh");
+  const slab = (g, o) => { // enlarged strip of glass seen from the side; e from -0.5 (top) to 0.5 (bottom)
+    const x0 = g.W * 0.08, x1 = g.W * 0.56, top = g.H * 0.26, h = g.H * 0.42, bow = o.bow || 0, n = 30, X = (u) => x0 + (x1 - x0) * u, Y = (u, e) => top + (e + 0.5) * h + bow * 4 * u * (1 - u);
+    const N = 18; for (let j = 0; j < N; j++) { const e = (j + 0.5) / N - 0.5, s = o.s ? o.s(e) : 0, P = []; for (let i = 0; i <= n; i++) P.push([X(i / n), Y(i / n, e - 0.5 / N)]); for (let i = n; i >= 0; i--) P.push([X(i / n), Y(i / n, e + 0.52 / N)]); g.line(P, { fill: g.a(s > 0 ? "s8" : "s1", o.s ? Math.min(0.8, 0.06 + Math.abs(s) / 110) : 0.12), color: "rgba(0,0,0,0)", lw: 0, close: true }); }
+    const B = []; for (let i = 0; i <= n; i++) B.push([X(i / n), Y(i / n, -0.5)]); for (let i = n; i >= 0; i--) B.push([X(i / n), Y(i / n, 0.5)]); g.line(B, { color: "ink2", lw: 1.4, close: true });
+    (o.flaws || [0.18, 0.34, 0.5, 0.68, 0.83]).forEach((u, i) => { const d = (i === 2 ? 22 : 11) * (o.fl || 1), op = (o.open || 0) * (i === 2 ? 5 : 2.5) + 0.8; g.line([[X(u) - op, Y(u, 0.5)], [X(u), Y(u, 0.5) - d], [X(u) + op, Y(u, 0.5)]], { color: "ink", fill: g.a("surface", 1), lw: 1.4, close: false }); });
+    return { X, Y, x0, x1, top, h }; };
+  const prof = (g, f, mx, lab, al = 1) => { const z = g.W * 0.79, top = g.H * 0.26, h = g.H * 0.42, k = g.W * 0.16 / mx, P = []; for (let j = 0; j <= 40; j++) P.push([z + f(j / 40 - 0.5) * k, top + h * j / 40]);
+    for (let j = 0; j < 40; j++) { const s = f((j + 0.5) / 40 - 0.5); g.ctx.fillStyle = g.a(s > 0 ? "s8" : "s1", 0.4 * al); const ya = Math.round(top + h * j / 40), yb = Math.round(top + h * (j + 1) / 40); g.ctx.fillRect(s > 0 ? z : z + s * k, ya, Math.abs(s) * k, yb - ya); }
+    g.line([[z, top - 6], [z, top + h + 6]], { color: "axis" }); g.line(P, { color: "ink", lw: 1.8 }); g.text(z, top - 20, lab, { size: 11.5, bold: true, color: "ink2", align: "center" }); const e = f(0.5); g.text(z, top + h + 20, "lower face " + (e > 0.5 ? "+" : e < -0.5 ? "−" : "") + Math.abs(e).toFixed(0) + " MPa", { size: 12, bold: true, color: e > 0.5 ? "s8" : "s1", align: "center" }); };
+  const resid = (e) => 75 * (0.5 - 6 * e * e);
+  const steps = [
+    { how: 0, title: "The surface is full of flaws", dur: 4, text: "A strip of glass, hugely enlarged. A flaw only 0.07 mm deep is enough to bring the strength down to 45 MPa, although perfect glass could take thousands.",
+      draw(g, p) { const b = slab(g, { fl: 0.3 + 0.7 * g.seg(p, 0, 0.6) }); g.ring(b.X(0.5), b.Y(0.5, 0.5) - 10, 20, { tone: "s8", lw: 2 }); g.chip(b.X(0.5), b.Y(0.5, 0.5) + 26, "worst flaw: 0.07 mm", { tone: "s8", alpha: g.seg(p, 0.4, 0.8) }); g.wrap(g.W * 0.64, g.H * 0.34, "The pull piles up at the tip of the deepest flaw.", g.W * 0.3, { size: 12.5 }); } },
+    { how: 1, title: "Wind stretches one face", dur: 4.5, text: "At 1.5 kPa a 1.2 × 1.8 m pane of 6 mm glass bows " + P0.w.toFixed(0) + " mm. The face away from the wind is pulled with " + P0.sig.toFixed(0) + " MPa and its flaws open a little. At " + pbA.toFixed(1) + " kPa the pull reaches 45 MPa and ordinary glass breaks.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), s = (e) => 45 * a * 2 * e, b = slab(g, { bow: 26 * a, s, open: a }); for (let i = 1; i < 8; i++) { const u = i / 8, y = b.Y(u, -0.5); g.arrow(b.X(u), y - 28, b.X(u), y - 3, { color: "s2", lw: 1.8, head: 7 }); } prof(g, s, 90, "bending, just before breaking"); } },
+    { how: 2, title: "Toughening locks in a squeeze", dur: 5, text: "Heat the pane above 600 °C and blow cold air on both faces. They set first; then the core shrinks and pulls them together. The faces end up in compression, balanced by tension in the core.",
+      draw(g, p) { const a = g.seg(p, 0.35, 0.95), hot = 1 - g.seg(p, 0.1, 0.6), b = slab(g, { s: (e) => resid(e) * a }); if (hot > 0.02) g.box(b.x0, b.top + b.h * 0.2, b.x1 - b.x0, b.h * 0.6, { fill: g.a("s4", 0.55 * hot), stroke: "rgba(0,0,0,0)", r: 0 }); [0.15, 0.32, 0.5, 0.68, 0.85].forEach((u) => { g.arrow(b.X(u), b.top - 34, b.X(u), b.top - 5, { color: "s6", lw: 2, head: 7, alpha: 1 - 0.5 * a }); g.arrow(b.X(u), b.top + b.h + 34, b.X(u), b.top + b.h + 5, { color: "s6", lw: 2, head: 7, alpha: 1 - 0.5 * a }); }); g.text(b.x0, b.top + b.h + 48, "cold air on both faces", { size: 11.5, color: "s6", align: "left" }); prof(g, (e) => resid(e) * a, 90, "locked-in stress"); } },
+    { how: 3, title: "The flaws stay shut", dur: 5, text: "The same bending of 45 MPa now leaves the lower face still squeezed by 30 MPa: no flaw is pulled at all. The pane holds until bending reaches 120 MPa, here at " + pbT.toFixed(1) + " instead of " + pbA.toFixed(1) + " kPa.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), s = (e) => resid(e) + 45 * a * 2 * e, b = slab(g, { bow: 26 * a, s, fl: 1 }); for (let i = 1; i < 8; i++) { const u = i / 8, y = b.Y(u, -0.5); g.arrow(b.X(u), y - 28, b.X(u), y - 3, { color: "s2", lw: 1.8, head: 7 }); } prof(g, s, 140, "locked in + bending"); } },
+    { how: 3, title: "When it breaks, it breaks everywhere", dur: 4, text: "Once a crack reaches the stretched core, the stored energy drives it through the whole pane in a moment. Toughened glass (right) falls as small blunt dice; ordinary glass (left) as sharp blades.",
+      draw(g, p) { const h = g.H * 0.7, w = g.W * 0.28, y = g.H * 0.12, f = g.seg(p, 0.15, 0.8); [["ann", 0.12, "ordinary"], ["tgh", 0.6, "toughened"]].forEach(([k, fx, n]) => { const x = g.W * fx; g.box(x - 4, y - 4, w + 8, h + 8, { fill: g.a("surface", 0), stroke: "ink2", r: 2 }); if (p < 0.12) g.box(x, y, w, h, { fill: g.a("s1", 0.2), stroke: "s1", r: 0 }); else drawBroken(g.ctx, x, y, w, h, k, 0.5, 0.5, f); g.text(x + w / 2, y + h + 22, n, { size: 12, bold: true, align: "center" }); }); } },
+    { how: 4, title: "Laminated: broken but still there", dur: 5, text: "Two panes glued to a plastic film. Both may crack, but the pieces stay on the film: the opening stays closed until the pane is replaced.",
+      draw(g, p) { const h = g.H * 0.7, w = g.W * 0.3, x = g.W * 0.12, y = g.H * 0.12; g.box(x - 4, y - 4, w + 8, h + 8, { fill: g.a("surface", 0), stroke: "ink2", r: 2 }); if (p < 0.15) g.box(x, y, w, h, { fill: g.a("s1", 0.2), stroke: "s1", r: 0 }); else drawBroken(g.ctx, x, y, w, h, "lam", 0.5, 0.5, 1); g.text(x + w / 2, y + h + 22, "front: cracked, held", { size: 12, bold: true, align: "center" });
+        const sx = g.W * 0.62, tw = g.W * 0.05; [[0, "glass", "s1", 0.35], [1, "film", "s4", 0.75], [2, "glass", "s1", 0.35]].forEach(([i, n, t, al]) => { const xx = sx + (i === 0 ? 0 : i === 1 ? tw : tw * 1.35), ww = i === 1 ? tw * 0.35 : tw; g.box(xx, y, ww, h, { fill: g.a(t, al), stroke: "ink2", r: 0 }); });
+        if (p > 0.15) for (let i = 0; i < 7; i++) { const yy = y + h * (0.12 + 0.125 * i); g.line([[sx, yy], [sx + tw, yy + 8 * (i % 2 ? 1 : -1)]], { color: "ink", lw: 1.4 }); g.line([[sx + tw * 1.35, yy + 6], [sx + tw * 2.35, yy + 12 * (i % 2 ? -0.5 : 1)]], { color: "ink", lw: 1.4 }); }
+        g.text(sx + tw * 1.17, y + h + 22, "section", { size: 12, bold: true, align: "center" }); const lx = sx + tw * 2.35 + 14; g.arrow(lx + 4, y + h * 0.3, sx + tw * 1.3, y + h * 0.3, { color: "s4", lw: 2, head: 7 }); g.text(lx + 10, y + h * 0.3, "plastic film", { size: 12, bold: true, align: "left" }); } },
+  ];
+  L.flow({ title: "Watch glass break, and how to stop it", steps, height: (w) => Math.max(290, Math.min(350, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>
