@@ -10,7 +10,7 @@
 
   G("load path", "The chain of members (slab, beam, column or wall, footing) that carries a load from where it lands down into the ground; every link must be present and strong enough.", "load-paths");
   G("dead load|permanent load|permanent action", "The weight that is always there: the structure itself, floor screeds, finishes, ceilings and fixed services, usually given in kN/m².", "dead-loads");
-  G("live load|imposed load|variable load", "Load that comes and goes, such as people, furniture and stored goods; codes give it as a uniform pressure for each type of use.", "load-paths");
+  G("live load|imposed load|variable load", "Load that comes and goes, such as people, furniture and stored goods; codes give it as a uniform pressure for each type of use.", "live-loads");
   G("footing|pad footing|spread footing", "The widened base of a column or wall that spreads its force over enough ground for the soil to carry it safely.", "load-paths");
   G("progressive collapse", "A chain reaction in which the failure of one member overloads its neighbours, which fail in turn, so a local failure brings down a large part of a building.", "load-paths");
   G("support reaction|reaction force", "The force a support exerts back on a structure to hold it in place; it is found from the equilibrium of the structure.", "equilibrium");
@@ -298,6 +298,36 @@
   G("self-weight|self weight", "The weight of a structural member itself, part of the dead load: unit weight times volume.", "dead-loads");
   G("screed|floor screed", "A layer of cement or anhydrite mortar laid on a slab to give a level surface for the finish, typically 40 to 75 mm thick and about 20 to 22 kN/m³.", "dead-loads");
   G("superimposed dead load|SDL", "The permanent load added on top of the structure itself: screeds, finishes, ceilings, fixed services and permanent partitions.", "dead-loads");
+
+  G("sustained load|sustained live load", "The part of the live load that is normally present for long periods (furniture, equipment, the usual occupants), much smaller than the code value.", "live-loads");
+  G("category of use|categories of use|use category", "The class a floor is put into by its use (homes, offices, assembly, shops, storage); each category has its own code value for the live load.", "live-loads");
+  G("movable partition|partition allowance", "A light wall that can be moved during the building's life; codes add a uniform allowance to the live load for it instead of tracing each wall.", "live-loads");
+  G("crowd density", "The number of people per square metre; at about 5 per m² and above, a standing crowd becomes dangerously dense.", "live-loads");
+
+  G("snow load|ground snow load|characteristic snow load", "The weight of snow per square metre, read for the site from a national map (on the ground) and multiplied by shape and exposure factors for a roof.", "snow-loads");
+  G("snow drift|drift load|drift wedge", "A wedge of snow piled by the wind in a sheltered place, such as against a roof step or a parapet, where the load can be several times the average.", "snow-loads");
+  G("shape coefficient|snow load shape coefficient", "The code factor that turns ground snow into roof snow for a given roof form: 0.8 for a roof up to 30°, less for steeper ones, more in drifts.", "snow-loads");
+
+  G("velocity pressure|dynamic pressure", "The pressure moving air can exert on a surface that stops it, half the air density times the wind speed squared: 1.0 kPa at 40 m/s.", "lateral-loads-intro");
+  G("pressure coefficient|external pressure coefficient", "The code factor that turns the wind's velocity pressure into the push or suction on one face of a building, for example +0.8 windward and −0.5 leeward.", "lateral-loads-intro");
+  G("seismic coefficient", "The design sideways earthquake force as a fraction of a building's weight, from the site's hazard, the building's period and its ductility.", "lateral-loads-intro");
+  G("equivalent lateral force method|equivalent static method|lateral force method", "A code method that replaces earthquake shaking by static sideways forces at each floor, sharing the base shear out by mass times height.", "lateral-loads-intro");
+  G("lateral load|sideways load", "A load that pushes a building sideways, mainly wind and earthquake (also earth and water pressure on walls).", "lateral-loads-intro");
+
+  G("coefficient of thermal expansion|thermal expansion coefficient|thermal expansion", "How much a material grows per metre for each degree it warms: about 12 µm per metre per kelvin for steel, 23 for aluminium, 70 for uPVC.", "thermal-movement");
+  G("movement joint|expansion joint|control joint", "A deliberate gap through a wall, slab or façade, filled with something soft, that lets the pieces on either side grow and shrink without cracking.", "thermal-movement");
+  G("thermal stress|restraint stress", "The stress in a part that is prevented from growing or shrinking with temperature: Young's modulus times the strain it was denied.", "thermal-movement");
+  G("movement capability", "How far a sealant joint may stretch or squeeze as a share of its width without tearing, commonly ±25 %.", "thermal-movement");
+
+  G("Hankinson's formula|Hankinson formula", "An empirical rule for the strength of wood loaded at an angle to its grain, blending the strengths along and across the grain.", "timber");
+  G("moisture content", "The weight of water in wood as a percentage of the weight of the oven-dry wood; about 8 to 12 % indoors, 30 % or more when green.", "timber");
+  G("fibre saturation point|fiber saturation point", "The moisture content, about 30 %, below which water starts leaving the cell walls of wood, so that it begins to shrink and gain strength.", "timber");
+  G("equilibrium moisture content", "The moisture content that wood settles at in a given air temperature and humidity, about 8 to 12 % in a heated building.", "timber");
+  G("flat-sawn|plain-sawn|flatsawn", "A board cut so that the growth rings run roughly along its wide face; it shrinks most in width and tends to cup.", "timber");
+  G("quarter-sawn|quartersawn", "A board cut so that the growth rings run through its thickness; it shrinks less in width and stays flatter.", "timber");
+  G("service class", "The Eurocode 5 class of the moisture conditions a timber structure lives in, from heated interiors (1) to exposed outdoors (3); wetter classes get lower strength.", "timber");
+  G("tangential shrinkage|radial shrinkage", "The shrinkage of wood around the growth rings (tangential, the largest, about 7 to 8 % from green to oven-dry) and across them (radial, about half that).", "timber");
+  G("clear wood", "Small, straight-grained pieces of wood without knots or other defects, used to measure the basic properties of a species.", "timber");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live loads</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="live-loads">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand everyone from an office meeting in one room and the floor carries their weight; send them home and it carries almost nothing. That changing load from people, furniture, files and stored goods is the live load, or imposed load. Nobody can predict where people will stand next Tuesday, so building codes replace them with a simple rule: for each type of use, design every square metre of floor for a uniform pressure that a small area could realistically reach on a bad day. Most of the time the real load is a small fraction of that value. And the bigger the area a beam or column collects, the less likely it is that all of it is packed at once, so codes let large areas carry a reduced value.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Weigh the people: 40 people of 80 kg standing in a 20 m² room put $40 \times 80 \times 9.81 = 31.4$ kN on it, 1.57 kN/m².</li>
+    <li>The code gives one uniform pressure per use, set high enough for crowding, furniture and storage: 2.0 kN/m² for homes, 3.0 for offices, 5.0 for crowds, 7.5 for storage (Eurocode's recommended values).</li>
+    <li>Most days the real load is far lower: surveys put the load usually present in offices at about 0.5 kN/m² on average.</li>
+    <li>A member that collects a large area is unlikely to see the full value everywhere at once, so the code value may be multiplied by a reduction factor below 1.</li>
+    <li>The member is designed for the reduced pressure times its area: a beam carrying 40 m² of office takes $0.75 \times 3.0 \times 40 = 90$ kN instead of 120 kN.</li>
+  </ol>
+</div>
+<h2>From a crowd to a number per square metre</h2>
+<p>Before there were national codes, each city's building law set its own floor loads, and they varied widely. In the United States the Department of Commerce's Building Code Committee, chaired by Ira Woolson, published "Minimum Live Loads Allowable for Use in Design of Buildings" in 1925 to bring them into line. Its tables grew into the American standard A58.1 of 1945 and today's ASCE 7. Europe's Eurocode 1, EN 1991-1-1, followed in 2002. Both work the same way: they sort floors into categories of use and give each a characteristic uniform load $q_k$, plus a concentrated load $Q_k$ (4.5 kN for offices in Eurocode) for local checks such as a heavy safe on a small patch. The uniform values then travel down the <a href="../../01-forces-loads/load-paths/index.html">load path</a> and through the <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas</a> of beams and columns, next to the <a href="../../01-forces-loads/dead-loads/index.html">dead load</a>.</p>
+$$ q_{\text{crowd}} = \frac{n \, m \, g}{1000} $$
+<span class="fx"><b>In words:</b> the weight of a crowd per square metre is the number of people on each square metre times their mass times the acceleration due to gravity; dividing by 1000 turns newtons into kilonewtons. With 80 kg per person each person per square metre adds 0.785 kN/m². An office with one person every 5 to 10 m² carries well under 0.2 kN/m² of people. To reach the 5.0 kN/m² of a crowd category takes more than 6 people on every square metre, a crush that crowd-safety specialists treat as dangerous (from about 5 people per m² upward, people can no longer move freely and pressure builds up).<span class="sym">$q_{\text{crowd}}$ — load from the people (kN/m²; 1 kN/m² ≈ 20.9 psf); $n$ — people per square metre (1/m²); $m$ — mass per person (kg, here 80); $g$ — 9.81 m/s²</span></span>
+<h2>Why the code value is so much higher than a normal day</h2>
+<p>The code value is not an average. Load surveys, such as the US National Bureau of Standards survey of office buildings in the 1970s, found that the load present on a normal day (furniture, equipment and the usual occupants) is only a fraction of it. The probabilistic model of the Joint Committee on Structural Safety (JCSS) takes this sustained load as 0.5 kN/m² on average for offices and 0.3 kN/m² for homes, with short peaks added on top for parties, moves and crowding. The code value of 3.0 kN/m² for an office is set so that a small area is very unlikely ever to exceed it in the life of the building. It also has to cover a change in layout: filing cabinets pushed against one wall, a compact archive, or a meeting room packed for an event. Storage areas are the exception: there the goods themselves govern, and no crowd could reach the 7.5 kN/m² of Eurocode category E1.</p>
+$$ \alpha_A = \frac{5}{7}\,\psi_0 + \frac{A_0}{A} \le 1.0 $$
+<span class="fx"><b>In words:</b> this is a design-code coefficient (EN 1991-1-1, expression 6.1, recommended form), not physics. With $\psi_0 = 0.7$ for homes, offices, assembly and shops it reads $\alpha_A = 0.5 + 10/A$: up to 20 m² there is no reduction, at 40 m² the load may drop to 75 %, and for very large areas it tends to 50 %. For assembly areas and shops (categories C and D) it may not go below 0.6, and it does not apply to storage. The US standard ASCE 7 has a similar rule with a square root, $L = L_0\,(0.25 + 4.57/\sqrt{K_{LL} A_T})$, that applies only above 37.16 m² (400 ft²) of influence area and not at all to assembly floors or to live loads above 4.79 kN/m² (100 psf). National annexes can change all of these values.<span class="sym">$\alpha_A$ — reduction factor (no unit); $\psi_0$ — combination factor of the category (0.7 for categories A to D, EN 1990 Table A1.1); $A_0$ — reference area, 10 m²; $A$ — the floor area the member carries (m²)</span></span>
+<p>A second reduction, $\alpha_n$, applies to columns that carry several storeys of the same use, because a full load on every floor at once is even less likely; the <a href="../../01-forces-loads/tributary-load-takedown/index.html">load takedown</a> page follows it down a column. Movable partitions are counted as imposed load too: Eurocode adds 0.5, 0.8 or 1.2 kN/m² for partitions weighing up to 1, 2 or 3 kN per metre of wall.</p>
+<div class="callout"><b>Pitfalls</b>The code value is the load on the whole bay, not the weight of the people you can count: designing an office floor for its 15 occupants would leave nothing for the day it becomes an archive. Crowds that jump or dance (gyms, dance floors, stadium stands) also shake a floor, and that dynamic effect is checked separately from the static live load. And a change of use, for example from offices to a library, a gym or a storage room, can raise the code value by half or more.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Whether an existing floor can take a new use, heavy shelving, a compact archive, a hot tub or a crowd is for a structural engineer to check against the local code. This page explains how live loads are defined; it is not a basis for deciding that a floor is strong enough.</div>
+<p><b>About the model.</b> The crowd is people of 80 kg spread evenly over the area. The code values are the recommended values of EN 1991-1-1 (2002) Table 6.2 and 6.4 (home 2.0, office 3.0, crowd category C5 5.0, storage E1 7.5 kN/m²), and of ASCE 7-16 Table 4.3-1 in brackets (40, 50, 100 and 125 psf for residential, office, assembly with movable seats and light storage). National annexes set other values (the UK uses 1.5 kN/m² for homes, for instance). The ASCE curve is drawn for an interior beam ($K_{LL} = 2$, floor of one storey, at least 50 % of $L_0$). Both reduction rules are design-code coefficients, not measurements; real floors are designed by a licensed engineer to the local code, with partial safety factors on top.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (office, 0.2 people per m², 20 m²) the 4 people put 0.16 kN/m² on the floor: 5 % of the 3.0 kN/m² the floor is designed for.</li>
+  <li>Press ▶ Fill the room, or set 3.8 people per m²: now 76 people weigh 2.98 kN/m², about the full office value. A floor is only designed for a crowd like this on a small area.</li>
+  <li>Make the area 40 m²: the Eurocode factor drops to 0.75 and the design pressure to 2.25 kN/m², 90 kN on the whole area. At 100 m² it is 0.60 (1.80 kN/m²).</li>
+  <li>Switch to crowd (C5) at 100 m²: the factor stops at its floor of 0.60, and ASCE 7 allows no reduction at all for assembly. Switch to storage: no reduction, and even 7 people per m² (5.5 kN/m²) stay below the 7.5 kN/m² for goods.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-1:2002, "Eurocode 1: Actions on structures, Part 1-1: Densities, self-weight, imposed loads for buildings" (CEN), Tables 6.1 to 6.4 and clause 6.3.1.2; EN 1990:2002, "Eurocode: Basis of structural design" (CEN), Table A1.1; ASCE/SEI 7-16, "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (American Society of Civil Engineers, 2017), Table 4.3-1 and section 4.7; Joint Committee on Structural Safety, "Probabilistic Model Code", Part 2, Live load (JCSS, 2001); C. G. Culver, "Survey Results for Fire Loads and Live Loads in Office Buildings", NBS Building Science Series 85 (National Bureau of Standards, 1976); Building Code Committee, "Minimum Live Loads Allowable for Use in Design of Buildings" (US Department of Commerce, 1925); G. K. Still, "Introduction to Crowd Science" (CRC Press, 2014).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a crowd on a floor area, the code value and the area reduction (teaching model) ----
+const MP = 80, G9 = 9.81, PSF = 20.885;
+const USES = {
+  home: { name: "home (EN category A)", q: 2.0, us: 40, cat: "A", min: 0, red: true, asce: true, sus: 0.3 },
+  office: { name: "office (EN category B)", q: 3.0, us: 50, cat: "B", min: 0, red: true, asce: true, sus: 0.5 },
+  crowd: { name: "crowd: concert hall, stand (EN C5)", q: 5.0, us: 100, cat: "C5", min: 0.6, red: true, asce: false, sus: null },
+  store: { name: "storage (EN category E1)", q: 7.5, us: 125, cat: "E1", min: 0, red: false, asce: false, sus: null },
+};
+const alphaEN = (u, A) => u.red ? Math.max(u.min, Math.min(1, 0.5 + 10 / A)) : 1;
+const alphaUS = (u, A) => (!u.asce || 2 * A < 37.16) ? 1 : Math.max(0.5, Math.min(1, 0.25 + 4.57 / Math.sqrt(2 * A)));
+const crowdQ = (n) => n * MP * G9 / 1000;
+const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+const R = L.Random(7), JIT = L.range(3000).map(() => [R.u() - 0.5, R.u() - 0.5]);
+const SPOT = L.range(3000).map((i) => [halton(i + 1, 2), halton(i + 1, 3)]);
+
+const P = new L.Plot("#c", { height: 340, xlim: [0, 10], ylim: [0, 10], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, 300], ylim: [0, 1.1], pad: { l: 48, b: 34 } });
+const ui = L.controls("#ctl", {
+  use: { type: "select", label: "use of the floor", options: Object.fromEntries(Object.entries(USES).map(([k, u]) => [k, u.name + ": " + u.q.toFixed(1) + " kN/m²"])), value: "office" },
+  n: { label: "people per square metre", min: 0, max: 7, step: 0.1, value: 0.2, fmt: (v) => v.toFixed(1) + " /m²" },
+  A: { label: "floor area the member carries A", min: 5, max: 300, step: 5, value: 20, fmt: (v) => v + " m²" },
+  btns: { type: "buttons", items: [{ label: "▶ Fill the room", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+function state(o = ui.v) {
+  const u = USES[o.use], A = o.A, people = Math.round(o.n * A), qc = crowdQ(people / A), aE = alphaEN(u, A), aU = alphaUS(u, A);
+  return { u, A, people, qc, aE, aU, qr: aE * u.q, tot: aE * u.q * A };
+}
+function draw() {
+  const S = state(), ink = L.col("ink"), ink2 = L.col("ink2");
+  P.clear();
+  // ---- plan of the area with the crowd (left) ----
+  const bx0 = 0.3, bx1 = 5.2, by0 = 1.0, by1 = 9.3;
+  const side = Math.min(P.sx(bx1 - bx0), Math.abs(P.sy(by1 - by0)));
+  const w = side / P.sx(1), h = side / Math.abs(P.sy(1)), cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+  const x0 = cx - w / 2, y0 = cy - h / 2, L0 = Math.sqrt(S.A);
+  P.rect(x0, y0, x0 + w, y0 + h, { color: L.col("neutral"), alpha: 0.35, stroke: ink2, width: 1.5 });
+  const rpx = L.clamp(side / L0 * 0.2, 1.4, 7);
+  const pts = [];
+  for (let i = 0; i < S.people; i++) { const [u, v] = SPOT[i], j = JIT[i]; pts.push([x0 + w * L.clamp(u + j[0] * 0.3 / Math.max(1, Math.sqrt(S.people)), 0.01, 0.99), y0 + h * L.clamp(v + j[1] * 0.3 / Math.max(1, Math.sqrt(S.people)), 0.01, 0.99)]); }
+  if (pts.length) P.points(pts, { r: rpx, color: L.col("s2"), ring: false, alpha: 0.9 });
+  P.text("plan: " + S.A + " m² (" + L0.toFixed(1) + " m × " + L0.toFixed(1) + " m), " + S.people + " people", cx, y0 - 0.45, { size: 11, color: ink, align: "center" });
+  // ---- bars (right): crowd, code value, reduced value ----
+  const top = Math.max(8, S.qc * 1.1), Ys = (v) => 1.0 + v / top * 8.0, bars = [
+    { x: 5.9, v: S.qc, c: "s2", lab: "crowd" }, { x: 6.95, v: S.u.q, c: "s8", lab: "code q_k" }, { x: 8.0, v: S.qr, c: "s1", lab: "× α_A" }];
+  for (let v = 0; v <= top + 1e-9; v += 2) { P.line([5.7, 9.9], [Ys(v), Ys(v)], { color: L.col("grid"), width: 1 }); P.text(v + "", 5.62, Ys(v), { size: 10, color: ink2, align: "right", baseline: "middle" }); }
+  P.text("kN/m²", 5.62, 9.6, { size: 10, color: ink2, align: "right" });
+  bars.forEach((b) => {
+    P.rect(b.x, Ys(0), b.x + 0.85, Ys(b.v), { color: L.col(b.c), alpha: 0.55, stroke: L.col(b.c), width: 1.5 });
+    P.text(b.v.toFixed(2), b.x + 0.425, Ys(b.v), { size: 12, weight: 700, color: ink, align: "center", dy: -9 });
+    P.text(b.lab, b.x + 0.425, 0.55, { size: 11, color: ink2, align: "center" });
+  });
+  if (S.u.sus) { P.line([5.8, 9.0], [Ys(S.u.sus), Ys(S.u.sus)], { color: ink2, width: 1.5, dash: [5, 4] });
+    P.text("usual day", 9.08, Ys(S.u.sus) + 0.22, { size: 10, color: ink2, align: "left" }); P.text(S.u.sus.toFixed(1), 9.08, Ys(S.u.sus) - 0.22, { size: 10, color: ink2, align: "left" }); }
+  // ---- reduction factor against area (second canvas) ----
+  P2.clear().axes({ xlabel: "floor area carried A (m²)", ylabel: "reduction factor", yticks: [0, 0.25, 0.5, 0.75, 1] });
+  P2.fn((A) => alphaEN(S.u, A), { from: 5, to: 300, n: 300, color: L.col("s1"), width: 2.5 });
+  P2.fn((A) => alphaUS(S.u, A), { from: 5, to: 300, n: 300, color: L.col("s2"), width: 2, dash: [6, 4] });
+  P2.vline(S.A, { color: ink2, dash: [3, 3] });
+  P2.dot(S.A, S.aE, { r: 5, color: L.col("s1") }); P2.dot(S.A, S.aU, { r: 4, color: L.col("s2") });
+  L.readout("#ro", {
+    "people on the area": S.people, "crowd load": S.qc.toFixed(2) + " kN/m² (" + (S.qc * PSF).toFixed(0) + " psf)",
+    "code value q_k (EN)": S.u.q.toFixed(1) + " kN/m²", "ASCE 7 value": S.u.us + " psf (" + (S.u.us / PSF).toFixed(2) + " kN/m²)", "crowd ÷ code": (100 * S.qc / S.u.q).toFixed(0) + " %",
+    "EN factor α_A": S.aE.toFixed(2), "ASCE 7 factor (interior beam)": S.aU.toFixed(2),
+    "design pressure α_A q_k": S.qr.toFixed(2) + " kN/m²", "imposed load on the area": S.tot.toFixed(0) + " kN",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "crowd (80 kg each)", color: L.col("s2"), kind: "box" }, { label: "code value", color: L.col("s8"), kind: "box" }, { label: "reduced for the area", color: L.col("s1"), kind: "box" }, { label: "usual-day load (JCSS mean)", color: L.col("ink2"), kind: "dash" }]);
+L.legend("#leg2", [{ label: "Eurocode α_A (code coefficient)", color: L.col("s1"), kind: "line" }, { label: "ASCE 7, interior beam (code coefficient)", color: L.col("s2"), kind: "dash" }]);
+let fill = 0;
+const loop = L.loop((dt) => { fill = Math.min(6, fill + 1.5 * dt); ui.set("n", Math.round(fill * 10) / 10, false); draw(); if (fill >= 6) { fill = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Fill the room", "⏸ Pause"]);
+function init() { fill = 0; ui.set("use", "office", false); ui.set("n", 0.2, false); ui.set("A", 20, false); }
+
+// ---- mechanism flow: from a meeting crowd to the load on a beam ----
+(() => {
+  const ppl = L.range(40).map((i) => [halton(i + 1, 2), halton(i + 1, 3)]);
+  const room = (g, k, o = {}) => {   // 5 m x 4 m room with k people
+    const asp = o.asp || 0.8, x0 = g.W * 0.05, y0 = g.H * 0.2, w = g.W * 0.44, h = Math.min(g.H * 0.62, w * asp), ww = h / asp;
+    g.box(x0, y0, ww, h, { tone: o.tone || null, alpha: 0.12 });
+    for (let i = 0; i < k; i++) g.dot(x0 + ww * (0.04 + 0.92 * ppl[i][0]), y0 + h * (0.05 + 0.9 * ppl[i][1]), 5, { tone: "s2", alpha: o.alpha == null ? 1 : o.alpha });
+    g.text(x0 + ww / 2, y0 + h + 15, o.label || "meeting room 5 m × 4 m = 20 m²", { size: 11.5, color: "ink2" });
+    return { x0, y0, w: ww, h };
+  };
+  const bars = (g, list) => {   // [{v, tone, lab, a}]
+    const bx = g.W * 0.56, bw = g.W * 0.09, gap = g.W * 0.035, y0 = g.H * 0.82, sc = g.H * 0.6 / 3.4;
+    g.line([[bx - 10, y0], [g.W * 0.97, y0]], { color: "ink2", lw: 1 });
+    list.forEach((b, i) => { const x = bx + i * (bw + gap), a = b.a == null ? 1 : b.a; if (a <= 0) return;
+      g.ctx.globalAlpha = a; g.ctx.fillStyle = g.a(b.tone, 0.6); g.ctx.fillRect(x, y0 - b.v * sc, bw, b.v * sc); g.ctx.globalAlpha = 1;
+      g.text(x + bw / 2, y0 - b.v * sc - 11, b.v.toFixed(2), { size: 12, bold: true, color: "ink", alpha: a });
+      g.text(x + bw / 2, y0 + 13, b.lab, { size: 11, color: "ink2", alpha: a }); });
+  };
+  const steps = [
+    { how: 0, title: "Weigh the people", dur: 4.5, text: "40 people of 80 kg crowd into a 20 m² meeting room: $40 \\times 80 \\times 9.81 = 31.4$ kN, which spread over the floor is 1.57 kN/m².",
+      draw(g, p) { room(g, Math.round(40 * g.seg(p, 0, 0.6))); bars(g, [{ v: 1.57, tone: "s2", lab: "crowd", a: g.seg(p, 0.6, 0.9) }]);
+        g.chip(g.W * 0.25, g.H * 0.08, "31.4 kN ÷ 20 m² = 1.57 kN/m²", { tone: "s2", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 1, title: "The code's value for the use", dur: 4, text: "For an office the code does not count people: it prescribes 3.0 kN/m² (Eurocode's recommended value; 50 psf, 2.4 kN/m², in ASCE 7), which also covers furniture, files and crowding.",
+      draw(g, p) { room(g, 40); bars(g, [{ v: 1.57, tone: "s2", lab: "crowd" }, { v: 3.0, tone: "s8", lab: "office q_k", a: g.seg(p, 0, 0.5) }]);
+        g.chip(g.W * 0.25, g.H * 0.08, "design value 3.0 kN/m²", { tone: "s8", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "A normal day", dur: 4, text: "On a normal day the room holds a table, chairs and a few people. Surveys put the usual office load at about 0.5 kN/m² on average (JCSS model): the code value covers the rare peak.",
+      draw(g, p) { room(g, Math.round(L.lerp(40, 4, g.seg(p, 0, 0.5)))); bars(g, [{ v: 0.5, tone: "ink2", lab: "usual day", a: g.seg(p, 0.4, 0.8) }, { v: 3.0, tone: "s8", lab: "office q_k" }]); } },
+    { how: 3, title: "Large areas get a reduction", dur: 4.5, text: "A beam carries a strip of 40 m² of floor. Full crowds on all of it at once are unlikely, so Eurocode allows $\\alpha_A = 0.5 + 10/40 = 0.75$ (a design-code coefficient).",
+      draw(g, p) { const r = room(g, 0, { label: "beam strip 8 m × 5 m = 40 m²", tone: "s1", asp: 0.625 });
+        const u = g.seg(p, 0, 0.5); [[0.1, 0.15], [0.55, 0.6]].forEach(([a, b]) => { for (let i = 0; i < 12; i++) g.dot(r.x0 + r.w * (a + 0.3 * ppl[i][0]), r.y0 + r.h * (b + 0.3 * ppl[i][1]), 4, { tone: "s2", alpha: u }); });
+        bars(g, [{ v: 3.0, tone: "s8", lab: "q_k" }, { v: 2.25, tone: "s1", lab: "0.75 q_k", a: g.seg(p, 0.4, 0.8) }]);
+        g.chip(g.W * 0.25, g.H * 0.08, "α_A = 0.5 + 10/40 = 0.75", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 4, title: "Load on the beam", dur: 4.5, text: "The beam is designed for $0.75 \\times 3.0 \\times 40 = 90$ kN of imposed load instead of 120 kN, before the partial safety factor (1.5 in Eurocode) is applied.",
+      draw(g, p) { const r = room(g, 0, { label: "beam strip 8 m × 5 m = 40 m²", tone: "s1", asp: 0.625 });
+        const yb = r.y0 + r.h / 2; g.line([[r.x0, yb], [r.x0 + r.w, yb]], { color: "s1", lw: 5 });
+        for (let k = 0; k < 6; k++) { const x = r.x0 + r.w * (0.08 + 0.17 * k); g.arrow(x, r.y0 + 6, x, yb - 4, { p: g.seg(p, 0, 0.5), color: "s1", lw: 1.6 }); g.arrow(x, r.y0 + r.h - 6, x, yb + 4, { p: g.seg(p, 0, 0.5), color: "s1", lw: 1.6 }); }
+        bars(g, [{ v: 3.0, tone: "s8", lab: "q_k" }, { v: 2.25, tone: "s1", lab: "0.75 q_k" }]);
+        g.chip(g.W * 0.25, g.H * 0.08, "0.75 × 3.0 × 40 = 90 kN", { tone: "s1", alpha: g.seg(p, 0.4, 0.8) }); } },
+  ];
+  L.flow({ title: "Watch a crowd become a design load", steps, height: (w) => Math.max(290, Math.min(370, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -158,6 +158,21 @@ window.TOPICS = [
   { slug: "dead-loads", cat: "loads", year: null, title: "Dead loads",
     who: "", paper: "",
     blurb: "The permanent weight of the structure, finishes and fixed services is unit weight times thickness, layer by layer, and in a concrete building it usually outweighs the people and furniture it carries." },
+  { slug: "live-loads", cat: "loads", year: null, title: "Live loads",
+    who: "", paper: "",
+    blurb: "People, furniture and stored goods come and go, so codes turn them into a uniform pressure for each use, and let large areas carry less because not every bay is full at once." },
+  { slug: "snow-loads", cat: "loads", year: null, title: "Snow loads & drifts",
+    who: "", paper: "",
+    blurb: "A roof's snow load is the ground snow times shape and exposure factors, and wind piles drifts against steps and parapets where the load can be several times the average." },
+  { slug: "lateral-loads-intro", cat: "loads", year: null, title: "Wind and earthquakes as sideways loads",
+    who: "", paper: "",
+    blurb: "Wind pushes on a building's face with a pressure that grows with the square of its speed, while an earthquake loads it through its own mass: tall light buildings are governed by wind, heavy ones by quakes." },
+  { slug: "thermal-movement", cat: "mat", year: null, title: "Thermal movement & movement joints",
+    who: "", paper: "",
+    blurb: "Materials grow when warm by alpha times length times temperature change; held fast, that growth turns into large stresses, which movement joints release." },
+  { slug: "timber", cat: "mat", year: 1921, title: "Timber: grain & moisture",
+    who: "Robert L. Hankinson (1921)", paper: "Investigation of crushing strength of spruce at varying angles of grain (US Air Service, 1921)",
+    blurb: "Wood is strong along the grain and weak across it, and it shrinks, swells and loses strength with moisture, so orientation and drying matter." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

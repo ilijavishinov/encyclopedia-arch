@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow loads &amp; drifts</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="snow-loads">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Heavy wet snow and drifts can overload a roof, and a roof that sags, creaks or whose doors start to stick below it is a warning sign: leave the building and call for help. Clearing snow from a roof is a fall hazard: do it from the ground with a long-handled rake where you can, never alone, and leave steep or high roofs to professionals with fall protection.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>A roof catches snow like the ground does, but not the same amount. A steep roof sheds it, a warm roof melts some of it, and wind strips it off one side and dumps it in the sheltered places: against a parapet, behind a roof step, in a valley. The engineer starts from the snow that lies on flat open ground in a bad winter, then multiplies it by a shape factor for the roof's geometry. Where the roof steps down, the wind behaves like a broom: it sweeps snow off the high roof and piles a wedge on the low roof against the wall. That wedge can weigh several times as much as the snow anywhere else on the roof.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Start from the ground snow load $s_k$ of the site, read from a national map: for example 1.0 kN/m², about half a metre of settled snow.</li>
+    <li>Multiply by the shape coefficient $\mu_1$: 0.8 for roofs up to 30°, falling to zero at 60° as steep roofs shed their snow.</li>
+    <li>Wind moves the snow: the windward slope of a pitched roof keeps only half, the leeward slope keeps it all, and snow blown off a high roof lands in the lee of the step.</li>
+    <li>Against the step the drift forms a wedge: its shape coefficient $\mu_2$ is the wind drift $\mu_w$ plus snow sliding off the high roof $\mu_s$, spread over a length $l_s = 2h$.</li>
+    <li>The load diagram on the low roof peaks at the wall: here $\mu_2 = 4.8$, six times the 0.8 on the rest of the roof, and the beams next to the step must carry it.</li>
+  </ol>
+</div>
+<h2>From the ground to the roof</h2>
+<p>Snow maps are built from decades of weather-station records. The characteristic ground snow load $s_k$ in Eurocode 1 (EN 1991-1-3, 2003) is the value exceeded on average once in 50 years; it ranges from almost nothing on mild coasts to more than 10 kN/m² in high mountains, and the US standard ASCE 7 gives a similar map of ground snow loads $p_g$. The roof is then treated by shape: a roof does not hold what the ground holds, because wind blows across it and steep slopes shed snow. The heavy collapses of January 2006, the ice rink at Bad Reichenhall in Germany (15 dead) and an exhibition hall in Katowice in Poland (65 dead), both happened under snow; the investigations found design and maintenance faults that left those roofs unable to carry it.</p>
+$$ s = \mu_i \, C_e \, C_t \, s_k $$
+<span class="fx"><b>In words:</b> the snow on the roof is the ground snow times three code factors. The shape coefficient $\mu_i$ depends on the roof's pitch and form and on where wind leaves or piles the snow. The exposure coefficient $C_e$ is 0.8 for a windswept site, 1.0 normally and 1.2 for a sheltered one. The thermal coefficient $C_t$ is 1.0 unless a lot of heat escapes through the roof, for example through glass. In the US, ASCE 7 starts similarly from $p_f = 0.7\,C_e C_t I_s\,p_g$. These are design-code coefficients, not physical laws.<span class="sym">$s$ — snow load on the roof (kN/m² of plan area; 1 kN/m² ≈ 20.9 psf); $\mu_i$ — shape coefficient (no unit); $C_e$, $C_t$ — exposure and thermal coefficients (no unit); $s_k$ — characteristic ground snow load (kN/m²)</span></span>
+<h2>Drifts at steps and parapets</h2>
+<p>For a pitched roof, Eurocode gives $\mu_1 = 0.8$ for pitches up to 30°, $0.8\,(60° - \alpha)/30°$ between 30° and 60°, and zero beyond, and it checks three cases: both slopes full, or either slope at half while the other is full, because the wind can come from either side. Where a low roof abuts a taller part, the drift case is added. The weight of snow also depends on how old it is: Eurocode suggests about 1 kN/m³ for fresh snow, 2 for settled snow, 2.5 to 3.5 for old snow and 4 kN/m³ for wet snow, so the same load can be a metre of powder or 25 cm of slush.</p>
+$$ \mu_2 = \mu_s + \mu_w, \qquad \mu_w = \frac{b_1 + b_2}{2h} \le \frac{\gamma h}{s_k} $$
+<span class="fx"><b>In words:</b> the drift coefficient at the foot of the step is the snow that slides off the high roof plus the snow that the wind carries there (EN 1991-1-3, clause 5.3.6, recommended values). The wind part grows with the roof widths that can feed the drift and shrinks for a tall step, which spreads the snow over a longer wedge; but it can never be more than a drift as deep as the step itself, which is the limit $\gamma h / s_k$. It is kept between 0.8 and 4. The sliding part counts only for an upper roof steeper than 15°: half the snow on the adjacent slope, laid out as a triangle. The wedge reaches $l_s = 2h$ from the wall (at least 5 m, at most 15 m), where the load falls back to $\mu_1 = 0.8$.<span class="sym">$\mu_2$ — drift coefficient at the wall; $\mu_s$ — part from sliding snow; $\mu_w$ — part from wind; $b_1$, $b_2$ — widths of the high and low roofs (m); $h$ — height of the step (m); $\gamma$ — weight density of snow, 2 kN/m³; $s_k$ — ground snow load (kN/m²)</span></span>
+<div class="callout"><b>Pitfalls</b>The average snow load on a roof says little about its weakest point: failures often start at a drift next to a step, a parapet, a rooftop plant screen or in a valley between two pitches. Rain on snow soaks it and can add a large load in hours. Clearing snow unevenly, one side of a roof first, creates the lopsided loading the code's half-loaded cases warn about. And snow sliding off a steep roof can injure people below and load a lower roof or canopy suddenly.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Whether a roof can carry its snow, especially next to steps, parapets and new extensions, and what to do about a sagging roof, is for a structural engineer to judge. This page explains how snow loads are worked out; it gives no basis for deciding that a roof is safe.</div>
+<p><b>About the model.</b> The lab uses the recommended rules of EN 1991-1-3 for a duopitch upper roof (12 m wide) beside a flat lower roof (14 m wide): $\mu_1$ from the pitch, the half-loaded windward slope, and the drift at an abrupt change of height with $\gamma = 2$ kN/m³, $0.8 \le \mu_w \le 4$ and $5 \le l_s \le 15$ m. Exposure and thermal coefficients are 1.0. Snow depths are drawn to scale as load ÷ 2 kN/m³. In calm air the low roof carries the uniform case; with wind from either side it carries the drift case, as the code requires one drift case whichever way the wind blows. ASCE 7 sizes drifts differently (from the length of the upwind roof and the ground snow load, and smaller for wind from the low side). National annexes change many of these values. Real roofs are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (ground snow 1.0 kN/m², pitch 30°, a 3 m step, wind from the high roof) the drift coefficient is $\mu_2 = 4.8$: wind 4.0 plus sliding 0.8. The low roof carries 4.8 kN/m² at the wall against 0.8 kN/m² far from it, six times as much, and the drift is 2.4 m deep.</li>
+  <li>Make the pitch 10°: the sliding part disappears (10° &lt; 15°) and the peak drops to 4.0 kN/m², five times the uniform load.</li>
+  <li>Back at 30°, make the step 1 m: the wind part is capped by the step's own height ($\gamma h / s_k = 2.0$), the wedge spreads over the minimum 5 m, and $\mu_2 = 2.96$ (wind 2.0 plus sliding 0.96). Raise the ground snow to 3 kN/m²: the cap falls below the lower limit, so $\mu_w$ stays at 0.8, and the peak of 5.28 kN/m² is only 2.2 times the 2.4 kN/m² uniform load.</li>
+  <li>Set the pitch to 50° and switch the wind to calm: both slopes carry μ₁ = 0.27; with wind from the low roof the left slope keeps 0.27 and the right slope half of that.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-3:2003, "Eurocode 1: Actions on structures, Part 1-3: General actions, Snow loads" (CEN), sections 5.2 and 5.3, Annex E; ASCE/SEI 7-16, "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (American Society of Civil Engineers, 2017), chapter 7; The Institution of Structural Engineers, "Manual for the design of building structures to Eurocode 1 and Basis of Structural Design" (IStructE, 2010).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a duopitch high roof beside a flat low roof: EN 1991-1-3 shape coefficients (teaching model) ----
+const B1 = 12, B2 = 14, H0 = 4, GAM = 2, XR = B1 + B2;
+const mu1 = (a) => a <= 30 ? 0.8 : a < 60 ? 0.8 * (60 - a) / 30 : 0;
+function snow(o) {   // o: {sk, a, h, wind: "calm" | "left" | "right"}
+  const m1 = mu1(o.a), ls = Math.min(15, Math.max(5, 2 * o.h));
+  const muwRaw = (B1 + B2) / (2 * o.h), cap = GAM * o.h / o.sk, muw = Math.max(0.8, Math.min(4, muwRaw, cap));
+  const mus = o.a > 15 ? 0.5 * m1 * B1 / ls : 0, mu2 = mus + muw;
+  const left = o.wind === "left" ? 0.5 * m1 : m1, right = o.wind === "right" ? 0.5 * m1 : m1, drift = o.wind !== "calm";
+  const mu = (x) => {   // shape coefficient at plan position x (m)
+    if (x < B1 / 2) return left; if (x <= B1) return right;
+    if (!drift) return 0.8; const d = x - B1; return d < ls ? mu2 + (0.8 - mu2) * d / ls : 0.8;
+  };
+  return { m1, ls, muw, muwRaw, cap, mus, mu2, left, right, drift, mu, peak: (drift ? mu2 : 0.8) * o.sk, uni: 0.8 * o.sk, depth: (drift ? mu2 : 0.8) * o.sk / GAM };
+}
+const roofY = (x, o) => x <= B1 ? H0 + o.h + (B1 / 2 - Math.abs(x - B1 / 2)) * Math.tan(o.a * Math.PI / 180) : H0;
+const XS = [...L.linspace(0, B1, 121), ...L.linspace(B1 + 1e-6, XR, 141)];
+// paint the section (buildings and snow) with any mapping X, Y on any 2-D context
+function paintSection(ctx, X, Y, o, amt, blow) {
+  const S = snow(o), S0 = snow(Object.assign({}, o, { wind: "calm" }));
+  const sNow = (x) => amt * o.sk * L.lerp(S0.mu(x), S.mu(x), blow);
+  ctx.save();
+  ctx.fillStyle = L.rgba(L.col("ink2"), 0.18); ctx.strokeStyle = L.col("ink2"); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(X(0), Y(0)); XS.filter((x) => x <= B1).forEach((x) => ctx.lineTo(X(x), Y(roofY(x, o)))); ctx.lineTo(X(B1), Y(0)); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.rect(X(B1), Y(H0), X(XR) - X(B1), Y(0) - Y(H0)); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = L.col("ink2"); ctx.beginPath(); ctx.moveTo(X(-1), Y(0)); ctx.lineTo(X(XR + 1), Y(0)); ctx.stroke();
+  const seg = (xs) => { ctx.beginPath(); xs.forEach((x, i) => { const y = Y(roofY(x, o) + sNow(x) / GAM); i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); });
+    for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(X(xs[i]), Y(roofY(xs[i], o))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+  ctx.fillStyle = L.rgba(L.col("s1"), 0.35); ctx.strokeStyle = L.col("s1"); ctx.lineWidth = 1.5;
+  seg(XS.filter((x) => x <= B1)); seg(XS.filter((x) => x > B1));
+  ctx.restore();
+  return S;
+}
+const P = new L.Plot("#c", { height: 280, xlim: [-1, XR + 1], ylim: [-0.5, 14], equal: true, pad: { l: 40, r: 14, t: 10, b: 28 } });
+const P2 = new L.Plot("#c2", { height: 190, xlim: [-1, XR + 1], ylim: [0, 5], pad: { l: 40, r: 14, t: 10, b: 34 } });
+const ui = L.controls("#ctl", {
+  sk: { label: "ground snow load s_k", min: 0.5, max: 4, step: 0.1, value: 1.0, fmt: (v) => v.toFixed(1) + " kN/m²" },
+  a: { label: "pitch of the high roof α", min: 0, max: 60, step: 1, value: 30, fmt: (v) => v + "°" },
+  h: { label: "height of the step h", min: 0.5, max: 6, step: 0.1, value: 3, fmt: (v) => v.toFixed(1) + " m" },
+  wind: { type: "select", label: "wind", options: { left: "from the high roof (→)", right: "from the low roof (←)", calm: "calm, no drift" }, value: "left" },
+  btns: { type: "buttons", items: [{ label: "▶ Let it snow, then blow", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { amt = 1; blow = 1; draw(); });
+let amt = 1, blow = 1, ph = 0;
+function draw() {
+  const o = ui.v, ink = L.col("ink"), ink2 = L.col("ink2");
+  const ridge = H0 + o.h + B1 / 2 * Math.tan(o.a * Math.PI / 180);
+  P.setLimits([-1, XR + 1], [-0.5, Math.max(13, ridge + 2.5)]);
+  P.clear().axes({ xlabel: "", ylabel: "height (m)", xticks: [], grid: false });
+  const S = paintSection(P.ctx, (x) => P.X(x), (y) => P.Y(y), o, amt, blow);
+  if (o.wind !== "calm" && blow > 0) { const y = ridge + 1.2, dir = o.wind === "left" ? 1 : -1, xa = o.wind === "left" ? 1 : XR - 1;
+    P.arrow(xa, y, xa + dir * 6, y, { color: L.col("s3"), width: 2.5 }); P.text("wind", xa + dir * 3, y + 0.5, { size: 11, color: L.col("s3"), align: "center" }); }
+  P.text("high roof, b₁ = 12 m", B1 / 2, H0 * 0.5, { size: 11, color: ink, align: "center" });
+  P.text("low roof, b₂ = 14 m", B1 + B2 / 2, H0 * 0.5, { size: 11, color: ink, align: "center" });
+  P.line([B1 - 0.2, B1 - 0.2], [H0, H0 + o.h], { color: ink, width: 1 }); P.text("h = " + o.h.toFixed(1) + " m", B1 - 0.4, H0 + o.h / 2, { size: 11, color: ink, align: "right", baseline: "middle" });
+  // ---- load diagram along the section ----
+  const ymax = Math.max(2, 1.15 * Math.max(S.peak, o.sk));
+  P2.setLimits(P.xlim.slice(), [0, ymax]);
+  P2.clear().axes({ xlabel: "position along the section (m)", ylabel: "snow load (kN/m²)" });
+  const S0 = snow(Object.assign({}, o, { wind: "calm" })), sx = (x) => amt * o.sk * L.lerp(S0.mu(x), S.mu(x), blow);
+  const xl = XS.filter((x) => x <= B1), xr = XS.filter((x) => x > B1);
+  P2.area(xl, xl.map(sx), { color: L.col("s1"), alpha: 0.3 }); P2.line(xl, xl.map(sx), { color: L.col("s1"), width: 2 });
+  P2.area(xr, xr.map(sx), { color: L.col("s1"), alpha: 0.3 }); P2.line(xr, xr.map(sx), { color: L.col("s1"), width: 2 });
+  P2.hline(o.sk, { color: ink2, dash: [5, 4] }); P2.text("ground s_k", XR + 0.8, o.sk, { size: 10, color: ink2, align: "right", dy: -6 });
+  if (S.drift && blow > 0.99) P2.text("peak " + S.peak.toFixed(2), B1 + 0.3, S.peak * amt, { size: 11, weight: 700, color: ink, align: "left", dy: -8 });
+  L.readout("#ro", {
+    "μ₁ for the pitch": S.m1.toFixed(2), "high roof, left / right": (S.left * o.sk).toFixed(2) + " / " + (S.right * o.sk).toFixed(2) + " kN/m²",
+    "low roof far from the step": S.uni.toFixed(2) + " kN/m²", "wind drift μ_w": S.drift ? S.muw.toFixed(2) + (S.muw === S.cap ? " (capped by γh/s_k)" : S.muw === 4 ? " (upper limit 4)" : S.muw === 0.8 ? " (lower limit 0.8)" : "") : "–",
+    "sliding μ_s": S.drift ? S.mus.toFixed(2) : "–", "μ₂ at the wall": S.drift ? S.mu2.toFixed(2) : "–", "peak load": S.peak.toFixed(2) + " kN/m² (" + (S.peak * 20.885).toFixed(0) + " psf)",
+    "peak ÷ uniform": (S.peak / S.uni).toFixed(1) + " ×", "drift length l_s": S.drift ? S.ls.toFixed(1) + " m" : "–", "snow depth at the wall": S.depth.toFixed(2) + " m",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "snow (to scale, settled, 2 kN/m³)", color: L.col("s1"), kind: "box" }, { label: "building", color: L.col("ink2"), kind: "box" }, { label: "wind", color: L.col("s3"), kind: "line" }]);
+L.legend("#leg2", [{ label: "snow load on the roof (plan area)", color: L.col("s1"), kind: "line" }, { label: "ground snow load s_k", color: L.col("ink2"), kind: "dash" }]);
+const loop = L.loop((dt) => { ph += dt; amt = Math.min(1, ph / 2); blow = ui.v.wind === "calm" ? 0 : L.clamp((ph - 2.3) / 2, 0, 1); draw(); if (ph > 4.4) { ph = 0; amt = 1; blow = 1; draw(); return false; } });
+ui.els.play.addEventListener("click", () => { if (ph === 0) { amt = 0; blow = 0; } }, true);
+L.playButton(ui.els.play, loop, ["▶ Let it snow, then blow", "⏸ Pause"]);
+function init() { amt = 1; blow = 1; ph = 0; ui.set("sk", 1.0, false); ui.set("a", 30, false); ui.set("h", 3, false); ui.set("wind", "left", false); }
+
+// ---- mechanism flow: snow on the ground, on the roof, blown into the drift ----
+(() => {
+  const o = { sk: 1.0, a: 30, h: 3, wind: "left" }, S = snow(o);
+  const map = (g) => { const x0 = g.W * 0.04, x1 = g.W * 0.96, sc = (x1 - x0) / (XR + 5), yb = g.H * 0.86;
+    return { X: (x) => x0 + (x + 4) * sc, Y: (y) => yb - y * sc, sc }; };
+  const wind = (g, m, a) => { const y = m.Y(H0 + o.h + 6 * Math.tan(Math.PI / 6) + 1.6); g.arrow(m.X(0), y, m.X(7), y, { p: a, color: "s3", lw: 2.5 }); };
+  const steps = [
+    { how: 0, title: "Snow on open ground", dur: 4, text: "The map gives this site a ground snow load of $s_k = 1.0$ kN/m², the weight exceeded once in 50 years on average: about 0.5 m of settled snow at 2 kN/m³.",
+      draw(g, p) { const m = map(g); paintSection(g.ctx, m.X, m.Y, o, 0, 0);
+        const d = 0.5 * g.seg(p, 0, 0.7); g.ctx.fillStyle = g.a("s1", 0.35); g.ctx.fillRect(m.X(-4), m.Y(d), m.X(-0.2) - m.X(-4), m.Y(0) - m.Y(d));
+        g.chip(g.W * 0.3, g.H * 0.1, "ground: s_k = 1.0 kN/m² ≈ 0.5 m of snow", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "The roof holds 80 %", dur: 4, text: "On a roof pitched up to 30° the shape coefficient is $\\mu_1 = 0.8$: every slope and the low roof carry $0.8 \\times 1.0 = 0.8$ kN/m², 0.4 m of snow.",
+      draw(g, p) { const m = map(g); paintSection(g.ctx, m.X, m.Y, o, g.seg(p, 0, 0.8), 0);
+        g.chip(g.W * 0.3, g.H * 0.1, "μ₁ = 0.8: s = 0.8 kN/m²", { tone: "s1", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 2, title: "Wind moves the snow", dur: 4.5, text: "Wind from the left strips the windward slope to half ($0.5\\mu_1$, 0.4 kN/m²) and carries snow over the ridge and off the edge of the high roof into the sheltered lee of the step.",
+      draw(g, p) { const m = map(g); wind(g, m, g.seg(p, 0, 0.3)); paintSection(g.ctx, m.X, m.Y, o, 1, g.seg(p, 0.2, 1) * 0.6);
+        for (let k = 0; k < 6; k++) { const u = (p * 1.5 + k / 6) % 1; g.dot(m.X(4 + 10 * u), m.Y(H0 + o.h + 4 - 3.5 * u * u), 3, { tone: "s1" }); } } },
+    { how: 3, title: "The drift wedge", dur: 5, text: "Wind part $\\mu_w = (12 + 14)/(2 \\times 3) = 4.33$, cut to the limit 4.0; sliding off the 30° slope adds $\\mu_s = 0.8$. So $\\mu_2 = 4.8$ at the wall, falling to 0.8 over $l_s = 2h = 6$ m.",
+      draw(g, p) { const m = map(g); wind(g, m, 1); paintSection(g.ctx, m.X, m.Y, o, 1, L.lerp(0.6, 1, g.seg(p, 0, 0.5)));
+        g.line([[m.X(B1), m.Y(H0) + 14], [m.X(B1 + S.ls), m.Y(H0) + 14]], { color: "ink2", lw: 1.2 }); g.text(m.X(B1 + S.ls / 2), m.Y(H0) + 26, "l_s = 6 m", { size: 11, color: "ink2", alpha: g.seg(p, 0.4, 0.8) });
+        g.chip(g.W * 0.72, g.H * 0.1, "μ₂ = 4.0 + 0.8 = 4.8", { tone: "s1", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "The load the low roof must carry", dur: 4.5, text: "At the wall the low roof carries $4.8 \\times 1.0 = 4.8$ kN/m² (2.4 m of snow), six times the 0.8 kN/m² far from the step. The beams beside the step are designed for this peak.",
+      draw(g, p) { const m = map(g); paintSection(g.ctx, m.X, m.Y, o, 1, 1);
+        const k = m.sc * 0.5 * g.seg(p, 0, 0.6);
+        for (let i = 0; i < 8; i++) { const x = B1 + 0.6 + i * 1.6, v = S.mu(x); if (k > 1) g.arrow(m.X(x), m.Y(H0) - 3 - v * k * 2, m.X(x), m.Y(H0) - 1, { p: 1, color: "s8", lw: 1.8 }); }
+        g.chip(g.W * 0.7, g.H * 0.1, "peak 4.8 kN/m² = 6 × 0.8", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch the snow fall and drift", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

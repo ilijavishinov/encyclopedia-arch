@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber: grain &amp; moisture</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="timber">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Think of a piece of wood as a bundle of drinking straws glued side by side, all running along the trunk. Push on the ends of the straws and they carry a lot: their walls stand straight up. Push on their sides and they simply flatten. That is why wood is about ten times as strong in compression along the grain as across it, and why a beam must be cut so that its grain runs along its length. The straw walls are also made of material that soaks up water like a sponge. Wet walls are soft and swollen; as they dry they get stronger and stiffer, and they shrink, about twice as much around the growth rings as across them. That uneven shrinkage is what makes a drying board cup, twist or split.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Wood is made of long hollow fibres (cells) running along the trunk, held together by a weaker natural glue between them.</li>
+    <li>Pushed along the fibres, dry Douglas-fir crushes at about 50 MPa; pushed across them, the cells start to flatten at about 5.5 MPa, a ninth as much.</li>
+    <li>At angles in between, the strength falls fast: Hankinson's formula gives 16.5 MPa at only 30° off the grain, a third of the strength along it.</li>
+    <li>Water in the cell walls softens them: drying from green to 12 % moisture almost doubles the crushing strength along the grain, from 26 to 50 MPa.</li>
+    <li>Drying also shrinks the wood, about twice as much along the growth rings as across them, so a flat-sawn board narrows by several per cent and cups away from the heart of the tree.</li>
+  </ol>
+</div>
+<h2>Strength in every direction</h2>
+<p>In 1921 Robert Hankinson of the US Air Service tested the crushing strength of spruce, the wood of aircraft frames and propellers, at angles between the grain and the load, and fitted the results with a simple formula that is still used in timber codes for bolted and nailed joints loaded at an angle. The values below are averages for small clear specimens from the US Forest Products Laboratory's "Wood Handbook". Structural timber, with its knots, sloping grain and splits, is graded and given much lower characteristic values: for the common European softwood class C24 (EN 338), 21 MPa in compression along the grain and 2.5 MPa across it.</p>
+$$ f_\theta = \frac{f_0\, f_{90}}{f_0 \sin^n\theta + f_{90} \cos^n\theta} $$
+<span class="fx"><b>In words:</b> the strength at an angle is a weighted blend of the strength along the grain and across it. At 0° it gives the full strength along the grain, at 90° the strength across it, and in between it drops quickly, because even a small part of the load across the fibres is enough to start flattening them. It is an empirical fit, not a law: the exponent $n$ is about 2 to 2.5 for compression and 1.5 to 2 for tension and bending (Wood Handbook); the lab uses Hankinson's $n = 2$.<span class="sym">$f_\theta$ — strength with the load at angle $\theta$ to the grain (MPa); $f_0$ — strength along the grain (MPa); $f_{90}$ — strength across the grain (MPa); $\theta$ — angle between load and grain (degrees); $n$ — empirical exponent (no unit)</span></span>
+<h2>Water in the walls</h2>
+<p>A freshly felled tree is full of water, often as much as the dry wood weighs. The water in the cell cavities leaves first and changes nothing. Below about 30 % moisture content (the fibre saturation point) the water starts leaving the cell walls themselves, and from then on every per cent of drying makes the wood stronger, stiffer and smaller. Wood in a heated building settles at about 8 to 12 %, outdoors under cover at 12 to 18 %. Timber codes therefore sort structures by their service class (EN 1995-1-1: class 1 heated interiors, class 2 covered outdoors, class 3 exposed) and reduce strength and allow more creep for wetter classes.</p>
+$$ P = P_{12} \left( \frac{P_{12}}{P_g} \right)^{\frac{12 - M}{M_p - 12}} $$
+<span class="fx"><b>In words:</b> an empirical rule from the Wood Handbook: start from the property at 12 % moisture and scale it by the ratio of dry to green values, raised to a power that grows the further the wood is from 12 %. At $M = 12$ it gives $P_{12}$; at $M = M_p$ it gives the green value $P_g$, and above $M_p$ the property stays at the green value. Each per cent of drying changes the property by the same factor, so the rule is a straight line on a logarithmic scale.<span class="sym">$P$ — property at moisture content $M$ (MPa or GPa); $P_{12}$ — the property at 12 %; $P_g$ — the property of green wood; $M$ — moisture content (% of the oven-dry weight); $M_p$ — moisture content where the property starts to change, 24 % for Douglas-fir and 27 % for Sitka spruce</span></span>
+<p>Shrinkage is uneven because of the rings. From green to oven-dry, coast Douglas-fir shrinks 7.6 % around the rings (tangentially), 4.8 % across them (radially) and only about 0.1 to 0.2 % along the grain. Below 30 % the Wood Handbook takes shrinkage as proportional to the drop in moisture content. A flat-sawn board, whose wide face runs along the rings, narrows the most and cups: the face nearer the bark shrinks more than the face nearer the heart, so the board curls away from the heart. A quarter-sawn board, with the rings running through its thickness, narrows less and stays flat. Thermal expansion along the grain is tiny by comparison; see <a href="../../02-materials/thermal-movement/index.html">thermal movement</a>.</p>
+<div class="callout"><b>Pitfalls</b>Load across the grain is where timber is weakest: beams bearing on a narrow support, bolts pulling across the grain near an edge, or a notch at the bottom of a beam can split or crush it long before its bending strength is reached. Timber built in wet keeps shrinking in place: a floor joist 240 mm deep loses about 6 to 9 mm of depth as it dries from 25 % to 10 %, enough to crack plaster and open gaps, and many joists stacked in a multi-storey frame add up. And timber that stays above about 20 % moisture can rot; keep it dry, ventilated and off the ground.</div>
+<p><b>About the model.</b> Clear-wood averages from the Wood Handbook (FPL-GTR-190, Tables 4-3 and 5-3a): coast Douglas-fir green / 12 %: compression along the grain 26.1 / 49.9 MPa, across the grain 2.6 / 5.5 MPa, modulus of elasticity 10.8 / 13.4 GPa, $M_p$ 24 %, shrinkage 4.8 % radial, 7.6 % tangential; Sitka spruce 18.4 / 38.7 MPa, 1.9 / 4.0 MPa, 8.5 / 10.8 GPa, $M_p$ 27 %, 4.3 % and 7.5 %. Hankinson's formula with $n = 2$. Shrinkage is linear below 30 % moisture. The board is 200 mm × 40 mm when green; its cupping is a simplified estimate in which the bark-side face shrinks tangentially and the heart-side face by the average of tangential and radial shrinkage. Real boards vary a lot (a coefficient of variation of about 15 % in shrinkage alone), and real timber with knots is far weaker than clear wood. Timber structures are designed by an engineer to the local code with graded values.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (Douglas-fir, 12 % moisture, load along the grain) the crushing strength is 49.9 MPa. Turn the load to 90°: only 5.5 MPa, 11 % of it.</li>
+  <li>Set 30°: 16.5 MPa, a third of the strength along the grain. At just 10° it has already fallen to 40.1 MPa.</li>
+  <li>Press ▶ Dry the board (from 30 % to 8 % moisture): along the grain the strength stays at the green 26.1 MPa until 24 %, then climbs to 61.9 MPa at 8 %. The flat-sawn board narrows from 200 to 188.9 mm and cups by about 1.2 mm.</li>
+  <li>Switch to quarter-sawn: at 8 % it narrows only to 193.0 mm and does not cup. Switch the species to Sitka spruce: lighter and weaker, 38.7 MPa along the grain at 12 %.</li>
+</ul></div>
+<div class="refs">References: R. L. Hankinson, "Investigation of crushing strength of spruce at varying angles of grain", Air Service Information Circular 259 (US Air Service, 1921); Forest Products Laboratory, "Wood Handbook: Wood as an Engineering Material", General Technical Report FPL-GTR-190 (USDA Forest Service, 2010), chapters 4 and 5; EN 338:2016, "Structural timber: strength classes" (CEN); EN 1995-1-1:2004, "Eurocode 5: Design of timber structures, Part 1-1" (CEN), clause 2.3.1.3; J. Bodig and B. A. Jayne, "Mechanics of Wood and Wood Composites" (Van Nostrand Reinhold, 1982).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- clear-wood strength by grain angle (Hankinson) and moisture (Wood Handbook rule); board shrinkage ----
+const SP = {
+  df: { name: "Douglas-fir (coast)", c0: [26.1, 49.9], c90: [2.6, 5.5], E: [10.8, 13.4], Mp: 24, R: 4.8, T: 7.6 },
+  ss: { name: "Sitka spruce", c0: [18.4, 38.7], c90: [1.9, 4.0], E: [8.5, 10.8], Mp: 27, R: 4.3, T: 7.5 },
+};
+const NH = 2, FSP = 30, BW0 = 200, BT0 = 40;
+const atM = (pg, p12, M, Mp) => M >= Mp ? pg : p12 * Math.pow(p12 / pg, (12 - M) / (Mp - 12));
+const hank = (f0, f90, th) => { const t = th * Math.PI / 180; return f0 * f90 / (f0 * Math.pow(Math.sin(t), NH) + f90 * Math.pow(Math.cos(t), NH)); };
+const shrink = (S0, M) => M >= FSP ? 0 : S0 * (FSP - M) / FSP;   // per cent of the green size
+function props(o) {
+  const s = SP[o.sp], f0 = atM(s.c0[0], s.c0[1], o.M, s.Mp), f90 = atM(s.c90[0], s.c90[1], o.M, s.Mp), E = atM(s.E[0], s.E[1], o.M, s.Mp);
+  const St = shrink(s.T, o.M), Sr = shrink(s.R, o.M), flat = o.cut === "flat";
+  const width = BW0 * (1 - (flat ? St : Sr) / 100), thick = BT0 * (1 - (flat ? Sr : St) / 100);
+  const dS = flat ? (St - (St + Sr) / 2) / 100 : 0, kap = dS / thick, cup = kap * Math.pow(width / 2, 2) / 2;   // mm
+  return { s, f0, f90, E, ft: hank(f0, f90, o.th), St, Sr, width, thick, cup };
+}
+const P = new L.Plot("#c", { height: 300, xlim: [0, 70], ylim: [0, 30], equal: true, pad: { l: 44, b: 34, r: 12, t: 10 } });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 10], ylim: [0, 4.6], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const ui = L.controls("#ctl", {
+  sp: { type: "select", label: "species (clear wood)", options: Object.fromEntries(Object.entries(SP).map(([k, s]) => [k, s.name])), value: "df" },
+  th: { label: "angle between load and grain θ", min: 0, max: 90, step: 1, value: 0, fmt: (v) => v + "°" },
+  M: { label: "moisture content M", min: 6, max: 35, step: 0.5, value: 12, fmt: (v) => v.toFixed(1) + " %" },
+  cut: { type: "select", label: "board", options: { flat: "flat-sawn (rings along the wide face)", quarter: "quarter-sawn (rings through the thickness)" }, value: "flat" },
+  btns: { type: "buttons", items: [{ label: "▶ Dry the board", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+function draw() {
+  const o = ui.v, Q = props(o), G = props(Object.assign({}, o, { M: 35 })), ink = L.col("ink"), ink2 = L.col("ink2");
+  // ---- polar plot: strength against direction, grain along the x axis ----
+  P.clear().axes({ xlabel: "strength along the grain (MPa)", ylabel: "across (MPa)" });
+  const ths = L.linspace(0, 90, 91), pol = (f0, f90) => ths.map((t) => { const r = hank(f0, f90, t), a = t * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; });
+  P.polyline(pol(G.f0, G.f90), { color: L.col("s2"), width: 2, dash: [6, 4] });
+  P.polyline(pol(Q.f0, Q.f90), { color: L.col("s1"), width: 2.5 });
+  const a = o.th * Math.PI / 180;
+  P.line([0, 68 * Math.cos(a)], [0, 68 * Math.sin(a)], { color: ink2, width: 1, dash: [3, 3] });
+  P.dot(Q.ft * Math.cos(a), Q.ft * Math.sin(a), { r: 6, color: L.col("s8") });
+  P.text(Q.ft.toFixed(1) + " MPa at " + o.th + "°", Q.ft * Math.cos(a) + 1.5, Q.ft * Math.sin(a) + 1.5, { size: 11.5, weight: 700, color: ink, align: "left" });
+  // ---- block with grain and load (left) and the board's end (right) ----
+  P2.clear();
+  const bx = 1.4, by = 2.2, bs = 1.2;
+  P2.rect(bx - bs, by - bs, bx + bs, by + bs, { color: L.col("s4"), alpha: 0.25, stroke: ink2, width: 1.2 });
+  P2.clip(true);
+  const ga = (90 - o.th) * Math.PI / 180, ux = Math.cos(ga), uy = Math.sin(ga);   // grain direction: θ from the vertical load
+  for (let k = -6; k <= 6; k++) { const ox = -uy * k * 0.2, oy = ux * k * 0.2, sx = P2.sx(1), sy = Math.abs(P2.sy(1)); const xs = [], ys = [];
+    for (let u = -3; u <= 3; u += 0.1) { const x = bx + ox + ux * u, y = by + oy * (sx / sy) + uy * u * (sx / sy); if (Math.abs(x - bx) <= bs && Math.abs(y - by) <= bs * sx / sy * (sy / sx)) { xs.push(x); ys.push(y); } }
+    if (xs.length > 1) P2.line(xs, ys, { color: L.col("s4"), width: 1.2 }); }
+  P2.clip(false);
+  P2.arrow(bx, by + bs + 0.9, bx, by + bs + 0.05, { color: L.col("s8"), width: 2.5 }); P2.arrow(bx, by - bs - 0.9, bx, by - bs - 0.05, { color: L.col("s8"), width: 2.5 });
+  P2.text("load at " + o.th + "° to the grain", bx, 0.12, { size: 10.5, color: ink2, align: "center" });
+  // board end view, magnified cup
+  const cx = 6.5, cyb = 2.4, wpx = 6.0 / BW0, mag = 5;   // data units per mm in x
+  const hw = Q.width / 2 * wpx, ht = Q.thick * wpx * (P2.sx(1) / Math.abs(P2.sy(1)));
+  const cupY = (x) => { const u = (x - cx) / hw; return Q.cup * mag * wpx * (P2.sx(1) / Math.abs(P2.sy(1))) * u * u; };
+  const xs = L.linspace(cx - hw, cx + hw, 40);
+  const top = xs.map((x) => [x, cyb + ht / 2 + cupY(x)]), bot = xs.map((x) => [x, cyb - ht / 2 + cupY(x)]).reverse();
+  P2.polyline([...top, ...bot, top[0]], { color: L.col("s4"), width: 1.5 });
+  P2.ctx.save(); P2.ctx.fillStyle = L.rgba(L.col("s4"), 0.25); P2.ctx.beginPath(); [...top, ...bot].forEach(([x, y], i) => i ? P2.ctx.lineTo(P2.X(x), P2.Y(y)) : P2.ctx.moveTo(P2.X(x), P2.Y(y))); P2.ctx.closePath(); P2.ctx.fill(); P2.ctx.restore();
+  // growth rings, clipped roughly to the board
+  P2.ctx.save(); P2.ctx.beginPath(); [...top, ...bot].forEach(([x, y], i) => i ? P2.ctx.lineTo(P2.X(x), P2.Y(y)) : P2.ctx.moveTo(P2.X(x), P2.Y(y))); P2.ctx.closePath(); P2.ctx.clip();
+  P2.ctx.strokeStyle = L.col("s2"); P2.ctx.lineWidth = 1;
+  if (o.cut === "flat") { const pcx = P2.X(cx), pcy = P2.Y(cyb - ht / 2) + 70; for (let r = 40; r < 160; r += 9) { P2.ctx.beginPath(); P2.ctx.arc(pcx, pcy, r, 0, 2 * Math.PI); P2.ctx.stroke(); } }
+  else { const pcx = P2.X(cx - hw) - 70, pcy = P2.Y(cyb); for (let r = 40; r < 700; r += 9) { P2.ctx.beginPath(); P2.ctx.arc(pcx, pcy, r, 0, 2 * Math.PI); P2.ctx.stroke(); } }
+  P2.ctx.restore();
+  P2.line([cx - BW0 / 2 * wpx, cx - BW0 / 2 * wpx], [cyb - 0.9, cyb - 0.6], { color: ink2, width: 1 }); P2.line([cx + BW0 / 2 * wpx, cx + BW0 / 2 * wpx], [cyb - 0.9, cyb - 0.6], { color: ink2, width: 1 });
+  P2.text("green width 200 mm", cx, cyb - 1.0, { size: 10, color: ink2, align: "center" });
+  P2.text((o.cut === "flat" ? "flat-sawn" : "quarter-sawn") + ", end view: " + Q.width.toFixed(1) + " mm wide" + (Q.cup > 0.01 ? ", cup ×5" : ""), cx, 4.3, { size: 11, color: ink, align: "center" });
+  P2.text(o.cut === "flat" ? "heart of the tree below" : "heart of the tree to the left", cx, 0.12, { size: 10.5, color: ink2, align: "center" });
+  L.readout("#ro", {
+    "along the grain f₀": Q.f0.toFixed(1) + " MPa", "across the grain f₉₀": Q.f90.toFixed(1) + " MPa", ["at " + o.th + "° (Hankinson)"]: Q.ft.toFixed(1) + " MPa (" + (100 * Q.ft / Q.f0).toFixed(0) + " %)",
+    "modulus of elasticity": Q.E.toFixed(1) + " GPa", "shrinkage from green, tangential / radial": Q.St.toFixed(1) + " % / " + Q.Sr.toFixed(1) + " %",
+    "board width": Q.width.toFixed(1) + " mm", "board thickness": Q.thick.toFixed(1) + " mm", "cup across the face": Q.cup.toFixed(2) + " mm",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "strength at this moisture", color: L.col("s1"), kind: "line" }, { label: "green wood", color: L.col("s2"), kind: "dash" }, { label: "load direction", color: L.col("s8"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "wood and grain", color: L.col("s4"), kind: "box" }, { label: "growth rings", color: L.col("s2"), kind: "line" }, { label: "load", color: L.col("s8"), kind: "line" }]);
+let dry = 30;
+const loop = L.loop((dt) => { dry = Math.max(8, dry - 6 * dt); ui.set("M", Math.round(dry * 2) / 2, false); draw(); if (dry <= 8) { dry = 30; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Dry the board", "⏸ Pause"]);
+function init() { dry = 30; ui.set("sp", "df", false); ui.set("th", 0, false); ui.set("M", 12, false); ui.set("cut", "flat", false); }
+
+// ---- mechanism flow: straws along the grain, then water leaving the walls ----
+(() => {
+  const D = SP.df, f0 = D.c0[1], f90 = D.c90[1], f30 = hank(f0, f90, 30);
+  const B8 = props({ sp: "df", th: 0, M: 8, cut: "flat" });
+  const straws = (g, x0, y0, w, h, o = {}) => {   // a bundle of tubes seen from the side, along x
+    const n = 6, dh = h / n;
+    for (let i = 0; i < n; i++) { const y = y0 + i * dh, sq = o.squash || 0;
+      g.ctx.strokeStyle = g.c("s4"); g.ctx.lineWidth = 1.6; g.ctx.fillStyle = g.a(o.wet ? "s1" : "s4", o.wet ? 0.25 * o.wet + 0.12 : 0.15);
+      g.ctx.beginPath(); g.ctx.rect(x0, y + dh * 0.12 + sq * dh * 0.15, w, dh * 0.76 * (1 - sq * 0.4)); g.ctx.fill(); g.ctx.stroke(); }
+  };
+  const steps = [
+    { how: 0, title: "A bundle of straws", dur: 3.5, text: "Wood is mostly long hollow cells running along the trunk, a few millimetres long and a few hundredths of a millimetre wide, glued together side by side.",
+      draw(g, p) { straws(g, g.W * 0.2, g.H * 0.25, g.W * 0.6 * g.seg(p, 0, 0.7) + 4, g.H * 0.5); g.chip(g.W * 0.5, g.H * 0.12, "grain → along the cells", { tone: "s4", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "Along versus across", dur: 4.5, text: "Pushed on their ends, the cell walls of dry Douglas-fir carry about " + f0.toFixed(1) + " MPa before they crush. Pushed on their sides they start to flatten at " + f90.toFixed(1) + " MPa, about a ninth.",
+      draw(g, p) { const x0 = g.W * 0.2, w = g.W * 0.6, y0 = g.H * 0.3, h = g.H * 0.42, u = g.seg(p, 0.5, 1); straws(g, x0, y0, w, h, { squash: u });
+        g.arrow(x0 - 40, y0 + h / 2, x0 - 4, y0 + h / 2, { p: g.seg(p, 0, 0.4), color: "s8", lw: 3 }); g.arrow(x0 + w + 40, y0 + h / 2, x0 + w + 4, y0 + h / 2, { p: g.seg(p, 0, 0.4), color: "s8", lw: 3 });
+        g.chip(g.W * 0.18, g.H * 0.15, "along: " + f0.toFixed(1) + " MPa", { tone: "s8" });
+        g.arrow(g.W * 0.5, y0 - 40, g.W * 0.5, y0 - 4, { p: u, color: "s7", lw: 3 }); g.chip(g.W * 0.78, g.H * 0.15, "across: " + f90.toFixed(1) + " MPa", { tone: "s7", alpha: u }); } },
+    { how: 2, title: "In between: Hankinson", dur: 4, text: "Turn the load 30° off the grain and Hankinson's formula gives $\\frac{49.9 \\times 5.5}{49.9 \\sin^2 30° + 5.5 \\cos^2 30°} = " + f30.toFixed(1) + "$ MPa, a third of the strength along the grain.",
+      draw(g, p) { const cx = g.W * 0.5, cy = g.H * 0.52, r = g.H * 0.3; g.ctx.save(); g.ctx.translate(cx, cy); g.ctx.rotate(-Math.PI / 6 * g.seg(p, 0, 0.6)); straws(g, -r * 1.4, -r * 0.6, r * 2.8, r * 1.2); g.ctx.restore();
+        g.arrow(cx - r * 2.0, cy, cx - r * 1.45, cy, { color: "s8", lw: 3 }); g.arrow(cx + r * 2.0, cy, cx + r * 1.45, cy, { color: "s8", lw: 3 }); g.chip(cx, g.H * 0.12, "30° off the grain: " + f30.toFixed(1) + " MPa", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 3, title: "Water softens the walls", dur: 4.5, text: "Green wood has water in its cell walls. Douglas-fir stays at its green strength, " + D.c0[0] + " MPa along the grain, down to 24 % moisture; dried to 12 % it carries " + D.c0[1] + " MPa.",
+      draw(g, p) { const wet = 1 - g.seg(p, 0.2, 0.9); straws(g, g.W * 0.2, g.H * 0.3, g.W * 0.6, g.H * 0.42, { wet });
+        const M = L.lerp(30, 12, g.seg(p, 0.2, 0.9)), f = atM(D.c0[0], D.c0[1], M, D.Mp); g.chip(g.W * 0.5, g.H * 0.15, "M = " + M.toFixed(0) + " %: " + f.toFixed(1) + " MPa", { tone: wet > 0.5 ? "s1" : "s4" }); } },
+    { how: 4, title: "Drying shrinks and cups the board", dur: 5, text: "Dried from green to 8 %, a flat-sawn 200 mm board shrinks " + B8.St.toFixed(1) + " % around the rings to " + B8.width.toFixed(1) + " mm wide. The bark-side face shrinks more than the heart side, so the board cups away from the heart, here by about " + B8.cup.toFixed(1) + " mm.",
+      draw(g, p) { const u = g.seg(p, 0.1, 0.8), w = g.W * 0.56 * (1 - B8.St / 100 * u), t = g.H * 0.14, cx = g.W * 0.5, cy = g.H * 0.5, c = 28 * u;
+        const top = L.linspace(-1, 1, 30).map((s) => [cx + s * w / 2, cy - t / 2 - c * s * s]), bot = L.linspace(1, -1, 30).map((s) => [cx + s * w / 2, cy + t / 2 - c * s * s]);
+        g.line([...top, ...bot], { color: "s4", lw: 1.8, fill: g.a("s4", 0.22), close: true });
+        g.ctx.save(); g.ctx.beginPath(); [...top, ...bot].forEach(([x, y], i) => i ? g.ctx.lineTo(x, y) : g.ctx.moveTo(x, y)); g.ctx.closePath(); g.ctx.clip();
+        g.ctx.strokeStyle = g.c("s2"); g.ctx.lineWidth = 1; for (let r = g.H * 0.3; r < g.H * 0.9; r += 9) { g.ctx.beginPath(); g.ctx.arc(cx, cy + g.H * 0.55, r, 0, 2 * Math.PI); g.ctx.stroke(); } g.ctx.restore();
+        g.text(cx, g.H * 0.9, "heart of the tree below (cup drawn exaggerated)", { size: 11, color: "ink2" }); g.chip(cx, g.H * 0.14, B8.width.toFixed(1) + " mm wide at 8 %", { tone: "s4", alpha: g.seg(p, 0.5, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch wood carry load and dry", steps, height: (w) => Math.max(260, Math.min(330, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

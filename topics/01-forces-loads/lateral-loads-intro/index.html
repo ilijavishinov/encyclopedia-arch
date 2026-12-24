@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind and earthquakes as sideways loads</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="lateral-loads-intro">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Gravity pulls a building down; wind and earthquakes push it sideways, and they do it in opposite ways. Wind is outside the building: it presses on the face like a hand on a sail, so what matters is how big the face is and how fast the air moves. An earthquake is inside the building: the ground jerks back and forth and every floor, by its own inertia, tries to stay where it was, so what matters is how heavy the floors are. A tall, light glass tower has a huge sail and little mass, and wind decides its design. A low, heavy concrete block has a small sail and a lot of mass, and in a seismic region the earthquake decides.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Moving air carries a pressure $\tfrac12 \rho V^2$: at 40 m/s that is 1.0 kPa. The windward face is pushed and the leeward face sucked, together about 1.3 times that, a little more higher up where the wind is faster.</li>
+    <li>Pressure times the façade area of each storey gives a sideways force at every floor; added up from the top they give the wind's base shear.</li>
+    <li>In an earthquake the ground shakes and the floors' inertia resists: the code turns this into a sideways force equal to a seismic coefficient times the building's weight.</li>
+    <li>That force is shared out up the height in proportion to each floor's mass times its height, an inverted triangle with most of it near the top.</li>
+    <li>Compare the base shears and the overturning moments: a heavy low building is governed by the earthquake, a tall light one by the wind.</li>
+  </ol>
+</div>
+<h2>Two kinds of sideways load</h2>
+<p>Wind loads entered engineering through disaster: the Tay Bridge in Scotland blew down with a train on it in December 1879, and the inquiry found that wind pressure had been badly underestimated. The Forth Bridge that followed was designed for 56 pounds per square foot (about 2.7 kPa). Earthquake loads came from Japan: Riki Sano proposed in 1916 to design buildings for a sideways force equal to a fraction of their weight, the seismic coefficient, and after the Great Kantō earthquake of 1923 Japan's building law required 0.1 of the weight in 1924. Today wind is covered by EN 1991-1-4 in Europe and chapters 26 to 31 of ASCE 7 in the US, and earthquakes by EN 1998-1 and ASCE 7 chapter 12. Both feed the same <a href="../../06-earthquakes-wind/lateral-systems/index.html">lateral systems</a> (frames, braces, shear walls) that carry sideways load down to the foundations.</p>
+$$ q = \tfrac{1}{2}\, \rho\, V^2 $$
+<span class="fx"><b>In words:</b> the pressure that wind can exert on a surface that stops it grows with the square of its speed. Double the wind speed and the pressure becomes four times as large: a 20 m/s gale presses with 0.25 kPa, a 40 m/s storm with 1.0 kPa, a 60 m/s hurricane with 2.25 kPa. Codes multiply this velocity pressure by pressure coefficients for each face of the building (in Eurocode about +0.8 on the windward face and −0.5 on the leeward face of a cubic building) and by a factor for the height and the roughness of the terrain.<span class="sym">$q$ — velocity pressure (Pa = N/m²; 1 kPa ≈ 20.9 psf); $\rho$ — air density, 1.25 kg/m³; $V$ — wind speed (m/s; 40 m/s ≈ 90 mph)</span></span>
+$$ F_b = C_s\, W, \qquad F_i = F_b\, \frac{z_i\, m_i}{\sum_j z_j\, m_j} $$
+<span class="fx"><b>In words:</b> the total sideways earthquake force at the base, the base shear, is the seismic coefficient times the weight of the building. It is shared out between the floors in proportion to each floor's mass times its height above the ground, because in the building's first mode of vibration the upper floors swing furthest and are accelerated most (EN 1998-1, expression 4.11; ASCE 7 is similar). The coefficient already includes the code's reduction for ductility, and it falls for tall buildings, whose long <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a> lets them sway slowly instead of following the ground's fastest jerks.<span class="sym">$F_b$ — seismic base shear (kN); $C_s$ — seismic coefficient (no unit, a fraction of $g$); $W$ — weight of the building (kN); $F_i$ — force at floor $i$ (kN); $z_i$ — its height above the base (m); $m_i$ — its mass (t)</span></span>
+<p>The sideways forces act high up, so they also try to tip the building over: the <a href="../../01-forces-loads/toppling-sliding/index.html">overturning moment</a> at the base is each force times its height, summed. Wind spreads its force over the whole height, so its resultant acts a little above mid-height; the seismic triangle puts its resultant at about two thirds of the height. For the same base shear, the earthquake therefore overturns more.</p>
+<div class="callout"><b>Pitfalls</b>Heavier is not safer in an earthquake: extra mass means extra force. A lighter roof or floor lowers the seismic load, while it does nothing for wind. Wind is not only a push: suction on roofs and on the leeward face and corners tears off cladding and roofing, and a tall slender building can also be set swinging by vortices shed in a steady wind. And the seismic coefficient is not the ground's acceleration: it is a design value that includes the building's ability to bend without breaking, which only holds if the details are designed and built for it.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Wind and seismic design, and any change to the walls, braces or frames that carry sideways load, are for a structural engineer working to the local code and hazard maps. This page explains where the loads come from; it is not a basis for design or for altering a building.</div>
+<p><b>About the model.</b> The building is 30 m × 30 m in plan with 3.5 m storeys and the same mass on every floor (slab, finishes, walls and a share of the live load: about 1 t/m² for a concrete building, 0.4 to 0.6 t/m² for steel or timber). Wind: velocity pressure from the speed at 10 m height, growing with height as $(z/10)^{0.21}$ (a power-law profile like that of ASCE 7 for open terrain, taken constant below 5 m), and a net pressure coefficient of 1.3 (windward +0.8 plus leeward −0.5, EN 1991-1-4 Table 7.1); no gust, size or dynamic factors. Earthquake: the equivalent lateral force method with the period estimate $T = 0.075\, H^{3/4}$ (EN 1998-1 for concrete frames), the coefficient falling as $0.5\,\text{s}/T$ above 0.5 s but not below a quarter of its plateau value. Both are shown as design values: the wind is multiplied by Eurocode's partial factor 1.5, the seismic coefficient is already a design value. These are textbook simplifications; real buildings are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (10 storeys, 1.0 t/m², 40 m/s, seismic coefficient 0.10) the earthquake governs: a base shear of 4090 kN against 2160 kN from the wind. The seismic coefficient actually used is 0.046, because the 35 m building has a period of 1.08 s.</li>
+  <li>Make the floors light (0.4 t/m²): the seismic base shear falls in proportion to 1640 kN and the wind governs, unchanged at 2160 kN.</li>
+  <li>Back at 1.0 t/m², press ▶ Grow the building: the curves cross at 20 storeys, and from there the wind governs. At 40 storeys the wind's base shear is 11 700 kN against 8830 kN.</li>
+  <li>Change the wind speed from 40 to 20 m/s: the wind load falls to a quarter (540 kN at 10 storeys). With a seismic coefficient of 0, only the wind remains.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-4:2005, "Eurocode 1: Actions on structures, Part 1-4: General actions, Wind actions" (CEN), section 4.5 and Table 7.1; EN 1998-1:2004, "Eurocode 8: Design of structures for earthquake resistance, Part 1" (CEN), sections 3.2.2 and 4.3.3.2; ASCE/SEI 7-16, "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (American Society of Civil Engineers, 2017), chapters 12 and 26; A. K. Chopra, "Dynamics of Structures" (Pearson, 5th edition 2017); E. Simiu and D. H. Yeo, "Wind Effects on Structures" (Wiley, 4th edition 2019); W. Addis, "Building: 3000 Years of Design, Engineering and Construction" (Phaidon, 2007).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- equivalent static wind and earthquake loads on a box-shaped building (teaching model) ----
+const BW = 30, AREA = 30 * 30, HS = 3.5, RHO = 1.25, CF = 1.3, GW = 1.5, TC = 0.5;
+function loads(o) {   // o: {N, m (t/m²), V (m/s), cs0}
+  const N = o.N, H = N * HS, q10 = 0.5 * RHO * o.V * o.V / 1000;   // kPa
+  const pz = (z) => GW * CF * q10 * Math.pow(Math.max(z, 5) / 10, 0.21);
+  const zs = L.range(N).map((i) => (i + 1) * HS);
+  const Fw = zs.map((z, i) => pz(z) * BW * (i === N - 1 ? HS / 2 : HS));
+  const T = 0.075 * Math.pow(H, 0.75), red = T <= TC ? 1 : Math.max(0.25, TC / T), cs = o.cs0 * red;
+  const Wf = o.m * AREA * 9.81, W = Wf * N, Vb = cs * W, sz = L.sum(zs);
+  const Fe = zs.map((z) => Vb * z / sz);
+  const Vw = L.sum(Fw), Mw = L.sum(zs.map((z, i) => Fw[i] * z)), Me = L.sum(zs.map((z, i) => Fe[i] * z));
+  return { N, H, q10, pz, zs, Fw, Fe, T, cs, W, Vw, Ve: Vb, Mw, Me };
+}
+const P = new L.Plot("#c", { height: 340, xlim: [-60, 60], ylim: [0, 45], equal: true, pad: { l: 44, r: 10, t: 10, b: 26 } });
+const P2 = new L.Plot("#c2", { height: 210, xlim: [0, 60], ylim: [0, 20], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  N: { label: "number of storeys (3.5 m each)", min: 1, max: 60, step: 1, value: 10 },
+  m: { label: "mass per floor area", min: 0.3, max: 1.5, step: 0.05, value: 1.0, fmt: (v) => v.toFixed(2) + " t/m²" },
+  V: { label: "design wind speed at 10 m", min: 20, max: 60, step: 1, value: 40, fmt: (v) => v + " m/s (" + Math.round(v * 2.237) + " mph)" },
+  cs0: { label: "seismic coefficient (short buildings)", min: 0, max: 0.4, step: 0.01, value: 0.10, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Grow the building", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+const MN = (v) => v >= 1e4 ? (v / 1000).toFixed(1) + " MN" : Math.round(v) + " kN";
+const MNm = (v) => (v / 1000).toFixed(v >= 1e6 ? 0 : 1) + " MNm";
+function draw() {
+  const S = loads(ui.v), ink = L.col("ink"), ink2 = L.col("ink2"), cw = L.col("s1"), ce = L.col("s2");
+  P.setLimits([-60, 60], [0, Math.max(45, S.H * 1.12)]);
+  P.clear().axes({ ylabel: "height (m)", xticks: [], grid: false });
+  const half = (P.xlim[1] - P.xlim[0]) / 2, maxLen = half - 18, fmax = Math.max(...S.Fw, ...S.Fe, 1e-9), k = maxLen / fmax;
+  P.rect(-BW / 2, 0, BW / 2, S.H, { color: L.col("neutral"), alpha: 0.5, stroke: ink2, width: 1.5 });
+  const every = Math.max(1, Math.ceil(S.N / 30));
+  S.zs.forEach((z, i) => {
+    if (i < S.N - 1 && (i + 1) % every === 0) P.line([-BW / 2, BW / 2], [z, z], { color: ink2, width: 0.6 });
+    if ((i + 1) % every && i !== S.N - 1) return;
+    const lw = S.Fw[i] * k, le = S.Fe[i] * k;
+    if (lw > 0.6) P.arrow(-BW / 2 - 1 - lw, z, -BW / 2 - 1, z, { color: cw, width: 1.8, head: 7 });
+    if (le > 0.6) P.arrow(BW / 2 + 1, z, BW / 2 + 1 + le, z, { color: ce, width: 1.8, head: 7 });
+  });
+  P.line([P.xlim[0], P.xlim[1]], [0, 0], { color: ink2, width: 1.5 });
+  P.text("wind", -BW / 2 - 2, S.H * 1.06 + 2.5, { size: 11, weight: 700, color: cw, align: "right" });
+  P.text("earthquake", BW / 2 + 2, S.H * 1.06 + 2.5, { size: 11, weight: 700, color: ce, align: "left" });
+  P.text(S.N + " storeys, " + S.H.toFixed(1) + " m", 0, S.H + 1, { size: 11, color: ink, align: "center", baseline: "bottom" });
+  // ---- base shear against the number of storeys ----
+  const curve = L.range(60).map((i) => loads(Object.assign({}, ui.v, { N: i + 1 })));
+  const ymax = Math.max(...curve.map((c) => Math.max(c.Vw, c.Ve))) / 1000 * 1.1 || 1;
+  P2.setLimits([0, 60], [0, ymax]);
+  P2.clear().axes({ xlabel: "number of storeys", ylabel: "base shear (MN)" });
+  const ns = curve.map((c) => c.N);
+  P2.line(ns, curve.map((c) => c.Vw / 1000), { color: cw, width: 2.5 }); P2.line(ns, curve.map((c) => c.Ve / 1000), { color: ce, width: 2.5, dash: [6, 4] });
+  P2.vline(S.N, { color: ink2, dash: [3, 3] }); P2.dot(S.N, S.Vw / 1000, { r: 5, color: cw }); P2.dot(S.N, S.Ve / 1000, { r: 5, color: ce });
+  const gov = S.Vw >= S.Ve ? "wind" : "earthquake";
+  L.readout("#ro", {
+    "height H": S.H.toFixed(1) + " m", "weight W": MN(S.W), "velocity pressure at 10 m": S.q10.toFixed(2) + " kPa",
+    "period T ≈ 0.075 H^¾": S.T.toFixed(2) + " s", "seismic coefficient used": S.cs.toFixed(3),
+    "base shear, wind × 1.5": MN(S.Vw), "base shear, earthquake": MN(S.Ve),
+    "overturning, wind / quake": MNm(S.Mw) + " / " + MNm(S.Me), "resultant height, wind / quake": (S.Mw / S.Vw / S.H * 100).toFixed(0) + " % / " + (S.Me / Math.max(S.Ve, 1e-9) / S.H * 100).toFixed(0) + " % of H",
+    "governs (base shear)": gov,
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "wind force per floor (design, × 1.5)", color: L.col("s1"), kind: "line" }, { label: "earthquake force per floor", color: L.col("s2"), kind: "line" }]);
+L.legend("#leg2", [{ label: "wind", color: L.col("s1"), kind: "line" }, { label: "earthquake", color: L.col("s2"), kind: "dash" }, { label: "this building", color: L.col("ink2"), kind: "dash" }]);
+let grow = 1;
+const loop = L.loop((dt) => { grow = Math.min(60, grow + 12 * dt); ui.set("N", Math.round(grow), false); draw(); if (grow >= 60) { grow = 1; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Grow the building", "⏸ Pause"]);
+function init() { grow = 1; ui.set("N", 10, false); ui.set("m", 1.0, false); ui.set("V", 40, false); ui.set("cs0", 0.10, false); }
+
+// ---- mechanism flow: the same building in a storm and in an earthquake ----
+(() => {
+  const A = loads({ N: 10, m: 1.0, V: 40, cs0: 0.10 }), B = loads({ N: 40, m: 0.5, V: 40, cs0: 0.10 });
+  const kN = (v) => Math.round(v / 10) * 10;
+  const bld = (g, S, o) => {   // elevation of S in the left part of the tile
+    const yb = g.H * 0.86, sc = g.H * 0.66 / Math.max(50, S.H), x0 = g.W * (o.cx || 0.3), w = BW * sc, top = yb - S.H * sc, sway = o.sway || 0;
+    g.line([[g.W * 0.03, yb], [g.W * 0.62, yb]], { color: "ink2", lw: 1.5 });
+    g.ctx.save(); g.ctx.fillStyle = g.a("ink2", 0.18); g.ctx.strokeStyle = g.c("ink2"); g.ctx.lineWidth = 1.5; g.ctx.beginPath();
+    g.ctx.moveTo(x0 - w / 2, yb); g.ctx.lineTo(x0 - w / 2 + sway, top); g.ctx.lineTo(x0 + w / 2 + sway, top); g.ctx.lineTo(x0 + w / 2, yb); g.ctx.closePath(); g.ctx.fill(); g.ctx.stroke(); g.ctx.restore();
+    const f = o.f || 0, fm = Math.max(...S.Fw, ...S.Fe);
+    S.zs.forEach((z, i) => { const y = yb - z * sc, s = sway * z / S.H;
+      if (o.wind) { const l = S.Fw[i] / fm * g.W * 0.14 * o.wind; if (l > 1) g.arrow(x0 - w / 2 - 6 - l + s, y, x0 - w / 2 - 4 + s, y, { color: "s1", lw: 1.8, head: 6 }); }
+      if (o.quake) { const l = S.Fe[i] / fm * g.W * 0.14 * o.quake; if (l > 1) g.arrow(x0 + w / 2 + 4 + s, y, x0 + w / 2 + 6 + l + s, y, { color: "s2", lw: 1.8, head: 6 }); } });
+    return { x0, yb, top, w, sc };
+  };
+  const bars = (g, items, a = 1) => {   // [{v, tone, lab}]
+    const bx = g.W * 0.68, bw = g.W * 0.08, y0 = g.H * 0.86, vmax = Math.max(...items.map((b) => b.v)), sc = g.H * 0.55 / vmax;
+    g.line([[bx - 8, y0], [g.W * 0.98, y0]], { color: "ink2", lw: 1 });
+    items.forEach((b, i) => { const x = bx + i * (bw + g.W * 0.025); g.ctx.globalAlpha = a; g.ctx.fillStyle = g.a(b.tone, 0.6); g.ctx.fillRect(x, y0 - b.v * sc, bw, b.v * sc); g.ctx.globalAlpha = 1;
+      g.text(x + bw / 2, y0 - b.v * sc - 11, kN(b.v) + "", { size: 11, bold: true, color: "ink", alpha: a }); g.text(x + bw / 2, y0 + 13, b.lab, { size: 10.5, color: "ink2", alpha: a }); });
+  };
+  const steps = [
+    { how: 0, title: "Wind pressure on the face", dur: 4, text: "A 40 m/s storm has a velocity pressure of $\\tfrac12 \\times 1.25 \\times 40^2 = 1000$ Pa. Push on the windward face plus suction on the leeward face: about $1.3 \\times 1.0 = 1.3$ kPa at 10 m height, a little more near the top.",
+      draw(g, p) { bld(g, A, { wind: g.seg(p, 0, 0.7) }); g.chip(g.W * 0.3, g.H * 0.1, "q = ½ ρ V² = 1.0 kPa", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "Add up the storeys", dur: 4, text: "Each storey's 30 m × 3.5 m of façade takes its share. With Eurocode's partial factor 1.5 the ten floors add up to a design base shear of " + kN(A.Vw) + " kN.",
+      draw(g, p) { bld(g, A, { wind: 1 }); bars(g, [{ v: A.Vw, tone: "s1", lab: "wind" }], g.seg(p, 0.3, 0.8)); g.chip(g.W * 0.3, g.H * 0.1, "wind base shear " + kN(A.Vw) + " kN", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "The ground shakes", dur: 4.5, text: "In an earthquake the ground moves and the floors lag behind by their inertia. The building weighs " + Math.round(A.W / 1000) + " MN (1 t per m² of floor); its period is about " + A.T.toFixed(2) + " s, so the coefficient is $0.10 \\times 0.5 / " + A.T.toFixed(2) + " = " + A.cs.toFixed(3) + "$.",
+      draw(g, p) { const s = Math.sin(p * 14) * 8 * (1 - g.seg(p, 0.8, 1)); g.ctx.save(); g.ctx.translate(s * 0.5, 0); bld(g, A, { sway: -s }); g.ctx.restore();
+        g.chip(g.W * 0.3, g.H * 0.1, "F_b = C_s W = " + A.cs.toFixed(3) + " × " + Math.round(A.W / 1000) + " MN", { tone: "s2", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 3, title: "Shared out up the height", dur: 4, text: "The base shear $F_b = " + kN(A.Ve) + "$ kN is split in proportion to each floor's height: the top floor gets ten times the first floor's share.",
+      draw(g, p) { bld(g, A, { quake: g.seg(p, 0, 0.7) }); bars(g, [{ v: A.Vw, tone: "s1", lab: "wind" }, { v: A.Ve, tone: "s2", lab: "quake" }], 1); } },
+    { how: 4, title: "Which one governs?", dur: 5, text: "10 heavy storeys: earthquake " + kN(A.Ve) + " kN against wind " + kN(A.Vw) + " kN. A 40-storey tower with 0.5 t/m² floors: wind " + kN(B.Vw) + " kN against earthquake " + kN(B.Ve) + " kN, so the wind governs.",
+      draw(g, p) { const u = g.seg(p, 0, 0.4); const S = u < 1 ? A : B; bld(g, S, { wind: 1, quake: 1, cx: 0.3 });
+        bars(g, [{ v: S.Vw, tone: "s1", lab: "wind" }, { v: S.Ve, tone: "s2", lab: "quake" }], 1);
+        g.chip(g.W * 0.78, g.H * 0.1, u < 1 ? "10 storeys, 1.0 t/m²: quake governs" : "40 storeys, 0.5 t/m²: wind governs", { tone: u < 1 ? "s2" : "s1" }); } },
+  ];
+  L.flow({ title: "Watch the two sideways loads act", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

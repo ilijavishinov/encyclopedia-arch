@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal movement &amp; movement joints</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="thermal-movement">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Almost every material grows a little when it warms and shrinks when it cools. Per metre the change is tiny, a few hundredths of a millimetre per degree, but buildings are long and their outsides swing through tens of degrees between a winter night and a summer afternoon. A 10 m aluminium window frame can change length by 7 mm. If the piece is free to slide, nothing happens apart from the movement. If it is held fast at both ends, the material is squeezed or stretched by exactly the amount it was not allowed to move, and that stress can be large: enough to bow a slender rail sideways, crack a concrete wall or push a brick parapet off its corner. A movement joint is a deliberate gap, filled with something soft, that gives each piece room to move.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Warming makes every metre grow by the expansion coefficient times the temperature change: aluminium grows 23 µm per metre per kelvin, so a 10 m bar warming by 30 K grows $23 \times 10^{-6} \times 10\,000 \times 30 = 6.9$ mm.</li>
+    <li>If the bar is free to slide, it simply gets longer, and no stress builds up.</li>
+    <li>If both ends are held fast, the bar is squeezed by the strain it was denied: the stress is $E\,\alpha\,\Delta T$, 48 MPa for the aluminium bar.</li>
+    <li>A slender bar under that squeeze bows sideways (buckles); a bar that cools while held is stretched, and brittle materials such as concrete crack.</li>
+    <li>Movement joints cut the run into pieces short enough that each piece's movement fits in the joint: about one every 7 m for the aluminium.</li>
+  </ol>
+</div>
+<h2>Small numbers, long buildings</h2>
+<p>Thermal expansion was a practical problem long before it was a formula: iron bridges of the 19th century were given sliding and rocker bearings at one end so that their decks could breathe, and railway engineers left gaps between rails until welded track learned to live with locked-in stress. By the formula below, 300 m of iron warming by 40 K grows about 14 cm, the order of the movement often quoted for the Eiffel Tower between winter and summer. In buildings today the problem is mostly in the envelope and the long elements: façades, cladding rails, glazing frames, parapets, roof slabs in the sun, long concrete frames and brick walls. UK guidance places a movement joint about every 12 m in clay brick walls and about every 6 m in concrete blockwork, partly because those materials also move with moisture.</p>
+$$ \Delta L = \alpha \, L \, \Delta T $$
+<span class="fx"><b>In words:</b> the change in length is the material's expansion coefficient times the length times the change in temperature. Double the length or the temperature change and the movement doubles. Plastics move six times as much as steel: uPVC about 70 µm per metre per kelvin, aluminium 23, steel 12, concrete 10, glass 9 and timber along the grain only about 4.<span class="sym">$\Delta L$ — change in length (m; the lab gives mm); $\alpha$ — coefficient of thermal expansion (1/K, written as µm per metre per kelvin); $L$ — length (m); $\Delta T$ — change in temperature (K, the same size as °C)</span></span>
+$$ \sigma = E \, \alpha \, \Delta T $$
+<span class="fx"><b>In words:</b> a bar that cannot move at all is strained by the full $\alpha\,\Delta T$ it was denied, and by <a href="../../02-materials/stress-strain/index.html">Hooke's law</a> the stress is Young's modulus times that strain. The length has dropped out: a short bar and a long one held fast get the same stress, but the long one is far more likely to <a href="../../03-beams-columns-trusses/column-buckling/index.html">buckle</a>. For steel the stress is 2.5 MPa per kelvin, so 40 K of warming gives 100 MPa. For concrete it is 0.33 MPa per kelvin, and concrete's tensile strength is only about 3 MPa, which is why a restrained concrete wall cooling by 9 K can crack. Partial restraint gives a fraction of this stress and lets the rest happen as movement.<span class="sym">$\sigma$ — stress in the fully restrained bar (MPa); $E$ — Young's modulus (MPa); $\alpha$ — expansion coefficient (1/K); $\Delta T$ — temperature change (K)</span></span>
+<p>A real structure rarely sees a full, sudden temperature change while fully restrained: concrete creeps and relaxes some of the stress, the restraint gives a little, and the inside of a heated building stays near 20 °C. But the outer skin of a building, its roof and the parts in the sun do see large swings: a dark roof membrane can reach 70 °C in summer sun and drop below freezing on a winter night. Movement also comes from moisture (timber, brick, concrete shrinkage), and joints have to take both.</p>
+<div class="callout"><b>Pitfalls</b>A movement joint only works if it stays soft and goes right through: filling it with mortar, bridging it with a rigid render, a tiled floor or a fixed handrail, or bolting cladding tightly across it, recreates full restraint. Sealant joints have a movement capability (commonly ±25 % of the joint width), so a joint that is too narrow tears even if the spacing is right. And temperature changes across a piece (hot outside, cool inside) bend it instead of lengthening it, which bows panels and lifts slab corners.</div>
+<p><b>About the model.</b> The bar has one uniform temperature change from the temperature at which it was fixed, and a linear elastic material until it reaches its strength. Typical values (real products vary): steel α 12, E 210 GPa, yield 355 MPa (S355); concrete α 10, E 33 GPa, tensile strength 2.9 MPa, compressive 30 MPa (C30/37, EN 1992-1-1); aluminium alloy α 23, E 70 GPa, proof strength 160 MPa (6063-T6); glass α 9, E 70 GPa, bending strength 45 MPa (annealed, EN 572); softwood along the grain α 4, E 11 GPa, tension 14 MPa, compression 21 MPa (C24, EN 338); uPVC α 70, E 3 GPa, about 45 MPa. Partial restraint takes half of the stress. The slender bar is a 48.3 × 3.2 mm tube (radius of gyration 16 mm) held only at its ends; its buckling stress is Euler's $\pi^2 E / (L/r)^2$. Concrete creep, which relieves much of a slow temperature stress, is ignored. The joint readout assumes a 20 mm joint with a ±25 % sealant (±5 mm). Real movement joints are designed by the engineer or façade designer to the local code and the product data.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (aluminium, 10 m, warming 30 K, free) the bar grows 6.9 mm with no stress. The joint readout asks for a joint every 7.2 m.</li>
+  <li>Set the restraint to fixed: no movement, but 48 MPa of compression, 30 % of the alloy's strength. Choose the slender tube: it buckles, because Euler's stress for a 10 m tube is only 1.8 MPa.</li>
+  <li>Choose concrete, stocky, fixed, and cool it by 10 K: 3.3 MPa of tension, more than its 2.9 MPa tensile strength, and it cracks. The readout shows it cracks from 8.8 K.</li>
+  <li>Choose uPVC, free, 10 m, warming 30 K: 21 mm of growth, three times the aluminium, and the joint spacing shrinks to 2.4 m. Timber along the grain moves only 1.2 mm.</li>
+</ul></div>
+<div class="refs">References: EN 1993-1-1:2005, "Eurocode 3: Design of steel structures, Part 1-1" (CEN), clause 3.2.6; EN 1992-1-1:2004, "Eurocode 2: Design of concrete structures, Part 1-1" (CEN), clause 3.1.3 and Table 3.1; EN 1999-1-1:2007, "Eurocode 9: Design of aluminium structures" (CEN); EN 338:2016, "Structural timber: strength classes" (CEN); Forest Products Laboratory, "Wood Handbook: Wood as an Engineering Material", FPL-GTR-190 (USDA, 2010), chapter 4; J. E. Gordon, "Structures, or Why Things Don't Fall Down" (Penguin, 1978); NHBC Standards, chapter 6.1 "External masonry walls" (NHBC); ASTM C1193, "Standard Guide for Use of Joint Sealants" (ASTM International).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a bar between two walls: free, partly or fully restrained (linear elastic teaching model) ----
+const MAT = {   // alpha in 1/K, E in MPa, ft / fc in MPa, brittle in tension
+  alu: { name: "aluminium alloy", a: 23e-6, E: 70000, ft: 160, fc: 160, brittle: false, tone: "s7" },
+  steel: { name: "steel S355", a: 12e-6, E: 210000, ft: 355, fc: 355, brittle: false, tone: "s1" },
+  conc: { name: "concrete C30/37", a: 10e-6, E: 33000, ft: 2.9, fc: 30, brittle: true, tone: "s4" },
+  glass: { name: "glass (annealed)", a: 9e-6, E: 70000, ft: 45, fc: 500, brittle: true, tone: "s6" },
+  wood: { name: "softwood along the grain", a: 4e-6, E: 11000, ft: 14, fc: 21, brittle: true, tone: "s3" },
+  pvc: { name: "uPVC", a: 70e-6, E: 3000, ft: 45, fc: 60, brittle: false, tone: "s5" },
+};
+const REST = { free: ["free to slide", 0], part: ["partly restrained (half the stress)", 0.5], fixed: ["fixed at both ends", 1] };
+const RG = 16, JOINT = 5;   // tube radius of gyration (mm), joint movement capacity (± mm)
+function calc(o) {
+  const M = MAT[o.mat], r = REST[o.rest][1], dT = o.dT, L = o.L;
+  const free = M.a * L * 1000 * dT, move = (1 - r) * free;   // mm
+  const sig = -r * M.E * M.a * dT;                            // MPa, tension positive
+  const scr = o.shape === "slender" ? Math.PI * Math.PI * M.E * Math.pow(RG / (L * 1000), 2) : Infinity;
+  const comp = Math.min(M.fc, scr), perK = r * M.E * M.a;
+  let state = "ok", ratio = 0;
+  if (sig > 0) { ratio = sig / M.ft; if (ratio >= 1) state = M.brittle ? "cracks" : "yields"; }
+  else if (sig < 0) { ratio = -sig / comp; if (ratio >= 1) state = scr < M.fc ? "buckles" : "crushes"; }
+  const dTfail = perK > 0 ? (dT >= 0 ? comp / perK : M.ft / perK) : Infinity;
+  const spacing = Math.abs(dT) > 0 ? JOINT / (M.a * 1000 * Math.abs(dT)) : Infinity;   // m
+  return { M, r, free, move, sig, scr, comp, ratio, state, dTfail, spacing };
+}
+const P = new L.Plot("#c", { height: 250, xlim: [0, 10], ylim: [0, 4], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [-50, 50], ylim: [-10, 10], pad: { l: 52, b: 34 } });
+const ui = L.controls("#ctl", {
+  mat: { type: "select", label: "material", options: Object.fromEntries(Object.entries(MAT).map(([k, m]) => [k, m.name + " (α " + Math.round(m.a * 1e6) + " µm/m·K)"])), value: "alu" },
+  L: { label: "length between fixings L", min: 1, max: 60, step: 0.5, value: 10, fmt: (v) => v + " m" },
+  dT: { label: "temperature change ΔT", min: -50, max: 50, step: 1, value: 30, fmt: (v) => (v > 0 ? "+" : "") + v + " K" },
+  rest: { type: "select", label: "restraint", options: Object.fromEntries(Object.entries(REST).map(([k, v]) => [k, v[0]])), value: "free" },
+  shape: { type: "select", label: "element", options: { stocky: "stocky (a wall, a slab)", slender: "slender tube 48 mm, held at its ends" }, value: "stocky" },
+  btns: { type: "buttons", items: [{ label: "▶ Run a day–night cycle", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+function draw() {
+  const o = ui.v, C = calc(o), ink = L.col("ink"), ink2 = L.col("ink2");
+  P.clear();
+  const x0 = 0.6, x1 = 7.4, yc = 2.1, th = o.shape === "slender" ? 0.16 : 0.5, kmm = 1.3 / 30;
+  const xe = x1 + L.clamp(C.move, -32, 32) * kmm;
+  P.rect(x0 - 0.35, 0.9, x0, 3.3, { color: L.col("ink2"), alpha: 0.35, stroke: ink2, width: 1 });   // left wall
+  const t = L.clamp(C.sig / Math.max(1e-9, C.sig > 0 ? C.M.ft : C.comp), -1, 1), fill = Math.abs(C.sig) < 1e-9 ? L.col(C.M.tone) : L.rgbStr(L.div(t));
+  if (C.state === "buckles") {
+    const xs = L.linspace(x0, xe, 60), amp = 0.75;
+    P.line(xs, xs.map((x) => yc + amp * Math.sin(Math.PI * (x - x0) / (xe - x0))), { color: fill, width: 7 });
+  } else {
+    P.rect(x0, yc - th / 2, xe, yc + th / 2, { color: fill, alpha: 0.85, stroke: ink2, width: 1 });
+    if (C.state === "cracks") [0.3, 0.55, 0.8].forEach((f) => { const x = x0 + f * (xe - x0); P.line([x, x + 0.06, x - 0.04, x + 0.03], [yc + th / 2, yc + th / 6, yc - th / 6, yc - th / 2], { color: ink, width: 2 }); });
+  }
+  if (o.rest === "fixed") P.rect(x1, 0.9, x1 + 0.35, 3.3, { color: L.col("ink2"), alpha: 0.35, stroke: ink2, width: 1 });
+  if (o.rest === "part") { const xw = 9.3, n = 8, xs = L.linspace(xe, xw - 0.1, 2 * n + 1);
+    P.line(xs, xs.map((x, i) => i === 0 || i === 2 * n ? yc : yc + (i % 2 ? 0.18 : -0.18)), { color: ink2, width: 1.5 });
+    P.rect(xw - 0.1, 0.9, xw + 0.25, 3.3, { color: L.col("ink2"), alpha: 0.35, stroke: ink2, width: 1 }); }
+  // magnified ruler at the moving end
+  P.line([x1 - 1.3, x1 + 1.3], [0.85, 0.85], { color: ink2, width: 1 });
+  for (let mm = -30; mm <= 30; mm += 10) { P.line([x1 + mm * kmm, x1 + mm * kmm], [0.85, 1.0], { color: ink2, width: 1 }); P.text(mm + "", x1 + mm * kmm, 0.6, { size: 9.5, color: ink2, align: "center" }); }
+  P.text("end movement, mm (magnified)", x1, 0.25, { size: 10, color: ink2, align: "center" });
+  P.dot(xe, 0.85, { r: 4, color: L.col("s2") });
+  P.text("L = " + o.L + " m (length not to scale)", (x0 + x1) / 2, 3.55, { size: 10.5, color: ink2, align: "center" });
+  const msg = C.state === "buckles" ? "buckles: " + (-C.sig).toFixed(1) + " MPa > Euler stress " + C.scr.toFixed(1) + " MPa"
+    : C.state === "cracks" ? "cracks: " + C.sig.toFixed(1) + " MPa tension > strength " + C.M.ft + " MPa"
+    : C.state === "yields" ? "yields in tension: " + C.sig.toFixed(0) + " MPa" : C.state === "crushes" ? "crushes / yields: " + (-C.sig).toFixed(0) + " MPa"
+    : Math.abs(C.sig) < 1e-9 ? (Math.abs(C.move) < 0.005 ? "no change" : (C.move > 0 ? "grows " : "shrinks ") + Math.abs(C.move).toFixed(1) + " mm, no stress")
+    : (C.sig < 0 ? "compression " : "tension ") + Math.abs(C.sig).toFixed(1) + " MPa, " + (100 * C.ratio).toFixed(0) + " % of what it can take";
+  P.text(msg, 0.6, 3.85, { size: 12, weight: 700, color: ink, align: "left" });
+  // ---- stress against temperature change ----
+  const lim = Math.max(1.15 * C.r * C.M.E * C.M.a * 50, 1.6 * C.M.ft > 0 && C.r > 0 ? Math.min(1.6 * C.M.ft, 1.15 * C.M.E * C.M.a * 50) : 5, 5);
+  P2.setLimits([-50, 50], [-lim, lim]);
+  const st = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find((v) => lim / v <= 4) || 1000, yt = []; for (let v = -Math.floor(lim / st) * st; v <= lim; v += st) yt.push(v);
+  P2.clear().axes({ xlabel: "temperature change ΔT (K)", ylabel: "stress (MPa), tension +", yticks: yt });
+  P2.fn((d) => -C.r * C.M.E * C.M.a * d, { from: -50, to: 50, color: L.col(C.M.tone), width: 2.5 });
+  if (C.M.ft < lim) { P2.hline(C.M.ft, { color: L.col("s8"), dash: [6, 4] }); P2.text("tensile strength " + C.M.ft, 48, C.M.ft, { size: 10, color: L.col("s8"), align: "right", dy: -6 }); }
+  if (C.comp < lim) { P2.hline(-C.comp, { color: L.col("ink"), dash: [6, 4] }); P2.text((C.scr < C.M.fc ? "buckling −" : "compressive strength −") + C.comp.toFixed(1), -48, -C.comp, { size: 10, color: L.col("ink"), align: "left", dy: 12 }); }
+  P2.dot(o.dT, C.sig, { r: 5, color: L.col("s2") });
+  L.legend("#leg", [{ label: "no stress", color: L.col(C.M.tone), kind: "box" }, { label: "compression", color: L.rgbStr(L.div(-0.8)), kind: "box" }, { label: "tension", color: L.rgbStr(L.div(0.8)), kind: "box" }, { label: "end position", color: L.col("s2"), kind: "dot" }]);
+  L.readout("#ro", {
+    "free movement α L ΔT": C.free.toFixed(1) + " mm", "actual movement": C.move.toFixed(1) + " mm",
+    "stress": C.r === 0 ? "0 MPa" : Math.abs(C.sig).toFixed(1) + " MPa " + (C.sig > 0 ? "tension" : C.sig < 0 ? "compression" : ""),
+    "stress ÷ limit": (100 * C.ratio).toFixed(0) + " %", "fails from": isFinite(C.dTfail) ? (o.dT >= 0 ? "+" : "−") + C.dTfail.toFixed(1) + " K" : "never (free)",
+    "Euler stress of the tube": isFinite(C.scr) ? C.scr.toFixed(1) + " MPa" : "– (stocky)",
+    "joint spacing for ±5 mm": isFinite(C.spacing) ? C.spacing.toFixed(1) + " m" : "–",
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg2", [{ label: "stress in the bar", color: L.col("ink2"), kind: "line" }, { label: "tensile strength", color: L.col("s8"), kind: "dash" }, { label: "compressive or buckling limit", color: L.col("ink"), kind: "dash" }]);
+let ph = 0, dT0 = 30;
+const loop = L.loop((dt) => { ph += dt; ui.set("dT", Math.round(dT0 * Math.cos(ph * 1.2)), false); draw(); if (ph > 2 * Math.PI / 1.2) { ph = 0; ui.set("dT", dT0, false); draw(); return false; } });
+ui.els.play.addEventListener("click", () => { if (ph === 0) dT0 = Math.abs(ui.v.dT) || 30; }, true);
+L.playButton(ui.els.play, loop, ["▶ Run a day–night cycle", "⏸ Pause"]);
+function init() { ph = 0; dT0 = 30; ui.set("mat", "alu", false); ui.set("L", 10, false); ui.set("dT", 30, false); ui.set("rest", "free", false); ui.set("shape", "stocky", false); }
+
+// ---- mechanism flow: a 10 m aluminium bar warming by 30 K ----
+(() => {
+  const F = calc({ mat: "alu", L: 10, dT: 30, rest: "free", shape: "stocky" }), X = calc({ mat: "alu", L: 10, dT: 30, rest: "fixed", shape: "stocky" });
+  const S = calc({ mat: "alu", L: 10, dT: 30, rest: "fixed", shape: "slender" });
+  const half = calc({ mat: "alu", L: 5, dT: 30, rest: "free", shape: "stocky" });
+  const lay = (g) => ({ x0: g.W * 0.1, x1: g.W * 0.72, y: g.H * 0.5, th: 26, k: g.W * 0.012 });   // k: px per mm (magnified)
+  const wall = (g, x, a = 1) => { g.ctx.globalAlpha = a; g.ctx.fillStyle = g.a("ink2", 0.35); g.ctx.fillRect(x, g.H * 0.28, 12, g.H * 0.44); g.ctx.globalAlpha = 1; };
+  const bar = (g, x0, x1, y, th, tone, o = {}) => { if (o.bow) { const pts = L.linspace(0, 1, 40).map((u) => [x0 + u * (x1 - x0), y - o.bow * Math.sin(Math.PI * u)]); g.line(pts, { color: tone, lw: 8 }); }
+    else g.box(x0, y - th / 2, x1 - x0, th, { tone, text: o.text || "", size: 11.5 }); };
+  const steps = [
+    { how: 0, title: "Warming makes it grow", dur: 4.5, text: "Aluminium grows 23 µm per metre per kelvin. Over 10 m and 30 K that is $23 \\times 10^{-6} \\times 10\\,000 \\times 30 = 6.9$ mm (drawn magnified).",
+      draw(g, p) { const l = lay(g), u = g.seg(p, 0, 0.8); wall(g, l.x0 - 12); bar(g, l.x0, l.x1 + F.free * l.k * u, l.y, l.th, "s7", { text: "10 m aluminium" });
+        g.chip(l.x1 + F.free * l.k * u, l.y + 36, "+" + (F.free * u).toFixed(1) + " mm", { tone: "s2" }); g.chip(g.W * 0.4, g.H * 0.12, "ΔT = +30 K", { tone: "s8", alpha: g.seg(p, 0, 0.3) }); } },
+    { how: 1, title: "Free: movement, no stress", dur: 3.5, text: "With one end free to slide the bar just gets 6.9 mm longer. Nothing pushes back, so the stress stays zero.",
+      draw(g, p) { const l = lay(g); wall(g, l.x0 - 12); bar(g, l.x0, l.x1 + F.free * l.k, l.y, l.th, "s7", { text: "σ = 0" }); g.chip(l.x1 + F.free * l.k, l.y + 36, "+6.9 mm", { tone: "s2" }); } },
+    { how: 2, title: "Fixed: the growth becomes stress", dur: 4.5, text: "Now both ends are held. The bar is squeezed back by the 6.9 mm it wanted: $\\sigma = E \\alpha \\Delta T = 70\\,000 \\times 23 \\times 10^{-6} \\times 30 = 48$ MPa of compression, pushing on both walls.",
+      draw(g, p) { const l = lay(g), u = 1 - g.seg(p, 0, 0.5); wall(g, l.x0 - 12); wall(g, l.x1, g.seg(p, 0, 0.3)); bar(g, l.x0, l.x1 + F.free * l.k * u, l.y, l.th, u > 0.02 ? "s7" : "s1", { text: u > 0.02 ? "" : "σ = 48 MPa" });
+        g.arrow(l.x0 + 60, l.y - 30, l.x0 + 10, l.y - 30, { p: g.seg(p, 0.5, 0.8), color: "s1", lw: 2 }); g.arrow(l.x1 - 60, l.y - 30, l.x1 - 10, l.y - 30, { p: g.seg(p, 0.5, 0.8), color: "s1", lw: 2 }); } },
+    { how: 3, title: "A slender bar buckles", dur: 4.5, text: "As a slender 48 mm tube, the same bar can carry only Euler's $\\pi^2 E / (L/r)^2 = " + S.scr.toFixed(1) + "$ MPa before it bows sideways: it buckles after about " + S.dTfail.toFixed(1) + " K of warming. Cooled instead, a held concrete wall would crack.",
+      draw(g, p) { const l = lay(g); wall(g, l.x0 - 12); wall(g, l.x1); bar(g, l.x0, l.x1, l.y + 10, 8, "s1", { bow: 50 * g.seg(p, 0.1, 0.7) }); g.chip(g.W * 0.4, g.H * 0.12, "48 MPa ≫ " + S.scr.toFixed(1) + " MPa: buckles", { tone: "s8", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 4, title: "A movement joint lets it breathe", dur: 5, text: "A 20 mm joint with a ±25 % sealant takes ±5 mm. Aluminium at 30 K moves 5 mm for every " + F.spacing.toFixed(1) + " m, so the joints go at most that far apart. Each piece, fixed at its middle, pushes 2.5 mm into the joint on either side, and every joint closes from 20 to 15 mm.",
+      draw(g, p) { const l = lay(g), n = 3, jw = 34, pk = jw / 20, u = g.seg(p, 0.2, 0.8), pw = (l.x1 - l.x0 + 40 - (n - 1) * jw) / n, xs = l.x0 - 20;
+        for (let i = 0; i < n; i++) { const c = xs + i * (pw + jw) + pw / 2, grow = 2.5 * pk * u;
+          bar(g, c - pw / 2 - grow, c + pw / 2 + grow, l.y, l.th, "s7", { text: F.spacing.toFixed(1) + " m" }); g.dot(c, l.y + l.th / 2 + 8, 4, { tone: "ink" });
+          if (i < n - 1) { const j0 = c + pw / 2 + grow, j1 = c + pw / 2 + jw - grow; g.ctx.fillStyle = g.a("s4", 0.55); g.ctx.fillRect(j0, l.y - l.th / 2, j1 - j0, l.th); } }
+        g.chip(g.W * 0.4, l.y + 44, "each joint: 20 mm → " + (20 - 5 * u).toFixed(1) + " mm", { tone: "s4" }); g.chip(g.W * 0.4, g.H * 0.12, "ΔT = +30 K", { tone: "s8" }); } },
+  ];
+  L.flow({ title: "Watch a bar warm up between two walls", steps, height: (w) => Math.max(240, Math.min(300, w * 0.45)) });
+})();
+init(); draw();
+</script>
+</body></html>
