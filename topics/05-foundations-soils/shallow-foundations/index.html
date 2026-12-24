@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shallow foundations: pads, strips &amp; rafts</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="shallow-foundations">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Walk over fresh snow in ordinary shoes and you sink in. Put on snowshoes and you stay on top, although you weigh no less. A footing is a snowshoe for a column: it spreads the same load over more ground until the pressure is one the soil can carry. Now lean to one side on your snowshoes. That edge digs in and the other gets lighter; lean further and it lifts off the snow, so that you stand on only part of the shoe and it digs in deeper still. A footing does exactly this when its column is off centre or bends it with a moment: the pressure tilts, then the light edge loses contact, and the pressure at the other edge climbs steeply.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The column brings down a load $N$; the footing spreads it over its area $A = B L$ as an average pressure $N/A$.</li>
+    <li>A moment $M$ has the same effect as moving the load sideways by the eccentricity $e = M/N$.</li>
+    <li>The soil pressure tilts: more at the edge the load moved towards (the toe), less at the other edge (the heel).</li>
+    <li>When $e$ reaches $L/6$, the edge of the middle third, the pressure at the heel is zero.</li>
+    <li>Beyond that the heel lifts. The soil cannot pull it down, so a shorter strip carries everything and the toe pressure shoots up.</li>
+    <li>The designer checks the largest pressure against what the soil allows and, if needed, makes the footing longer in the direction of the moment.</li>
+  </ol>
+</div>
+<h2>Chicago, 1873: give each load its own footing</h2>
+<p>Chicago is built on soft clay, and its early buildings sank and cracked. In 1873 the architect Frederick Baumann published a pamphlet of 38 pages, "The Art of Preparing Foundations", with two rules. The area of each base must be in proportion to its load, and the centre of the base must lie exactly under the line of the load; otherwise, he explained, the ground is pressed into a slope and the pier is thrust sideways. He also asked for a modest pressure of 20 pounds per square inch (138 kPa) at a time when five times as much was customary. Both rules are still the first lines of footing design. The next problem was height: a stepped stone pier 16.5 feet (5 m) square stood about 8 feet (2.4 m) tall and filled the basement. For the Montauk Block, completed in 1882, John Wellborn Root laid old railway rails crosswise in concrete, which can bend without breaking. Such a footing needed only about 3.5 feet (1 m). Today's reinforced concrete pad works the same way.</p>
+$$ q = \frac{N}{A} \quad\Rightarrow\quad A \ge \frac{N}{q_{all}} $$
+<span class="fx"><b>In words:</b> the average pressure is the load divided by the area, so the area needed is the load divided by the pressure the soil may carry. On soil good for 200 kPa, a column with 600 kN needs at least 3 m²; on soft clay good for 75 kPa it needs 8 m².<span class="sym">$q$ — average pressure on the soil (kPa = kN/m²); $N$ — vertical load, including the footing's own weight (kN); $A$ — area of the footing (m²); $q_{all}$ — allowable bearing pressure (kPa)</span></span>
+$$ e = \frac{M}{N}, \qquad q_{max,\,min} = \frac{N}{B L}\left(1 \pm \frac{6e}{L}\right) \;\text{ for } e \le \frac{L}{6} $$
+<span class="fx"><b>In words:</b> a moment shifts the load sideways by $e$. While the load stays in the middle third, the average pressure is simply tilted: what the toe gains the heel loses. At $e = L/6$ the toe has twice the average and the heel has nothing left.<span class="sym">$e$ — eccentricity (m); $M$ — moment at the base (kN·m); $L$ — footing length in the direction of the moment (m); $B$ — width across it (m); $\pm$ — plus at the toe, minus at the heel</span></span>
+$$ q_{max} = \frac{4N}{3B\,(L - 2e)} \quad\text{over a contact length}\quad 3\left(\frac{L}{2} - e\right) \;\text{ for } \frac{L}{6} &lt; e &lt; \frac{L}{2} $$
+<span class="fx"><b>In words:</b> once the heel has lifted, the pressure is a triangle whose middle of push sits right under the shifted load, at a third of its length. The closer the load gets to the edge, the shorter the triangle and the higher its peak. At $e = L/2$ there is nothing left to stand on and the footing turns over. It is the same rule as for a <a href="../../01-forces-loads/toppling-sliding/index.html">pushed wall</a>.<span class="sym">$q_{max}$ — pressure at the toe (kPa)</span></span>
+<h2>Pads, strips and rafts</h2>
+<p><b>Pad footings</b> stand under single columns. <b>Strip footings</b> run under walls and are the most common foundation of ordinary houses. A <b>raft</b> (or mat) is one thick slab under the whole building. It becomes the economical choice when separate footings would cover more than about half of the plan, and it bridges soft spots, so it reduces <a href="../../05-foundations-soils/differential-settlement/index.html">differential settlement</a>. A raft presses less hard, but on a much larger area, so its <a href="../../05-foundations-soils/pressure-bulb/index.html">pressure bulb</a> reaches much deeper. When no firm soil lies within reach, the load goes further down through <a href="../../05-foundations-soils/piles/index.html">piles</a>.</p>
+<p>What can soil take? Building codes give cautious values for small buildings without a detailed soil study. The US model code lists 1,500 pounds per square foot (72 kPa) for clay and silt, 2,000 (96 kPa) for sand, 3,000 (144 kPa) for sandy gravel, 4,000 (192 kPa) for sedimentary rock and 12,000 (575 kPa) for sound crystalline rock. They exclude mud, peat and loose fill altogether. For larger buildings the value comes from tests, from the <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a> with a safety margin, and very often from the settlement that can be accepted. A footing must also reach below the depth of <a href="../../05-foundations-soils/soil-classification/index.html">frost</a> and of the soil that swells and shrinks with the seasons.</p>
+<div class="callout"><b>Pitfalls</b>Checking only the average pressure hides the trouble: a footing can have a safe average and an overloaded toe. A lighter building is not always safer either. With the same moment, less weight means a larger eccentricity, so the heel lifts sooner and the footing is closer to turning over. The toe pressure first falls as the load gets smaller, but below $N = 4M/L$ it rises again, and steeply. That is why a storm on a light, empty building is checked as a case of its own. And more width in the wrong direction is mostly wasted.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Sizing foundations, judging the soil, and any digging beside or below an existing footing. These need a site investigation, a structural or geotechnical engineer and a permit. This page explains how footings work; it is not a design method.</div>
+<p><b>About the model.</b> The footing is a rigid block on soil whose pressure changes in a straight line from edge to edge, the usual textbook assumption, and the moment acts in one direction only. The load $N$ includes the footing's weight. All loads and the allowable pressure are example values. Settlement, sliding, bending of the slab and punching of the column through it are left out. For the check against soil failure engineers use a slightly different picture, an even pressure over a reduced length $L - 2e$. Real foundations are designed by a licensed engineer to the local code with safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: 600 kN and 60 kN·m on a footing of 2 × 2 m. The average is 150 kPa, but the toe has 195 kPa and the heel 105 kPa. The soil allows 200 kPa: just enough.</li>
+  <li>Press ▶ to raise the moment. At 200 kN·m the load reaches the edge of the middle third: the heel has 0, the toe 300 kPa. At 300 kN·m a quarter of the footing has lifted and the toe has 400 kPa. At 600 kN·m it would turn over.</li>
+  <li>Set 200 kN·m and give the footing one more metre. In the direction of the moment (L = 3 m) the toe drops to 167 kPa and the heel keeps 33 kPa. The same metre across it (B = 3 m, L = 2 m) leaves 200 kPa at the toe and nothing at the heel.</li>
+  <li>Keep 200 kN·m on the 2 × 2 m footing and take load away. From 600 to 400 kN the toe pressure falls from 300 to 267 kPa, but the heel has lifted: only 1.5 of the 2 m still press on the soil. At 300 kN the toe is back at 300 kPa, and at 240 kN it has 480 kPa: less load, yet more pressure, because the load now acts 0.83 m off centre and only half a metre still touches.</li>
+</ul></div>
+<div class="refs">References: R. B. Peck, "History of Building Foundations in Chicago", University of Illinois Engineering Experiment Station Bulletin 373 (1948), on Baumann, the Montauk Block and rail grillages; F. Baumann, "The Art of Preparing Foundations for All Kinds of Buildings" (Chicago, 1873); N. C. Samtani and E. A. Nowatzki, "Soils and Foundations Reference Manual", volume II, FHWA NHI-06-089 (Federal Highway Administration, 2006), chapter 8; International Building Code (2021), table 1806.2, as adopted in the Seattle Building Code; SkyCiv documentation, "Pressure distribution under a rectangular footing"; B. M. Das, "Principles of Foundation Engineering" (Cengage), chapter on shallow foundations.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- rigid footing with a load N and a moment M on soil that can push but not pull ----
+const P = new L.Plot("#c", { height: 350, xlim: [-2.6, 2.6], ylim: [-3, 2.2], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas><div id="leg2"></div>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 220, xlim: [0, 600], ylim: [0, 600], pad: { l: 50, r: 12, t: 12, b: 40 } });
+const ui = L.controls("#ctl", {
+  N: { label: "column load N (with footing)", min: 100, max: 1500, step: 20, value: 600, fmt: (v) => v + " kN" },
+  M: { label: "moment M", min: 0, max: 600, step: 10, value: 60, fmt: (v) => v + " kN·m" },
+  L: { label: "footing length L (along the moment)", min: 1, max: 4.5, step: 0.25, value: 2, fmt: (v) => v + " m" },
+  B: { label: "footing width B (across it)", min: 1, max: 4.5, step: 0.25, value: 2, fmt: (v) => v + " m" },
+  qa: { label: "allowable pressure of the soil", min: 50, max: 500, step: 10, value: 200, fmt: (v) => v + " kPa" },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the moment", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => draw());
+function press(N, M, len, wid) {                         // toe is at +len/2
+  const e = M / N, avg = N / (len * wid);
+  if (e >= len / 2 - 1e-9) return { e, avg, max: Infinity, min: 0, contact: 0, mode: "turns over" };
+  if (e <= len / 6 + 1e-9) return { e, avg, max: avg * (1 + 6 * e / len), min: Math.max(0, avg * (1 - 6 * e / len)), contact: len, mode: e < 1e-9 ? "even" : Math.abs(e - len / 6) < 1e-6 ? "triangle: heel at zero" : "tilted" };
+  return { e, avg, max: 4 * N / (3 * wid * (len - 2 * e)), min: 0, contact: 3 * (len / 2 - e), mode: "heel lifted" };
+}
+function draw() {
+  const { N, M, B, qa } = ui.v, len = ui.v.L, r = press(N, M, len, B), h = len / 2, ink = L.col("ink"), ink2 = L.col("ink2"), T = 0.45, c = P.ctx;
+  P.clear();
+  P.rect(-2.6, -3, 2.6, 0, { color: L.col("s4"), alpha: 0.14 });
+  const sc = 2.35 / Math.max(420, Math.min(900, isFinite(r.max) ? r.max * 1.05 : 900), qa * 1.1), yq = (q) => -q * sc;      // metres of drawing per kPa
+  // pressure diagram
+  if (r.contact > 0) {
+    const x0 = h - r.contact, clipq = (q) => Math.min(q, 2.85 / sc);
+    c.save(); c.beginPath(); c.moveTo(P.X(x0), P.Y(0)); c.lineTo(P.X(x0), P.Y(yq(r.min))); c.lineTo(P.X(h), P.Y(yq(clipq(r.max)))); c.lineTo(P.X(h), P.Y(0)); c.closePath(); c.fillStyle = L.col(r.max > qa ? "s8" : "s1"); c.globalAlpha = 0.28; c.fill(); c.globalAlpha = 1; c.strokeStyle = L.col(r.max > qa ? "s8" : "s1"); c.lineWidth = 2.2; c.stroke(); c.restore();
+    for (let k = 0; k <= 10; k++) { const u = k / 10, x = x0 + (h - x0) * u, q = r.min + (r.max - r.min) * u; if (q * sc > 0.18) P.arrow(x, yq(clipq(q)), x, -0.03, { color: L.col(q > qa ? "s8" : "s1"), width: 1.6, head: 6 }); }
+    P.text(L.fmt(r.max, 0) + " kPa", h, yq(clipq(r.max)), { size: 13, weight: 700, align: "left", dx: 8, dy: -6, color: ink });
+    P.text((r.contact < len ? "0" : L.fmt(r.min, 0)) + " kPa", -h, yq(r.min), { size: 13, weight: 700, align: "right", dx: -8, dy: r.min * sc < 0.2 ? 14 : -6, color: ink });
+    if (r.contact < len - 1e-6) { P.rect(-h, -0.09, x0, 0, { color: L.col("surface"), alpha: 1 }); P.line([-h, x0], [0, 0], { color: L.col("s8"), width: 3 }); P.text("lifted: " + L.fmt(len - r.contact, 2) + " m", (x0 - h) / 2, -0.4, { size: 11.5, weight: 700, align: "center", color: L.col("s8") }); }
+  } else P.text("the load is outside the footing: it turns over", 0, -1, { size: 13, weight: 700, align: "center", color: L.col("s8") });
+  // allowable pressure
+  P.line([-h - 0.1, h + 0.1], [yq(qa), yq(qa)], { color: L.col("s3"), width: 2, dash: [6, 4] }); P.text("allowed " + qa, -2.5, yq(qa), { size: 11.5, color: ink });
+  // footing, column, load, moment, middle third
+  P.line([-2.6, 2.6], [0, 0], { color: ink2, width: 1 });
+  P.rect(-h, 0.02, h, T, { color: ink2, alpha: 0.6, stroke: ink, width: 1.5 }); P.rect(-0.17, T, 0.17, 1.25, { color: ink2, alpha: 0.6, stroke: ink, width: 1.5 });
+  P.rect(-len / 6, 0.02, len / 6, T, { color: L.col("s3"), alpha: 0.55 }); P.text("middle third", 0, T / 2 + 0.01, { size: 10.5, align: "center", color: ink });
+  P.arrow(0, 2.1, 0, 1.32, { color: ink, width: 3.5, head: 11 }); P.text("N = " + N + " kN", -0.15, 1.85, { size: 12.5, weight: 700, align: "right" });
+  if (M > 0) { const cx = P.X(0), cy = P.Y(1.25), R0 = 26; c.save(); c.strokeStyle = L.col("s7"); c.fillStyle = L.col("s7"); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R0, -Math.PI * 0.42, Math.PI * 0.22); c.stroke(); const a = Math.PI * 0.26, ax = cx + R0 * Math.cos(a), ay = cy + R0 * Math.sin(a); c.beginPath(); c.moveTo(ax - 9, ay + 7); c.lineTo(ax + 9, ay - 1); c.lineTo(ax - 5, ay - 9); c.closePath(); c.fill(); c.restore(); P.text("M = " + M + " kN·m", 0, 1.25, { size: 12.5, weight: 700, dx: 38 });
+    const xe = L.clamp(r.e, 0, 2.45); P.arrow(xe, 0.98, xe, T + 0.02, { color: L.col("s2"), width: 3.2, head: 10 }); if (r.e > 0.02) P.text("e = " + L.fmt(r.e, 2) + " m", xe, 0.72, { size: 12, weight: 700, color: L.col("s2"), dx: 9 }); }
+  // toe and heel pressure against the moment
+  const Mt = N * len / 2, mm = Math.max(600, 0), top = Math.max(500, qa * 1.6, N / (len * B) * 3.2), ms = L.linspace(0, Math.min(mm, Mt * 0.995), 240);
+  Q.setLimits([0, mm], [0, top]); Q.clear().axes({ xlabel: "moment M (kN·m)", ylabel: "pressure (kPa)" }); Q.clip(true);
+  const m6 = N * len / 6; Q.rect(0, 0, Math.min(m6, mm), top, { color: L.col("s3"), alpha: 0.1 });
+  Q.polyline(ms.map((m) => [m, Math.min(press(N, m, len, B).max, top * 3)]), { color: L.col("s8"), width: 2.6 });
+  Q.polyline(ms.map((m) => [m, press(N, m, len, B).min]), { color: L.col("s1"), width: 2.6 });
+  Q.hline(qa, { color: L.col("s3"), width: 1.8, dash: [6, 4] }); if (Mt < mm) Q.vline(Mt, { color: ink, width: 1.6, dash: [3, 3] });
+  Q.clip(false);
+  if (m6 < mm - 60) Q.text("heel lifts →", m6, top * 0.94, { size: 11, dx: 5 }); if (m6 > 170) Q.text("load in the middle third", Math.min(m6, mm) - 4, top * 0.86, { size: 11, align: "right", color: ink2 });
+  if (isFinite(r.max) && r.max < top) Q.dot(M, r.max, { r: 6, color: L.col("s8") }); Q.dot(M, r.min, { r: 6, color: L.col("s1") });
+  L.readout("#ro", {
+    "average pressure N/A": L.fmt(r.avg, 0) + " kPa", "eccentricity e = M/N": L.fmt(r.e, 3) + " m (L/6 = " + L.fmt(len / 6, 3) + ")",
+    "largest pressure (toe)": isFinite(r.max) ? L.fmt(r.max, 0) + " kPa" : "no balance", "smallest (heel)": L.fmt(r.min, 0) + " kPa",
+    "in contact": L.fmt(100 * r.contact / len, 0) + " % of the length", "check": !isFinite(r.max) ? "turns over" : (r.max <= qa + 1e-6 ? "within " : "above ") + "the allowed " + qa + " kPa",
+  });
+}
+P.ondraw = draw; Q.ondraw = draw;
+L.legend("#leg", [{ label: "soil pressure (red = above the allowed value)", color: L.col("s1"), kind: "box" }, { label: "allowable pressure", color: L.col("s3"), kind: "dash" }, { label: "where the load really acts", color: L.col("s2"), kind: "line" }]);
+L.legend("#leg2", [{ label: "toe (largest)", color: L.col("s8"), kind: "line" }, { label: "heel (smallest)", color: L.col("s1"), kind: "line" }, { label: "allowable", color: L.col("s3"), kind: "dash" }]);
+let Ma = 0;
+const loop = L.loop((dt) => { const end = Math.min(600, 0.42 * ui.v.N * ui.v.L); Ma = Math.min(end, Ma + 70 * dt); ui.set("M", Math.round(Ma / 10) * 10, false); draw(); if (Ma >= end) { Ma = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Raise the moment", "⏸ Pause"]);
+function init() { Ma = 0; }
+function reset() { Object.entries({ N: 600, M: 60, L: 2, B: 2, qa: 200 }).forEach(([k, v]) => ui.set(k, v, false)); init(); draw(); }
+
+// ---- mechanism flow: 600 kN on a 2 m x 2 m footing, the moment grows, then the footing gets longer ----
+(() => {
+  const N = 600;
+  const scene = (g, M, len, o = {}) => {
+    const s = Math.min(g.W * 0.62 / 3.4, 130), cx = g.W * 0.36, y = g.H * 0.44, r = press(N, M, len, 2), h = len / 2, X = (m) => cx + m * s, k = (g.H * 0.44) / 440, ink = "ink";
+    g.ctx.save(); g.ctx.globalAlpha = 0.14; g.ctx.fillStyle = g.c("s4"); g.ctx.fillRect(8, y, g.W - 16, g.H - y - 6); g.ctx.restore(); g.line([[8, y], [g.W - 8, y]], { color: "axis", lw: 1.5 });
+    const x0 = h - r.contact, a = o.soil === undefined ? 1 : o.soil;
+    if (a > 0) { g.line([[X(x0), y], [X(x0), y + r.min * k * a], [X(h), y + r.max * k * a], [X(h), y]], { close: true, fill: g.a(o.tone || "s1", 0.25), color: o.tone || "s1", lw: 2.2 }); for (let i = 0; i <= 8; i++) { const u = i / 8, q = (r.min + (r.max - r.min) * u) * k * a; if (q > 14) g.arrow(X(x0 + (h - x0) * u), y + q, X(x0 + (h - x0) * u), y + 2, { color: o.tone || "s1", lw: 1.8, head: 6 }); } }
+    g.box(X(-h), y - 26, len * s, 26, { fill: "ink2", stroke: ink, r: 2, lw: 1.2 }); g.box(X(-len / 6), y - 26, len * s / 3, 26, { fill: "s3", r: 0, lw: 0, alpha: 0.75 }); g.box(X(0) - 13, y - 84, 26, 58, { fill: "ink2", stroke: ink, r: 2, lw: 1.2 });
+    if (o.N !== false) { g.arrow(X(0), 8, X(0), y - 88, { color: ink, lw: 3.5, head: 10 }); g.text(X(0) - 12, 20, "N = 600 kN", { size: 12.5, bold: true, align: "right" }); }
+    if (r.contact < len - 1e-6) g.line([[X(-h), y], [X(x0), y]], { color: "s8", lw: 4 });
+    return { X, y, r, k, s, h, x0 };
+  };
+  const res = (g, S, e, a = 1) => { g.arrow(S.X(e), S.y - 66, S.X(e), S.y - 28, { color: "s2", lw: 3.5, head: 10, alpha: a }); };
+  const tag = (g, S, a = 1) => { g.text(S.X(S.h) + 8, S.y + S.r.max * S.k - 6, S.r.max.toFixed(0) + " kPa", { size: 13, bold: true, align: "left", alpha: a }); g.text(S.X(-S.h) - 8, S.y + Math.max(14, S.r.min * S.k - 6), S.r.min.toFixed(0) + " kPa", { size: 13, bold: true, align: "right", alpha: a }); };
+  const rx = (g) => g.W * 0.83;
+  const curl = (g, S, M, a) => { const c = g.ctx, cx = S.X(0), cy = S.y - 84; c.save(); c.globalAlpha = a; c.strokeStyle = g.c("s7"); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, 26, -Math.PI * 0.4, Math.PI * 0.2); c.stroke(); c.fillStyle = g.c("s7"); const ax = cx + 26 * Math.cos(0.78), ay = cy + 26 * Math.sin(0.78); c.beginPath(); c.moveTo(ax - 9, ay + 7); c.lineTo(ax + 9, ay - 1); c.lineTo(ax - 5, ay - 9); c.closePath(); c.fill(); c.restore(); g.text(cx + 36, cy - 12, "M = " + M.toFixed(0) + " kN·m", { size: 12.5, bold: true, align: "left", alpha: a }); };
+  const steps = [
+    { how: 0, title: "The footing spreads the load", dur: 3.5,
+      text: "A column brings 600 kN to a footing of $2 \\times 2$ m. Spread over 4 m², the soil pushes back with an even 150 kPa.",
+      draw(g, p) { const a = g.seg(p, 0.15, 0.8), S = scene(g, 0, 2, { soil: a }); tag(g, S, g.seg(p, 0.6, 0.9)); g.chip(rx(g), S.y + 30, "600 / 4 = 150 kPa", { tone: "s1", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 1, title: "A moment moves the load sideways", dur: 4,
+      text: "Wind or an off-centre beam adds a moment of 100 kN·m. The effect is the same as moving the 600 kN sideways by $e = 100/600 = 0.17$ m.",
+      draw(g, p) { const S = scene(g, 0, 2, { soil: 1 }), a = g.seg(p, 0.05, 0.4), e = g.seg(p, 0.4, 0.85) / 6; curl(g, S, 100, a); res(g, S, e, a); g.chip(rx(g), S.y + 30, "e = " + e.toFixed(2) + " m", { tone: "s2", alpha: a }); } },
+    { how: 2, title: "The pressure tilts", dur: 4,
+      text: "The toe on the right now gets $150 \\times (1 + 6 \\times 0.167/2) = 225$ kPa, the heel on the left only 75 kPa. The average is still 150 kPa.",
+      draw(g, p) { const M = 100 * g.seg(p, 0.1, 0.8), S = scene(g, M, 2); curl(g, S, 100, 1); res(g, S, M / N); tag(g, S); g.chip(rx(g), S.y + 30, "toe + heel tilt", { tone: "s1", alpha: 0 }); } },
+    { how: 3, title: "The edge of the middle third", dur: 4,
+      text: "At 200 kN·m the load has moved 0.33 m, exactly a sixth of the length (the green zone ends there). The heel pressure is zero and the toe has 300 kPa, twice the average.",
+      draw(g, p) { const M = 100 + 100 * g.seg(p, 0.1, 0.8), S = scene(g, M, 2); curl(g, S, M, 1); res(g, S, M / N); tag(g, S); g.chip(rx(g), S.y + 30, "e = L/6 = 0.33 m", { tone: "s2", alpha: g.seg(p, 0.7, 0.95) }); } },
+    { how: 4, title: "The heel lifts", dur: 4.5,
+      text: "At 300 kN·m the load acts 0.5 m off centre. Soil cannot pull, so the left 0.5 m of the footing lifts. The other 1.5 m carry everything and the toe pressure is 400 kPa.",
+      draw(g, p) { const M = 200 + 100 * g.seg(p, 0.1, 0.8), S = scene(g, M, 2, { tone: "s8" }); curl(g, S, M, 1); res(g, S, M / N); tag(g, S); g.chip(rx(g), S.y + 30, "contact " + S.r.contact.toFixed(2) + " m", { tone: "s8" }); g.text(S.X((S.x0 - S.h) / 2) , S.y + 32, S.r.contact < 1.9 ? "lifted" : "", { size: 12, bold: true, color: "s8" }); } },
+    { how: 5, title: "Make it longer, not just bigger", dur: 4.5,
+      text: "The same 300 kN·m on a footing 3 m long and 2 m wide: the middle third grows, the load is back on its edge, and the toe pressure drops from 400 to 200 kPa, the value this soil allows.",
+      draw(g, p) { const len = 2 + g.seg(p, 0.1, 0.8), S = scene(g, 300, len, { tone: len > 2.95 ? "s1" : "s8" }), yy = S.y + 200 * S.k; curl(g, S, 300, 1); res(g, S, 0.5); tag(g, S); g.line([[S.X(-1.6), yy], [S.X(1.6), yy]], { color: "s3", lw: 2, dash: [6, 4] }); g.chip(rx(g), yy + 24, "allowed: 200 kPa", { tone: "s3" }); g.chip(rx(g), S.y + 24, "L = " + len.toFixed(1) + " m", { tone: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch the soil pressure tilt", steps, height: (w) => Math.max(330, Math.min(410, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

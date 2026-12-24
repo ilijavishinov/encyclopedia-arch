@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lateral earth pressure</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="earth-pressure">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>The sides of a trench or pit can fall in without warning, and a cubic metre of soil weighs about 1.8 tonnes, as much as a car or more. Never enter an unsupported trench. In the USA, for example, a trench 1.5 m (5 feet) deep or more must have a protective system such as sloped sides, shoring or a trench box, unless it is cut entirely in stable rock.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Pour sand into a cardboard box and the sides bulge: the sand pushes outwards, though not as hard as water would, because its grains hold on to each other. Now let one side of the box move out by a hair. The sand follows, its grains catch each other, and part of the push disappears. Do the opposite and press that side into the sand with your hand: the grains lock, the sand has to be shoved up out of the way, and it fights back with a force many times larger. So the same soil can push gently or resist enormously. What decides is which way, and how far, the wall moves.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At a depth $z$ the soil above presses down with the vertical stress $\sigma'_v$, its own weight.</li>
+    <li>If the wall does not move at all, the soil also presses sideways with a part of that, $K_0\,\sigma'_v$: the pressure at rest.</li>
+    <li>If the wall leans or slides away a little, a steep wedge of soil starts to follow. Friction holds it back, and the push drops to its smallest value, $K_a\,\sigma'_v$: active pressure.</li>
+    <li>If the wall is pushed into the soil, a long flat wedge must be driven up and out. Friction now helps the soil, and the push climbs to its largest value, $K_p\,\sigma'_v$: passive pressure. This takes about ten times more movement.</li>
+    <li>The pressure grows with depth, so it forms a triangle. Its total, the thrust $P$, acts one third of the way up the wall.</li>
+    <li>Water behind the wall adds its full pressure, which is larger than the soil's own push.</li>
+  </ol>
+</div>
+<h2>Coulomb's wedge and Rankine's loose earth</h2>
+<p>Military engineers had to build high walls to hold back the earth of ramparts. Charles-Augustin de Coulomb, who had built fortifications himself, presented a memoir to the Paris Academy in 1773, printed in 1776. In it he looked at the wedge of soil that slides when a wall gives way and searched for the wedge that pushes hardest. In 1857 the Scottish engineer W. J. Macquorn Rankine published "On the Stability of Loose Earth". He started from a single rule, that grains slide when the sideways force exceeds friction, and found the stress at every point of a mass of loose soil on the verge of moving. For a smooth, upright wall and level ground both ideas give the same numbers. The simple formula for the pressure at rest goes back to József Jáky (1944).</p>
+$$ \sigma_h = K\,\sigma'_v + u $$
+<span class="fx"><b>In words:</b> the sideways pressure is a share $K$ of the stress carried by the grains, plus the full pressure of any water. Water has no friction, so it pushes equally in all directions: for water the share is always one. The coefficient $K$ is where the wall's movement comes in.<span class="sym">$\sigma_h$ — horizontal pressure on the wall (kPa = kN/m²); $K$ — earth pressure coefficient (no unit): $K_a$, $K_0$ or $K_p$; $\sigma'_v$ — effective vertical stress, the weight of the soil and of any load on top, less the water pressure (kPa); $u$ — pore water pressure (kPa)</span></span>
+$$ K_a = \frac{1 - \sin\varphi}{1 + \sin\varphi}, \qquad K_0 \approx 1 - \sin\varphi, \qquad K_p = \frac{1 + \sin\varphi}{1 - \sin\varphi} $$
+<span class="fx"><b>In words:</b> all three depend only on the friction angle. For ordinary sand with 30° they are 1/3, 1/2 and 3. The better the grains grip, the less the soil pushes on a wall that gives way and the more it resists a wall that is pushed in. $K_a$ and $K_p$ are each other's inverse. Without friction, as in water, all three would be 1.<span class="sym">$\varphi$ — friction angle of the soil (degrees), about 30° to 40° for sands; $K_a$ — active; $K_0$ — at rest (Jáky's formula, for soil that never carried more than today); $K_p$ — passive (Rankine)</span></span>
+$$ P = \tfrac12\,K\,\gamma\,H^2 \quad\text{at a height } \tfrac{H}{3} $$
+<span class="fx"><b>In words:</b> for dry soil and level ground the pressure is a triangle, and its area is the thrust on each metre of wall. The height counts twice: a deeper wall has more pressure and more area. A wall twice as high gets four times the thrust, and eight times the overturning moment at its foot.<span class="sym">$P$ — thrust per metre of wall (kN/m); $\gamma$ — unit weight of the soil (kN/m³); $H$ — height of the retained soil (m)</span></span>
+<h2>Which pressure for which wall?</h2>
+<p>A free-standing retaining wall can move at its top. It needs only about 1 to 4 mm of movement per metre of height in sand, so it reaches the active state by itself and is designed for active pressure. A basement wall is held at the bottom by its slab and at the top by the floor. It cannot give way, so it gets the pressure at rest, half as much again in sand of 30°. Passive pressure is an ally: it holds the foot of a wall or of a sheet pile in the ground. But full passive resistance in sand takes 10 to 40 mm of movement per metre, far more than most structures can stand, so designers count on only a part of it. The same pushing back against a sinking footing appears as the passive wedge on the page about <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a>. Whether a wall then slides or tips is a question of <a href="../../01-forces-loads/toppling-sliding/index.html">toppling and sliding</a>.</p>
+<h2>Drain the water</h2>
+<p>A wall that has stood for years can fail after heavy rain. Below the water table the grains are buoyed up and push a little less, but the water adds its own pressure, and the sum is far larger. This is <a href="../../05-foundations-soils/effective-stress/index.html">effective stress</a> at work. That is why good walls have gravel, a drain pipe at the foot and weep holes: the drain is as important as the concrete. Clay behind a wall is awkward in other ways. It drains badly, it can swell, creep or freeze, and the cohesion that lets it stand by itself for a while can vanish when it gets wet.</p>
+<div class="callout"><b>Pitfalls</b>Treating soil like a heavy liquid with one fixed pressure: the wall's movement changes it ninefold for sand of 30°. Counting on passive resistance from soil that somebody may later dig away. And trusting a cut that "stands by itself": clay and damp sand can hold for hours or days and then fall at once.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Retaining walls of more than garden height, basement walls, excavation support and anything that adds load or water behind an existing wall. A wall that leans, bulges or cracks needs an engineer soon. This page explains the pressures; it is not a design method.</div>
+<p><b>About the model.</b> A smooth, upright wall 4 m high holds back level sand with 18 kN/m³ above the water table and 20 kN/m³ below it, no cohesion. The end values are Rankine's and Jáky's. The movements needed to reach them are those listed for medium dense sand by the California road department: 2 mm per metre of height for active and 20 mm per metre for passive pressure. The smooth curve between them is our own simple interpolation; real curves depend on the soil. Water stands still behind the wall. Friction between wall and soil is left out; it lowers the active pressure slightly and raises the passive one. Movements are drawn 15 times too large. Real walls are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: the wall stands still in sand of 30°. $K$ = 0.5, and the thrust is 72 kN on each metre of wall, 1.33 m above the foot.</li>
+  <li>Slide the wall away by 2 mm per metre (8 mm in all): the thrust falls by a third, to 48 kN. More movement changes nothing further.</li>
+  <li>Now push it into the soil: at 2 mm per metre the thrust is already 140 kN, but the full 432 kN needs 20 mm per metre, 80 mm in all. That is nine times the active value.</li>
+  <li>Back in the active state, let the water rise to the surface: the thrust jumps from 48 to 106 kN, and 78 of them are water. Compare a load of 10 kPa on dry ground: it adds only 13 kN.</li>
+</ul></div>
+<div class="refs">References: C.-A. de Coulomb, "Essai sur une application des règles de maximis et minimis à quelques problèmes de statique, relatifs à l'architecture" (Académie Royale des Sciences, Paris, 1773, printed 1776); W. J. M. Rankine, "On the Stability of Loose Earth", Philosophical Transactions of the Royal Society 147 (1857), pp. 9–27; J. Jáky, "A nyugalmi nyomás tényezője" (The coefficient of earth pressure at rest), Magyar Mérnök- és Építész-Egylet Közlönye (1944); California Department of Transportation, "Trenching and Shoring Manual" (2025), chapter 4, table 4-1; N. C. Samtani and E. A. Nowatzki, "Soils and Foundations Reference Manual", volume II, FHWA NHI-06-089 (Federal Highway Administration, 2006), chapter 10; OSHA, "Trenching and Excavation Safety" and 29 CFR 1926.652.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a smooth 4 m wall, level sand: Rankine active/passive, Jaky at rest, and the movement between them ----
+const H = 4, GAM = 18, GSAT = 20, GW = 9.81, DA = 2, DP = 20, EX = 15;      // DA, DP: movement (mm per m of height) for full active / passive pressure
+const P = new L.Plot("#c", { height: 340, xlim: [-5.2, 7.8], ylim: [-0.75, 5.6], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 210, xlim: [-6, 25], ylim: [0, 3.3], pad: { l: 46, r: 12, t: 12, b: 40 } });
+const ui = L.controls("#ctl", {
+  d: { label: "wall movement (per metre of height)", min: -6, max: 25, step: 0.5, value: 0, fmt: (v) => (v === 0 ? "stands still" : Math.abs(v) + " mm " + (v < 0 ? "away from the soil" : "into the soil")) },
+  phi: { label: "friction angle φ", min: 25, max: 40, step: 1, value: 30, fmt: (v) => v + "°" },
+  q: { label: "load on the ground behind the wall", min: 0, max: 40, step: 5, value: 0, fmt: (v) => v + " kPa" },
+  zw: { label: "water table behind the wall", min: 0, max: 4, step: 0.25, value: 4, fmt: (v) => (v >= 4 ? "drained (below the foot)" : v === 0 ? "at the surface" : v + " m deep") },
+  btns: { type: "buttons", items: [{ label: "▶ Move the wall", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => draw());
+function coef(phi) { const s = Math.sin(phi * Math.PI / 180); return { a: (1 - s) / (1 + s), o: 1 - s, p: (1 + s) / (1 - s) }; }
+function Kof(d, phi) { const k = coef(phi), t = Math.min(1, Math.abs(d) / (d < 0 ? DA : DP)), e = 1 - (1 - t) ** 2; return d < 0 ? k.o - (k.o - k.a) * e : k.o + (k.p - k.o) * e; }
+const svE = (z, zw) => GAM * Math.min(z, zw) + (GSAT - GW) * Math.max(0, z - zw), uW = (z, zw) => GW * Math.max(0, z - zw);
+function thrust(K, q, zw) { const hw = H - zw; let P1 = 0, M1 = 0; const n = 400; for (let i = 0; i < n; i++) { const z = (i + 0.5) * H / n, s = (K * (svE(z, zw) + q) + uW(z, zw)) * H / n; P1 += s; M1 += s * (H - z); } return { P: P1, arm: M1 / P1, water: GW * hw * hw / 2 }; }
+function poly(pl, pts, col, a, stroke, lw) { const c = pl.ctx; c.save(); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(pl.X(x), pl.Y(y)) : c.moveTo(pl.X(x), pl.Y(y)))); c.closePath(); if (col) { c.globalAlpha = a; c.fillStyle = col; c.fill(); } if (stroke) { c.globalAlpha = 1; c.strokeStyle = stroke; c.lineWidth = lw || 1.5; c.stroke(); } c.restore(); }
+const R = L.Random(5), grains = L.range(420).map(() => [R.u() * 9 - 1, R.u() * 4]);
+function draw() {
+  const { d, phi, q, zw } = ui.v, K = Kof(d, phi), k = coef(phi), T = thrust(K, q, zw), ink = L.col("ink"), ink2 = L.col("ink2"), x = d * H / 1000 * EX, rad = Math.PI / 180;   // x: back face of the wall, drawn
+  P.clear();
+  poly(P, [[x, 0], [7.8, 0], [7.8, H], [x, H]], L.col("s4"), 0.2);
+  if (zw < H) poly(P, [[x, 0], [7.8, 0], [7.8, H - zw], [x, H - zw]], L.col("s1"), 0.24);
+  P.rect(-5.2, -0.75, 7.8, 0, { color: ink2, alpha: 0.22 });
+  grains.forEach(([gx, gy]) => { if (gx > x + 0.08 && gx < 7.7 && gy > 0.06 && gy < 3.94) P.dot(gx, gy, { r: 1.7, color: ink2, alpha: 0.5, ring: false }); });
+  // wedge on the move
+  const act = d < 0, t = Math.min(1, Math.abs(d) / (act ? DA : DP)), ang = (act ? 45 + phi / 2 : 45 - phi / 2) * rad, wx = H / Math.tan(ang);
+  P.clip(true);
+  if (d !== 0) { const col = L.col(act ? "s3" : "s8"), up = act ? -0.06 * t : 0.22 * t;
+    poly(P, [[x, 0], [x + wx, H], [x, H]], col, 0.12 + 0.2 * t); if (!act) poly(P, [[x, H], [x + wx, H], [x + 0.1, H + up]], col, 0.12 + 0.2 * t);
+    P.line([x, Math.min(7.8, x + wx)], [0, Math.min(H, (7.8 - x) * Math.tan(ang))], { color: col, width: 1 + 2 * t, dash: t >= 1 ? null : [6, 4] });
+    const mx = x + wx * 0.36, my = act ? 2.9 : 2.75, l = 0.75; act ? P.arrow(mx + l * Math.cos(ang) / 2, my + l * Math.sin(ang) / 2, mx - l * Math.cos(ang) / 2, my - l * Math.sin(ang) / 2, { color: col, width: 3, head: 10 }) : P.arrow(mx - l * Math.cos(ang) / 2, my - l * Math.sin(ang) / 2, mx + l * Math.cos(ang) / 2, my + l * Math.sin(ang) / 2, { color: col, width: 3, head: 10 });
+    P.text(Math.round(ang / rad) + "°", x + 0.75, act ? 0.32 : 0.17, { size: 11.5, weight: 700 }); }
+  P.clip(false);
+  P.line([x, 7.8], [H, H], { color: ink, width: 1.8 });
+  if (zw < H) { P.line([x, 7.8], [H - zw, H - zw], { color: L.col("s1"), width: 2 }); P.text("▽ water table", 7.7, H - zw - 0.2, { size: 11, align: "right", color: ink }); }
+  if (q > 0) { for (let s = x + 0.3; s < 7.7; s += 0.6) P.arrow(s, H + 0.15 + 0.35 + q / 80, s, H + 0.06, { color: L.col("s5"), width: 1.8, head: 6 }); P.text(q + " kPa", 7.7, H + 0.75 + q / 80, { size: 12, weight: 700, align: "right" }); }
+  // wall
+  P.rect(x - 0.32, -0.25, x, H + 0.25, { color: L.col("surface"), alpha: 1 }); P.rect(x - 0.32, -0.25, x, H + 0.25, { color: ink2, alpha: 0.8, stroke: ink, width: 1.4 });
+  if (d !== 0) P.line([0, 0], [0, H + 0.5], { color: ink2, width: 1.2, dash: [3, 3] });
+  // pressure diagram on the free side of the wall
+  const pk = (z, kk) => kk * (svE(z, zw) + q) + uW(z, zw), base = pk(H, K), rest = pk(H, k.o), sc = 3.3 / Math.max(base, rest, 30), xw = x - 0.4, zs = L.linspace(0, H, 41);
+  const prof = (f) => [[xw, H], ...zs.map((z) => [xw - f(z) * sc, H - z]), [xw, 0]];
+  poly(P, prof((z) => pk(z, K)), L.col("s2"), 0.3, L.col("s2"), 2.2);
+  if (zw < H) poly(P, prof((z) => uW(z, zw)), L.col("s1"), 0.45, L.col("s1"), 1.6);
+  if (d !== 0) P.polyline(zs.map((z) => [xw - pk(z, k.o) * sc, H - z]), { color: ink2, width: 1.6, dash: [5, 4] });
+  for (let z = 0.8; z <= 3.7; z += 0.55) if (pk(z, K) * sc > 0.25) P.arrow(xw, H - z, xw - pk(z, K) * sc, H - z, { color: L.col("s2"), width: 1.6, head: 6 });
+  P.text(L.fmt(base, 0) + " kPa", xw - base * sc / 2, -0.24, { size: 12, weight: 700, align: "center" });
+  P.arrow(xw - 0.02, T.arm, -4.75, T.arm, { color: L.col("s8"), width: 4, head: 13 }); P.text("P = " + L.fmt(T.P, 0) + " kN/m", -5.1, T.arm + 0.42, { size: 13, weight: 700 });
+  P.text((d === 0 ? "at rest" : t >= 1 ? (act ? "active" : "passive") : "between at rest and " + (act ? "active" : "passive")) + ": K = " + L.fmt(K, 2), -5.1, 5.25, { size: 14, weight: 700, color: ink });
+  P.text("movement drawn " + EX + "× too large", 7.7, 5.3, { size: 11, align: "right", color: ink2 });
+  // K against movement
+  Q.setLimits([-6, 25], [0, k.p * 1.12]); Q.clear().axes({ xlabel: "movement (mm per metre)", ylabel: "K" }); Q.text("← away", -0.4, k.p * 0.55, { size: 11.5, align: "right", color: ink2 }); Q.text("into the soil →", 0.4, k.p * 0.85, { size: 11.5, color: ink2 });
+  [[k.a, "s3", ""], [k.o, "ink2", "at rest K0 = " + L.fmt(k.o, 2) + ", below it active Ka = " + L.fmt(k.a, 2)], [k.p, "s8", "passive Kp = " + L.fmt(k.p, 2)]].forEach(([v, col, s], i) => { Q.hline(v, { color: L.col(col), width: 1.4, dash: [5, 4] }); if (s) Q.text(s, i === 2 ? -5.7 : 24.7, v, { size: 11.5, align: i === 2 ? "left" : "right", dy: -9, color: ink }); });
+  Q.vline(0, { color: ink2, width: 1 }); const ds = L.linspace(-6, 25, 400); Q.polyline(ds.map((v) => [v, Kof(v, phi)]), { color: L.col("s2"), width: 3 }); Q.dot(d, K, { r: 7, color: L.col("s7") });
+  L.readout("#ro", {
+    "coefficient K now": L.fmt(K, 3), "pressure at the foot": L.fmt(base, 1) + " kPa", "thrust on the wall": L.fmt(T.P, 0) + " kN per metre",
+    "of which water": L.fmt(T.water, 0) + " kN per metre", "acts above the foot": L.fmt(T.arm, 2) + " m", "wall has moved": L.fmt(Math.abs(d) * H, 0) + " mm" + (d === 0 ? "" : d < 0 ? " away" : " in"),
+  });
+}
+P.ondraw = draw; Q.ondraw = draw;
+let grab = null;
+P.interact({ down(x) { const wx = ui.v.d * H / 1000 * EX; if (Math.abs(x - wx + 0.16) > 0.6) return false; grab = x - wx; return true; }, drag(x) { if (grab === null) return; ui.set("d", L.clamp(Math.round((x - grab) / EX / H * 1000 * 2) / 2, -6, 25), false); draw(); }, up() { grab = null; } });
+Q.interact({ down(x) { ui.set("d", L.clamp(Math.round(x * 2) / 2, -6, 25), false); draw(); return true; }, drag(x) { ui.set("d", L.clamp(Math.round(x * 2) / 2, -6, 25), false); draw(); } });
+L.legend("#leg", [{ label: "pressure on the wall", color: L.col("s2"), kind: "box" }, { label: "part from water", color: L.col("s1"), kind: "box" }, { label: "pressure at rest, to compare", color: L.col("ink2"), kind: "dash" }, { label: "total thrust P", color: L.col("s8"), kind: "line" }]);
+let da = 0, leg = 0;
+const loop = L.loop((dt) => { if (leg === 0) { da = Math.max(-3, da - 1.5 * dt); if (da <= -3) leg = 1; } else da = Math.min(21, da + 5 * dt); ui.set("d", Math.round(da * 2) / 2, false); draw(); if (leg === 1 && da >= 21) { da = 0; leg = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Move the wall", "⏸ Pause"]);
+function init() { da = 0; leg = 0; }
+function reset() { Object.entries({ d: 0, phi: 30, q: 0, zw: 4 }).forEach(([a, b]) => ui.set(a, b, false)); init(); draw(); }
+
+// ---- mechanism flow: 4 m of sand with 30 degrees: at rest, active, passive, the thrust, then water ----
+(() => {
+  const phi = 30, k = coef(phi), sv0 = GAM * H, Wt = thrust(k.a, 0, 0), rad = Math.PI / 180;
+  const scene = (g, o = {}) => {                         // o.x: wall shift in m (drawn), o.wedge: "a" | "p", o.wa: strength 0..1, o.water
+    const s = Math.min((g.H - 74) / 4.3, g.W / 11.5), X0 = g.W * 0.4, y0 = g.H - 30, X = (m) => X0 + m * s, Y = (m) => y0 - m * s, x = o.x || 0, xr = (g.W - 8 - X0) / s;
+    g.line([[X(x), Y(0)], [X(xr), Y(0)], [X(xr), Y(H)], [X(x), Y(H)]], { close: true, fill: g.a("s4", 0.22), color: "axis", lw: 1 });
+    if (o.water) g.line([[X(x), Y(0)], [X(xr), Y(0)], [X(xr), Y(H * o.water)], [X(x), Y(H * o.water)]], { close: true, fill: g.a("s1", 0.3), color: "s1", lw: 1.5 });
+    if (o.wedge) { const a = (o.wedge === "a" ? 60 : 30) * rad, w = H / Math.tan(a), v = o.wa, up = o.wedge === "a" ? -0.12 * v : 0.3 * v, t = o.wedge === "a" ? "s3" : "s8", xe = Math.min(xr, x + w), ye = (xe - x) * Math.tan(a);
+      g.line([[X(x), Y(0)], [X(xe), Y(ye)], [X(xe), Y(H)], [X(x), Y(H + up)]], { close: true, fill: g.a(t, 0.32), color: t, lw: 2.4 }); }
+    g.line([[8, Y(0)], [g.W - 8, Y(0)]], { color: "ink", lw: 2 });
+    g.box(X(x) - 14, Y(H) - 10, 14, H * s + 20, { fill: "ink2", stroke: "ink", r: 1, lw: 1.2 });
+    if (o.x) g.line([[X(0), Y(H) - 22], [X(0), Y(0)]], { color: "ink2", lw: 1.2, dash: [4, 4] });
+    return { s, X, Y, x, xl: X(x) - 18 };
+  };
+  const tri = (g, S, base, pxPerKPa, tone, a = 1, y0m = 0) => { if (a <= 0) return; const w = base * pxPerKPa; g.line([[S.xl, S.Y(H)], [S.xl - w, S.Y(0)], [S.xl, S.Y(0)]], { close: true, fill: g.a(tone, 0.28), color: tone, lw: 2, alpha: a }); for (let z = 1; z < H; z += 0.6) if (w * z / H > 12) g.arrow(S.xl, S.Y(H - z), S.xl - w * z / H, S.Y(H - z), { color: tone, lw: 1.8, head: 6, alpha: a }); };
+  const lab = (g, S, s, w, a = 1) => g.text(S.xl - w / 2, S.Y(0) + 15, s, { size: 12.5, bold: true, alpha: a });
+  const px = (g) => (g.W * 0.3) / 216;                   // px per kPa so that the passive diagram just fits
+  const steps = [
+    { how: 0, title: "The weight of the soil above", dur: 3.5,
+      text: "A wall holds back 4 m of dry sand (18 kN/m³, friction angle 30°). At its foot, the sand above presses down with $18 \\times 4 = 72$ kPa.",
+      draw(g, p) { const S = scene(g), a = g.seg(p, 0.1, 0.8); for (let i = 0; i < 4; i++) { const z = i + 1; if (a * 4 > i) g.arrow(S.X(1.4), S.Y(H - i) + 4, S.X(1.4), S.Y(H - i) + 4 + (S.s - 8) * Math.min(1, a * 4 - i), { color: "s7", lw: 2 + i * 1.2, head: 8 }); } g.chip(S.X(1.4) + 16, S.Y(0) - 16, "72 kPa down", { tone: "s7", align: "left", alpha: g.seg(p, 0.7, 0.95) }); } },
+    { how: 1, title: "At rest it also pushes sideways", dur: 4,
+      text: "The wall does not move. The sand passes on half of that pressure sideways: $K_0 = 1 - \\sin 30^\\circ = 0.5$, so 36 kPa at the foot and less higher up.",
+      draw(g, p) { const S = scene(g), a = g.seg(p, 0.1, 0.7), w = 36 * px(g) * 2; tri(g, S, 36 * a, px(g) * 2, "s2"); lab(g, S, "36 kPa", w, a); g.chip(S.xl - 20, S.Y(H) + 10, "at rest: K = 0.5", { tone: "ink2", align: "right", alpha: a }); } },
+    { how: 2, title: "The wall gives way: active", dur: 4.5,
+      text: "The wall moves away by only 8 mm (drawn much larger). A wedge with a 60° slope starts to slide after it, but friction holds it back. The push falls to $K_a = 1/3$: 24 kPa at the foot.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.7), S = scene(g, { x: -0.22 * a, wedge: "a", wa: a }), b = 36 - 12 * a; tri(g, S, b, px(g) * 2, "s2"); g.line([[S.xl, S.Y(H)], [S.xl - 36 * px(g) * 2, S.Y(0)]], { color: "ink2", lw: 1.5, dash: [5, 4] }); lab(g, S, b.toFixed(0) + " kPa", b * px(g) * 2); g.arrow(S.X(1.25), S.Y(3.1), S.X(0.8), S.Y(3.1 - 0.78), { color: "s3", lw: 3.5, head: 10, alpha: a }); g.chip(S.xl - 20, S.Y(H) + 10, "active: K = 0.33", { tone: "s3", align: "right", alpha: a }); } },
+    { how: 3, title: "The wall is pushed in: passive", dur: 5,
+      text: "Now something presses the wall 80 mm into the sand, ten times as far. A long wedge with a 30° slope must be shoved up and out, and friction resists that too. The pressure climbs to $K_p = 3$: 216 kPa at the foot. (Pressure is drawn at half the scale here.)",
+      draw(g, p) { const a = g.seg(p, 0.05, 0.75), S = scene(g, { x: 0.7 * a, wedge: "p", wa: a }), b = 36 + 180 * a, w = b * px(g); tri(g, S, b, px(g), "s8"); g.line([[S.xl, S.Y(H)], [S.xl - 36 * px(g), S.Y(0)]], { color: "ink2", lw: 1.5, dash: [5, 4] }); lab(g, S, b.toFixed(0) + " kPa", w); g.arrow(S.X(2.2), S.Y(2.2), S.X(3.3), S.Y(2.2 + 0.64), { color: "s8", lw: 3.5, head: 10, alpha: a }); g.chip(S.xl - 20, S.Y(H) + 10, "passive: K = 3", { tone: "s8", align: "right", alpha: a }); } },
+    { how: 4, title: "Add up the triangle", dur: 4,
+      text: "Back to the usual case, active. The area of the triangle is the thrust: $\\tfrac12 \\times 24 \\times 4 = 48$ kN on every metre of wall. It acts one third of the way up, 1.33 m above the foot.",
+      draw(g, p) { const S = scene(g, { x: -0.22, wedge: "a", wa: 1 }), a = g.seg(p, 0.2, 0.7), xx = S.xl - 24 * px(g) * 2; tri(g, S, 24, px(g) * 2, "s2", 1 - 0.5 * a); lab(g, S, "24 kPa", 24 * px(g) * 2); g.arrow(S.xl, S.Y(H / 3), S.xl - (24 * px(g) * 2 + 40) * a, S.Y(H / 3), { color: "s8", lw: 5, head: 13, alpha: a }); g.chip(S.xl - 20, S.Y(H) + 10, "P = 48 kN per metre", { tone: "s8", align: "right", alpha: g.seg(p, 0.5, 0.8) }); g.text(xx - 14, S.Y(H / 6), "1.33 m", { size: 12, bold: true, align: "right", alpha: a }); g.arrow(xx - 8, S.Y(0) - 2, xx - 8, S.Y(H / 3) + 6, { color: "ink2", lw: 1.5, head: 6, alpha: a }); } },
+    { how: 5, title: "Rain fills the soil", dur: 5,
+      text: "The drain is blocked and water rises to the top. The buoyed-up sand pushes less, " + (Wt.P - Wt.water).toFixed(1) + " kN, but the water adds " + Wt.water.toFixed(1) + " kN: together " + Wt.P.toFixed(1) + " kN, more than twice as much as before.",
+      draw(g, p) { const a = g.seg(p, 0.05, 0.7), S = scene(g, { x: -0.22, water: Math.max(0.001, a) }), q = px(g) * 2, soil = g.lerp(24, k.a * (GSAT - GW) * H, a), wat = GW * H * a, h = H * a; tri(g, S, soil, q, "s2"); if (a > 0.02) g.line([[S.xl, S.Y(h)], [S.xl - soil * q * 1 , S.Y(0)], [S.xl - (soil + wat) * q, S.Y(0)]], { close: true, fill: g.a("s1", 0.45), color: "s1", lw: 2 });
+        g.text(S.xl - soil * q / 2, S.Y(0) + 15, "sand", { size: 12, bold: true }); g.text(S.xl - (soil + wat / 2) * q, S.Y(0) + 15, "water", { size: 12, bold: true, alpha: a }); g.chip(S.xl - 20, S.Y(H) + 10, "P = " + g.lerp(48, Wt.P, a).toFixed(0) + " kN per metre", { tone: "s8", align: "right" }); } },
+  ];
+  L.flow({ title: "Watch the soil push on a wall", steps, height: (w) => Math.max(290, Math.min(345, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

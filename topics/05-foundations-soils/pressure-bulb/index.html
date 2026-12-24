@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress under a footing: the pressure bulb</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="pressure-bulb">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand on a thick mattress. Right under your feet it is squeezed hard; a hand's width deeper, less; near the bottom, hardly at all. Your weight has not disappeared: it has spread out over more and more of the mattress. Soil under a footing does the same. If you join all the points where the added stress is, say, a tenth of the pressure under the footing, you get a rounded shape like an onion or a light bulb hanging below it: the pressure bulb. Its size follows the size of the footing. Lie down on the mattress and you press on more of it, less hard but deeper. So a wide footing reaches soil that a narrow one never feels, and two footings close together share one larger bulb.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The footing hands its load $P$ to the soil right below it as a pressure $q = P/A$.</li>
+    <li>Deeper down, the same load is carried by a wider and wider area of soil, so the added stress $\sigma_z$ gets smaller.</li>
+    <li>Boussinesq's formula gives the added stress at every point. Joining the points with equal stress draws the pressure bulb; the line at $0.1\,q$ is usually taken as its edge.</li>
+    <li>Make the footing twice as wide at the same pressure and the whole bulb becomes twice as deep.</li>
+    <li>Put a second footing beside it and the stresses add up: the two bulbs merge into one that reaches deeper.</li>
+  </ol>
+</div>
+<h2>Boussinesq (1885): pushing on an endless elastic block</h2>
+<p>Joseph Boussinesq, a French mathematician, worked out in 1885 what a single force does to an endless elastic block when it presses on its flat top. Add up many such small forces and you have the stress under a footing of any shape. Before that, foundation designers had to rely on experience: in Chicago in 1873 the architect Frederick Baumann taught that separate footings sized in proportion to their loads would keep a building level. That was a great step forward, but as a history of Chicago's foundations later pointed out, the squeezing of a deep bed of clay is hardly changed by how the footings on top are arranged, because at depth their bulbs have merged.</p>
+$$ \sigma_z = \frac{3P}{2\pi z^2}\cdot\frac{1}{\left[1 + (r/z)^2\right]^{5/2}} $$
+<span class="fx"><b>In words:</b> under a single force, the added vertical stress falls with the square of the depth and fades quickly to the side. Straight below the force ($r = 0$) it is $0.48\,P/z^2$: at twice the depth, a quarter. Notice that no stiffness appears in the formula. In an even soil, soft or stiff, the stress spreads the same way; only the settlement differs.<span class="sym">$\sigma_z$ — added vertical stress (kPa = kN/m²); $P$ — force (kN); $z$ — depth below the surface (m); $r$ — sideways distance from the line of the force (m)</span></span>
+$$ \sigma_z = \frac{q}{\pi}\left(\alpha + \sin\alpha\,\cos 2\beta\right) $$
+<span class="fx"><b>In words:</b> under a long strip footing the added stress depends only on how wide the strip looks from the point in the soil. Close to the footing it fills the whole view ($\alpha = \pi$) and the stress is the full $q$; from far below it is a thin slit and the stress is small. Because only an angle matters, a strip twice as wide looks the same from twice the depth: the bulb scales with the width. A square footing follows the same rule, with a longer formula used in the lab.<span class="sym">$q$ — pressure under the footing (kPa); $\alpha$ — angle at which the strip is seen from the point (radians); $\beta$ — angle between the vertical and the middle of that view</span></span>
+$$ \sigma_z \approx \frac{q\,B^2}{(B + z)^2} $$
+<span class="fx"><b>In words:</b> the quick version for a square footing, called the 2:1 method. Pretend the load spreads as a pyramid whose sides slope at 2 down to 1 out. After a depth $z$ the width has grown from $B$ to $B + z$. Then divide the load by that larger area. It gives an average over the pyramid's base, so it is lower than the true value right under the centre at shallow depth and close to it deeper down.<span class="sym">$B$ — width of the square footing (m)</span></span>
+<h2>Why the size of the bulb matters</h2>
+<p>Settlement comes from the soil that feels a noticeable extra stress. Engineers often stop counting where the added stress has dropped to 10 to 15 % of the pressure under the footing. That depth is about 1.5 to 2 widths for a square footing and 4 to 6 widths for a long strip, and it sets how deep boreholes must go. A loading test on a small steel plate only squeezes the soil just below it; a soft clay layer 8 m down stays unnoticed, but a wide raft will find it and <a href="../../05-foundations-soils/consolidation/index.html">settle slowly</a>. The bulb also explains how a new building can damage its neighbour: its load reaches sideways under the old footings, which then sink a little more on that side. That is one cause of <a href="../../05-foundations-soils/differential-settlement/index.html">differential settlement</a>.</p>
+<p>The stress in the bulb is added to what the ground already carries: the weight of the soil itself, described on the page on <a href="../../05-foundations-soils/effective-stress/index.html">effective stress</a>. At 2 m depth 60 kPa from a footing may more than double the stress in the soil; the same 60 kPa at 20 m would hardly be noticed. Whether the soil right under the footing fails is a different question, that of <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a>.</p>
+<div class="callout"><b>Pitfalls</b>"Make the footing wider and it will settle less" is only true for the same load. At the same pressure a wider footing settles more, because its bulb is deeper. And the 10 % line is not a boundary: beyond it the stress keeps fading, it does not stop.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Planning a site investigation, choosing foundations and judging what a new building does to its neighbours. These need boreholes, soil tests and a geotechnical engineer. This page explains the physics; it is not a design method.</div>
+<p><b>About the model.</b> The lab uses the exact elastic solutions for an even pressure on the surface of a uniform, endless, elastic soil: the strip formula above, and for squares the corner formula obtained by adding up Boussinesq's point loads over a rectangle. The picture is a slice through the middle of the footings. Real footings are buried and fairly stiff, so the pressure under them is not perfectly even, and real ground is layered. The results are still accepted as good estimates of the stress. All loads and sizes are example values. Real foundations are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: a square footing 2 m wide with 200 kPa (a load of 800 kN). At the marked point, 4 m deep, only 21.6 kPa is left, 11 % of the pressure. The 10 % line ends 4.2 m down, about two widths.</li>
+  <li>Make it 4 m wide at the same 200 kPa: the stress at 4 m triples to 67.2 kPa and the bulb reaches 8.3 m, twice as deep.</li>
+  <li>Back at 2 m, switch to a long strip: the bulb now reaches 12.7 m, more than six widths, because the load can only spread to two sides.</li>
+  <li>Back to the square, tick the second footing with a 1 m gap and drag the point between them, to 6 m depth: each footing alone gives 8.8 kPa there, both together 17.6 kPa. The merged bulb reaches 5.6 m instead of 4.2 m.</li>
+</ul></div>
+<div class="refs">References: J. Boussinesq, "Application des potentiels à l'étude de l'équilibre et du mouvement des solides élastiques" (Gauthier-Villars, Paris, 1885); N. C. Samtani and E. A. Nowatzki, "Soils and Foundations Reference Manual", volume I, FHWA NHI-06-088 (Federal Highway Administration, 2006), chapter 2; N. A. Tsytovich, "Soil Mechanics" (Mir, Moscow, 1976), strip and rectangular loads; US Army Corps of Engineers, "Settlement Analysis", EM 1110-1-1904 (1990), appendix C; R. B. Peck, "History of Building Foundations in Chicago", University of Illinois Engineering Experiment Station Bulletin 373 (1948).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- added vertical stress under one or two footings on a uniform elastic half-space ----
+const P = new L.Plot("#c", { height: 380, xlim: [-10, 10], ylim: [-15, 1.8], pad: { l: 40, r: 8, t: 8, b: 8 }, equal: true });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas><div id="leg2"></div>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 230, xlim: [0, 200], ylim: [-15, 0], pad: { l: 44, r: 12, t: 10, b: 40 } });
+let pt = [0, 4];                                         // the point the reader drags: x (m), depth z (m)
+const ui = L.controls("#ctl", {
+  shape: { type: "select", label: "footing", options: { sq: "square pad", st: "long strip (seen from its end)" }, value: "sq" },
+  B: { label: "footing width B", min: 1, max: 6, step: 0.25, value: 2, fmt: (v) => v + " m" },
+  q: { label: "pressure under the footing q", min: 50, max: 400, step: 10, value: 200, fmt: (v) => v + " kPa" },
+  two: { type: "check", label: "second, equal footing beside it", value: false },
+  gap: { label: "gap between the two footings", min: 0, max: 12, step: 0.5, value: 1, fmt: (v) => v + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Widen the footing", primary: true, id: "play" }, { label: "Reset", onClick: () => { reset(); } }] },
+}, () => draw());
+const strip = (x, z, B) => { const a1 = Math.atan2(x + B / 2, z), a2 = Math.atan2(x - B / 2, z), a = a1 - a2; return (a + Math.sin(a) * Math.cos(a1 + a2)) / Math.PI; };
+const corner = (l, b, z) => { const r1 = l * l + z * z, r2 = b * b + z * z, r3 = Math.sqrt(l * l + b * b + z * z); return (Math.atan(l * b / (z * r3)) + l * b * z / r3 * (1 / r1 + 1 / r2)) / (2 * Math.PI); };
+const square = (x, z, B) => 2 * (corner(x + B / 2, B / 2, z) - corner(x - B / 2, B / 2, z));
+const infl = (shape, x, z, B) => (z < 0.02 ? (Math.abs(x) <= B / 2 ? 1 : 0) : shape === "st" ? strip(x, z, B) : square(x, z, B));
+const centres = () => (ui.v.two ? [0, ui.v.B + ui.v.gap] : [0]);
+const total = (x, z) => centres().reduce((s, c) => s + infl(ui.v.shape, x - c, z, ui.v.B), 0);   // share of q
+function bulbDepth(level = 0.1) {                        // deepest point of the line sigma = level * q
+  const c = centres(), xs = c.length > 1 ? L.linspace(0, c[1], 41) : [0]; let best = 0;
+  for (const x of xs) { let lo = 0.05, hi = 90; if (total(x, lo) < level && total(x, c.length > 1 ? c[1] : 1) < level) continue; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; total(x, m) > level ? (lo = m) : (hi = m); } best = Math.max(best, lo); }
+  return best;
+}
+function draw() {
+  const { shape, B, q, two } = ui.v, c = centres(), mid = c[c.length - 1] / 2, ink = L.col("ink");
+  P.setLimits([mid - 9, mid + 9], [-15, 1.8]); P.clear();
+  // stress on a grid, then smooth lookup (keeps redraws quick)
+  const nx = 90, nz = 70, x0 = P.xlim[0], x1 = P.xlim[1], G = [];
+  for (let j = 0; j <= nz; j++) { const row = []; const z = 15.2 * (j / nz) ** 1.5; for (let i = 0; i <= nx; i++) row.push(total(x0 + (x1 - x0) * i / nx, z)); G.push(row); }
+  const f = (x, y) => { if (y > 0) return 0; const u = L.clamp((x - x0) / (x1 - x0), 0, 0.99999) * nx, v = L.clamp((-y / 15.2), 0, 0.99999) ** (2 / 3) * nz, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j; return (G[j][i] * (1 - a) + G[j][i + 1] * a) * (1 - b) + (G[j + 1][i] * (1 - a) + G[j + 1][i + 1] * a) * b; };
+  const surf = L.hex2rgb(L.col("surface")), hot = L.hex2rgb(L.col("s2"));
+  P.field((x, y) => (y > 0 ? surf : L.mix(surf, hot, 0.1 + 0.8 * Math.min(1, f(x, y)) ** 0.6)), { res: 4 });
+  P.contour(f, [0.8, 0.6, 0.4, 0.3, 0.2, 0.05], { color: L.col("ink2"), width: 1 });
+  P.contour(f, [0.1], { color: L.col("s1"), width: 3 });
+  // ground and footings
+  P.line([x0, x1], [0, 0], { color: ink, width: 2 });
+  c.forEach((cx) => { P.rect(cx - B / 2, 0, cx + B / 2, 0.55, { color: L.col("ink2"), alpha: 0.75, stroke: ink, width: 1.2 }); P.arrow(cx, 1.7, cx, 0.6, { color: L.col("s8"), width: 3, head: 9 }); });
+  for (let d = 0; d <= 15; d += 5) P.text(d + (d === 15 ? " m" : ""), P.pl - 6, P.Y(-d), { px: true, size: 11, color: L.col("ink2"), align: "right" });
+  P.text("depth", P.pl - 6, P.Y(-2.5), { px: true, size: 11, color: L.col("ink2"), align: "right" });
+  // contour labels under the first footing (only where they fit)
+  const xl = two ? mid : 0, zl = L.linspace(15, 0.1, 150), at = [P.X(pt[0]), P.Y(-pt[1])]; let last = -9;
+  [0.8, 0.6, 0.4, 0.3, 0.2, 0.05].forEach((lv) => { const z = zl.find((zz) => total(xl, zz) > lv); if (!z || z > 14.7) return; const py = P.Y(-z), px = P.X(xl); if (py - last < 15 || Math.hypot(px - at[0], py - at[1]) < 26) return; P.text(Math.round(lv * 100) + " %", px, py, { px: true, size: 11, weight: 500, align: "center", color: ink }); last = py; });
+  let wide = [0, 0]; for (let z = 0.3; z < 13; z += 0.3) { let x = c[c.length - 1]; while (x < x1 && total(x, z) > 0.1) x += 0.1; if (x > wide[0]) wide = [x, z]; }
+  if (wide[0] < x1 - 2.5) P.text("10 % of q", wide[0], -wide[1], { size: 11.5, weight: 700, color: L.col("s1"), dx: 8 });
+  const s = total(pt[0], pt[1]) * q;
+  P.dot(pt[0], -pt[1], { r: 7, color: L.col("s7") });
+  P.text(L.fmt(s, 1) + " kPa", pt[0], -pt[1], { size: 12.5, weight: 700, color: ink, dx: 12 });
+  // stress against depth below the point's position
+  const zs = L.linspace(0.05, 15, 160), one = zs.map((z) => infl(shape, pt[0], z, B) * q), all = zs.map((z) => total(pt[0], z) * q);
+  const e21 = zs.map((z) => (shape === "st" ? q * B / (B + z) : q * B * B / (B + z) ** 2));
+  Q.setLimits([0, q * 1.05], [-15, 0]); Q.clear().axes({ xlabel: "added stress σz (kPa)", ylabel: "depth (m)", yfmt: (v) => String(Math.abs(v)) });
+  Q.vline(0.1 * q, { color: L.col("s1"), width: 1.6, dash: [2, 3] });
+  Q.polyline(zs.map((z, i) => [e21[i], -z]), { color: L.col("ink2"), width: 1.6, dash: [6, 4] });
+  Q.polyline(zs.map((z, i) => [one[i], -z]), { color: L.col("s3"), width: 2.4 });
+  if (two) Q.polyline(zs.map((z, i) => [all[i], -z]), { color: L.col("s2"), width: 2.8 });
+  Q.dot(s, -pt[1], { r: 6, color: L.col("s7") });
+  L.legend("#leg2", [{ label: "footing 1 alone, below the point", color: L.col("s3"), kind: "line" }, ...(two ? [{ label: "both footings", color: L.col("s2"), kind: "line" }] : []), { label: "2:1 estimate (footing 1, under its middle)", color: L.col("ink2"), kind: "dash" }, { label: "10 % of q", color: L.col("s1"), kind: "dash" }]);
+  const bd = bulbDepth();
+  L.readout("#ro", {
+    "stress at the point": L.fmt(s, 1) + " kPa (" + L.fmt(100 * s / q, 0) + " % of q)",
+    "from footing 1 alone": L.fmt(infl(shape, pt[0], pt[1], B) * q, 1) + " kPa",
+    "depth of the 10 % line": L.fmt(bd, 1) + " m (" + L.fmt(bd / B, 1) + " widths)",
+    "load on each footing": shape === "st" ? L.fmt(q * B, 0) + " kN per metre" : L.fmt(q * B * B, 0) + " kN",
+  });
+}
+P.ondraw = draw; Q.ondraw = draw;
+const setPt = (x, y) => { pt = [L.clamp(Math.round(x * 4) / 4, -12, 26), L.clamp(Math.round(-y * 4) / 4, 0.25, 14.5)]; draw(); };
+P.interact({ down(x, y) { setPt(x, y); return true; }, drag(x, y) { setPt(x, y); } });
+L.legend("#leg", [{ label: "added stress (stronger colour = more)", color: L.col("s2"), kind: "box" }, { label: "10 % line: edge of the bulb", color: L.col("s1"), kind: "line" }, { label: "point you can drag", color: L.col("s7"), kind: "dot" }]);
+let Ba = 1;
+const loop = L.loop((dt) => { Ba = Math.min(6, Ba + 1.2 * dt); ui.set("B", Math.round(Ba * 4) / 4, false); draw(); if (Ba >= 6) { Ba = 1; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Widen the footing", "⏸ Pause"]);
+function init() { Ba = 1; }
+function reset() { pt = [0, 4]; ui.set("shape", "sq", false); ui.set("B", 2, false); ui.set("q", 200, false); ui.set("two", false, false); ui.set("gap", 1, false); init(); draw(); }
+
+// ---- mechanism flow: a 2 m square footing with 200 kPa, then a 4 m one, then two of them ----
+(() => {
+  const q = 200, I = (x, z, B) => infl("sq", x, z, B);
+  // outline of a contour of the sum of footings (centres cs, width B) as a closed list of points, in metres
+  const outline = (cs, B, lv) => { const F = (x, z) => cs.reduce((s, c) => s + I(x - c, z, B), 0), m = cs[cs.length - 1] / 2; let zmax = 0.05; for (let z = 0.05; z < 20; z += 0.01) if (F(m, z) > lv || F(0, z) > lv) zmax = z;
+    const R = [], n = 44; for (let k = 0; k <= n; k++) { const z = 0.03 + (zmax - 0.03) * (1 - (1 - k / n) ** 2); let lo = -1, w = 0; for (let x = 0; x < 14; x += 0.02) if (F(m + x, z) > lv) { w = x; lo = 1; } if (lo > 0) R.push([m + w, z]); }
+    return [...R, ...R.slice().reverse().map(([x, z]) => [2 * m - x, z])]; };
+  const lv = [0.1, 0.2, 0.4, 0.7], one2 = lv.map((v) => outline([0], 2, v)), one4 = lv.map((v) => outline([0], 4, v)), pair = lv.slice(0, 2).map((v) => outline([0, 3], 2, v));
+  const D2 = 4.17, D4 = 8.35, Dp = 5.553;
+  const V = (g) => { const s = (g.H - 62) / 9.6, gy = 50; return { s, X: (x) => g.W * 0.36 + x * s, Y: (z) => gy + z * s }; };
+  const ground = (g, v) => { g.ctx.save(); g.ctx.globalAlpha = 0.14; g.ctx.fillStyle = g.c("s4"); g.ctx.fillRect(8, v.Y(0), g.W - 16, g.H - v.Y(0) - 6); g.ctx.restore(); g.line([[8, v.Y(0)], [g.W - 8, v.Y(0)]], { color: "ink", lw: 2 });
+    for (let z = 2; z <= 8; z += 2) g.text(14, v.Y(z), z + " m", { size: 11, color: "ink2", align: "left" }); };
+  const foot = (g, v, x, B, a = 1, load) => { g.box(v.X(x - B / 2), v.Y(0) - 14, B * v.s, 14, { fill: "ink2", stroke: "ink", r: 2, lw: 1, alpha: a }); if (a > 0) g.arrow(v.X(x), v.Y(0) - 44, v.X(x), v.Y(0) - 16, { color: "s8", lw: 3, head: 9, alpha: a }); if (load) g.text(v.X(x) + 10, v.Y(0) - 34, load, { size: 12, bold: true, align: "left", alpha: a }); };
+  const bulb = (g, v, set, a = 1, dx = 0) => set.forEach((o, k) => g.line(o.map(([x, z]) => [v.X(x + dx), v.Y(z)]), { close: true, fill: g.a("s2", 0.16 * a), color: k === 0 ? "s1" : "ink2", lw: k === 0 ? 2.6 : 1, alpha: a }));
+  const rx = (g) => g.W * 0.8;
+  const steps = [
+    { how: 0, title: "The footing presses on the soil", dur: 3.5,
+      text: "A column brings 800 kN down to a square footing 2 m wide. Spread over $2 \\times 2 = 4$ m², that is a pressure of $q = 200$ kPa on the soil right below.",
+      draw(g, p) { const v = V(g); ground(g, v); foot(g, v, 0, 2, 1, "P = 800 kN"); for (let k = -2; k <= 2; k++) g.arrow(v.X(k * 0.42), v.Y(0) + 3, v.X(k * 0.42), v.Y(0) + 3 + 30 * g.seg(p, 0.1, 0.7), { color: "s2", lw: 2.4, head: 7 }); g.chip(rx(g), v.Y(1), "q = 200 kPa", { tone: "s2", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "The load spreads as it goes down", dur: 4.5,
+      text: "Each layer passes the load on to a wider one. The arrows get shorter but there are more of them: under the middle of the footing 200 kPa has become " + (q * I(0, 2, 2)).toFixed(0) + " kPa at 2 m depth and " + (q * I(0, 4, 2)).toFixed(0) + " kPa at 4 m.",
+      draw(g, p) { const v = V(g); ground(g, v); foot(g, v, 0, 2);
+        [0.02, 2, 4].forEach((z, k) => { const a = g.seg(p, 0.05 + 0.28 * k, 0.3 + 0.28 * k), h = 1.45 * v.s; g.line([[v.X(-4), v.Y(z)], [v.X(4), v.Y(z)]], { color: "axis", lw: 1, alpha: a }); for (let x = -3.6; x <= 3.61; x += 0.4) { const s = I(x, z, 2); if (s > 0.03) g.arrow(v.X(x), v.Y(z), v.X(x), v.Y(z) + h * s + 4, { color: "s2", lw: 2, head: 5, alpha: a }); } g.chip(rx(g), v.Y(z) + 13, (k ? (q * I(0, z, 2)).toFixed(0) : "200") + " kPa in the middle", { tone: "s2", alpha: a }); }); } },
+    { how: 2, title: "Lines of equal stress draw the bulb", dur: 4,
+      text: "Join the points with 70, 40, 20 and 10 % of $q$. The nested curves are the pressure bulb. Its 10 % line reaches 4.2 m down, about twice the width of the footing.",
+      draw(g, p) { const v = V(g); ground(g, v); for (let k = 3; k >= 0; k--) bulb(g, v, [one2[k]].concat([]), 0, 0); lv.forEach((_, i) => { const k = 3 - i, a = g.seg(p, 0.05 + 0.2 * i, 0.25 + 0.2 * i); g.line(one2[k].map(([x, z]) => [v.X(x), v.Y(z)]), { close: true, fill: g.a("s2", 0.16 * a), color: k === 0 ? "s1" : "ink2", lw: k === 0 ? 2.8 : 1.2, alpha: a }); }); foot(g, v, 0, 2);
+        const a = g.seg(p, 0.75, 1); g.line([[v.X(0), v.Y(D2)], [rx(g) - 58, v.Y(D2)]], { color: "s1", lw: 1.2, dash: [4, 3], alpha: a }); g.chip(rx(g), v.Y(D2), "10 % line: 4.2 m", { tone: "s1", alpha: a }); } },
+    { how: 3, title: "Twice as wide, twice as deep", dur: 4.5,
+      text: "Same pressure of 200 kPa, but a footing 4 m wide (3200 kN). The bulb keeps its shape and doubles in size: the 10 % line now lies " + D4.toFixed(1) + " m down. The point at 4 m feels " + (q * I(0, 4, 4)).toFixed(0) + " kPa instead of " + (q * I(0, 4, 2)).toFixed(0) + ".",
+      draw(g, p) { const v = V(g), k = g.seg(p, 0.1, 0.7), sc = 1 + k; ground(g, v); one2.forEach((o, i) => g.line(o.map(([x, z]) => [v.X(x * sc), v.Y(z * sc)]), { close: true, fill: g.a("s2", 0.14), color: i === 0 ? "s1" : "ink2", lw: i === 0 ? 2.8 : 1.2 })); g.line(one2[0].map(([x, z]) => [v.X(x), v.Y(z)]), { close: true, color: "s1", lw: 1.4, dash: [4, 4] }); foot(g, v, 0, 2 * sc);
+        g.dot(v.X(0), v.Y(4), 6, { tone: "s7" }); g.chip(rx(g), v.Y(4), "at 4 m: " + (q * I(0, 4, 2 * sc)).toFixed(0) + " kPa", { tone: "s7" }); g.chip(rx(g), v.Y(D2 * sc) + (k < 0.2 ? 26 : 0), "10 % line: " + (D2 * sc).toFixed(1) + " m", { tone: "s1" }); } },
+    { how: 4, title: "Two footings, one bigger bulb", dur: 4.5,
+      text: "Two of the 2 m footings, 1 m apart. Below them the stresses add up and the two bulbs merge: the 10 % line sinks from 4.2 m to " + Dp.toFixed(1) + " m, although neither footing got any bigger.",
+      draw(g, p) { const v = V(g), a = g.seg(p, 0, 0.35), m = g.seg(p, 0.45, 0.8), S = (x) => v.X(x - 1.5); ground(g, v); [0, 3].forEach((c, i) => g.line(one2[0].map(([x, z]) => [S(x + c), v.Y(z)]), { close: true, color: "s1", lw: 1.6, dash: [4, 4], alpha: i ? a : 1, fill: g.a("s2", 0.12 * (i ? a : 1)) })); if (m > 0) pair.forEach((o, k) => g.line(o.map(([x, z]) => [S(x), v.Y(z)]), { close: true, fill: g.a("s2", 0.16 * m), color: k ? "ink2" : "s1", lw: k ? 1.2 : 2.8, alpha: m })); foot(g, v, -1.5, 2); foot(g, v, 1.5, 2, a);
+        g.chip(rx(g), v.Y(D2) - 4, "alone: 4.2 m", { tone: "ink2" }); g.chip(rx(g), v.Y(Dp) + 6, "together: " + Dp.toFixed(1) + " m", { tone: "s1", alpha: m }); } },
+  ];
+  L.flow({ title: "Watch the load spread into the ground", steps, height: (w) => Math.max(330, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>

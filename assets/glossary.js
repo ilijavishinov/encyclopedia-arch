@@ -11,7 +11,7 @@
   G("load path", "The chain of members (slab, beam, column or wall, footing) that carries a load from where it lands down into the ground; every link must be present and strong enough.", "load-paths");
   G("dead load|permanent load|permanent action", "The weight that is always there: the structure itself, floor screeds, finishes, ceilings and fixed services, usually given in kN/m².", "dead-loads");
   G("live load|imposed load|variable load", "Load that comes and goes, such as people, furniture and stored goods; codes give it as a uniform pressure for each type of use.", "live-loads");
-  G("footing|pad footing|spread footing", "The widened base of a column or wall that spreads its force over enough ground for the soil to carry it safely.", "load-paths");
+  G("footing|pad footing|spread footing", "The widened base of a column or wall that spreads its force over enough ground for the soil to carry it safely.", "shallow-foundations");
   G("progressive collapse", "A chain reaction in which the failure of one member overloads its neighbours, which fail in turn, so a local failure brings down a large part of a building.", "robustness");
   G("support reaction|reaction force", "The force a support exerts back on a structure to hold it in place; it is found from the equilibrium of the structure.", "equilibrium");
   G("free-body diagram|free body diagram", "A sketch of one piece of a structure cut free from everything it touches, with all the forces acting on it drawn in, used to apply the equilibrium equations.", "equilibrium");
@@ -481,6 +481,26 @@
   G("Unified Soil Classification System|USCS", "The American system that names soils with letters, such as SW for well-graded sand or CH for fat clay, from their grain sizes and plasticity (ASTM D2487).", "soil-classification");
   G("frost heave", "The lifting of the ground when ice layers grow in a frozen fine soil that can draw up water; silts are the worst.", "soil-classification");
   G("lean clay|fat clay", "Clay of low plasticity (CL, liquid limit under 50 %) and of high plasticity (CH, 50 % or more); fat clays swell and shrink the most.", "soil-classification");
+
+  G("pressure bulb|pressure bulbs|bulb of pressure", "The rounded zone under a footing in which the added stress is above a chosen share, usually 10 %, of the pressure under the footing; it is about two widths deep under a square footing and six under a long strip.", "pressure-bulb");
+  G("Boussinesq's formula|Boussinesq's solution", "The stress that a force on the surface causes at any point of a uniform elastic ground, worked out by Joseph Boussinesq in 1885.", "pressure-bulb");
+  G("2:1 method|2:1 estimate", "A quick estimate of the stress below a footing: at a depth z the load is taken as spread evenly over an area wider and longer than the footing by z.", "pressure-bulb");
+  G("differential settlement|uneven settlement", "The difference in sinking between two parts of the same building; it distorts walls and frames, while an even settlement does not.", "differential-settlement");
+  G("angular distortion", "The difference in settlement between two neighbouring footings divided by the distance between them; about 1/500 is safe for most frames and 1/300 cracks panels.", "differential-settlement");
+  G("strip footing|strip footings|strip foundation", "A long, continuous footing under a wall or a row of columns.", "shallow-foundations");
+  G("raft foundation|mat foundation|raft", "One thick reinforced slab under the whole building that spreads its load and bridges soft spots.", "shallow-foundations");
+  G("skin friction|shaft friction|side friction", "The grip of the soil along the side of a pile, which holds the pile back when it is loaded.", "piles");
+  G("end bearing|end-bearing pile", "The resistance of the soil or rock under the tip of a pile; an end-bearing pile gets most of its capacity there.", "piles");
+  G("friction pile|friction piles", "A pile that gets most of its capacity from the grip of the soil along its side.", "piles");
+  G("negative skin friction|downdrag", "The downward pull on a pile when the soft soil around it settles more than the pile; it adds to the load.", "piles");
+  G("bored pile|bored piles|drilled shaft", "A pile made by drilling a hole and filling it with reinforced concrete, instead of hammering in a finished pile.", "piles");
+  G("underpinning", "Strengthening the foundation of an existing building by carrying its load to deeper or firmer ground.", "piles");
+  G("earth pressure|lateral earth pressure", "The sideways pressure of soil on a wall; it depends on the depth, the friction angle and which way the wall moves.", "earth-pressure");
+  G("active pressure|active earth pressure", "The smallest sideways pressure of soil, reached when the wall gives way a little and a wedge of soil starts to follow it.", "earth-pressure");
+  G("passive pressure|passive earth pressure|passive resistance", "The largest sideways resistance of soil, reached when a wall is pushed far into it and a wedge is driven up and out.", "earth-pressure");
+  G("pressure at rest|at-rest pressure|at-rest earth pressure", "The sideways pressure of soil on a wall that does not move at all, such as a basement wall held by the floors.", "earth-pressure");
+  G("earth pressure coefficient", "The ratio K of the sideways to the vertical effective stress in soil: about 1/3 (active), 1/2 (at rest) and 3 (passive) for sand with a 30° friction angle.", "earth-pressure");
+  G("retaining wall|retaining walls", "A wall that holds back soil where the ground level steps up.", "earth-pressure");
 
   window.GLOSSARY = out;
 })();

@@ -61,13 +61,13 @@ Form and efficiency: material per span | for the same span and load a beam needs
 ## Foundations & soils
 Soils: grains, water & classification | soils are named by grain size and plasticity, and sand, silt and clay behave so differently under load and water that the name predicts the foundation | soil-classification
 Effective stress | soil grains carry the total stress minus the water pressure in the pores, and that effective stress, not the total, controls soil strength and settlement | effective-stress
-Stress under a footing: the pressure bulb | load from a footing spreads and fades with depth, so a wide footing stresses soil much deeper than a narrow one, and nearby footings' bulbs overlap
+Stress under a footing: the pressure bulb | load from a footing spreads and fades with depth, so a wide footing stresses soil much deeper than a narrow one, and nearby footings' bulbs overlap | pressure-bulb
 Bearing capacity | soil under a footing fails by a wedge pushing soil sideways and up, and its capacity grows with soil friction, cohesion, footing width and depth | bearing-capacity
 Settlement & consolidation | clay settles slowly as water squeezes out of its pores, with time that grows with the square of the drainage path | consolidation
-Differential settlement & cracking | uneven settlement bends and twists a building, and the angular distortion between columns predicts cracks running diagonally toward the low point
-Shallow foundations: pads, strips & rafts | a footing spreads load to a pressure the soil can take, and an off-centre load or moment tilts the pressure until the heel lifts
-Piles: end bearing & skin friction | piles carry load down to strong layers by friction along their sides and bearing at their tips, with capacity building up layer by layer
-Lateral earth pressure | soil pushes sideways on walls, least when the wall leans away (active), more at rest and most when the wall is pushed into the soil (passive)
+Differential settlement & cracking | uneven settlement bends and twists a building, and the angular distortion between columns predicts cracks running diagonally toward the low point | differential-settlement
+Shallow foundations: pads, strips & rafts | a footing spreads load to a pressure the soil can take, and an off-centre load or moment tilts the pressure until the heel lifts | shallow-foundations
+Piles: end bearing & skin friction | piles carry load down to strong layers by friction along their sides and bearing at their tips, with capacity building up layer by layer | piles
+Lateral earth pressure | soil pushes sideways on walls, least when the wall leans away (active), more at rest and most when the wall is pushed into the soil (passive) | earth-pressure
 Retaining walls: sliding, overturning & bearing | a retaining wall must not slide, tip or overload the soil under its toe, and drainage behind it matters as much as its size
 Slope stability | a slope fails when the driving weight along a curved slip surface exceeds the soil's resistance, and rising groundwater lowers that resistance
 

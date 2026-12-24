@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential settlement &amp; cracking</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="differential-settlement">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hold a picture frame by its left side and let the right side drop a little. The rectangle turns into a leaning parallelogram: one diagonal gets longer, the other shorter. A brick wall between two columns is such a frame filled with something brittle. If the whole building sinks by the same amount, nothing in it changes shape and nobody notices, apart from the doorstep and the pipes. If one footing sinks more than its neighbour, the wall between them is pulled out of square. Brick, block and plaster can take hardly any stretching, so the wall tears across the diagonal that got longer. That is why settlement cracks run at a slant, and why their direction tells you which end went down.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The building presses on every footing, but the soil is not equally stiff everywhere, or the loads are not equal.</li>
+    <li>The footing on softer soil sinks more. What counts is the difference $\delta$ between neighbours, not the total.</li>
+    <li>Spread over the distance $\ell$ between the footings, this gives the angular distortion $\beta = \delta/\ell$: the panel leans out of square.</li>
+    <li>One diagonal of the panel is stretched. When the stretch is more than the brickwork can take, a crack opens straight across it, climbing towards the end that sank.</li>
+    <li>Compare $\beta$ with limits found from real buildings: about 1/500 is safe for most frames, 1/300 cracks panels, 1/150 threatens the structure.</li>
+  </ol>
+</div>
+<h2>Learning from 98 buildings</h2>
+<p>Buildings on soft ground have always warned their owners. In Chicago the Federal Building stood on a thick concrete mat. Because the loads on it were very unequal, it sank unevenly; the mat was said to have broken up after settling about 14 inches (36 cm), and the building was pulled down in 1896. In 1956 Alec Skempton and Donald MacDonald collected 98 cases of settled buildings, damaged and undamaged, and looked for the measure that best separated the two groups. It was not the total settlement. The bending of the building mattered most, and because that is hard to measure they proposed the angular distortion between neighbouring columns, with cracks in panels and walls likely above 1/300. Later authors refined the picture for different structures, but these round numbers are still in use.</p>
+$$ \beta = \frac{\delta}{\ell} $$
+<span class="fx"><b>In words:</b> the angular distortion is how much more one footing sinks than the next, divided by the distance between them. It is a slope. The same 20 mm difference is harmless over 12 m (1/600) and cracks walls over 5 m (1/250).<span class="sym">$\beta$ — angular distortion (no unit, usually written as a fraction such as 1/500); $\delta$ — difference in settlement between two neighbouring footings (mm); $\ell$ — distance between them (mm)</span></span>
+$$ \varepsilon_{max} \approx \frac{\beta}{2} $$
+<span class="fx"><b>In words:</b> a panel that is simply pushed out of square by a small angle $\beta$ is stretched most along lines at 45°, by about half that angle. At $\beta = 1/300$ that is 0.17 %, or 1.7 mm per metre. Brickwork shows visible cracks from roughly 0.05 to 0.15 % of stretch, so the limits from real buildings and the simple geometry agree quite well. Real walls also bend, and windows and doors concentrate the stretching at their corners.<span class="sym">$\varepsilon_{max}$ — largest tensile strain in the panel (no unit)</span></span>
+<h2>Reading the cracks</h2>
+<p>If the middle of a building sinks more than its ends it <b>sags</b>: the cracks on the left half climb to the right and those on the right half climb to the left, so together they lean towards each other like a roof over the sunken part. If the ends drop, or the middle is pushed up, it <b>hogs</b>: the cracks fan outwards like a V. Hogging is worse for plain masonry, because the top of the wall is stretched and nothing holds it together there, while at the bottom of a sagging wall the foundation helps. The US Army Corps of Engineers therefore lists 1/1000 for sagging but only 1/2000 for hogging of plain load-bearing walls. A rule used by building inspectors follows from the same geometry: draw a line at right angles to a slanting crack, and its lower end points to the place that sank. It has exceptions, because shrinkage, heat and <a href="../../02-materials/thermal-movement/index.html">thermal movement</a> make cracks too.</p>
+<p>How bad is a crack? A widely used scale, published by John Burland and colleagues in 1977, goes by how easy the repair is. Cracks up to about 1 mm disappear with normal redecorating, up to 5 mm they can be filled, 5 to 15 mm need a mason, 15 to 25 mm mean replacing parts of the wall, and beyond that the structure itself may be in danger. Whether a crack is still growing matters as much as its width.</p>
+<h2>Where the difference comes from</h2>
+<p>The usual causes are soft or filled ground under one part of the building, a heavy part built next to a light one, a clay layer that gets thicker towards one side, a <a href="../../05-foundations-soils/pressure-bulb/index.html">pressure bulb</a> from a new neighbour, clay shrinking near trees, leaking drains and lowered groundwater. In clay the difference may take years to appear, as explained on the page on <a href="../../05-foundations-soils/consolidation/index.html">consolidation</a>. Designers have three answers: make the settlements more equal (size the <a href="../../05-foundations-soils/shallow-foundations/index.html">footings</a> for equal settlement, or go down to firm soil with <a href="../../05-foundations-soils/piles/index.html">piles</a>), make the base so stiff that it moves as one piece (a raft), or let the building follow the ground, with movement joints that cut it into short, independent parts.</p>
+<div class="callout"><b>Pitfalls</b>Total settlement is not the danger sign it seems to be: a building that sinks 100 mm evenly can be free of cracks, while 20 mm on one side may split a wall. If the whole building leans like a rigid block, the lean must be taken off first, because leaning alone does not distort the panels, although a tilt of about 1/250 can already be seen. And not every crack means settlement.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Judging structural cracks, monitoring a building that moves, and any underpinning. Call a structural engineer if a crack is wider than about 5 mm, if it keeps growing, if doors and windows start to jam, or if a wall bulges or leans. You can safely note the date and photograph the crack with a ruler beside it. This page explains the pattern; it does not replace an inspection.</div>
+<p><b>About the model.</b> Four equal footings carry a two-storey building with three bays. Each footing sinks by the pressure times the softness of its own soil (millimetres for every 100 kPa); neighbouring footings do not influence each other. The building simply follows the ground. A real one is stiff, bridges over soft spots and evens out part of the difference. The soil values and the building are made up. Cracks are drawn where $\beta$ passes the limit for the chosen kind of wall; their number and thickness only suggest the severity and are not a prediction of crack width. Movements are drawn 30 times too large.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: the right end stands on soft soil. The footings sink 15, 15, 18 and 42 mm. The last bay has 24 mm over 6 m, that is $\beta$ = 1/250, and its panels crack, climbing to the right, towards the footing that sank.</li>
+  <li>Choose the even, soft ground: every footing sinks 45 mm, more than any footing did before, yet $\beta$ is zero and nothing cracks.</li>
+  <li>Choose the soft middle. $\beta$ is 1/400 in the outer bays: a frame with brick panels just gets through, but switch to a plain brick wall and it cracks (limit 1/1000 for sagging). The cracks lean towards each other. Now choose soft ends: the same 1/400, but hogging, and the cracks fan out in a V.</li>
+  <li>Back at the soft right end, widen the bays from 6 to 9 m: the same 24 mm now gives 1/375 and the cracks in the frame's panels disappear. You can also drag any footing up or down.</li>
+</ul></div>
+<div class="refs">References: A. W. Skempton and D. H. MacDonald, "The allowable settlement of buildings", Proceedings of the Institution of Civil Engineers (1956); US Army Corps of Engineers, "Settlement Analysis", EM 1110-1-1904 (1990), chapter 2 (limits of angular distortion); J. B. Burland, B. B. Broms and V. F. B. de Mello, "Behaviour of foundations and structures", 9th International Conference on Soil Mechanics and Foundation Engineering (Tokyo, 1977); M. D. Boscardin and E. J. Cording, "Building response to excavation-induced settlement", Journal of Geotechnical Engineering, ASCE (1989); B. B. Sheil and B. A. McCabe, "Numerical modelling of pile foundation angular distortion", Soils and Foundations (2015), with a review of published limits; R. B. Peck, "History of Building Foundations in Chicago", University of Illinois Engineering Experiment Station Bulletin 373 (1948).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- four footings on uneven soil, a two-storey building with three bays that follows them ----
+const EX = 30, HS = 3;                                   // drawing exaggeration, storey height (m)
+const SOIL = { right: [10, 10, 12, 28], even: [30, 30, 30, 30], mid: [10, 20, 20, 10], ends: [20, 10, 10, 20], firm: [8, 8, 8, 8] };
+let soft = SOIL.right.slice(), grow = 1;                 // mm of settlement per 100 kPa; share of the load applied
+const P = new L.Plot("#c", { height: 380, xlim: [-2.4, 20.4], ylim: [-6, 7.2], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 210, xlim: [-0.6, 4.4], ylim: [0, 8], pad: { l: 50, r: 12, t: 12, b: 30 } });
+const ui = L.controls("#ctl", {
+  soil: { type: "select", label: "soil under the four footings", options: { right: "soft at the right end", even: "soft but even", mid: "soft in the middle", ends: "soft at both ends", firm: "firm and even", own: "your own (drag the footings)" }, value: "right" },
+  kind: { type: "select", label: "building", options: { frame: "frame with brick panels", wall: "plain load-bearing brick wall" }, value: "frame" },
+  q: { label: "pressure under each footing", min: 50, max: 250, step: 10, value: 150, fmt: (v) => v + " kPa" },
+  L: { label: "distance between footings", min: 4, max: 10, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Add the load slowly", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, (key) => { if (key === "soil" && SOIL[ui.v.soil]) soft = SOIL[ui.v.soil].slice(); grow = 1; draw(); });
+function state() {
+  const s = soft.map((c) => c * ui.v.q / 100 * grow), l = ui.v.L * 1000;                                  // settlements (mm)
+  const beta = [0, 1, 2].map((i) => (s[i + 1] - s[i]) / l);                                             // signed: + = right end lower
+  const dev = [1, 2].map((i) => s[i] - (s[0] + (s[3] - s[0]) * i / 3)), D = Math.abs(dev[0]) > Math.abs(dev[1]) ? dev[0] : dev[1];   // + = below the chord = sagging
+  const mode = Math.abs(D) < 0.5 ? "none" : D > 0 ? "sagging" : "hogging";
+  const limit = ui.v.kind === "frame" ? 1 / 300 : mode === "hogging" ? 1 / 2000 : 1 / 1000;
+  return { s, beta, D, mode, limit };
+}
+const frac = (b) => (Math.abs(b) < 1 / 20000 ? "0" : "1/" + Math.round(1 / Math.abs(b)));
+// a stepped crack from (x0,y0) to (x1,y1), given in px
+function crack(ctx, x0, y0, x1, y1, lw, col) {
+  const n = 7; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x0, y0);
+  for (let k = 0; k < n; k++) { const xa = x0 + (x1 - x0) * (k + 1) / n, ya = y0 + (y1 - y0) * k / n, yb = y0 + (y1 - y0) * (k + 1) / n; ctx.lineTo(xa, ya); ctx.lineTo(xa, yb); }
+  ctx.stroke(); ctx.restore();
+}
+function draw() {
+  const S = state(), l = ui.v.L, xs = [0, 1, 2, 3].map((i) => i * l), y = S.s.map((v) => -v / 1000 * EX), c = P.ctx, ink = L.col("ink"), ink2 = L.col("ink2");
+  P.setLimits([-2.4, 3 * l + 2.4], [-6, 7.2]); P.clear();
+  // soil: a firm base and one block per footing, stronger colour = softer
+  P.rect(P.xlim[0], -6, P.xlim[1], -0.55, { color: L.col("s4"), alpha: 0.12 });
+  xs.forEach((x, i) => { P.rect(x - 1.5, -5.4, x + 1.5, -0.55 + y[i], { color: L.col("s4"), alpha: 0.12 + 0.55 * Math.min(1, soft[i] / 40), stroke: ink2, width: 1 });
+    P.text(L.fmt(soft[i], 0) + " mm", x, -4.55, { size: 11, align: "center", color: ink }); P.text("per 100 kPa", x, -5.05, { size: 10.5, align: "center", color: ink2 }); });
+  P.line([P.xlim[0], P.xlim[1]], [-0.55, -0.55], { color: ink, width: 1.5 });
+  P.line([P.xlim[0] + 0.3, P.xlim[1] - 0.3], [2 * HS, 2 * HS], { color: ink2, width: 1.2, dash: [5, 4] });
+  P.text("original level of the roof", P.xlim[0] + 0.3, 2 * HS + 0.4, { size: 11, color: ink2 });
+  // panels
+  for (let i = 0; i < 3; i++) for (let f = 0; f < 2; f++) {
+    const b = S.beta[i], over = Math.abs(b) / S.limit, q = [[xs[i], y[i] + f * HS], [xs[i + 1], y[i + 1] + f * HS], [xs[i + 1], y[i + 1] + (f + 1) * HS], [xs[i], y[i] + (f + 1) * HS]].map(([a, d]) => [P.X(a), P.Y(d)]);
+    c.save(); c.beginPath(); q.forEach((p, k) => (k ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fillStyle = L.col(ui.v.kind === "wall" ? "s2" : "s1"); c.globalAlpha = 0.16; c.fill(); c.globalAlpha = 1; c.strokeStyle = ink2; c.lineWidth = 1; c.stroke();
+    c.globalAlpha = 0.35; for (let r = 1; r < 6; r++) { c.beginPath(); c.moveTo(q[0][0], q[0][1] + (q[3][1] - q[0][1]) * r / 6); c.lineTo(q[1][0], q[1][1] + (q[2][1] - q[1][1]) * r / 6); c.stroke(); } c.restore();
+    if (over > 1 + 1e-9) {
+      const n = Math.min(3, Math.floor(over) || 1), lo = b > 0 ? [q[0], q[1], q[2], q[3]] : [q[1], q[0], q[3], q[2]];      // lo[0]: foot of the crack (the end that stayed up), lo[2]: its head
+      for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 0.22, at = (u, v) => { const X0 = lo[0][0] + (lo[1][0] - lo[0][0]) * u, yb = lo[0][1] + (lo[1][1] - lo[0][1]) * u, yt = lo[3][1] + (lo[2][1] - lo[3][1]) * u; return [X0, yb + (yt - yb) * v]; };
+        const A = at(L.clamp(0.24 + off, 0.03, 0.97), 0.06), B = at(L.clamp(0.76 + off, 0.03, 0.97), 0.94); crack(c, ...A, ...B, Math.min(4, 1.4 + 0.8 * over), L.col("s8")); }
+    }
+  }
+  // columns (frame) and footings
+  if (ui.v.kind === "frame") { xs.forEach((x, i) => P.line([x, x], [y[i], y[i] + 2 * HS], { color: ink, width: 5 })); [1, 2].forEach((f) => P.line(xs, y.map((v) => v + f * HS), { color: ink, width: 4 })); }
+  else P.line([xs[0], ...xs, xs[3]], [y[0], ...y.map((v) => v + 2 * HS), y[3]], { color: ink, width: 2 });
+  P.line(xs, y, { color: ink, width: 2 });
+  xs.forEach((x, i) => { P.rect(x - 0.85, y[i] - 0.55, x + 0.85, y[i], { color: ink2, alpha: 0.85, stroke: ink, width: 1 }); P.text("ABCD"[i] + ": " + L.fmt(S.s[i], 0) + " mm", x, y[i] - 0.95, { size: 12, weight: 700, align: "center" }); });
+  P.text("movements drawn " + EX + "× too large", P.xlim[1] - 0.2, 6.85, { size: 11, align: "right", color: ink2 });
+  // angular distortion of each bay
+  const mm = S.beta.map((b) => Math.abs(b) * 1000), top = Math.max(8, Math.max(...mm) * 1.15);
+  Q.setLimits([-0.6, 4.4], [0, top]); Q.clear().axes({ ylabel: "β (mm per metre)", xticks: [], grid: false });
+  [[2, "1/500: safe limit for frames", "s3"], [1000 / 300, "1/300: panels crack", "s4"], [1000 / 150, "1/150: structural damage", "s8"]].concat(ui.v.kind === "wall" ? [[S.limit * 1000, S.mode === "hogging" ? "1/2000: plain wall, hogging" : "1/1000: plain wall, sagging", "s7"]] : []).forEach(([v, t, col]) => { Q.hline(v, { color: L.col(col), width: 1.8, dash: [6, 4] }); Q.text(t, 4.36, v, { size: 11, align: "right", dy: -7, color: ink }); });
+  Q.bars([0, 1, 2], mm, 0.3, { colors: mm.map((v) => (v / 1000 > S.limit + 1e-9 ? L.col("s8") : L.col("s1"))) });
+  ["A–B", "B–C", "C–D"].forEach((t, i) => { Q.text("bay " + t, i, 0, { size: 11.5, align: "center", dy: 14 }); Q.text(frac(S.beta[i]), i, mm[i], { size: 12, weight: 700, align: "center", dy: -9 }); });
+  const mb = Math.max(...S.beta.map(Math.abs)), k = S.beta.map(Math.abs).indexOf(mb);
+  L.readout("#ro", {
+    "largest settlement": L.fmt(Math.max(...S.s), 0) + " mm",
+    "largest angular distortion": mb < 1 / 20000 ? "0 (none)" : frac(mb) + " in bay " + ["A–B", "B–C", "C–D"][k],
+    "shape": S.mode === "none" ? "straight" : S.mode + ", Δ/L = " + frac(S.D / (3 * ui.v.L * 1000)),
+    "verdict": mb > 1 / 150 + 1e-9 ? "structural damage likely" : mb > S.limit + 1e-9 ? "cracks (limit " + frac(S.limit) + ")" : "no cracks (limit " + frac(S.limit) + ")",
+  });
+}
+P.ondraw = draw; Q.ondraw = draw;
+let drag = -1;
+const near = (x, y) => { const S = state(); let k = -1, d = 40; S.s.forEach((v, i) => { const e = Math.hypot(P.X(i * ui.v.L) - P.X(x), P.Y(-v / 1000 * EX - 0.3) - P.Y(y)); if (e < d) { d = e; k = i; } }); return k; };
+P.interact({ down(x, y) { drag = near(x, y); return drag >= 0; }, drag(x, y) { if (drag < 0) return; grow = 1; soft[drag] = L.clamp(Math.round((-(y + 0.3) / EX * 1000) / (ui.v.q / 100)), 2, 45); ui.set("soil", "own", false); draw(); }, up() { drag = -1; } });
+L.legend("#leg", [{ label: "soil (stronger colour = softer)", color: L.col("s4"), kind: "box" }, { label: "cracks", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { grow = Math.min(1, grow + dt / 4); draw(); if (grow >= 1) return false; });
+L.playButton(ui.els.play, loop, ["▶ Add the load slowly", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (grow >= 1) grow = 0; }, true);
+function init() { grow = 1; }
+function reset() { ui.set("soil", "right", false); ui.set("kind", "frame", false); ui.set("q", 150, false); ui.set("L", 6, false); soft = SOIL.right.slice(); init(); draw(); }
+
+// ---- mechanism flow: the last bay of the start example, footings C and D ----
+(() => {
+  const sC = 18, sD = 42, l = 6000, del = sD - sC, beta = del / l, E = 34;
+  const d0 = Math.hypot(6000, 3000), stretch = Math.hypot(6000, 3000 + del) - d0;
+  const geo = (g) => { const w = Math.min(g.W * 0.5, 380), s = w / 6; return { s, x0: g.W * 0.1, x1: g.W * 0.1 + w, yb: g.H * 0.63, h: 3 * s * 0.95, mm: (v) => v / 1000 * s * E * 0.42 }; };
+  const scene = (g, a, o = {}) => {                      // a: share of the settlement, o.panel: alpha, o.hl
+    const G = geo(g), yC = G.yb + G.mm(sC * a), yD = G.yb + G.mm(sD * a), fw = 58;
+    [[G.x0, yC, 0.2, "firmer soil"], [G.x1, yD, 0.55, "softer soil"]].forEach(([x, y, al, t]) => { g.ctx.save(); g.ctx.globalAlpha = al; g.ctx.fillStyle = g.c("s4"); g.ctx.fillRect(x - 44, y + 16, 88, g.H - 24 - y); g.ctx.restore(); g.line([[x - 44, g.H - 8], [x - 44, y + 16], [x + 44, y + 16], [x + 44, g.H - 8]], { color: "ink2", lw: 1 }); g.text(x, g.H - 18, t, { size: 11, color: "ink" }); });
+    const q = [[G.x0, yC], [G.x1, yD], [G.x1, yD - G.h], [G.x0, yC - G.h]];
+    g.line(q, { close: true, fill: g.a("s1", 0.16), color: "ink", lw: 3 });
+    for (let r = 1; r < 8; r++) g.line([[q[0][0], q[0][1] - G.h * r / 8], [q[1][0], q[1][1] - G.h * r / 8]], { color: "axis", lw: 1 });
+    [[G.x0, yC], [G.x1, yD]].forEach(([x, y]) => g.box(x - fw / 2, y, fw, 16, { fill: "ink2", stroke: "ink", r: 2, lw: 1 }));
+    return Object.assign(G, { q, yC, yD });
+  };
+  const rx = (g) => g.W * 0.8;
+  const steps = [
+    { how: 0, title: "Same load, different soil", dur: 3.5,
+      text: "Two neighbouring footings press on the ground with the same 150 kPa. The soil under the left one gives way 12 mm for every 100 kPa, the soil under the right one 28 mm.",
+      draw(g, p) { const G = scene(g, 0), a = g.seg(p, 0, 0.5); [G.x0, G.x1].forEach((x) => g.arrow(x, G.yb - G.h - 34, x, G.yb - G.h - 34 + 28 * a, { color: "s8", lw: 3, head: 9 })); g.text((G.x0 + G.x1) / 2, G.yb - G.h - 20, "150 kPa under both", { size: 12, bold: true, alpha: a }); g.chip(rx(g), G.yb - 30, "left: 12 mm per 100 kPa", { tone: "ink2", alpha: g.seg(p, 0.4, 0.7) }); g.chip(rx(g), G.yb, "right: 28 mm per 100 kPa", { tone: "ink2", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 1, title: "One footing sinks more", dur: 4,
+      text: "The left footing sinks $1.5 \\times 12 = 18$ mm, the right one $1.5 \\times 28 = 42$ mm. The difference is $\\delta = 24$ mm. (Movements are drawn far too large.)",
+      draw(g, p) { const a = g.seg(p, 0.05, 0.75), G = scene(g, a); g.line([[G.x0 - 40, G.yb], [G.x1 + 70, G.yb]], { color: "ink2", lw: 1.2, dash: [5, 4] }); g.arrow(G.x1 + 50, G.yb, G.x1 + 50, G.yD, { color: "s8", lw: 2.4, head: 7 }); g.chip(rx(g) + 12, G.yb - 60, "left sinks " + (sC * a).toFixed(0) + " mm", { tone: "ink2" }); g.chip(rx(g) + 12, G.yb - 30, "right sinks " + (sD * a).toFixed(0) + " mm", { tone: "s8" }); } },
+    { how: 2, title: "The panel is pulled out of square", dur: 4,
+      text: "Over the $\\ell = 6$ m between the footings that is an angular distortion of $\\beta = 24/6000 = 1/250$. The rectangle has become a leaning parallelogram.",
+      draw(g, p) { const G = scene(g, 1), a = g.seg(p, 0.1, 0.5); g.line([[G.x0, G.yC], [G.x1 + 24, G.yC]], { color: "s1", lw: 2, dash: [5, 4], alpha: a }); g.line([[G.x0, G.yC], [G.x1, G.yD]], { color: "s8", lw: 3.5, alpha: a }); g.arrow(G.x1 + 40, G.yC, G.x1 + 40, G.yD, { color: "s8", lw: 2.2, head: 7, alpha: a }); g.text(G.x1 + 50, (G.yC + G.yD) / 2, "δ = 24 mm", { size: 12, bold: true, align: "left", alpha: a }); g.chip(rx(g) + 12, G.yb - 60, "β = δ/ℓ = 1/250", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 3, title: "One diagonal is stretched", dur: 4,
+      text: "In a panel 6 m by 3 m, the diagonal from the upper left to the lower right corner grows by " + stretch.toFixed(0) + " mm, the other one shrinks by the same amount. That is a stretch of " + (100 * stretch / d0).toFixed(2) + " %, more than brickwork can follow.",
+      draw(g, p) { const G = scene(g, 1), a = g.seg(p, 0.05, 0.45), b = g.seg(p, 0.45, 0.8), q = G.q; g.arrow((q[3][0] + q[1][0]) / 2, (q[3][1] + q[1][1]) / 2, g.lerp((q[3][0] + q[1][0]) / 2, q[1][0], a), g.lerp((q[3][1] + q[1][1]) / 2, q[1][1], a), { color: "s2", lw: 3.5, head: 11 }); g.arrow((q[3][0] + q[1][0]) / 2, (q[3][1] + q[1][1]) / 2, g.lerp((q[3][0] + q[1][0]) / 2, q[3][0], a), g.lerp((q[3][1] + q[1][1]) / 2, q[3][1], a), { color: "s2", lw: 3.5, head: 11 }); g.line([q[0], q[2]], { color: "s1", lw: 2, dash: [5, 4], alpha: b }); g.chip(rx(g) + 12, G.yb - 60, "+" + stretch.toFixed(0) + " mm: stretched", { tone: "s2", alpha: a }); g.chip(rx(g) + 12, G.yb - 30, "−" + stretch.toFixed(0) + " mm: squeezed", { tone: "s1", alpha: b }); } },
+    { how: 3, title: "The crack opens across the stretch", dur: 4,
+      text: "The wall tears at right angles to the stretched direction. The crack starts low near the footing that stayed up and climbs towards the footing that sank.",
+      draw(g, p) { const G = scene(g, 1), a = g.seg(p, 0.1, 0.8), q = G.q, m = [(q[3][0] + q[1][0]) / 2, (q[3][1] + q[1][1]) / 2], h = G.h * 0.45, X0 = m[0] - h, Y0 = m[1] + h, n = 9; const pts = [[X0, Y0]]; for (let k = 0; k < n; k++) { pts.push([X0 + 2 * h * (k + 1) / n, Y0 - 2 * h * k / n], [X0 + 2 * h * (k + 1) / n, Y0 - 2 * h * (k + 1) / n]); } const K = Math.max(2, Math.round(a * pts.length)); g.line(pts.slice(0, K), { color: "s8", lw: 4 });
+        [[1, 1], [-1, -1]].forEach(([i, j]) => g.arrow(m[0] + 14 * i, m[1] + 14 * j, m[0] + 48 * i, m[1] + 48 * j, { color: "s2", lw: 3, head: 9, alpha: g.seg(p, 0.6, 0.9) })); g.chip(rx(g) + 12, G.yb - 60, "crack climbs to the right", { tone: "s8", alpha: g.seg(p, 0.4, 0.7) }); g.chip(rx(g) + 12, G.yb - 30, "so the right end sank", { tone: "s8", alpha: g.seg(p, 0.7, 0.95) }); } },
+    { how: 4, title: "Compare with the limits", dur: 4.5,
+      text: "1/250 is 4 mm per metre. It lies between 1/300, where panels start to crack, and 1/150, where the structure itself is in danger. At 1/500, a difference of 12 mm here, the wall would have stayed whole.",
+      draw(g, p) { const x0 = g.W * 0.1, w = g.W * 0.8, y = g.H * 0.5, X = (v) => x0 + w * v / 8, u = 4 * g.seg(p, 0, 0.7); [[0, 2, "s3", "safe"], [2, 1000 / 300, "s4", "caution"], [1000 / 300, 1000 / 150, "s2", "panels crack"], [1000 / 150, 8, "s8", "structure"]].forEach(([a, b, t, s]) => { g.box(X(a), y - 22, X(b) - X(a), 44, { fill: g.a(t, 0.35), stroke: t, r: 0, lw: 1 }); g.text(X((a + b) / 2), y, s, { size: 11.5, bold: true, max: X(b) - X(a) - 4 }); });
+        [[2, "1/500"], [1000 / 300, "1/300"], [1000 / 150, "1/150"]].forEach(([v, s]) => g.text(X(v), y + 36, s, { size: 12.5, bold: true })); g.text(X(4), y + 62, "angular distortion β (0 to 8 mm per metre)", { size: 12, color: "ink2" }); g.arrow(X(u), y - 62, X(u), y - 25, { color: "s1", lw: 3.5, head: 11 }); g.chip(X(u), y - 74, u > 0.05 ? "β = 1/" + Math.round(1000 / u) : "β = 0", { tone: "s1" }); } },
+  ];
+  L.flow({ title: "Watch a wall crack", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piles: end bearing &amp; skin friction</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="piles">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a licensed professional</b>Choosing, designing, driving, drilling and testing piles, and strengthening old foundations with new piles (underpinning), are work for a geotechnical engineer and a specialist contractor. The machines and the open shafts can kill, and a wrong guess about the ground can wreck the building and its neighbours. This page explains how piles carry load; it is not a design method.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Push a long stick into wet mud. Two things hold it up: the mud grips its sides, and at some point its tip may meet a hard layer. A pile works the same way. The grip along the side is small on every hand's width but adds up over many metres. The tip has only a small area, so in soft clay it hardly helps; but once it stands in dense sand or on rock, that small area can carry more than the whole side. An engineer therefore asks what is down there, layer by layer, and makes the pile long enough to collect the resistance the building needs.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A cap ties the pile to the column or wall and passes the load down into its head, past soil too weak for a <a href="../../05-foundations-soils/shallow-foundations/index.html">footing</a>.</li>
+    <li>As the pile starts to sink, the soil along its side holds it back. This skin friction is used up first, after a few millimetres of movement.</li>
+    <li>The friction adds up layer by layer. It grows with depth, because deeper soil presses harder against the pile.</li>
+    <li>What the side cannot carry arrives at the tip, which pushes into the soil below: end bearing. It needs more movement, some centimetres, to develop fully.</li>
+    <li>The capacity is the sum of both. Divided by a safety factor, it must be at least the load; if not, the pile is made longer, thicker, or gets company.</li>
+    <li>If the soft soil sinks around the pile, its friction turns round and pulls the pile down.</li>
+  </ol>
+</div>
+<h2>From lake villages to towers</h2>
+<p>Around the Alps, people drove wooden posts into lake shores and marshes between about 5000 and 500 BCE to keep their houses above floods; 111 of these sites are on the World Heritage List. Amsterdam stands on wooden piles that reach through soft ground into sand: its town hall, begun in 1648 and today the Royal Palace, has 13,659 of them. Modern piles are steel tubes and H-shaped beams or precast concrete, hammered or pressed in, and concrete cast in drilled holes (bored piles).</p>
+<p>How far down is firm enough? The Millennium Tower in San Francisco stands on about 940 concrete piles driven into dense sand, 15 to 26 m below the street. The piles did not break. But between that sand and the rock lie more than 45 m of clay and other sediments, and the <a href="../../05-foundations-soils/pressure-bulb/index.html">pressure bulb</a> of a whole tower reaches them. A settlement of 10 to 15 cm was predicted; by 2015 it had passed 40 cm and the tower leaned. The repair, finished in 2023, moved part of the weight onto 18 new piles that go down to the rock.</p>
+$$ Q_{ult} = \underbrace{\pi D \sum f_s\, \Delta z}_{\text{side}} + \underbrace{q_t\, \frac{\pi D^2}{4}}_{\text{tip}}, \qquad Q_{all} = \frac{Q_{ult}}{FS} $$
+<span class="fx"><b>In words:</b> walk down the pile, multiply the friction of each slice of soil by the area of pile it touches, and add everything up. Then add the pressure at the tip times the area of the tip. A pile twice as thick has twice the side but four times the tip. The safety factor covers what nobody can see underground; it can be smaller (about 2) when a pile is test-loaded on site and must be larger (up to 3.5) when the capacity is only judged from the hammer blows.<span class="sym">$Q_{ult}$ — ultimate capacity (kN); $D$ — diameter (m); $f_s$ — friction on the side (kPa = kN/m²); $\Delta z$ — thickness of the slice (m); $q_t$ — pressure the soil can take at the tip (kPa); $Q_{all}$ — allowable load (kN); $FS$ — factor of safety</span></span>
+$$ f_s = \beta\,\sigma'_v, \qquad q_t = N_t\,\sigma'_v $$
+<span class="fx"><b>In words:</b> both resistances grow with how hard the soil grains are pressed together at that depth, the <a href="../../05-foundations-soils/effective-stress/index.html">effective stress</a>. The friction is a modest share of it, about a quarter to a half. The tip pressure is many times it, because to let the tip in, the soil must be pushed aside against everything above it. That multiplier is about 3 in soft clay but 30 to 150 in sand.<span class="sym">$\sigma'_v$ — effective vertical stress at that depth (kPa); $\beta$ — friction coefficient: 0.23–0.40 for clay, 0.30–0.60 for sand; $N_t$ — tip coefficient: 3–30 for clay, 30–150 for sand (ranges after Fellenius, 1991; real values vary)</span></span>
+<h2>Friction piles, end-bearing piles and piles in company</h2>
+<p>A pile that hangs in deep clay is a <b>friction pile</b>: in clay the side often gives 80 to 90 % of the capacity. A pile that passes through mud and stands on rock or dense sand is an <b>end-bearing pile</b>. Most are a mixture. For clay loaded quickly, engineers use a second method, based on the clay's undrained strength $c_u$: friction $\alpha\,c_u$, with a factor $\alpha$ read from tests, and tip pressure $9\,c_u$. Piles are usually placed in groups under one cap, at least about three diameters apart. A group settles more than a single pile under the same load per pile, because together they press on the soil below like one large footing.</p>
+<p>All these formulas are rough. The pile itself changes the soil: hammering packs loose sand and stirs up clay, drilling loosens the walls of the hole. That is why the final word belongs to a load test, in which a pile on the site is pushed down with a jack while its movement is measured.</p>
+<div class="callout"><b>Pitfalls</b>Counting on soft soil that is itself sinking. If fresh fill is placed on clay, or the groundwater is lowered, the clay slowly settles and drags the pile down with it (negative skin friction, or downdrag). Its friction then has to be added to the load instead of the capacity. About 10 mm of movement of the soil is enough. And stopping the pile just above or barely inside the firm layer throws away most of its end bearing.</div>
+<p><b>About the model.</b> One round pile in two layers with the water table at the ground surface: soft clay (buoyant unit weight 7 kN/m³, $\beta$ = 0.23, $N_t$ = 3) over dense sand (10 kN/m³, $\beta$ = 0.39, $N_t$ = 55), values read from Fellenius's charts for friction angles of 25° and 35°. In the lab the tip resistance rises evenly to its full value over the first five diameters inside the sand; this is our own simplification of a gradual change. The safety factor is fixed at 2.5. With "the clay is sinking" the clay's friction counts as extra load. Group effects, settlement, the strength of the pile itself and weak layers below the sand are left out. The ground is an invented example; real piles are designed from site tests by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: a pile 0.5 m thick and 20 m long, with 15 m of soft clay over sand. The clay's side gives 285 kN, the sand's side 398 kN and the tip 1674 kN: together 2357 kN, or 943 kN allowed. The tip does 71 % of the work.</li>
+  <li>Shorten the pile to 15 m, so that it just touches the sand: only 346 kN are left, 15 % of the start value. The last 5 m of the 20 m pile bring the other 85 %.</li>
+  <li>Set the clay to 30 m and the pile to 20 m: now it hangs in clay only, a pure friction pile. It has 588 kN, 86 % of it from the side, and it would have to be 31 m long, reaching the sand, to carry the 900 kN.</li>
+  <li>Back at 15 m of clay, tick "the clay is sinking": the clay's 285 kN change sides, the allowed load drops from 943 to 544 kN, and the length needed for 900 kN grows from 19.5 to 24.2 m.</li>
+</ul></div>
+<div class="refs">References: N. C. Samtani and E. A. Nowatzki, "Soils and Foundations Reference Manual", volume II, FHWA NHI-06-089 (Federal Highway Administration, 2006), chapter 9 (with the β and Nt ranges of B. H. Fellenius, 1991); "Stabilizing San Francisco's Leaning Tower", STRUCTURE magazine; UNESCO World Heritage List, "Prehistoric Pile Dwellings around the Alps" (2011); Royal Palace of Amsterdam, history of the town hall; B. M. Das, "Principles of Foundation Engineering" (Cengage), chapter on pile foundations.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one pile in soft clay over dense sand: effective-stress (beta) method ----
+const G1 = 7, G2 = 10, BC = 0.23, BS = 0.39, NC = 3, NS = 55, FS = 2.5, ZMAX = 40, SEC = 200;
+const P = new L.Plot("#c", { height: 440, xlim: [0, 5000], ylim: [-ZMAX, 0], pad: { l: SEC + 34, r: 12, t: 46, b: 40 } });
+const ui = L.controls("#ctl", {
+  len: { label: "pile length", min: 5, max: 38, step: 0.5, value: 20, fmt: (v) => v + " m" },
+  D: { label: "pile diameter", min: 0.3, max: 1.2, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) + " m" },
+  Hc: { label: "thickness of the soft clay", min: 0, max: 35, step: 1, value: 15, fmt: (v) => v + " m" },
+  Q: { label: "load the pile must carry", min: 100, max: 4000, step: 50, value: 900, fmt: (v) => v + " kN" },
+  neg: { type: "check", label: "the clay is sinking (drags the pile down)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Drive the pile", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => draw());
+const sv = (z, Hc) => G1 * Math.min(z, Hc) + G2 * Math.max(0, z - Hc);                  // effective vertical stress (kPa)
+const fs = (z, Hc) => (z < Hc ? BC : BS) * sv(z, Hc);
+function cap(z, D, Hc, neg) {                            // resistances of a pile of length z (kN)
+  const per = Math.PI * D, zc = Math.min(z, Hc), zs = Math.max(0, z - Hc);
+  const clay = per * BC * G1 * zc * zc / 2, sand = per * BS * (G1 * Hc * zs + G2 * zs * zs / 2);
+  const Nt = NC + (NS - NC) * L.clamp(zs / (5 * D), 0, 1);
+  const tip = Nt * sv(z, Hc) * Math.PI * D * D / 4, ult = (neg ? 0 : clay) + sand + tip;
+  return { clay, sand, tip, side: clay + sand, ult, all: Math.max(0, ult / FS - (neg ? clay : 0)) };
+}
+function needed(D, Hc, Q, neg) { for (let z = 1; z <= ZMAX; z += 0.05) if (cap(z, D, Hc, neg).all >= Q) return z; return NaN; }
+function draw() {
+  const { len, D, Hc, Q, neg } = ui.v, r = cap(len, D, Hc, neg), c = P.ctx, ink = L.col("ink"), ink2 = L.col("ink2"), zs = L.linspace(0, ZMAX, 321);
+  const curves = zs.map((z) => cap(z, D, Hc, neg)), xm = Math.max(1000, Math.ceil(Math.max(r.ult * 1.35, Q * 1.6) / 500) * 500);
+  P.setLimits([0, xm], [-ZMAX, 0]); P.clear().axes({ xlabel: "resistance (kN)", yfmt: (v) => String(Math.abs(v)) });
+  P.text("depth (m)", P.pl - 6, P.pt - 12, { px: true, size: 11, color: ink2, align: "right" });
+  const Y = (z) => P.Y(-z), cx = SEC / 2, w = Math.max(9, D * 32), top = Y(0);
+  // ground section on the left
+  const rect = (x, y, ww, h, col, a) => { c.save(); c.globalAlpha = a; c.fillStyle = col; c.fillRect(x, y, ww, h); c.restore(); };
+  rect(4, top, SEC - 8, Y(Hc) - top, L.col("s1"), 0.16); rect(4, Y(Hc), SEC - 8, Y(ZMAX) - Y(Hc), L.col("s4"), 0.3);
+  P.line([0, xm], [-Hc, -Hc], { color: ink2, width: 1, dash: [3, 3] });
+  c.save(); c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(4, top); c.lineTo(SEC - 4, top); c.stroke(); c.restore();
+  // friction profile along the side
+  const sc = 46 / Math.max(60, fs(len, Hc)), side = (s, z0, z1, col) => { if (z1 <= z0) return; const x0 = cx + s * w / 2; c.save(); c.beginPath(); c.moveTo(x0, Y(z0)); for (const z of L.linspace(z0 + 0.001, z1 - 0.001, 30)) c.lineTo(x0 + s * fs(z, Hc) * sc, Y(z)); c.lineTo(x0, Y(z1)); c.closePath(); c.fillStyle = col; c.globalAlpha = 0.5; c.fill(); c.globalAlpha = 1; c.strokeStyle = col; c.lineWidth = 1.5; c.stroke(); c.restore(); };
+  const colC = L.col(neg ? "s8" : "s1"), colS = L.col("s3"), arrow = (x, y0, y1, col, lw = 2.4) => { c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw; const d = Math.sign(y1 - y0); c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1 - 6 * d); c.stroke(); c.beginPath(); c.moveTo(x, y1); c.lineTo(x - 5, y1 - 8 * d); c.lineTo(x + 5, y1 - 8 * d); c.closePath(); c.fill(); c.restore(); };
+  [1, -1].forEach((s) => { side(s, 0, Math.min(len, Hc), colC); side(s, Hc, len, colS); });
+  for (let z = 2.5; z < len - 0.5; z += 3) { const y = Y(z), down = z < Hc && neg; [1, -1].forEach((s) => arrow(cx + s * (w / 2 + 6), down ? y - 9 : y + 9, down ? y + 9 : y - 9, ink, 1.8)); }
+  rect(cx - w / 2, top - 6, w, Y(len) - top + 6, L.col("surface"), 1); rect(cx - w / 2, top - 6, w, Y(len) - top + 6, ink2, 0.75); c.save(); c.strokeStyle = ink; c.lineWidth = 1.3; c.strokeRect(cx - w / 2, top - 6, w, Y(len) - top + 6); c.restore();
+  if (Hc >= 3) P.text("soft clay", 9, top + 12, { px: true, size: 11.5, weight: 600 }); if (Hc < 38) P.text("dense sand", 9, Y(ZMAX) - 10, { px: true, size: 11.5, weight: 600 });
+  arrow(cx, 6, top - 8, L.col("s8"), 3.2); P.text(Q + " kN", cx + 12, 16, { px: true, size: 12.5, weight: 700 });
+  const tl = 8 + 34 * r.tip / Math.max(1, r.ult); arrow(cx, Math.min(Y(len) + tl + 6, P.H - 2), Y(len) + 2, L.col("s2"), 4);
+  // capacity against depth
+  P.clip(true);
+  P.polyline(zs.map((z, i) => [curves[i].side, -z]), { color: L.col("s3"), width: 2.2 });
+  P.polyline(zs.map((z, i) => [curves[i].tip, -z]), { color: L.col("s2"), width: 2.2 });
+  P.polyline(zs.map((z, i) => [curves[i].ult, -z]), { color: ink, width: 2.8 });
+  P.polyline(zs.map((z, i) => [curves[i].all, -z]), { color: L.col("s7"), width: 2.8, dash: [7, 4] });
+  P.vline(Q, { color: L.col("s8"), width: 2, dash: [2, 3] });
+  P.hline(-len, { color: ink2, width: 1, dash: [3, 3] });
+  P.clip(false);
+  P.dot(r.side, -len, { r: 5, color: L.col("s3") }); P.dot(r.tip, -len, { r: 5, color: L.col("s2") }); P.dot(r.ult, -len, { r: 5.5, color: ink }); P.dot(r.all, -len, { r: 5.5, color: L.col("s7") });
+  const need = needed(D, Hc, Q, neg);
+  if (!isNaN(need)) { P.cross(Q, -need, { size: 7, color: L.col("s8") }); P.text("needs " + L.fmt(need, 1) + " m", Q, -need, { size: 12, weight: 700, color: ink, dx: 10, dy: Math.abs(need - len) < 1.5 ? -16 : 0 }); }
+  L.readout("#ro", {
+    "friction in the clay": L.fmt(r.clay, 0) + " kN" + (neg ? " (pulls down)" : ""), "friction in the sand": L.fmt(r.sand, 0) + " kN", "end bearing": L.fmt(r.tip, 0) + " kN (" + L.fmt(100 * r.tip / r.ult, 0) + " %)",
+    [neg ? "capacity without the clay" : "ultimate capacity"]: L.fmt(r.ult, 0) + " kN", ["allowed load (÷ 2.5" + (neg ? ", minus the drag" : "") + ")"]: L.fmt(r.all, 0) + " kN", "length needed for the load": isNaN(need) ? "more than 40 m" : L.fmt(need, 1) + " m",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "side friction", color: L.col("s3"), kind: "line" }, { label: "end bearing", color: L.col("s2"), kind: "line" }, { label: "both together", color: L.col("ink"), kind: "line" }, { label: "allowed (÷ 2.5)", color: L.col("s7"), kind: "dash" }, { label: "load to carry", color: L.col("s8"), kind: "dash" }]);
+let za = 5;
+const loop = L.loop((dt) => { za = Math.min(30, za + 5 * dt); ui.set("len", Math.round(za * 2) / 2, false); draw(); if (za >= 30) { za = 5; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Drive the pile", "⏸ Pause"]);
+function init() { za = 5; }
+function reset() { Object.entries({ len: 20, D: 0.5, Hc: 15, Q: 900, neg: false }).forEach(([k, v]) => ui.set(k, v, false)); init(); draw(); }
+
+// ---- mechanism flow: the start pile (0.5 m x 20 m) under 900 kN ----
+(() => {
+  const D = 0.5, len = 20, Hc = 15, Q = 900, r = cap(len, D, Hc, false), clay = r.clay, sand = r.sand, rest = Q - clay - sand, dragAll = cap(len, D, Hc, true).ult / FS;
+  const scene = (g, o = {}) => {
+    const y0 = 58, y1 = g.H - 34, Y = (z) => y0 + (y1 - y0) * z / 23, cx = g.W * 0.3, x0 = 10, x1 = g.W * 0.56, w = 26, dy = o.dy || 0, sink = o.sink || 0, bg = (a, b, t, al) => { g.ctx.save(); g.ctx.globalAlpha = al; g.ctx.fillStyle = g.c(t); g.ctx.fillRect(x0, a, x1 - x0, b - a); g.ctx.restore(); };
+    bg(Y(0) + sink, Y(Hc), "s1", 0.16); bg(Y(Hc), g.H - 6, "s4", 0.3); g.line([[x0, Y(0) + sink], [x1, Y(0) + sink]], { color: "ink", lw: 2 });
+    g.text(x0 + 8, Y(Hc) - 12, "soft clay, 15 m", { size: 11.5, align: "left", bold: true }); g.text(x0 + 8, Y(Hc) + 13, "dense sand", { size: 11.5, align: "left", bold: true });
+    g.box(cx - 34, y0 - 26 + dy, 68, 18, { fill: "ink2", stroke: "ink", r: 2, lw: 1.2 }); g.box(cx - w / 2, y0 - 8 + dy, w, Y(len) - y0 + 8, { fill: "ink2", stroke: "ink", r: 2, lw: 1.2 });
+    g.arrow(cx, 4 + dy, cx, y0 - 28 + dy, { color: "s8", lw: 3.5, head: 10 }); g.text(cx + 14, 14, "900 kN", { size: 12.5, bold: true, align: "left" });
+    return { Y, cx, w, x1, y0 };
+  };
+  const grip = (g, S, z0, z1, a, tone, down = false) => { for (let z = z0; z < z1; z += 1.6) { const h = 8 + fs(z, Hc) * 0.28; [1, -1].forEach((s) => { const x = S.cx + s * (S.w / 2 + 9), y = S.Y(z); g.arrow(x, down ? y - h / 2 : y + h / 2, x, down ? y + h / 2 : y - h / 2, { color: tone, lw: 2.4, head: 6, alpha: a }); }); } };
+  const tip = (g, S, a, k = 1) => { if (a > 0) g.arrow(S.cx, S.Y(len) + 8 + 26 * k, S.cx, S.Y(len) + 3, { color: "s2", lw: 5, head: 11, alpha: a }); };
+  // stacked bar on the right: who carries what
+  const bar = (g, parts, max, title) => { const x = g.W * 0.66, w = 54, yb = g.H - 34, h = g.H - 96; g.text(x + w / 2, 26, title, { size: 12, bold: true }); g.line([[x - 6, yb], [x + w + 6, yb]], { color: "ink", lw: 1.5 }); let y = yb; parts.forEach(([v, t, s]) => { const hh = h * v / max; if (hh > 0.5) { g.box(x, y - hh, w, hh, { fill: g.a(t, 0.75), stroke: t, r: 0, lw: 1 }); if (hh > 11) g.text(x + w + 10, y - hh / 2, s, { size: 12, align: "left", bold: true, max: g.W - x - w - 14 }); } y -= hh; }); return { x, w, yb, Y: (v) => yb - h * v / max }; };
+  const lvl = (g, B, v, s, tone, a = 1) => { g.line([[B.x - 14, B.Y(v)], [B.x + B.w + 14, B.Y(v)]], { color: tone, lw: 2.4, dash: [5, 4], alpha: a }); g.chip(B.x - 18, B.Y(v), s, { tone, align: "right", alpha: a }); };
+  const steps = [
+    { how: 0, title: "The load enters the pile", dur: 3.5,
+      text: "A column brings 900 kN. The top 15 m are soft clay, far too weak for a footing, so a pile 0.5 m thick takes the load 20 m down, 5 m into dense sand.",
+      draw(g, p) { const S = scene(g), a = g.seg(p, 0.1, 0.9); g.box(S.cx - S.w / 2, S.y0 - 8, S.w, (S.Y(len) - S.y0 + 8) * a, { fill: "s8", r: 2, lw: 0, alpha: 0.75 }); g.text(g.W * 0.62, S.Y(4), "D = 0.5 m", { size: 13, bold: true, align: "left" }); g.text(g.W * 0.62, S.Y(4) + 22, "length = 20 m", { size: 13, bold: true, align: "left" }); } },
+    { how: 1, title: "The clay grips the side first", dur: 4,
+      text: "The pile sinks by a few millimetres and the clay holds it back all along its side. Over 15 m its friction adds up to " + clay.toFixed(0) + " kN.",
+      draw(g, p) { const S = scene(g, { dy: 1.5 * g.seg(p, 0, 0.4) }), a = g.seg(p, 0.2, 0.7); grip(g, S, 1.5, 14.5, a, "s1"); const B = bar(g, [[clay * a, "s1", "clay " + (clay * a).toFixed(0) + " kN"]], 1000, "carried so far"); lvl(g, B, Q, "900", "s8"); } },
+    { how: 2, title: "The sand grips harder", dur: 4,
+      text: "Down in the sand the soil presses harder and is rougher. Only 5 m of it give " + sand.toFixed(0) + " kN, more than all the clay above. The side now carries " + (clay + sand).toFixed(0) + " kN.",
+      draw(g, p) { const S = scene(g, { dy: 1.5 }), a = g.seg(p, 0.1, 0.7); grip(g, S, 1.5, 14.5, 1, "s1"); grip(g, S, 15.9, 19.9, a, "s3"); const B = bar(g, [[clay, "s1", "clay " + clay.toFixed(0)], [sand * a, "s3", "sand " + (sand * a).toFixed(0)]], 1000, "carried so far"); lvl(g, B, Q, "900", "s8"); } },
+    { how: 3, title: "The tip takes the rest", dur: 4,
+      text: "The remaining " + rest.toFixed(0) + " kN reach the tip and press on the sand below. It could take far more, " + r.tip.toFixed(0) + " kN, but only after sinking by a centimetre or more.",
+      draw(g, p) { const S = scene(g, { dy: 1.5 + 2.5 * g.seg(p, 0, 0.6) }), a = g.seg(p, 0.1, 0.7); grip(g, S, 1.5, 14.5, 1, "s1"); grip(g, S, 15.9, 19.9, 1, "s3"); tip(g, S, a, 0.4); const B = bar(g, [[clay, "s1", "clay " + clay.toFixed(0)], [sand, "s3", "sand " + sand.toFixed(0)], [rest * a, "s2", "tip " + (rest * a).toFixed(0)]], 1000, "carried so far"); lvl(g, B, Q, "900", "s8"); } },
+    { how: 4, title: "How much could it take?", dur: 4.5,
+      text: "With everything used up, the pile could carry " + clay.toFixed(0) + " + " + sand.toFixed(0) + " + " + r.tip.toFixed(0) + " = " + r.ult.toFixed(0) + " kN. Divided by a safety factor of 2.5, that allows " + r.all.toFixed(0) + " kN: enough for the 900 kN.",
+      draw(g, p) { const S = scene(g, { dy: 4 }), a = g.seg(p, 0.05, 0.55), t = g.lerp(rest, r.tip, a); grip(g, S, 1.5, 14.5, 1, "s1"); grip(g, S, 15.9, 19.9, 1, "s3"); tip(g, S, 1, 0.4 + 0.6 * a); const B = bar(g, [[clay, "s1", "clay " + clay.toFixed(0)], [sand, "s3", "sand " + sand.toFixed(0)], [t, "s2", "tip " + t.toFixed(0)]], 2500, "ultimate capacity (kN)"); lvl(g, B, r.all, "allowed " + r.all.toFixed(0), "s7", g.seg(p, 0.6, 0.9)); } },
+    { how: 5, title: "When the clay sinks", dur: 5,
+      text: "New fill makes the clay settle. It now slides down along the pile and pulls: its " + clay.toFixed(0) + " kN change from help to load. The sand and the tip alone must carry 900 + " + clay.toFixed(0) + " = " + (Q + clay).toFixed(0) + " kN, more than the " + dragAll.toFixed(0) + " kN they are allowed.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.6), S = scene(g, { dy: 4, sink: 12 * a }); grip(g, S, 2.4, 14.5, a, "s8", true); grip(g, S, 15.9, 19.9, 1, "s3"); tip(g, S, 1, 1); g.box(S.cx + 44, S.y0 + 12 * a - 18, S.x1 - S.cx - 48, 18, { fill: "s4", stroke: "ink", r: 2, lw: 1, alpha: a }); g.text((S.cx + 40 + S.x1) / 2, S.y0 + 12 * a - 28, "new fill", { size: 11.5, bold: true, alpha: a }); const B = bar(g, [[Q, "s8", "column 900"], [clay * a, "s5", "drag " + (clay * a).toFixed(0)]], 1400, "load on sand and tip"); lvl(g, B, dragAll, "allowed " + dragAll.toFixed(0), "s7"); } },
+  ];
+  L.flow({ title: "Watch a pile pick up its load", steps, height: (w) => Math.max(340, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>
