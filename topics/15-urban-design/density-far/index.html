@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density &amp; floor area ratio</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="density-far">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Imagine pouring a fixed amount of floor space onto a plot of land. You can spread it out thin, as low houses covering most of the ground; you can wrap it around the edge as a block of flats with a big garden in the middle; or you can stack it up into towers standing in open grass. The floor area ratio counts only how much floor there is for each square metre of land, so all three come out the same. What changes is everything the number does not count: how tall the buildings are, how much ground is left open, how close the walls stand to each other and how the street feels. Planners use the ratio because it is easy to measure and to put in a rule; designers use it as a starting point, then choose the form.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Measure the plot: its area $A$ in square metres (10 000 m² is one hectare).</li>
+    <li>Add up the gross floor area of every storey of every building on it.</li>
+    <li>Divide: the floor area ratio is floor area over plot area; the coverage is footprint over plot area; their quotient is the average number of storeys.</li>
+    <li>Keep the ratio fixed and trade coverage against storeys: low and spread out, a ring around a courtyard, or tall on a small footprint.</li>
+    <li>Compare what is left: the open ground per square metre of floor and the distance between facing walls differ a lot, and shape daylight, gardens and streets.</li>
+  </ol>
+</div>
+<h2>A number for the bulk of buildings</h2>
+<p>Early zoning rules limited the height of buildings and how far they had to step back from the street. The idea of limiting floor area instead is older than it looks: in New York's 1913 height commission, Reginald P. Bolton proposed capping a building's gross floor area at nine times its plot. A planning report of 1958 by the American Society of Planning Officials found the floor area ratio in New York's 1940 zoning resolution and in many ordinances adopted since. New York's Zoning Resolution of 1961 made it the main control, tying the floor space allowed in a building to a multiple of its lot area, and the idea spread to cities around the world. Today the same number is called plot ratio in Britain and Hong Kong, floor space index (FSI) in India and in the Spacematrix, and Geschossflächenzahl in Germany, each with its own rules about which floors count.</p>
+<p>In 1972 Leslie Martin and Lionel March published "Urban Space and Structures", which compared simple arrangements of pavilions (free-standing blocks) and courts (buildings around open space) holding the same floor area, and showed that courtyard forms can match the floor area of towers at a much lower height. Meta Berghauser Pont and Per Haupt later turned this into the Spacematrix (2010): a chart of floor space index against ground coverage on which each type of urban fabric occupies its own region.</p>
+$$ \text{FAR} = \frac{\text{GFA}}{A} = \text{GSI} \times L $$
+<span class="fx"><b>In words:</b> the floor area ratio is the total floor area built on a plot divided by the plot's area. Because the floor area is the footprint times the number of storeys, the ratio is also the share of ground covered times the average number of storeys: 40 % coverage at 5 storeys and 20 % at 10 storeys both give 2.0.<span class="sym">$\text{FAR}$ — floor area ratio (also called FSI, floor space index) (no unit); $\text{GFA}$ — gross floor area of all storeys (m²); $A$ — plot area (m²); $\text{GSI}$ — ground space index, the building footprint divided by $A$ (no unit); $L$ — average number of storeys</span></span>
+$$ \text{OSR} = \frac{1 - \text{GSI}}{\text{FAR}} $$
+<span class="fx"><b>In words:</b> the open space ratio is the unbuilt ground per square metre of floor. At the same floor area ratio, a low form that covers most of the plot leaves little open ground for each flat, while a tower leaves a lot, though that ground lies at the foot of a tall building.<span class="sym">$\text{OSR}$ — open space ratio (m² of open ground per m² of floor)</span></span>
+$$ \text{dwellings per hectare} = \frac{\text{FAR} \times 10\,000\ \text{m}^2}{a_{d}} $$
+<span class="fx"><b>In words:</b> to turn floor area into homes, divide the floor area on one hectare by the gross floor area each home takes, including its share of walls, stairs and corridors. Larger homes give fewer dwellings for the same buildings, which is why dwellings per hectare and floor area ratio are not interchangeable.<span class="sym">$a_d$ — gross floor area per dwelling (m²)</span></span>
+<h2>What the number leaves out</h2>
+<p>A floor area ratio says nothing about form. The same 2.0 can be a tight grid of three-storey courtyard houses, a five-storey block around a large garden, or towers of fourteen storeys in a park. The houses give every dwelling a door to the ground but small courts; the block gives a continuous street front and a shared garden; the towers give long views and open grass but put most homes far above the street, and the open ground between them may be shaded and hard to use (see the <a href="../../12-sustainability/sun-path/index.html">sun path</a>). Many dense and much-loved districts of European cities are built of perimeter blocks of five to seven storeys, without towers. Density in this sense is also not crowding: crowding is people per room, and a district with a high floor area ratio of large flats can house fewer people than a low one with small homes.</p>
+<div class="callout"><b>Pitfalls</b>Check what area the ratio is measured on: the net plot, the plot plus half the surrounding streets, or a whole neighbourhood with its parks and schools give very different numbers for the same buildings. Gross floor area may or may not include basements, balconies, parking and walls, depending on the local rule. And a high ratio does not guarantee lively streets, nor a low one a pleasant place: the form decides.</div>
+<p><b>About the model.</b> A square plot with no streets inside it, built in three forms that all reach the floor area ratio you set with coverage and storeys. The middle one is yours: a perimeter block whose ring of buildings is as deep as your coverage requires. The others are derived from it: courtyard houses on lots of about 20 m, with at most 70 % coverage and as many storeys as the ratio then needs; and point towers covering at most 15 % of the ground, split into four towers when one would be too fat. Storeys are whole numbers, and coverage is adjusted so that each form reaches the same floor area exactly. Each storey is 3 m high. Dwellings are counted from gross floor area only, with no allowance for shops, offices or parking. The "facing distance" is the clear distance between opposite walls (the width of a court, or the gap between towers); real daylight also depends on orientation, latitude and the buildings around the plot (see the <a href="../../08-light-sound/daylight-factor/index.html">daylight factor</a>). This is a simplified teaching model, not a planning calculation.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 1 ha plot, 40 % coverage, 5 storeys: floor area ratio 2.0, 20 000 m² of floor, 222 dwellings of 90 m². The courtyard houses need 3 storeys at 67 % coverage; the towers need 14 storeys at 14 % coverage, as four towers about 19 m square.</li>
+  <li>Compare the open space ratio: 0.17 for the houses, 0.30 for your block, 0.43 for the towers. The towers leave 2.6 times as much open ground per flat as the houses do, for exactly the same floor area.</li>
+  <li>Set 20 % coverage and 10 storeys: the ratio stays 2.0 and the dwellings stay at 222, but your block's ring shrinks to 5.3 m deep around an 89 m wide court with 30 m walls, and on the chart its point slides left along the same horizontal line.</li>
+  <li>Push the ratio to 4.0 (40 % and 10 storeys): the courtyard houses need 6 storeys around courts 11.5 m wide, a facing distance of only 0.64 of their 18 m height; the towers need 27 storeys.</li>
+</ul></div>
+<div class="refs">References: American Society of Planning Officials, "Floor Area Ratio", Planning Advisory Service Information Report No. 111 (June 1958); L. Martin and L. March (eds.), "Urban Space and Structures" (Cambridge University Press, 1972); M. Berghauser Pont and P. Haupt, "Space, Density and Urban Form" (doctoral thesis, TU Delft, 2009); M. Berghauser Pont and P. Haupt, "Spacematrix: Space, Density and Urban Form" (NAi Publishers, Rotterdam, 2010).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- three massings with the same floor area ratio on one square plot (isometric view) + a Spacematrix chart ----
+const STOREY = 3, LOT = 20, CA_MAX = 0.7, CT_MAX = 0.15;
+const P1 = new L.Plot("#c", { height: 360, xlim: [0, 1], ylim: [0, 1], pad: { l: 0, r: 0, t: 0, b: 0 } });
+const P2 = new L.Plot("#c2", { height: 250, xlim: [0, 1], ylim: [0, 4], pad: { l: 46, b: 34, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  s: { label: "plot side (square plot)", min: 40, max: 200, step: 5, value: 100, fmt: (v) => v + " m (" + L.fmt(v * v / 1e4, 2) + " ha)" },
+  c: { label: "site coverage of your block", min: 10, max: 80, step: 1, value: 40, fmt: (v) => v + " %" },
+  n: { label: "storeys of your block", min: 1, max: 30, step: 1, value: 5, fmt: (v) => v },
+  ad: { label: "gross floor area per dwelling", min: 40, max: 160, step: 5, value: 90, fmt: (v) => v + " m²" },
+}, () => draw());
+const ring = (x0, y0, q, d, h, list) => {   // a ring of four bars around a court: front/back full length, sides shortened (no overlaps)
+  if (d >= q / 2 - 1e-9) { list.push([x0, y0, x0 + q, y0 + q, h]); return; }
+  list.push([x0, y0, x0 + q, y0 + d, h], [x0, y0 + q - d, x0 + q, y0 + q, h], [x0, y0 + d, x0 + d, y0 + q - d, h], [x0 + q - d, y0 + d, x0 + q, y0 + q - d, h]);
+};
+const depthFor = (q, c) => q * (1 - Math.sqrt(Math.max(0, 1 - c))) / 2;
+function forms() {
+  const s = ui.v.s, A = s * s, c = ui.v.c / 100, n = ui.v.n, far = c * n;
+  // your perimeter block
+  const dB = depthFor(s, c), B = []; ring(0, 0, s, dB, n * STOREY, B);
+  // courtyard houses: lots of about LOT m, coverage at most CA_MAX
+  const nA = Math.max(1, Math.ceil(far / CA_MAX - 1e-9)), cA = far / nA, k = Math.max(1, Math.round(s / LOT)), q = s / k, dA = depthFor(q, cA), Aset = [];
+  for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) ring(i * q, j * q, q, dA, nA * STOREY, Aset);
+  // point towers, coverage at most CT_MAX
+  const nC = Math.max(1, Math.ceil(far / CT_MAX - 1e-9)), cC = far / nC, jC = Math.max(1, Math.ceil(Math.sqrt(cC * A) / 30)), aT = s * Math.sqrt(cC) / jC, Cset = [];
+  for (let i = 0; i < jC; i++) for (let j = 0; j < jC; j++) { const cx = (i + 0.5) * s / jC, cy = (j + 0.5) * s / jC; Cset.push([cx - aT / 2, cy - aT / 2, cx + aT / 2, cy + aT / 2, nC * STOREY]); }
+  const mk = (name, set, gsi, L_, facing) => ({ name, set, gsi, L: L_, far, osr: (1 - gsi) / far, h: L_ * STOREY, facing, ratio: facing / (L_ * STOREY) });
+  return { s, A, far, gfa: far * A, list: [
+    mk("courtyard houses", Aset, cA, nA, dA >= q / 2 ? 0 : q - 2 * dA),
+    mk("your perimeter block", B, c, n, dB >= s / 2 ? 0 : s - 2 * dB),
+    mk("point towers", Cset, cC, nC, s / jC - aT) ], dA, q, dB, nA, nC, jC, aT };
+}
+// isometric drawing of one plot: screen x = (x - y) cos30, screen y = (x + y) sin30 - z
+function isoPlot(ctx, ox, oy, k, s, boxes, o = {}) {
+  const P = (x, y, z) => [ox + (x - y) * 0.866 * k, oy + ((x + y) * 0.5 - z) * k];
+  const poly = (pts, fill, stroke, a = 1) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.globalAlpha = a; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.8; ctx.stroke(); } };
+  ctx.save();
+  poly([P(0, 0, 0), P(s, 0, 0), P(s, s, 0), P(0, s, 0)], L.col("s3"), L.col("ink2"), 0.18);
+  const tone = o.tone || "s1", top = L.col(tone), edge = L.col("ink");
+  const sorted = boxes.slice().sort((a, b) => (a[0] + a[2] + a[1] + a[3]) - (b[0] + b[2] + b[1] + b[3]) || (a[1] + a[3]) - (b[1] + b[3]));
+  for (const [x0, y0, x1, y1, h] of sorted) {
+    poly([P(x1, y0, 0), P(x1, y1, 0), P(x1, y1, h), P(x1, y0, h)], top, edge, 0.62);    // +x face
+    poly([P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, h), P(x0, y1, h)], top, edge, 0.85);    // +y face
+    poly([P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h)], top, edge, 0.35);    // roof
+  }
+  ctx.restore();
+}
+let F = null;
+function draw() {
+  F = forms(); const s = F.s, zmax = Math.max(...F.list.map((f) => f.h)), textH = 70;
+  const need = Math.round(L.clamp((s + zmax) * (P1.W / 3 - 14) / (1.732 * s) + textH + 34, 240, 470));
+  if (Math.abs(need - P1.H) > 3) { P1.o.height = need; P1.resize(true); }
+  const c = P1.ctx, W = P1.W, Hc = P1.H;
+  P1.clear();
+  const pw = W / 3, k = Math.min((pw - 14) / (1.732 * s), (Hc - textH - 26) / (s + zmax));
+  const tones = ["s2", "s1", "s7"];
+  F.list.forEach((f, i) => {
+    const ox = pw * i + pw / 2, oy = Hc - textH - s * k - 4 + 0;
+    isoPlot(c, ox, oy, k, s, f.set, { tone: tones[i] });
+    const y0 = Hc - textH + 10;
+    P1.text(f.name, ox, y0, { px: true, size: 12, weight: 700, color: L.col(tones[i]), align: "center" });
+    P1.text(f.L + (f.L === 1 ? " storey" : " storeys") + " (" + f.h + " m), coverage " + L.fmt(f.gsi * 100, 0) + " %", ox, y0 + 17, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+    P1.text("OSR " + L.fmt(f.osr, 2) + ", facing distance " + (f.facing > 0 ? L.fmt(f.facing, 1) + " m" : "none"), ox, y0 + 32, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+    P1.text(f.facing > 0 ? "facing distance / height " + L.fmt(f.ratio, 2) : "solid: no court", ox, y0 + 47, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  });
+  P1.text("same floor area ratio " + L.fmt(F.far, 2) + " on each plot (drawn to the same scale)", W / 2, 14, { px: true, size: 11, color: L.col("ink2"), align: "center" });
+  // Spacematrix chart: FSI against GSI, rays of equal storeys
+  const ymax = Math.max(3, Math.ceil(F.far * 1.35));
+  P2.setLimits([0, 1], [0, ymax]);
+  P2.clear().axes({ xlabel: "coverage GSI (footprint / plot)", ylabel: "floor area ratio FSI", xfmt: (v) => Math.round(v * 100) + " %" });
+  P2.clip(true);
+  for (const Ls of [1, 2, 3, 5, 8, 14, 25]) { P2.fn((g) => Ls * g, { from: 0, to: 1, color: L.col("ink2"), width: 0.8, alpha: 0.5 }); const gx = Math.min(0.97, ymax / Ls * 0.93); P2.text(Ls + (Ls === 1 ? " storey" : ""), gx, Ls * gx, { size: 10.5, color: L.col("ink2"), align: "right", dx: -4, dy: -6 }); }
+  P2.hline(F.far, { color: L.col("ink2"), dash: [4, 4], width: 1.2 });
+  P2.clip(false);
+  F.list.forEach((f, i) => P2.dot(f.gsi, f.far, { r: 6, color: L.col(tones[i]) }));
+  const dw = F.gfa / ui.v.ad;
+  L.readout("#ro", {
+    "floor area ratio": F.far.toFixed(2),
+    "plot area": L.fmt(F.A, 0) + " m² (" + L.fmt(F.A / 1e4, 2) + " ha)",
+    "total floor area": L.fmt(F.gfa, 0) + " m²",
+    "dwellings": L.fmt(dw, 0) + " (" + L.fmt(dw / (F.A / 1e4), 0) + " per ha)",
+    "open ground per dwelling": F.list.map((f) => L.fmt(f.osr * ui.v.ad, 0)).join(" / ") + " m²",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "courtyard houses", color: L.col("s2"), kind: "dot" }, { label: "your perimeter block", color: L.col("s1"), kind: "dot" }, { label: "point towers", color: L.col("s7"), kind: "dot" }, { label: "lines of equal storeys", color: L.col("ink2"), kind: "line" }]);
+function init() {}
+
+// ---- mechanism flow: from a plot to three massings ----
+(() => {
+  const s = 100, c = 0.4, n = 5, far = c * n, dB = depthFor(s, c), B = []; ring(0, 0, s, dB, n * STOREY, B);
+  const nA = Math.ceil(far / CA_MAX), cA = far / nA, q = 20, dA = depthFor(q, cA), Aset = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) ring(i * q, j * q, q, dA, nA * STOREY, Aset);
+  const nC = Math.ceil(far / CT_MAX), cC = far / nC, aT = s * Math.sqrt(cC) / 2, Cset = []; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const x = (i + 0.5) * 50, y = (j + 0.5) * 50; Cset.push([x - aT / 2, y - aT / 2, x + aT / 2, y + aT / 2, nC * STOREY]); }
+  const osr = (g, f) => (1 - g) / f;
+  const one = (g, set, frac, tone) => { const k = Math.min((g.W * 0.5) / 173, (g.H - 40) / (100 + 45)); isoPlot(g.ctx, g.W * 0.27, g.H - 22 - 100 * k, k, 100, set.map((b) => [b[0], b[1], b[2], b[3], b[4] * frac]), { tone }); };
+  const chip = (g, s_, i, tone, a = 1) => g.chip(g.W * 0.56, 46 + i * 30, s_, { tone, align: "left", alpha: a });
+  const steps = [
+    { how: 0, title: "Measure the plot", dur: 3, text: "A square plot 100 m by 100 m: $A = 10\\,000$ m², one hectare.",
+      draw(g, p) { one(g, [], 1, "s1"); chip(g, "A = 10 000 m² = 1 ha", 0, "s3", p); } },
+    { how: 1, title: "Stack up the floors", dur: 4.5, text: "Your block covers 40 % of the plot: a ring " + dB.toFixed(1) + " m deep, 4000 m² of footprint. Five storeys of it give 20 000 m² of gross floor area.",
+      draw(g, p) { const fl = Math.min(5, Math.floor(p * 5.999) + 1); one(g, B, fl / 5, "s1"); chip(g, "footprint 4000 m²", 0, "s1", 1); chip(g, fl + " × 4000 = " + (fl * 4000) + " m²", 1, "s1", 1); } },
+    { how: 2, title: "Divide by the plot", dur: 3.5, text: "Floor area ratio $= 20\\,000 / 10\\,000 = 2.0$; coverage $= 0.40$; storeys $= 2.0 / 0.40 = 5$. At 90 m² each, that is 222 dwellings on the hectare.",
+      draw(g, p) { one(g, B, 1, "s1"); chip(g, "FAR = 2.0", 0, "s1", p); chip(g, "GSI = 0.40, L = 5", 1, "ink2", g.seg(p, 0.3, 1)); chip(g, "222 dwellings per ha", 2, "s3", g.seg(p, 0.6, 1)); } },
+    { how: 3, title: "Spread it low", dur: 4, text: "The same 20 000 m² as courtyard houses: 3 storeys covering " + Math.round(cA * 100) + " % of the ground, on 25 lots of 20 m with courts " + (q - 2 * dA).toFixed(1) + " m wide.",
+      draw(g, p) { one(g, Aset, g.seg(p, 0, 0.7), "s2"); chip(g, "3 storeys, " + Math.round(cA * 100) + " % coverage", 0, "s2", p); chip(g, "FAR still 2.0", 1, "ink2", g.seg(p, 0.5, 1)); } },
+    { how: 3, title: "Stack it high", dur: 4, text: "Or as four point towers covering only " + (cC * 100).toFixed(0) + " % of the ground: they need " + nC + " storeys (" + nC * STOREY + " m), each tower about " + aT.toFixed(0) + " m square.",
+      draw(g, p) { one(g, Cset, g.seg(p, 0, 0.7), "s7"); chip(g, nC + " storeys, " + (cC * 100).toFixed(0) + " % coverage", 0, "s7", p); chip(g, "FAR still 2.0", 1, "ink2", g.seg(p, 0.5, 1)); } },
+    { how: 4, title: "Compare what is left", dur: 4.5, text: "Open ground per m² of floor: " + osr(cA, far).toFixed(2) + " for the houses, " + osr(c, far).toFixed(2) + " for the block, " + osr(cC, far).toFixed(2) + " for the towers. Same floor area, same dwellings, very different places.",
+      draw(g, p) { g.bars(g.W * 0.1, 50, g.W * 0.8, g.H - 110, [osr(cA, far), osr(c, far), osr(cC, far)].map((v) => v * Math.min(1, p * 1.6)), { toneOf: (i) => ["s2", "s1", "s7"][i], labels: ["houses " + osr(cA, far).toFixed(2), "block " + osr(c, far).toFixed(2), "towers " + osr(cC, far).toFixed(2)] }); } },
+  ];
+  L.flow({ title: "Watch one floor area take three forms", steps, height: (w) => Math.max(300, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

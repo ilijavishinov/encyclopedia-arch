@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel: iron, carbon &amp; ductility</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="steel">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pure iron is soft: its atoms sit in neat rows that slide past each other easily. Add a few tenths of a percent of carbon and something remarkable happens as the hot metal cools. At red heat the iron is in a form (austenite) that dissolves the carbon completely. As it cools, the iron changes to another arrangement (ferrite) that can hold almost no carbon, so the carbon has to go somewhere: it is pushed into the iron that has not changed yet, and finally into thin plates of a hard, brittle compound, iron carbide or cementite. Those plates, stacked with ferrite like the layers of a pastry, form pearlite. A steel is a patchwork of soft ferrite and hard pearlite, and the share of each, set by the carbon content and by how fast the steel cooled, decides how strong it is and how far it stretches before it breaks.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Above about 900 °C the iron is austenite (γ), whose crystal lattice dissolves all the carbon of an ordinary steel.</li>
+    <li>Cooling slowly below the A3 line, soft, almost carbon-free ferrite (α) grows at the austenite grain boundaries; the remaining austenite gets richer in carbon.</li>
+    <li>At 727 °C the remaining austenite, now at 0.76 % carbon, turns all at once into pearlite: fine alternating plates of ferrite and cementite (Fe₃C).</li>
+    <li>The lever rule gives the shares: more carbon means more pearlite, a stronger, harder steel that stretches less and is harder to weld.</li>
+    <li>The cooling rate changes the picture: cooling in air gives finer, stronger pearlite; quenching in water leaves no time for the carbon to move and traps it in hard, brittle martensite.</li>
+  </ol>
+</div>
+<h2>From wrought iron to structural steel</h2>
+<p>Before the 1850s, builders had cast iron (about 2 to 4 % carbon: strong in compression but brittle) and wrought iron (almost no carbon: tough but soft and laborious to make). Steel, in between, was made in small batches for blades and springs. In 1856 Henry Bessemer described a converter that blew air through molten pig iron to burn out the carbon, making steel by the tonne in minutes; the open-hearth furnace of the 1860s followed, and in the mid-twentieth century the basic oxygen converter replaced it; today much steel is also made by melting scrap in electric arc furnaces. Cheap, reliable steel made the skyscraper frame, long-span bridges and <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a> possible. Today's structural steels contain about 0.2 % carbon or less, with manganese and traces of other elements, and are rolled into sections whose stiffness is the same for all grades, about 210 GPa (see <a href="../../02-materials/stress-strain/index.html">stress and strain</a>); grades differ in yield strength.</p>
+$$ f_{\alpha} = \frac{0.76 - C}{0.76 - 0.022}, \qquad f_{P} = \frac{C - 0.022}{0.76 - 0.022} $$
+<span class="fx"><b>In words:</b> the lever rule. Just below 727 °C, a steel with carbon content $C$ (below 0.76 %) consists of ferrite that formed before the eutectoid and pearlite. Think of a seesaw with its pivot at $C$ between the ends 0.022 % (ferrite) and 0.76 % (pearlite): the closer $C$ lies to one end, the more of that phase there is. A 0.20 % steel is about one quarter pearlite; a 0.76 % steel is all pearlite.<span class="sym">$f_\alpha$ — mass fraction of ferrite formed before the eutectoid; $f_P$ — mass fraction of pearlite; $C$ — carbon content (% by mass); 0.022 % — the most carbon ferrite can hold (at 727 °C); 0.76 % — the eutectoid composition</span></span>
+$$ f_{\text{Fe}_3\text{C}} = \frac{C - 0.76}{6.70 - 0.76} \qquad (C > 0.76\,\%) $$
+<span class="fx"><b>In words:</b> above the eutectoid composition, the extra carbon comes out first as cementite, along the austenite grain boundaries, before the rest becomes pearlite. Even a few percent of this brittle network makes the steel much less tough, which is why steels for structures stay far below 0.76 %.<span class="sym">$f_{\text{Fe}_3\text{C}}$ — mass fraction of cementite formed before the eutectoid; 6.70 % — the carbon content of cementite, Fe₃C</span></span>
+$$ \sigma_{UTS} \approx (1 - f_P)\,\sigma_\alpha + f_P\,\sigma_P $$
+<span class="fx"><b>In words:</b> a rough rule of mixtures: the steel's tensile strength is the average of the strengths of ferrite and pearlite, weighted by their shares. The same mixing applies to elongation. It is a simplified estimate, not a law of physics: real properties also depend on grain size, manganese and the fineness of the pearlite.<span class="sym">$\sigma_{UTS}$ — ultimate tensile strength (MPa); $\sigma_\alpha, \sigma_P$ — strengths of ferrite and pearlite in this model (MPa)</span></span>
+$$ CEV = C + \frac{Mn}{6} + \frac{Cr + Mo + V}{5} + \frac{Ni + Cu}{15} $$
+<span class="fx"><b>In words:</b> the carbon equivalent used by the European standard for structural steels (EN 10025-2) to judge weldability. Near a weld the steel is heated and then cooled quickly by the cold metal around it, a small quench; the more carbon (and the more of the alloying elements that act like it), the harder and more crack-prone that zone becomes, so welders must preheat or the steel must be leaner.<span class="sym">all contents in % by mass: $C$ carbon, $Mn$ manganese, $Cr$ chromium, $Mo$ molybdenum, $V$ vanadium, $Ni$ nickel, $Cu$ copper</span></span>
+<h2>Why builders want ductility</h2>
+<p>For a building, a steel that stretches a lot before breaking is worth more than a slightly stronger one that snaps. Ductility lets overloaded parts yield and share their load with others, gives visible warning (sagging, bending) before collapse, and absorbs the energy of an earthquake (see <a href="../../02-materials/stress-strain-curves/index.html">stress–strain curves</a>). That is why structural steel is a low-carbon, mostly ferritic steel, while high-carbon pearlitic steels are drawn into high-strength wire for cables and prestressing strands, and quenched and tempered steels are kept for bolts and machine parts.</p>
+<div class="callout"><b>Pitfalls</b>"Stronger is better" is wrong for structures: more carbon buys strength at the cost of ductility, toughness and weldability. The iron–carbon diagram describes slow, equilibrium cooling only; quenching skips it entirely. And heat changes steel: welding, flame cutting or a fire can harden or soften it locally, which is why repairs and alterations to steel structures are designed by an engineer and done by certified welders.</div>
+<p><b>About the model.</b> The diagram is the steel corner of the iron–iron carbide diagram (Callister and Rethwisch), with the A3 and Acm lines drawn straight between their end points (912 °C at 0 %, 727 °C at 0.76 %, 1147 °C at 2.14 %); the real lines curve slightly. Phase fractions come from the lever rule, which assumes cooling slow enough to stay in equilibrium; air cooling is treated the same way except for finer pearlite. The strength and elongation bars are a rule of mixtures with ferrite at 300 MPa and 45 % elongation, and pearlite at 650 MPa and 20 % (coarse, furnace-cooled) or 950 MPa and 10 % (fine, air-cooled); above 0.76 % the pearlite values are held. Against typical handbook values for normalised plain carbon steels (tensile strength 441, 590, 776 and 1010 MPa for AISI 1020, 1040, 1060 and 1080; elongation 28, 18 and 11 % for 1040, 1060 and 1080) the estimate is within about 7 % for strength and one point of elongation. For annealed steels it is within about 10 % for strength, while handbook elongations scatter more (22.5 % for 1060 but 24.7 % for 1080). The weldability readout assumes 1.2 % manganese and no other alloying elements. Water quenching is shown only as martensite, without numbers: its hardness depends on the carbon and on tempering, which the model leaves out. These are simplified teaching models; steel for structures is specified by grade and certified by the mill.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 0.20 % carbon, cooled in air, at 650 °C: 76 % ferrite and 24 % pearlite. The estimate gives about 460 MPa tensile strength and 37 % elongation, the kind of mild steel used in building frames.</li>
+  <li>Press ▶ to cool from 1000 °C and watch the dot: ferrite starts to grow at the grain boundaries at about 863 °C (the A3 line) and the last austenite turns to pearlite at 727 °C.</li>
+  <li>Raise the carbon to 0.40 %, then 0.76 %: pearlite rises to 51 % and then 100 %, strength to about 630 and 950 MPa, elongation falls to about 27 % and 10 %.</li>
+  <li>At 0.76 %, switch from air to furnace cooling: coarse pearlite gives about 650 MPa instead of 950 MPa but doubles the elongation (20 %). Then try water quenching: the whole picture turns to martensite.</li>
+</ul></div>
+<div class="refs">References: W. D. Callister and D. G. Rethwisch, "Materials Science and Engineering: An Introduction", 10th edition (Wiley, 2018), chapters on phase diagrams and phase transformations; Engineers Edge, "AISI Carbon Steel Mechanical Characteristics" (web table of typical properties in the hot-rolled, normalised and annealed conditions); EN 10025-2:2004, Hot rolled products of structural steels, clause 7.2.5 (carbon equivalent).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- plain carbon steel: simplified Fe-Fe3C diagram (steel corner), lever rule, microstructure sketch, rule-of-mixtures properties ----
+const CE = 0.76, CA = 0.022, CC = 6.70, TE = 727, TA = 912, CG = 2.14, TG = 1147, MN = 1.2;
+const PROPS = { furnace: { sP: 650, eP: 20, lam: 7, name: "slowly, in the furnace (annealed)" }, air: { sP: 950, eP: 10, lam: 3.5, name: "in still air (normalised)" }, water: { name: "quenched in water" } };
+const SA = 300, EA = 45;
+const a3 = (C) => TA - (TA - TE) * C / CE;                       // straight A3 line (C ≤ 0.76)
+const acm = (C) => TE + (TG - TE) * (C - CE) / (CG - CE);        // straight Acm line (C ≥ 0.76)
+function phases(C, T, mode) {
+  const eq = { pearliteFrac: 0, alphaPro: 0, cemPro: 0, gamma: 0, mart: 0 };
+  if (mode === "water") { if (T > TE) eq.gamma = 1; else eq.mart = 1; return Object.assign(eq, { region: T > TE ? "austenite (cooling too fast for ferrite)" : "martensite" }); }
+  if (C <= CE) {
+    if (T >= a3(C)) return Object.assign(eq, { gamma: 1, region: "austenite γ" });
+    if (T > TE) { const cg = CE * (TA - T) / (TA - TE), ca = CA * (TA - T) / (TA - TE), fa = (cg - C) / (cg - ca); return Object.assign(eq, { alphaPro: fa, gamma: 1 - fa, cg, ca, region: "ferrite α + austenite γ" }); }
+    const fa = Math.min(1, (CE - C) / (CE - CA)); return Object.assign(eq, { alphaPro: fa, pearliteFrac: 1 - fa, region: C <= CA ? "ferrite α" : "ferrite α + pearlite" });
+  }
+  if (T >= acm(C)) return Object.assign(eq, { gamma: 1, region: "austenite γ" });
+  if (T > TE) { const cg = CE + (T - TE) * (CG - CE) / (TG - TE), fc = (C - cg) / (CC - cg); return Object.assign(eq, { cemPro: fc, gamma: 1 - fc, cg, region: "austenite γ + cementite" }); }
+  const fc = (C - CE) / (CC - CE); return Object.assign(eq, { cemPro: fc, pearliteFrac: 1 - fc, region: "pearlite + cementite" });
+}
+function props(C, mode) {
+  if (mode === "water") return null;
+  const p = PROPS[mode], fP = C <= CE ? Math.max(0, (C - CA) / (CE - CA)) : 1;
+  return { uts: (1 - fP) * SA + fP * p.sP, el: (1 - fP) * EA + fP * p.eP, fP };
+}
+const P1 = new L.Plot("#c", { height: 270, xlim: [0, 1.6], ylim: [600, 1050], pad: { l: 52, b: 36, r: 14, t: 12 } });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  C: { label: "carbon content", min: 0.02, max: 1.4, step: 0.01, value: 0.2, fmt: (v) => v.toFixed(2) + " %" },
+  mode: { type: "select", label: "cooling", options: { furnace: PROPS.furnace.name, air: PROPS.air.name, water: PROPS.water.name }, value: "air" },
+  T: { label: "temperature during cooling", min: 600, max: 1000, step: 1, value: 650, fmt: (v) => v + " °C" },
+  btns: { type: "buttons", items: [{ label: "▶ Cool from 1000 °C", primary: true, id: "play" }] },
+}, () => draw());
+// microstructure: Voronoi grains with a boundary-distance field (computed once, on first draw)
+const NG = 34, RG = L.Random(21), SEEDS = L.range(NG).map(() => ({ x: RG.u(), y: RG.u(), th: RG.u() * Math.PI })), NEEDLES = L.range(260).map(() => [RG.u(), RG.u(), RG.u() * Math.PI, 0.03 + 0.07 * RG.u()]);
+let MAP = null;
+function grainMap(n) {
+  if (MAP && MAP.n === n) return MAP;
+  const id = new Int16Array(n * n), bd = new Float32Array(n * n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = (i + 0.5) / n, y = (j + 0.5) / n; let d1 = 9, d2 = 9, k1 = 0;
+    for (let k = 0; k < NG; k++) { const dx = x - SEEDS[k].x, dy = y - SEEDS[k].y, d = dx * dx + dy * dy; if (d < d1) { d2 = d1; d1 = d; k1 = k; } else if (d < d2) d2 = d; }
+    id[j * n + i] = k1; bd[j * n + i] = (Math.sqrt(d2) - Math.sqrt(d1)) * n;
+  }
+  const sorted = Array.from(bd).sort((a, b) => a - b);
+  return (MAP = { n, id, bd, q: (f) => (f <= 0 ? -1 : f >= 1 ? 1e9 : sorted[Math.floor(f * (sorted.length - 1))]) });
+}
+function drawMicro(ph, mode, x0, y0, side) {
+  const c = P2.ctx, n = Math.max(60, Math.min(170, Math.round(side))), M = grainMap(n), img = c.createImageData(n, n);
+  const cF = L.hex2rgb(L.col("surface")), cB = L.hex2rgb(L.col("ink2")), cG = L.mix(cF, L.hex2rgb(L.col("s4")), 0.45), cP = L.mix(cF, L.hex2rgb(L.col("s7")), 0.25), cK = L.mix(cF, L.hex2rgb(L.col("ink")), 0.75);
+  const lam = mode === "furnace" ? PROPS.furnace.lam : PROPS.air.lam;
+  const tA = M.q(ph.alphaPro), tC = M.q(ph.cemPro);
+  for (let p = 0; p < n * n; p++) {
+    const i = p % n, j = (p - i) / n, b = M.bd[p], g = SEEDS[M.id[p]]; let col;
+    if (ph.mart) col = L.mix(cF, cB, 0.35);
+    else if (ph.alphaPro > 0 && b <= tA) col = cF;                          // ferrite grown from the grain boundaries
+    else if (ph.cemPro > 0 && b <= tC) col = cK;                            // cementite network
+    else if (ph.pearliteFrac > 0) { const u = (i * Math.cos(g.th) + j * Math.sin(g.th)) / lam; col = u - Math.floor(u) < 0.2 ? cK : cP; }
+    else if (ph.gamma > 0) col = cG; else col = cF;
+    if (b < 0.9 && !ph.mart) col = L.mix(col, cB, 0.6);
+    img.data[4 * p] = col[0]; img.data[4 * p + 1] = col[1]; img.data[4 * p + 2] = col[2]; img.data[4 * p + 3] = 255;
+  }
+  const off = document.createElement("canvas"); off.width = n; off.height = n; off.getContext("2d").putImageData(img, 0, 0);
+  c.save(); c.imageSmoothingEnabled = false; c.drawImage(off, x0, y0, side, side);
+  if (ph.mart) { c.beginPath(); c.rect(x0, y0, side, side); c.clip(); c.strokeStyle = L.col("ink"); c.lineWidth = 1.2; c.globalAlpha = 0.7;
+    for (const [x, y, th, l] of NEEDLES) { c.beginPath(); c.moveTo(x0 + (x - l * Math.cos(th)) * side, y0 + (y - l * Math.sin(th)) * side); c.lineTo(x0 + (x + l * Math.cos(th)) * side, y0 + (y + l * Math.sin(th)) * side); c.stroke(); } }
+  c.restore(); c.strokeStyle = L.col("axis"); c.strokeRect(x0, y0, side, side);
+}
+let S0 = null;
+function draw() {
+  const C = ui.v.C, T = ui.v.T, mode = ui.v.mode, ph = phases(C, T, mode), pr = props(C, mode), fin = phases(C, 650, mode); S0 = { ph, pr, fin };
+  P1.clear().axes({ xlabel: "carbon (% by mass)", ylabel: "temperature (°C)" });
+  P1.clip(true);
+  const lineO = { color: L.col("ink"), width: 1.6 };
+  P1.line([0, CE], [TA, TE], lineO); P1.line([CE, CG], [TE, TG], lineO); P1.line([CA, 1.6], [TE, TE], lineO); P1.line([0, CA], [TA, TE], { color: L.col("ink"), width: 1 }); P1.line([CA, CA], [TE, 600], { color: L.col("ink"), width: 1 });
+  P1.vline(CE, { color: L.col("ink2"), dash: [2, 4], width: 1 });
+  P1.text("austenite γ", 0.55, 985, { size: 12, weight: 600, color: L.col("s4") });
+  P1.text("α + γ", 0.44, 748, { size: 11, color: L.col("ink2") });
+  P1.text("γ + Fe₃C", 1.25, 800, { size: 11, color: L.col("ink2") });
+  P1.text("ferrite α + pearlite", 0.36, 650, { size: 11, color: L.col("ink2") });
+  P1.text("pearlite + Fe₃C", 1.2, 650, { size: 11, color: L.col("ink2") });
+  P1.text("727 °C", 1.55, TE, { size: 10.5, color: L.col("ink2"), align: "right", dy: -8 });
+  P1.text("0.76 %", CE, 1040, { size: 10.5, color: L.col("ink2"), dy: 0 });
+  // cooling path, current point and tie line
+  P1.line([C, C], [1050, 600], { color: L.col("s1"), width: 1.2, dash: [4, 3], alpha: 0.7 });
+  if (mode !== "water" && ph.cg !== undefined && T > TE) { const lo = ph.ca !== undefined ? ph.ca : C, hi = ph.ca !== undefined ? ph.cg : CC;
+    P1.line([ph.ca !== undefined ? ph.ca : C, ph.cg], [T, T], { color: L.col("s3"), width: 3 }); P1.dot(ph.cg, T, { r: 4, color: L.col("s4") }); if (ph.ca !== undefined) P1.dot(ph.ca, T, { r: 4, color: L.col("ink2") }); }
+  if (mode !== "water" && T <= TE && C > CA) { if (C <= CE) P1.line([CA, CE], [TE - 6, TE - 6], { color: L.col("s3"), width: 3 }); else P1.line([CE, 1.6], [TE - 6, TE - 6], { color: L.col("s3"), width: 3 }); }
+  P1.dot(C, T, { r: 6, color: L.col("s1") });
+  P1.clip(false);
+  if (mode === "water") P1.text("quenching skips the diagram: no time for the carbon to move", P1.W / 2, 22, { px: true, size: 11.5, weight: 600, color: L.col("s8"), align: "center" });
+  // microstructure + bars
+  P2.clear();
+  const side = Math.min(P2.H - 34, P2.W * 0.42), x0 = 10, y0 = 24;
+  P2.text("microstructure sketch at " + T + " °C", x0 + side / 2, 12, { px: true, size: 11, color: L.col("ink2"), align: "center" });
+  drawMicro(ph, mode, x0, y0, side);
+  const bx = x0 + side + 24, bw = P2.W - bx - 12, c = P2.ctx;
+  P2.text("after cooling (estimate)", bx + bw / 2, 12, { px: true, size: 11, color: L.col("ink2"), align: "center" });
+  const bars = pr ? [["tensile strength", pr.uts, 1100, " MPa", "s2"], ["elongation", pr.el, 50, " %", "s1"]] : [];
+  bars.forEach(([name, v, mx, u, tone], k) => { const y = y0 + 16 + k * 56, w = bw * v / mx; c.fillStyle = L.col(tone); c.globalAlpha = 0.75; c.fillRect(bx, y + 14, w, 20); c.globalAlpha = 1;
+    P2.text(name + ": " + Math.round(v) + u, bx, y + 6, { px: true, size: 11.5, color: L.col("ink"), align: "left" }); });
+  if (!pr) P2.text("martensite: very hard and brittle; real parts are tempered", bx + bw / 2, y0 + 50, { px: true, size: 11, color: L.col("s8"), align: "center" });
+  const cev = C + MN / 6;
+  P2.text("carbon equivalent CEV ≈ " + cev.toFixed(2) + " (with 1.2 % Mn)", bx, y0 + 140, { px: true, size: 11, color: L.col("ink2"), align: "left" });
+  const pct = (v) => Math.round(v * 100) + " %";
+  L.readout("#ro", {
+    "phase region now": ph.region,
+    "ferrite now": mode === "water" ? "–" : pct(ph.alphaPro),
+    [C > CE ? "cementite network now" : "austenite now"]: mode === "water" ? "–" : C > CE ? pct(ph.cemPro) : pct(ph.gamma),
+    "pearlite now": mode === "water" ? "–" : pct(ph.pearliteFrac),
+    "A3 / Acm temperature": (C <= CE ? L.fmt(a3(C), 0) : L.fmt(acm(C), 0)) + " °C",
+    "after cooling": mode === "water" ? "martensite" : C <= CE ? pct(fin.alphaPro) + " ferrite, " + pct(fin.pearliteFrac) + " pearlite" : pct(fin.cemPro) + " cementite, " + pct(fin.pearliteFrac) + " pearlite",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "phase boundaries (simplified)", color: L.col("ink"), kind: "line" }, { label: "cooling path", color: L.col("s1"), kind: "dash" }, { label: "tie line (lever rule)", color: L.col("s3"), kind: "line" }, { label: "steel now", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => { ui.set("T", Math.max(600, Math.round(ui.v.T - 60 * dt * 1.5)), false); draw(); if (ui.v.T <= 650) return false; });
+L.playButton(ui.els.play, loop, ["▶ Cool from 1000 °C", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (ui.v.T <= 650) { ui.set("T", 1000, false); draw(); } }, true);
+function init() {}
+
+// ---- mechanism flow: a 0.20 % steel cooling slowly ----
+(() => {
+  const C = 0.2, tA3 = a3(C), mid = 780, phMid = phases(C, mid, "air"), phEnd = phases(C, 650, "air"), pr = props(C, "air"), q = props(C, "water");
+  const DG = (g, x, y, w, h, Tnow, hl) => {      // a small phase diagram
+    const X = (c) => x + c / 1.0 * w, Y = (t) => y + h - (t - 600) / 450 * h;
+    g.line([[X(0), Y(TA)], [X(CE), Y(TE)]], { color: "ink", lw: 1.5 }); g.line([[X(0.022), Y(TE)], [X(1.0), Y(TE)]], { color: "ink", lw: 1.5 }); g.line([[X(CE), Y(TE)], [X(1.0), Y(acm(1.0))]], { color: "ink", lw: 1.5 });
+    g.line([[X(0), Y(600)], [X(1.0), Y(600)], [X(1.0), Y(1050)], [X(0), Y(1050)]], { color: "axis", lw: 1, close: true });
+    g.text(X(0.5), Y(1000), "γ", { size: 12, color: "s4", bold: true }); g.text(X(0.3), Y(640), "α + pearlite", { size: 10.5, color: "ink2" }); g.text(X(0.08), Y(790), "α+γ", { size: 10.5, color: "ink2" });
+    g.line([[X(C), Y(1050)], [X(C), Y(600)]], { color: "s1", lw: 1, dash: [4, 3] });
+    g.text(x + w, y + h + 12, "carbon 0 to 1 %", { size: 10.5, color: "ink2", align: "right" }); g.text(x + 4, y + 10, "600 to 1050 °C", { size: 10.5, color: "ink2", align: "left" });
+    if (hl) g.line([[X(hl[0]), Y(Tnow)], [X(hl[1]), Y(Tnow)]], { color: "s3", lw: 3 });
+    g.dot(X(C), Y(Tnow), 5, { tone: "s1" }); g.text(X(C) + 8, Y(Tnow) - 8, Math.round(Tnow) + " °C", { size: 10.5, color: "s1", align: "left" });
+  };
+  const grains = (g, x, y, s, fr) => {    // simple sketch: squares of grains, ferrite rim grows inwards; pearlite stripes inside
+    const n = 5, cs = s / n, ctx = g.ctx;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const gx = x + i * cs, gy = y + j * cs, inner = cs * Math.sqrt(1 - fr.alpha);
+      ctx.fillStyle = g.a("ink2", 0.08); ctx.fillRect(gx, gy, cs, cs);
+      if (fr.gamma > 0 || fr.pearl > 0) { const ix = gx + (cs - inner) / 2, iy = gy + (cs - inner) / 2;
+        ctx.fillStyle = fr.pearl > 0 ? g.a("s7", 0.25) : g.a("s4", 0.45); ctx.fillRect(ix, iy, inner, inner);
+        if (fr.pearl > 0) { ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, inner, inner); ctx.clip(); ctx.strokeStyle = g.c("ink"); ctx.lineWidth = 1; for (let k = -inner; k < inner * 2; k += 4) { ctx.beginPath(); ctx.moveTo(ix + k, iy); ctx.lineTo(ix + k + inner * ((i + j) % 2 ? 0.6 : -0.6), iy + inner); ctx.stroke(); } ctx.restore(); } }
+      ctx.strokeStyle = g.c("ink2"); ctx.lineWidth = 1; ctx.strokeRect(gx, gy, cs, cs);
+    }
+  };
+  const layout = (g) => { const s = Math.min(g.H - 50, g.W * 0.36); return { s, gx: 16, gy: 30, dx: 16 + s + 26, dw: g.W - (16 + s + 26) - 16, dh: g.H - 60 }; };
+  const steps = [
+    { how: 0, title: "Hot: all austenite", dur: 3.5, text: "At 1000 °C a 0.20 % steel is all austenite: the carbon is dissolved evenly in the face-centred iron lattice.",
+      draw(g, p) { const o = layout(g); grains(g, o.gx, o.gy, o.s, { alpha: 0, gamma: 1, pearl: 0 }); DG(g, o.dx, o.gy, o.dw, o.dh, L.lerp(1000, 950, p)); } },
+    { how: 1, title: "Ferrite grows at the boundaries", dur: 4.5, text: "Below the A3 line, at " + tA3.toFixed(0) + " °C, almost carbon-free ferrite forms at the grain boundaries. At 780 °C the lever rule gives " + Math.round(phMid.alphaPro * 100) + " % ferrite, and the remaining austenite holds " + phMid.cg.toFixed(2) + " % carbon.",
+      draw(g, p) { const o = layout(g), T = L.lerp(tA3, mid, p), ph = phases(C, T, "air"); grains(g, o.gx, o.gy, o.s, { alpha: ph.alphaPro, gamma: 1, pearl: 0 }); DG(g, o.dx, o.gy, o.dw, o.dh, T, [ph.ca, ph.cg]); } },
+    { how: 2, title: "Pearlite at 727 °C", dur: 4, text: "At 727 °C the last austenite has reached 0.76 % carbon and turns into pearlite, plates of ferrite and cementite: " + Math.round(phEnd.pearliteFrac * 100) + " % of the steel.",
+      draw(g, p) { const o = layout(g), T = L.lerp(740, 700, p), ph = phases(C, T, "air"); grains(g, o.gx, o.gy, o.s, { alpha: phEnd.alphaPro, gamma: T > TE ? 1 : 0, pearl: T > TE ? 0 : 1 }); DG(g, o.dx, o.gy, o.dw, o.dh, T, T <= TE ? [CA, CE] : null); } },
+    { how: 3, title: "The lever rule sets the properties", dur: 4, text: "With " + Math.round(phEnd.alphaPro * 100) + " % ferrite and " + Math.round(phEnd.pearliteFrac * 100) + " % pearlite, the rule of mixtures estimates about " + Math.round(pr.uts) + " MPa and " + Math.round(pr.el) + " % elongation: a ductile mild steel.",
+      draw(g, p) { const o = layout(g); grains(g, o.gx, o.gy, o.s, { alpha: phEnd.alphaPro, gamma: 0, pearl: 1 }); g.chip(o.dx, o.gy + 20, "tensile strength ≈ " + Math.round(pr.uts) + " MPa", { tone: "s2", align: "left", alpha: g.seg(p, 0, 0.4) }); g.chip(o.dx, o.gy + 52, "elongation ≈ " + Math.round(pr.el) + " %", { tone: "s1", align: "left", alpha: g.seg(p, 0.3, 0.7) }); g.chip(o.dx, o.gy + 84, "CEV ≈ " + (C + MN / 6).toFixed(2) + " (1.2 % Mn)", { tone: "ink2", align: "left", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "Quenched instead", dur: 4, text: "Plunged into water from 1000 °C, the carbon has no time to leave: the iron snaps into martensite, very hard but brittle. Real quenched parts are tempered (reheated) to win back toughness.",
+      draw(g, p) { const o = layout(g), ctx = g.ctx; ctx.save(); ctx.beginPath(); ctx.rect(o.gx, o.gy, o.s, o.s); ctx.clip(); ctx.fillStyle = g.a("ink2", 0.18); ctx.fillRect(o.gx, o.gy, o.s, o.s); const RR = L.Random(3); ctx.strokeStyle = g.c("ink"); ctx.lineWidth = 1.2;
+        for (let k = 0; k < Math.round(120 * p); k++) { const x = o.gx + RR.u() * o.s, y = o.gy + RR.u() * o.s, th = RR.u() * Math.PI, l = 4 + 9 * RR.u(); ctx.beginPath(); ctx.moveTo(x - l * Math.cos(th), y - l * Math.sin(th)); ctx.lineTo(x + l * Math.cos(th), y + l * Math.sin(th)); ctx.stroke(); } ctx.restore();
+        g.chip(o.dx, o.gy + 20, "martensite: hard, brittle", { tone: "s8", align: "left", alpha: p }); g.chip(o.dx, o.gy + 50, "temper before use", { tone: "ink2", align: "left", alpha: g.seg(p, 0.5, 1) }); } },
+  ];
+  L.flow({ title: "Watch a steel cool", steps, height: (w) => Math.max(280, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

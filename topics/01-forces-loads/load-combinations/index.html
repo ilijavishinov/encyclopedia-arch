@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load combinations &amp; safety factors</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="load-combinations">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Nobody knows exactly how heavy a floor will be loaded over fifty years, and nobody knows exactly how strong a particular beam is: both come from a spread of possibilities. A structure fails in the rare case where an unusually heavy load meets an unusually weak member. Safety therefore is not a matter of making the average strength bigger than the average load; it is about keeping the two spreads apart, so far that the unlucky overlap almost never happens. Codes do this with two simple moves: they push the load up (a load factor above 1 on a pessimistic, "characteristic" load) and pull the strength down (a material factor dividing a pessimistic, characteristic strength), and the member must survive the meeting of the two. Behind those factors sits a probability: the chance of failure the code is willing to accept.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Describe the load effect $E$ (a bending moment, say) and the resistance $R$ of the member by their means and their scatter.</li>
+    <li>Take pessimistic characteristic values: a load that is rarely exceeded, a strength that is rarely undershot.</li>
+    <li>Multiply the characteristic load by the load factor $\gamma_F$ and divide the characteristic strength by the material factor $\gamma_M$: the member passes if the design resistance is at least the design load.</li>
+    <li>Failure means $R &lt; E$. The margin $M = R - E$ has its own spread; the reliability index $\beta$ counts how many of its standard deviations its mean lies above zero.</li>
+    <li>The probability of failure is the tail of the margin below zero: a larger $\beta$ gives an exponentially smaller chance, and codes choose their factors so that $\beta$ reaches a target.</li>
+  </ol>
+</div>
+<h2>From one factor of safety to reliability</h2>
+<p>For most of the twentieth century structures were designed by allowable stresses: the stress under the expected loads was kept below the material's strength divided by a single factor of safety, set by experience. One number had to cover uncertain loads, uncertain materials and uncertain calculations at once, so a steel shed and a concrete hospital got the same treatment whatever their loads. After the Second World War, engineers such as Alfred Freudenthal began to treat loads and strengths as random variables. In 1969 C. Allin Cornell proposed a probability-based code in the Journal of the American Concrete Institute, measuring safety by how many standard deviations separate the mean margin from failure. In 1980 Bruce Ellingwood, Theodore Galambos, James MacGregor and Cornell used this approach to calibrate load factors for the American standard A58, adopted in its 1982 edition and published as ASCE 7 since 1985; the steel industry's LRFD specification followed in 1986. Europe's EN 1990 (2002) works the same way, with partial factors on actions and on materials and a recommended reliability index of 3.8 for a 50-year reference period in ordinary buildings, a failure probability of about 7 in 100 000.</p>
+$$ \gamma_F\, E_k \;\le\; \frac{R_k}{\gamma_M} $$
+<span class="fx"><b>In words:</b> the design check. The characteristic load effect, multiplied up by the load factor, must not exceed the characteristic resistance divided down by the material factor. In this lab the characteristic load is taken as the value exceeded with 5 % probability and the characteristic resistance as the value undershot with 5 % probability, a teaching convention (real codes define each characteristic value separately).<span class="sym">$E_k$ — characteristic load effect (here kNm); $R_k$ — characteristic resistance (kNm); $\gamma_F$ — partial factor on the load; $\gamma_M$ — partial factor on the material</span></span>
+$$ \beta = \frac{\mu_R - \mu_E}{\sqrt{\sigma_R^2 + \sigma_E^2}}, \qquad P_f = \Phi(-\beta) $$
+<span class="fx"><b>In words:</b> the margin $R - E$ has mean $\mu_R - \mu_E$ and, for independent $R$ and $E$, a standard deviation that adds the two scatters like the sides of a right triangle. The reliability index is how many of those standard deviations the mean margin lies above zero, and the failure probability is the bell curve's tail beyond $\beta$. A $\beta$ of 3 means about 1 in 740; 3.8 means about 1 in 14 000; 4.5 about 1 in 290 000.<span class="sym">$\mu_R, \mu_E$ — mean resistance and mean load effect; $\sigma_R, \sigma_E$ — their standard deviations; $\Phi$ — the standard normal cumulative distribution; $P_f$ — probability of failure</span></span>
+$$ E_d = 1.35\, G_k + 1.5\, Q_k $$
+<span class="fx"><b>In words:</b> a load combination: the design-code recommended values of EN 1990 for checking the strength of a building member, with the permanent load (self-weight, finishes) factored by 1.35 and the leading variable load (people, furniture, snow) by 1.5. The variable load gets the larger factor because it is less certain. EN 1990 also allows a pair of expressions with a reduced factor ($\xi = 0.85$) on the permanent load, and national annexes may change the values; the American ASCE 7 uses $1.2\,D + 1.6\,L$ for dead plus floor live load. Other variable loads acting at the same time enter with reduced combination factors, because their peaks rarely coincide.<span class="sym">$E_d$ — design load effect; $G_k$ — characteristic permanent load (see <a href="../../01-forces-loads/tributary-load-takedown/index.html">load takedown</a>); $Q_k$ — characteristic leading variable load</span></span>
+$$ E^* = R^* = \mu_R - \alpha_R\,\beta\,\sigma_R, \qquad \alpha_R = \frac{\sigma_R}{\sqrt{\sigma_R^2 + \sigma_E^2}} $$
+<span class="fx"><b>In words:</b> the design point is the most likely way to fail: the combination of a load and a resistance, equal to each other, that is closest to the means. The more scattered variable is pushed further from its mean to get there, which is why partial factors grow with scatter.<span class="sym">$E^*, R^*$ — load and resistance at the design point; $\alpha_R$ — the resistance's share of the total scatter</span></span>
+<h2>What the factors do and do not cover</h2>
+<p>Partial factors are calibrated averages: they give roughly the target reliability across the usual mixes of loads and materials, not exactly it for each beam. A member with a very scattered load, such as one dominated by snow drifts or crowds, ends up less reliable than one dominated by self-weight at the same factors, which is one reason codes have different factors for different loads. And the factors do not cover gross errors: a wrong drawing, a missing bolt, a load the designer never imagined. Those are caught by checking, inspection and by structures that are robust, so that one failed member does not bring down the rest (see <a href="../../01-forces-loads/load-paths/index.html">load paths</a>).</p>
+<div class="callout"><b>Pitfalls</b>The overlap of the two bell curves is not the probability of failure: what matters is the tail of the margin, a separate curve. A larger central safety factor (mean strength over mean load) does not always mean a safer member, if the scatter grows too. Factors from different codes cannot be mixed: each set is calibrated with its own characteristic values. And "factor of safety" in the old sense (strength over working load) is not the same as a partial factor.</div>
+<p><b>About the model.</b> Load effect and resistance are independent and normally distributed, with the mean load effect fixed at 100 kNm. Real calibrations use skewed distributions (extreme-value distributions for the largest load in 50 years, lognormal for strengths) and include the uncertainty of the calculation model itself, so they give different numbers; the normal model keeps $\beta$ exact and simple. "Size the member by the code" sets the mean resistance so that the design check is met exactly; untick it to set the mean resistance yourself. The factors here are knobs, not code values, apart from where the text names EN 1990 or ASCE 7. Real structures are designed by a licensed engineer to the local code with its own partial factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: load scatter 30 %, resistance scatter 8 %, load factor 1.35, material factor 1.00, member sized by the code: the mean resistance is 232 kNm, 2.3 times the mean load, and $\beta$ = 3.75, a failure probability of about 1 in 11 000.</li>
+  <li>Raise the load factor to 1.5: the member gets stronger (258 kNm) and $\beta$ rises to 4.34, about 1 in 140 000. Back at 1.35, raise the material factor to 1.15 instead: 267 kNm and $\beta$ = 4.54.</li>
+  <li>Back at 1.00, halve the load scatter to 15 %: the code sizes a smaller member (194 kNm), yet $\beta$ rises to 4.35. Factors calibrated for scattered loads are generous for steady ones.</li>
+  <li>Untick "size the member by the code", set the mean resistance to 160 kNm (the code check now fails: $E_d / R_d$ = 1.45) and press ▶ to build 200 000 random members: about 3.3 % of them fail, matching $P_f$ = 3.3 % for $\beta$ = 1.84.</li>
+</ul></div>
+<div class="refs">References: C. A. Cornell, "A Probability-Based Structural Code", ACI Journal, Proceedings 66 (12), pp. 974–985 (1969); B. Ellingwood, T. V. Galambos, J. G. MacGregor and C. A. Cornell, "Development of a Probability Based Load Criterion for American National Standard A58", NBS Special Publication 577 (National Bureau of Standards, 1980); EN 1990:2002 Eurocode, Basis of structural design, Annex A1 (partial factors and combinations for buildings) and Annex C (reliability).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- load effect E and resistance R as independent normal variables; partial-factor design check; reliability index ----
+const MU_E = 100, K05 = 1.645;
+const P1 = new L.Plot("#c", { height: 250, xlim: [0, 400], ylim: [0, 1], pad: { l: 46, b: 36, r: 14, t: 12 } });
+const P2 = new L.Plot("#c2", { height: 190, xlim: [-100, 300], ylim: [0, 1], pad: { l: 46, b: 36, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  VE: { label: "load scatter (coefficient of variation)", min: 5, max: 40, step: 1, value: 30, fmt: (v) => v + " %" },
+  VR: { label: "resistance scatter (coefficient of variation)", min: 3, max: 25, step: 1, value: 8, fmt: (v) => v + " %" },
+  gF: { label: "load factor γF", min: 1.0, max: 2.0, step: 0.05, value: 1.35, fmt: (v) => v.toFixed(2) },
+  gM: { label: "material factor γM", min: 1.0, max: 1.6, step: 0.05, value: 1.0, fmt: (v) => v.toFixed(2) },
+  size: { type: "check", label: "size the member by the code check", value: true },
+  muR: { label: "mean resistance (when not sized by the code)", min: 100, max: 400, step: 1, value: 232, fmt: (v) => v + " kNm" },
+  btns: { type: "buttons", items: [{ label: "▶ Build 200 000 members", primary: true, id: "play" }, { label: "Reset count", onClick: () => { init(); draw(); } }] },
+}, () => { init(); draw(); });
+function solveNow() {
+  const sE = MU_E * ui.v.VE / 100, Ek = MU_E + K05 * sE, Ed = ui.v.gF * Ek, VR = ui.v.VR / 100;
+  const muR = ui.v.size ? ui.v.gM * Ed / (1 - K05 * VR) : ui.v.muR, sR = muR * VR, Rk = muR - K05 * sR, Rd = Rk / ui.v.gM;
+  const sM = Math.hypot(sR, sE), beta = (muR - MU_E) / sM, pf = L.normSf(beta, 0, 1), aR = sR / sM, xs = muR - aR * beta * sR;
+  return { sE, Ek, Ed, muR, sR, Rk, Rd, sM, beta, pf, xs, util: Ed / Rd };
+}
+let S = null, nBuilt = 0, nFail = 0;
+const RNG = { r: L.Random(7) };
+const oneIn = (p) => (p <= 0 ? "never" : "about 1 in " + (1 / p >= 1e6 ? (1 / p).toExponential(1).replace("e+", " × 10^") : L.fmt(1 / p, 0)));
+function draw() {
+  S = solveNow(); const s = S, xmax = Math.max(300, s.muR + 4 * s.sR, s.Ed * 1.15), pE = (x) => L.normPdf(x, MU_E, s.sE), pR = (x) => L.normPdf(x, s.muR, s.sR);
+  const ymax = Math.max(pE(MU_E), pR(s.muR)) * 1.15;
+  P1.setLimits([0, xmax], [0, ymax]);
+  P1.clear().axes({ xlabel: "load effect or resistance (kNm)", ylabel: "probability density", yfmt: () => "" });
+  P1.clip(true);
+  P1.fnArea((x) => Math.min(pE(x), pR(x)), 0, xmax, { color: L.col("s8"), alpha: 0.35 });
+  P1.fn(pE, { from: 0, to: xmax, n: 300, color: L.col("s2"), width: 2.5 });
+  P1.fn(pR, { from: 0, to: xmax, n: 300, color: L.col("s1"), width: 2.5 });
+  const mark = (x, lab, col, row, dash) => { P1.vline(x, { color: col, dash, width: 1.3 }); P1.text(lab, x, ymax * (0.95 - 0.09 * row), { size: 10.5, color: col, align: "left", dx: 4 }); };
+  mark(s.Ek, "E_k " + L.fmt(s.Ek, 0), L.col("s2"), 0, [2, 3]); mark(s.Ed, "E_d = γF E_k " + L.fmt(s.Ed, 0), L.col("s2"), 1, [6, 3]);
+  mark(s.Rk, "R_k " + L.fmt(s.Rk, 0), L.col("s1"), 2, [2, 3]); mark(s.Rd, "R_d = R_k / γM " + L.fmt(s.Rd, 0), L.col("s1"), 3, [6, 3]);
+  P1.clip(false);
+  P1.dot(s.xs, 0, { r: 6, color: L.col("s8") }); P1.text("design point " + L.fmt(s.xs, 0), s.xs, 0, { size: 10.5, color: L.col("s8"), dy: -12 });
+  // the margin M = R - E
+  const mM = s.muR - MU_E, lo = Math.min(-3 * s.sM, mM - 4.5 * s.sM), hi = mM + 4.5 * s.sM, pM = (x) => L.normPdf(x, mM, s.sM);
+  P2.setLimits([lo, hi], [0, pM(mM) * 1.2]);
+  P2.clear().axes({ xlabel: "safety margin M = R − E (kNm)", ylabel: "density", yfmt: () => "" });
+  P2.clip(true);
+  P2.fnArea(pM, lo, Math.min(0, hi), { color: L.col("s8"), alpha: 0.55 });
+  P2.fn(pM, { from: lo, to: hi, n: 300, color: L.col("s7"), width: 2.5 });
+  P2.vline(0, { color: L.col("s8"), width: 1.5 });
+  P2.arrow(0, pM(mM) * 0.55, mM, pM(mM) * 0.55, { color: L.col("ink2"), width: 1.5, head: 7 });
+  P2.text("β = " + s.beta.toFixed(2) + " standard deviations", mM / 2, pM(mM) * 0.55, { size: 11, color: L.col("ink"), dy: -10, weight: 600 });
+  P2.text("failure: R < E", 0, pM(mM) * 1.1, { size: 10.5, color: L.col("s8"), align: "right", dx: -4 });
+  P2.clip(false);
+  L.readout("#ro", {
+    "mean resistance": L.fmt(s.muR, 0) + " kNm (" + L.fmt(s.muR / MU_E, 2) + " × mean load)",
+    "design check E_d / R_d": s.util.toFixed(2) + (s.util <= 1.0001 ? " (passes)" : " (fails the code check)"),
+    "reliability index β": s.beta.toFixed(2),
+    "probability of failure": (s.pf < 1e-3 ? s.pf.toExponential(1) : L.fmt(s.pf, 4)) + " (" + oneIn(s.pf) + ")",
+    "random members built": nBuilt ? L.fmt(nBuilt, 0) + ", failed " + nFail + " (" + (100 * nFail / nBuilt).toFixed(nFail ? 2 : 0) + " %)" : "press ▶",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "load effect E", color: L.col("s2"), kind: "line" }, { label: "resistance R", color: L.col("s1"), kind: "line" }, { label: "overlap of the curves (not P_f)", color: L.col("s8"), kind: "box" }, { label: "margin M = R − E", color: L.col("s7"), kind: "line" }]);
+const loop = L.loop(() => {          // Monte Carlo only on demand, in chunks
+  const s = S; for (let i = 0; i < 4000 && nBuilt < 200000; i++, nBuilt++) { const e = RNG.r.n(MU_E, s.sE), r = RNG.r.n(s.muR, s.sR); if (r < e) nFail++; }
+  draw(); if (nBuilt >= 200000) return false;
+});
+L.playButton(ui.els.play, loop, ["▶ Build 200 000 members", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (nBuilt >= 200000) init(); }, true);
+function init() { nBuilt = 0; nFail = 0; RNG.r = L.Random(7); }
+
+// ---- mechanism flow: one member, from spreads to a failure probability ----
+(() => {
+  const VE = 0.3, VR = 0.08, gF = 1.35, gM = 1.0, sE = 30, Ek = MU_E + K05 * sE, Ed = gF * Ek, muR = gM * Ed / (1 - K05 * VR), sR = muR * VR, Rk = muR - K05 * sR, sM = Math.hypot(sR, sE), beta = (muR - MU_E) / sM, pf = L.normSf(beta, 0, 1);
+  const curve = (g, x0, y0, w, h, mu, sd, lo, hi, ymax, tone, fillTo) => {
+    const X = (x) => x0 + (x - lo) / (hi - lo) * w, Y = (y) => y0 + h - y / ymax * h, pts = L.range(121).map((i) => { const x = lo + (hi - lo) * i / 120; return [X(x), Y(L.normPdf(x, mu, sd))]; });
+    if (fillTo !== undefined) { const f = pts.filter(([px]) => px <= X(fillTo)); if (f.length > 1) g.line([[f[0][0], Y(0)], ...f, [f[f.length - 1][0], Y(0)]], { color: "s8", fill: g.a("s8", 0.45), lw: 0, close: true }); }
+    g.line(pts, { color: tone, lw: 2.5 }); return { X, Y };
+  };
+  const lay = (g) => ({ x0: 20, y0: 30, w: g.W - 40, h: g.H - 80 });
+  const both = (g, o = {}) => { const { x0, y0, w, h } = lay(g), ymax = Math.max(L.normPdf(MU_E, MU_E, sE), L.normPdf(muR, muR, sR)) * 1.12, lo = 0, hi = 340;
+    const a = curve(g, x0, y0, w, h, MU_E, sE, lo, hi, ymax, "s2"); curve(g, x0, y0, w, h, muR, sR, lo, hi, ymax, "s1"); g.line([[x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1 });
+    const tick = (x, s_, tone, row, al) => { g.line([[a.X(x), y0 + 8], [a.X(x), y0 + h]], { color: tone, lw: 1.5, dash: [5, 3], alpha: al }); g.text(a.X(x) + 4, y0 + 14 + row * 14, s_, { size: 10.5, color: tone, align: "left", alpha: al }); };
+    return { a, tick, x0, y0, w, h }; };
+  const steps = [
+    { how: 0, title: "Two spreads", dur: 4, text: "The bending moment from the loads has a mean of 100 kNm and scatters by 30 %; the member's resistance, sized by the code, has a mean of " + muR.toFixed(0) + " kNm and scatters by 8 %.",
+      draw(g, p) { const o = both(g); g.chip(o.a.X(MU_E), o.y0 + o.h + 16, "load E", { tone: "s2", alpha: p }); g.chip(o.a.X(muR), o.y0 + o.h + 16, "resistance R", { tone: "s1", alpha: p }); } },
+    { how: 1, title: "Characteristic values", dur: 4, text: "Pessimistic values: a load exceeded only 5 % of the time, $E_k = 100 + 1.645 \\times 30 = " + Ek.toFixed(0) + "$ kNm, and a strength undershot only 5 % of the time, $R_k = " + Rk.toFixed(0) + "$ kNm.",
+      draw(g, p) { const o = both(g); o.tick(Ek, "E_k " + Ek.toFixed(0), "s2", 0, p); o.tick(Rk, "R_k " + Rk.toFixed(0), "s1", 1, g.seg(p, 0.4, 1)); } },
+    { how: 2, title: "Factor and check", dur: 4, text: "Load factor 1.35: $E_d = 1.35 \\times " + Ek.toFixed(0) + " = " + Ed.toFixed(0) + "$ kNm. Material factor 1.0: $R_d = " + Rk.toFixed(0) + "$ kNm. The member was sized so that $R_d = E_d$: it just passes.",
+      draw(g, p) { const o = both(g); o.tick(Ek, "E_k", "s2", 0, 0.4); o.tick(Rk, "R_k", "s1", 1, 0.4); const x = L.lerp(Ek, Ed, g.seg(p, 0, 0.6)); o.tick(x, "E_d " + x.toFixed(0), "s2", 2, 1); g.chip(o.a.X(Ed), o.y0 + o.h + 16, "R_d = E_d = " + Ed.toFixed(0) + " kNm", { tone: "good", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 3, title: "The margin", dur: 4.5, text: "Failure means $R &lt; E$. The margin $R - E$ has mean " + (muR - MU_E).toFixed(0) + " kNm and standard deviation $\\sqrt{" + sR.toFixed(1) + "^2 + 30^2} = " + sM.toFixed(1) + "$ kNm, so $\\beta = " + (muR - MU_E).toFixed(0) + " / " + sM.toFixed(1) + " = " + beta.toFixed(2) + "$.",
+      draw(g, p) { const { x0, y0, w, h } = lay(g), lo = -80, hi = 280, ymax = L.normPdf(0, 0, sM) * 1.2, a = curve(g, x0, y0, w, h, muR - MU_E, sM, lo, hi, ymax, "s7"); g.line([[x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1 });
+        g.line([[a.X(0), y0], [a.X(0), y0 + h]], { color: "s8", lw: 1.5 }); g.arrow(a.X(0), y0 + h * 0.45, a.X(0) + (a.X(muR - MU_E) - a.X(0)) * g.seg(p, 0.2, 0.9) + 1, y0 + h * 0.45, { color: "ink2", lw: 2 }); g.chip(a.X((muR - MU_E) / 2), y0 + h * 0.45 - 18, "β = " + beta.toFixed(2), { tone: "s7", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 4, title: "The chance of failure", dur: 4.5, text: "The tail of the margin below zero is $P_f = \\Phi(-" + beta.toFixed(2) + ") \\approx " + (pf * 1e4).toFixed(1) + " \\times 10^{-4}$: about 1 member in " + Math.round(1 / pf / 100) * 100 + ". EN 1990 aims at $\\beta$ = 3.8 over 50 years for ordinary buildings.",
+      draw(g, p) { const { x0, y0, w, h } = lay(g), lo = -80, hi = 280, ymax = L.normPdf(0, 0, sM) * 1.2, a = curve(g, x0, y0, w, h, muR - MU_E, sM, lo, hi, ymax, "s7", 0); g.line([[x0, y0 + h], [x0 + w, y0 + h]], { color: "axis", lw: 1 });
+        g.line([[a.X(0), y0], [a.X(0), y0 + h]], { color: "s8", lw: 1.5 });
+        const iw = Math.min(220, w * 0.42), ih = h * 0.55, ix = x0 + w - iw - 4, iy = y0 + 4, zl = -20, zh = 10, zmax = L.normPdf(zh, muR - MU_E, sM) * 1.15, al = g.seg(p, 0.2, 0.7);
+        g.box(ix, iy, iw, ih, { fill: g.c("surface"), alpha: al }); const Xi = (x) => ix + (x - zl) / (zh - zl) * iw, Yi = (y) => iy + ih - 6 - y / zmax * (ih - 26);
+        const pts = L.range(61).map((i) => { const x = zl + (zh - zl) * i / 60; return [Xi(x), Yi(L.normPdf(x, muR - MU_E, sM))]; }), neg = pts.filter(([px]) => px <= Xi(0));
+        g.line([[neg[0][0], Yi(0)], ...neg, [neg[neg.length - 1][0], Yi(0)]], { color: "s8", fill: g.a("s8", 0.5 * al), lw: 0, close: true });
+        g.line(pts, { color: "s7", lw: 2, alpha: al }); g.line([[Xi(0), iy + 18], [Xi(0), Yi(0)]], { color: "s8", lw: 1.5, alpha: al });
+        g.text(ix + 6, iy + 12, "the tail near zero, magnified", { size: 10.5, color: "ink2", align: "left", alpha: al });
+        g.chip(Xi(0) - 6, iy + 34, "P_f ≈ 1 in " + Math.round(1 / pf / 100) * 100, { tone: "s8", align: "right", alpha: g.seg(p, 0.6, 1) }); } },
+  ];
+  L.flow({ title: "Watch a safety check become a probability", steps, height: (w) => Math.max(280, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

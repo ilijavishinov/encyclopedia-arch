@@ -13,7 +13,7 @@ Live loads | loads from people, furniture and storage vary with use, are set by 
 Tributary areas & load takedown | each beam and column carries the floor area nearest to it, and column loads accumulate storey by storey down to the foundation | tributary-load-takedown
 Snow loads & drifts | roof snow load is ground snow times shape and exposure factors, and wind piles drifts against steps and parapets where the load can be several times the average
 Wind and earthquakes as sideways loads | wind pushes with pressure proportional to the square of its speed on the façade area, while an earthquake loads a building through its own mass, so tall light buildings are wind-governed and heavy ones quake-governed
-Load combinations & safety factors | designs check loads multiplied up and strengths divided down because both are uncertain, and the gap between the two distributions sets the chance of failure
+Load combinations & safety factors | designs check loads multiplied up and strengths divided down because both are uncertain, and the gap between the two distributions sets the chance of failure | load-combinations
 
 ## Materials & how they behave
 Stress, strain & stiffness | stress is force per area, strain is stretch per length, and Young's modulus links them, so stiffness and strength are different properties | stress-strain
@@ -22,8 +22,8 @@ Thermal movement & movement joints | materials grow when warm by alpha times len
 Creep & shrinkage | concrete and timber keep deforming under constant load for years and concrete shrinks as it dries, so long-term deflection can be two to three times the first sag
 Timber: grain & moisture | wood is strong along the grain and weak across it, and it shrinks, swells and loses strength with moisture, so orientation and drying matter
 Engineered timber: glulam, LVL & CLT | gluing many thin layers averages out knots and defects, giving stronger, more predictable and larger members, and cross-laminated panels resist shrinkage and act as walls and slabs
-Steel: iron, carbon & ductility | steel is iron with a little carbon, and the carbon content and cooling set the mix of soft ferrite and hard pearlite that trades strength against ductility and weldability
-Concrete: cement, water & strength | cement reacts with water to make a stone-like paste, and extra water beyond what hydration needs leaves pores, so strength falls as the water–cement ratio rises and grows with curing
+Steel: iron, carbon & ductility | steel is iron with a little carbon, and the carbon content and cooling set the mix of soft ferrite and hard pearlite that trades strength against ductility and weldability | steel
+Concrete: cement, water & strength | cement reacts with water to make a stone-like paste, and extra water beyond what hydration needs leaves pores, so strength falls as the water–cement ratio rises and grows with curing | concrete
 Reinforced concrete | concrete cracks under small tension, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam | reinforced-concrete
 Prestressed concrete | squeezing a beam with tensioned tendons before it is loaded cancels the tension the loads will cause, allowing longer, thinner, crack-free spans
 Masonry: units, mortar & bond | brick and block walls are strong in compression but weak in tension, and overlapping bond patterns spread loads and tie the wall together
@@ -182,7 +182,7 @@ Post & lintel: why stone temples have close columns | stone is strong in compres
 Classical orders | Doric, Ionic and Corinthian columns are proportioned from one module, the column diameter, which fixes height, spacing and entablature
 Roman vaults & the Pantheon | Roman concrete let builders grade their mix, heavy at the bottom and light pumice at the top, cutting the weight and outward thrust of the Pantheon's dome
 Pendentives & Hagia Sophia | a pendentive is a curved triangle cut from a sphere that carries a round dome on a square of four arches
-Gothic structure: pointed arches, ribs & flying buttresses | Gothic builders pointed their arches and vaults to reduce thrust and sent what remained over the aisles by flying buttresses into weighted piers
+Gothic structure: pointed arches, ribs & flying buttresses | Gothic builders pointed their arches and vaults to reduce thrust and sent what remained over the aisles by flying buttresses into weighted piers | gothic-structure
 Iron, glass & prefabrication: the Crystal Palace | standard cast-iron, wrought-iron and glass parts on a repeated grid let a vast hall be made in factories and assembled in months
 The Chicago skyscraper: steel frames & lifts | bearing masonry walls must thicken with height, so tall buildings needed a steel skeleton carrying the floors and lifts to reach them
 Modernism: the free plan & free façade | a concrete frame of slabs on columns frees the walls from carrying load, so partitions and façades can go anywhere
@@ -191,7 +191,7 @@ Parametric & computational design | parametric design defines geometry by rules 
 
 ## Urban design basics
 Streets, blocks & grids | block size and street pattern decide how many routes people have, how direct walks are and how plots front the street
-Density & floor area ratio | floor area ratio is built floor area over plot area, and the same ratio can be reached by low courtyards, perimeter blocks or towers with very different streets
+Density & floor area ratio | floor area ratio is built floor area over plot area, and the same ratio can be reached by low courtyards, perimeter blocks or towers with very different streets | density-far
 Zoning envelopes & setbacks | zoning limits height, coverage and setbacks, often by an inclined plane from the street that shapes stepped buildings
 Street proportion & sunlight | the ratio of building height to street width sets how enclosed a street feels, how much sky it sees and how many hours of sun reach the pavement
 Walking catchments | the area people can reach on foot in 5 or 10 minutes depends on the street network and barriers, which decides where shops, schools and stops go

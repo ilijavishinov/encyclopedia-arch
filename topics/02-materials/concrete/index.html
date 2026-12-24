@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete: cement, water &amp; strength</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="concrete">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Wet cement, mortar and concrete are strongly alkaline (pH 12 to 13). Trapped against the skin, for example inside a boot or a glove or under a kneeling knee, they cause chemical burns that can become deep ulcers before they hurt, and they cause dermatitis. Wear waterproof gloves suitable for alkalis, long sleeves over the gloves and trousers over the boots, and eye protection when opening bags and mixing; wash any cement off the skin straight away and rinse eyes with clean water. Dry cement dust also irritates the eyes and lungs.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Concrete is gravel and sand glued together by cement paste, and the paste is where the strength is decided. Cement powder reacts with water and slowly turns into a mass of tiny crystals and gel that fill the space the water occupied. Only a certain amount of water can be used up this way. Water added beyond that, usually to make the concrete flow easily, has nowhere to go: when it dries out it leaves a network of fine pores, and a porous paste is a weak paste. That is why the most important number in a concrete mix is the ratio of water to cement, and why freshly cast concrete must be kept moist and warm for days: the reaction needs water and runs faster when warm, and stops if the concrete dries out or freezes.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Mix cement with water: the grains sit in water, and the water–cement ratio $w/c$ fixes how much space lies between them.</li>
+    <li>Hydration: the grains react with water, and the products (mostly calcium silicate hydrate gel) take up about twice the volume of the cement used, growing into the water-filled space.</li>
+    <li>Curing: kept moist, the reaction goes on for weeks; warmth speeds it up and cold slows it down, which the "maturity" or equivalent age measures.</li>
+    <li>Whatever water space the products cannot fill stays behind as capillary pores; the more water, the more pores.</li>
+    <li>Strength follows the pores: fewer pores give a stronger paste, so strength falls as $w/c$ rises and grows with curing.</li>
+  </ol>
+</div>
+<h2>From Roman concrete to Abrams' law</h2>
+<p>The Romans built with a concrete of lime and volcanic ash, but modern concrete starts with Portland cement, patented by the English bricklayer Joseph Aspdin in 1824 and named after the grey Portland stone it resembled. Cement is made by heating limestone and clay in a kiln to about 1450 °C and grinding the resulting clinker with a little gypsum; that burning of limestone is why cement is responsible for a large share of a building's <a href="../../12-sustainability/embodied-carbon/index.html">embodied carbon</a>. For a century, builders proportioned concrete by rule of thumb. In 1918, after thousands of tests at the Lewis Institute in Chicago, Duff Abrams published "Design of Concrete Mixtures" and stated that, for workable mixes of given materials, strength depends above all on the ratio of water to cement. In the 1940s Treval Powers and Theodore Brownyard explained why, by measuring how much water hydration binds and how much space its products fill.</p>
+$$ f_{c,28} = \frac{A}{B^{\,w/c}} $$
+<span class="fx"><b>In words:</b> Abrams' law: every extra step in the water–cement ratio divides the strength by the same factor. With constants fitted to the American Concrete Institute's table for ordinary, non-air-entrained concrete, $A \approx 124$ MPa and $B \approx 14.4$: a ratio of 0.40 gives about 43 MPa at 28 days, 0.50 about 33 MPa and 0.60 about 25 MPa. The constants depend on the cement and aggregate, so mix designers use tables or trial mixes of their own materials.<span class="sym">$f_{c,28}$ — mean compressive strength of standard cylinders, moist-cured for 28 days (MPa; 1 MPa ≈ 145 psi); $w/c$ — mass of water divided by mass of cement; $A, B$ — empirical constants (MPa; no unit)</span></span>
+$$ t_T = \sum_i \Delta t_i \, \exp\!\left(13.65 - \frac{4000}{273 + T_i}\right) $$
+<span class="fx"><b>In words:</b> the temperature-adjusted (equivalent) age counts each day of curing by how fast hydration runs at that day's temperature, compared with 20 °C. This is the design-code expression of Eurocode 2 (EN 1992-1-1, Annex B): a day at 20 °C counts as one day, a day at 5 °C as about half a day, a day at 35 °C as almost two.<span class="sym">$t_T$ — temperature-adjusted age (days); $\Delta t_i$ — a period of curing (days); $T_i$ — concrete temperature during that period (°C)</span></span>
+$$ f_c(t) = \beta_{cc}(t_T)\, f_{c,28}, \qquad \beta_{cc}(t) = \exp\!\left\{ s \left[ 1 - \sqrt{28/t} \right] \right\} $$
+<span class="fx"><b>In words:</b> strength grows quickly in the first days and then ever more slowly; at 28 days the factor is exactly 1. The coefficient $s$ is the Eurocode's design-code value for the speed of the cement: 0.20 for rapid-hardening cements (class R), 0.25 for normal ones (class N) and 0.38 for slow ones (class S). Code curves like this are smoothed averages; real concrete is tested.<span class="sym">$f_c(t)$ — mean strength at age $t$ (MPa); $\beta_{cc}$ — strength-gain factor; $s$ — cement-speed coefficient</span></span>
+$$ \phi_{cap} = \frac{w/c - 0.36\,\alpha}{w/c + 0.32} $$
+<span class="fx"><b>In words:</b> in Powers' model of cement paste, one gram of cement takes up 0.32 cm³ and the water $w/c$ cm³. When a fraction $\alpha$ of the cement has reacted, its products fill 0.68 cm³ for every gram reacted, more than twice the volume of the cement they came from, and what remains of the water space is capillary pores. At $w/c = 0.36$ full hydration would just fill the water space; at 0.7 a third of the paste stays pores for ever.<span class="sym">$\phi_{cap}$ — capillary porosity, as a fraction of the paste volume; $\alpha$ — degree of hydration, the fraction of the cement that has reacted (0 to 1)</span></span>
+<h2>Curing, cold and the everyday rules</h2>
+<p>Because strength comes from the reaction, the first days decide a lot. Concrete that dries out early stops hydrating at its surface, which stays dusty and porous; concrete that freezes while young can be damaged by the ice in its pores. So fresh concrete is kept moist (covered with sheets or sprayed) for several days, and in winter it is insulated or heated. Adding water on site to make a stiff mix flow is the classic mistake: it raises $w/c$ and lowers strength and durability, which is why mix designers reach for plasticisers instead. Strength is not the only reason to keep $w/c$ low: a denser paste lets less water, air and salt in, which protects the steel in <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a> from carbonation and corrosion. Concrete is strong in compression and weak in tension, about a tenth as strong, which is why it is reinforced (see <a href="../../02-materials/stress-strain-curves/index.html">stress–strain curves</a>).</p>
+<div class="callout"><b>Pitfalls</b>"Concrete dries" is the wrong picture: it hardens by reacting with water, and drying stops the reaction. Hot weather speeds up early strength but usually gives a lower final strength than curing at moderate temperature, which simple maturity rules do not capture. Strength classes such as C25/30 name the characteristic strength (the value 95 % of tests should exceed), not the average. And Abrams' law is about the paste: poor compaction leaves air voids that weaken the concrete no matter what the water–cement ratio is.</div>
+<p><b>About the model.</b> Abrams' law with constants fitted to the American Concrete Institute's table of water–cement ratio against 28-day strength for non-air-entrained concrete (ACI 211.1; within about 1 MPa of the table between 0.41 and 0.82; outside that range it is an extrapolation). Strength gain uses the design-code expressions of EN 1992-1-1 (strength-gain factor and temperature-adjusted age), for concrete kept moist at one constant temperature. The degree of hydration is not computed from chemistry: it is assumed to rise in proportion to the code's strength-gain factor, up to a ceiling of 1, or $w/c / 0.42$ for leaner water contents (below a ratio of about 0.4 there is not enough water to hydrate all the cement). The pore sketch is a picture of that bookkeeping, not a micrograph. The "strength class" uses the code relation between mean and characteristic strength, $f_{ck} \approx f_{cm} - 8$ MPa. Real concrete is specified by strength class and tested; structural concrete is designed by a licensed engineer.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: $w/c$ = 0.50, normal cement, 7 days at 20 °C: about 25 MPa, 78 % of the 28-day strength of 33 MPa; about 34 % of the paste is still capillary pores.</li>
+  <li>Slide the age to 28 days: 33 MPa and 27 % pores. Now try $w/c$ = 0.40: 43 MPa at 28 days with 19 % pores; at 0.65 the same curing gives 22 MPa with 38 % pores.</li>
+  <li>Back at 0.50 and 7 days, set the temperature to 5 °C: the concrete has matured only as much as 3.3 days at 20 °C and reaches 20 MPa. At 35 °C the week counts as 13.6 days and it reaches 29 MPa.</li>
+  <li>Switch to slow cement (class S): at 7 days it has only 68 % of its 28-day strength, but it keeps gaining for longer: 118 % at 90 days, against 112 % for normal and 109 % for rapid cement.</li>
+</ul></div>
+<div class="refs">References: D. A. Abrams, "Design of Concrete Mixtures", Bulletin 1, Structural Materials Research Laboratory, Lewis Institute, Chicago (1918); T. C. Powers and T. L. Brownyard, "Studies of the Physical Properties of Hardened Portland Cement Paste", Journal of the American Concrete Institute, Proceedings 43 (1946–47), part 1 pp. 101–132; ACI Committee 211, "Standard Practice for Selecting Proportions for Normal, Heavyweight, and Mass Concrete" (ACI 211.1), table of water–cement ratio against compressive strength, as reproduced in Pennsylvania Aggregates and Concrete Association, "Water to Cementitious Materials Ratio"; EN 1992-1-1:2004 Eurocode 2, Design of concrete structures, clause 3.1.2 and Annex B; Health and Safety Executive, "Construction hazardous substances: Cement" (web page, updated 2025).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- concrete strength: Abrams' law (fitted to ACI 211.1) x Eurocode 2 strength gain with temperature-adjusted age; Powers' paste volumes ----
+const AB_A = 124, AB_B = 14.4, WC_FULL = 0.42;
+const SCLS = { R: { s: 0.20, name: "rapid-hardening (class R)" }, N: { s: 0.25, name: "normal (class N)" }, S: { s: 0.38, name: "slow-hardening (class S)" } };
+const CLASSES = [[12, 15], [16, 20], [20, 25], [25, 30], [30, 37], [35, 45], [40, 50], [45, 55], [50, 60], [55, 67], [60, 75], [70, 85], [80, 95], [90, 105]];
+const f28of = (wc) => AB_A / Math.pow(AB_B, wc);
+const tempFactor = (T) => Math.exp(13.65 - 4000 / (273 + T));
+const beta = (t, s) => Math.exp(s * (1 - Math.sqrt(28 / Math.max(t, 1e-3))));
+function stateOf(wc, t, T, cls) {
+  const s = SCLS[cls].s, tT = t * tempFactor(T), f28 = f28of(wc), b = beta(tT, s), fc = b * f28;
+  const amax = Math.min(1, wc / WC_FULL), alpha = Math.min(amax, amax * b / Math.exp(s));
+  const tot = wc + 0.32, unh = 0.32 * (1 - alpha) / tot, gel = 0.68 * alpha / tot, pore = Math.max(0, (wc - 0.36 * alpha) / tot);
+  const fck = fc - 8, cl = CLASSES.filter(([c]) => c <= fck).pop();
+  return { s, tT, f28, b, fc, alpha, unh, gel, pore, cl };
+}
+const P1 = new L.Plot("#c", { height: 270, xlim: [0, 90], ylim: [0, 60], pad: { l: 50, b: 36, r: 14, t: 12 } });
+const P2 = new L.Plot("#c2", { height: 210, xlim: [0, 1], ylim: [0, 1], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  wc: { label: "water–cement ratio w/c (by mass)", min: 0.3, max: 0.8, step: 0.01, value: 0.5, fmt: (v) => v.toFixed(2) },
+  t: { label: "age at test (days of moist curing)", min: 1, max: 90, step: 1, value: 7, fmt: (v) => v + " d" },
+  T: { label: "curing temperature", min: 5, max: 35, step: 1, value: 20, fmt: (v) => v + " °C" },
+  cls: { type: "select", label: "cement", options: { R: SCLS.R.name, N: SCLS.N.name, S: SCLS.S.name }, value: "N" },
+  btns: { type: "buttons", items: [{ label: "▶ Cure it for 90 days", primary: true, id: "play" }] },
+}, () => draw());
+const R = L.Random(11), GRAINS = L.range(70).map(() => ({ x: R.u(), y: R.u(), r: 0.6 + 0.8 * R.u() }));
+function drawPaste(st, wc) {
+  const c = P2.ctx, W = P2.W, H = P2.H, side = Math.min(H - 40, W * 0.48), x0 = 12, y0 = 22;
+  P2.clear();
+  P2.text("paste sketch (not to scale)", x0 + side / 2, 12, { px: true, size: 11, color: L.col("ink2"), align: "center" });
+  c.save(); c.beginPath(); c.rect(x0, y0, side, side); c.clip();
+  c.fillStyle = L.col("s1"); c.globalAlpha = 0.16; c.fillRect(x0, y0, side, side); c.globalAlpha = 1;   // water / pores
+  // grain size so that the grains' area share equals the cement's volume share
+  const share = 0.32 / (wc + 0.32), sumr2 = L.sum(GRAINS.map((g) => g.r * g.r)), k = Math.sqrt(share / (Math.PI * sumr2)) * side;
+  const growth = Math.sqrt(1 - st.alpha + 2.125 * st.alpha), core = Math.sqrt(1 - st.alpha);
+  c.fillStyle = L.col("s3"); c.globalAlpha = 0.55;
+  for (const g of GRAINS) { c.beginPath(); c.arc(x0 + g.x * side, y0 + g.y * side, g.r * k * growth, 0, 2 * Math.PI); c.fill(); }
+  c.globalAlpha = 1; c.fillStyle = L.col("ink2");
+  for (const g of GRAINS) { c.beginPath(); c.arc(x0 + g.x * side, y0 + g.y * side, g.r * k * core, 0, 2 * Math.PI); c.fill(); }
+  c.restore(); c.strokeStyle = L.col("axis"); c.strokeRect(x0, y0, side, side);
+  // volume bar: exact Powers bookkeeping
+  const bx = x0 + side + 40, bw = Math.min(70, W - bx - 150), parts = [["unhydrated cement", st.unh, "ink2"], ["hydration products (gel)", st.gel, "s3"], ["capillary pores", st.pore, "s1"]];
+  let y = y0;
+  parts.forEach(([name, v, tone]) => { const h = v * side; c.fillStyle = L.col(tone); c.globalAlpha = tone === "s1" ? 0.35 : tone === "s3" ? 0.6 : 0.85; c.fillRect(bx, y, bw, h); c.globalAlpha = 1;
+    if (h > 3) P2.text(name + " " + Math.round(v * 100) + " %", bx + bw + 8, y + h / 2, { px: true, size: 11, color: L.col("ink"), align: "left", baseline: "middle" }); y += h; });
+  c.strokeStyle = L.col("axis"); c.strokeRect(bx, y0, bw, side);
+  P2.text("paste volume", bx + bw / 2, 12, { px: true, size: 11, color: L.col("ink2"), align: "center" });
+}
+function draw() {
+  const wc = ui.v.wc, t = ui.v.t, T = ui.v.T, cls = ui.v.cls, st = stateOf(wc, t, T, cls);
+  const ymax = Math.max(40, Math.ceil(f28of(0.3) * 1.35 / 10) * 10);
+  P1.setLimits([0, 90], [0, ymax]);
+  P1.clear().axes({ xlabel: "age (days)", ylabel: "compressive strength (MPa)" });
+  P1.hline(st.f28, { color: L.col("ink2"), dash: [2, 4], width: 1 });
+  P1.text("28-day strength at 20 °C: " + L.fmt(st.f28, 1) + " MPa", 89, st.f28, { size: 10.5, color: L.col("ink2"), align: "right", dy: 11 });
+  P1.fn((d) => stateOf(wc, d, 20, cls).fc, { from: 0.5, to: 90, n: 180, color: L.col("ink2"), width: 1.5, dash: [5, 4] });
+  P1.fn((d) => stateOf(wc, d, T, cls).fc, { from: 0.5, to: 90, n: 180, color: L.col("s1"), width: 2.5 });
+  P1.fn((d) => stateOf(Math.min(0.8, wc + 0.15), d, T, cls).fc, { from: 0.5, to: 90, n: 180, color: L.col("s2"), width: 1.5 });
+  P1.vline(t, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+  P1.dot(t, st.fc, { r: 6, color: L.col("s1") });
+  drawPaste(st, wc);
+  L.readout("#ro", {
+    "strength now": L.fmt(st.fc, 1) + " MPa (" + Math.round(st.b * 100) + " % of 28-day)",
+    "28-day strength (Abrams)": L.fmt(st.f28, 1) + " MPa",
+    "equivalent age at 20 °C": L.fmt(st.tT, 1) + " days",
+    "degree of hydration α": L.fmt(st.alpha, 2),
+    "capillary porosity": Math.round(st.pore * 100) + " % of the paste",
+    "strength class now (approx.)": st.cl ? "C" + st.cl[0] + "/" + st.cl[1] : "below C12/15",
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "your mix at your temperature", color: L.col("s1"), kind: "line" }, { label: "your mix at 20 °C", color: L.col("ink2"), kind: "dash" }, { label: "w/c + 0.15 (wetter mix)", color: L.col("s2"), kind: "line" }, { label: "age now", color: L.col("s1"), kind: "dot" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt * 20; if (acc >= 1) { const d = Math.floor(acc); acc -= d; ui.set("t", Math.min(90, ui.v.t + d), false); draw(); } if (ui.v.t >= 90) return false; });
+L.playButton(ui.els.play, loop, ["▶ Cure it for 90 days", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (ui.v.t >= 90) { ui.set("t", 1, false); draw(); } }, true);
+function init() { acc = 0; }
+
+// ---- mechanism flow: one mix (w/c 0.50, normal cement, 20 °C) from mixing to 28 days ----
+(() => {
+  const wc = 0.5, days = [0, 1, 7, 28], sts = days.map((d) => d ? stateOf(wc, d, 20, "N") : { alpha: 0, unh: 0.32 / 0.82, gel: 0, pore: 0.5 / 0.82, fc: 0 });
+  const RR = L.Random(5), G = L.range(26).map(() => ({ x: 0.08 + 0.84 * RR.u(), y: 0.08 + 0.84 * RR.u(), r: 0.7 + 0.6 * RR.u() }));
+  function paste(g, st, o = {}) {
+    const side = Math.min(g.H - 60, g.W * 0.42), x0 = 20, y0 = 30, ctx = g.ctx, share = 0.32 / 0.82, k = Math.sqrt(share / (Math.PI * L.sum(G.map((q) => q.r * q.r)))) * side;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, side, side); ctx.clip();
+    ctx.fillStyle = g.c("s1"); ctx.globalAlpha = o.poreHl ? 0.32 : 0.16; ctx.fillRect(x0, y0, side, side);
+    const grow = Math.sqrt(1 - st.alpha + 2.125 * st.alpha), core = Math.sqrt(1 - st.alpha);
+    ctx.globalAlpha = o.gelHl ? 0.75 : 0.5; ctx.fillStyle = g.c("s3"); for (const q of G) { ctx.beginPath(); ctx.arc(x0 + q.x * side, y0 + q.y * side, q.r * k * grow, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.fillStyle = g.c("ink2"); for (const q of G) { ctx.beginPath(); ctx.arc(x0 + q.x * side, y0 + q.y * side, q.r * k * core, 0, 7); ctx.fill(); }
+    ctx.restore(); g.line([[x0, y0], [x0 + side, y0], [x0 + side, y0 + side], [x0, y0 + side]], { color: "axis", lw: 1, close: true });
+    return side;
+  }
+  const chip = (g, s, i, tone, a = 1) => g.chip(g.W * 0.5, 44 + i * 30, s, { tone, align: "left", alpha: a });
+  const steps = [
+    { how: 0, title: "Mix cement and water", dur: 3.5, text: "One kilogram of cement with 0.5 kg of water: the grains take 39 % of the paste volume and water fills the other 61 %.",
+      draw(g, p) { paste(g, sts[0]); chip(g, "w/c = 0.50", 0, "s1", p); chip(g, "cement 39 %, water 61 %", 1, "ink2", g.seg(p, 0.3, 1)); } },
+    { how: 1, title: "Hydration starts", dur: 4, text: "After a day at 20 °C about " + Math.round(sts[1].alpha * 100) + " % of the cement has reacted. Its products take more than twice the cement's volume and grow out into the water.",
+      draw(g, p) { paste(g, { alpha: sts[1].alpha * p }, { gelHl: 1 }); chip(g, "α = " + (sts[1].alpha * p).toFixed(2), 0, "s3", 1); chip(g, "strength " + (sts[1].fc * p).toFixed(0) + " MPa", 1, "s1", g.seg(p, 0.4, 1)); } },
+    { how: 2, title: "Curing: a week, moist", dur: 4, text: "Kept moist for 7 days, the reaction reaches α = " + sts[2].alpha.toFixed(2) + " and the concrete " + sts[2].fc.toFixed(0) + " MPa. At 5 °C the same week would count as only 3.3 days.",
+      draw(g, p) { const a = L.lerp(sts[1].alpha, sts[2].alpha, p); paste(g, { alpha: a }, { gelHl: 1 }); chip(g, "day " + Math.round(L.lerp(1, 7, p)), 0, "s4", 1); chip(g, "α = " + a.toFixed(2), 1, "s3", 1); } },
+    { how: 3, title: "Pores stay behind", dur: 4, text: "By 28 days α = " + sts[3].alpha.toFixed(2) + ", but " + Math.round(sts[3].pore * 100) + " % of the paste is still capillary pores: water space the products could not fill.",
+      draw(g, p) { const a = L.lerp(sts[2].alpha, sts[3].alpha, p); paste(g, { alpha: a }, { poreHl: 1 }); chip(g, "pores " + Math.round(stateOf(wc, L.lerp(7, 28, p), 20, "N").pore * 100) + " % of the paste", 0, "s1", 1); } },
+    { how: 4, title: "Strength follows the pores", dur: 4.5, text: "At 28 days this mix gives " + sts[3].fc.toFixed(0) + " MPa. With $w/c$ = 0.40 it would give " + f28of(0.4).toFixed(0) + " MPa, with 0.65 only " + f28of(0.65).toFixed(0) + " MPa: each extra 0.1 of water divides the strength by about 1.3.",
+      draw(g, p) { paste(g, sts[3]); const v = [f28of(0.4), f28of(0.5), f28of(0.65)].map((x) => x * Math.min(1, p * 1.5)); g.bars(g.W * 0.5, 40, g.W * 0.44, g.H - 100, v, { toneOf: (i) => ["s3", "s1", "s2"][i], labels: ["0.40: " + f28of(0.4).toFixed(0), "0.50: " + f28of(0.5).toFixed(0), "0.65: " + f28of(0.65).toFixed(0) + " MPa"] }); } },
+  ];
+  L.flow({ title: "Watch a paste harden", steps, height: (w) => Math.max(280, Math.min(380, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -24,7 +24,7 @@
   G("tributary area", "The patch of floor nearest to a beam or column, reaching halfway to its neighbours, whose load that member collects.", "tributary-load-takedown");
   G("load takedown", "Adding up the loads on a column or wall floor by floor, from the roof down to the foundation, to find the force at every level.", "tributary-load-takedown");
   G("live load reduction|live-load reduction", "A code rule that lets members supporting large areas be designed for less than the full live load, because not every part of every floor is fully loaded at the same time.", "tributary-load-takedown");
-  G("partial safety factor|partial factor|load factor", "A code coefficient that multiplies loads up (for example 1.35 for dead and 1.5 for live load in Eurocode) or divides strengths down, to cover uncertainty in design.", "tributary-load-takedown");
+  G("partial safety factor|partial factor|load factor", "A code coefficient that multiplies loads up (for example 1.35 for dead and 1.5 for live load in Eurocode) or divides strengths down, to cover uncertainty in design.", "load-combinations");
   G("stress", "Force per unit area inside a material, in MPa (N/mm²); it measures how hard each square millimetre is being pulled or squeezed.", "stress-strain");
   G("strain", "Change in length divided by the original length; a dimensionless measure of how much a material is stretched or squashed.", "stress-strain");
   G("Young's modulus|modulus of elasticity|elastic modulus", "A material's stiffness: stress divided by strain in the elastic range, in GPa; about 210 GPa for steel, 70 GPa for glass and 11 GPa for softwood along the grain.", "stress-strain");
@@ -231,6 +231,46 @@
   G("weighted travel distance", "The sum over pairs of spaces of their distance times how important it is that they are close.", "programme-adjacency");
 
   G("design brief", "The client's list of the spaces a building needs, with their sizes, uses and relationships; also called the programme.", "programme-adjacency");
+
+  G("flying buttress|flying buttresses", "A slanting stone strut, usually on an arch, that leaps over a church's aisle roof and carries the outward push of the high vault to a heavy buttress pier standing outside.", "gothic-structure");
+  G("pinnacle|pinnacles", "A pointed stone turret on top of a buttress pier; besides its decoration, its weight helps steer the thrust of the flyer down into the pier.", "gothic-structure");
+  G("pointed arch|equilateral arch", "An arch made of two arcs meeting at a point at the crown; taller than a semicircle of the same span, so it pushes outwards less.", "gothic-structure");
+  G("rib vault|ribbed vault", "A stone vault built on a frame of arched ribs that cross each bay, with thin panels (webs) filling the spaces between them.", "gothic-structure");
+  G("nave", "The main, central space of a church, usually taller than the aisles on either side.", "gothic-structure");
+  G("middle third|kern", "The central third of a base or joint: if the resultant of the forces passes through it, the whole joint stays in compression and no crack opens.", "gothic-structure");
+  G("floor area ratio|FAR|plot ratio|floor space index|FSI", "The total gross floor area of all storeys of the buildings on a plot divided by the area of the plot.", "density-far");
+  G("ground space index|GSI|site coverage", "The share of a plot covered by buildings: their footprint divided by the plot area.", "density-far");
+  G("open space ratio|OSR", "The unbuilt ground on a plot per square metre of floor area; the same floor area ratio can leave very different amounts.", "density-far");
+  G("dwellings per hectare|dwelling density", "The number of homes on 10 000 m² of land; it depends on the floor area ratio and on how large the homes are.", "density-far");
+  G("perimeter block", "A block of buildings set along the edges of a plot or street block, enclosing a courtyard or garden in the middle.", "density-far");
+  G("water–cement ratio|water-cement ratio|w/c ratio", "The mass of water in a concrete mix divided by the mass of cement; the lower it is, the fewer pores the hardened paste has and the stronger it is.", "concrete");
+  G("cement hydration|hydration of cement", "The chemical reaction of cement with water that turns the paste into a solid of crystals and gel; it needs water and runs faster when warm.", "concrete");
+  G("Portland cement", "The common grey cement, made by burning limestone and clay to clinker in a kiln and grinding it with a little gypsum; patented by Joseph Aspdin in 1824.", "concrete");
+  G("curing|cured", "Keeping fresh concrete moist and warm enough for the first days and weeks so that the cement can go on reacting and gain strength.", "concrete");
+  G("capillary pores|capillary porosity", "The fine pores left in hardened cement paste where mixing water was not filled by hydration products; they weaken the paste and let water and salts in.", "concrete");
+  G("Abrams' law|Abrams's law", "Duff Abrams' rule of 1918: for a given set of materials, concrete strength falls by the same factor for every step increase in the water–cement ratio.", "concrete");
+  G("equivalent age|temperature-adjusted age", "The age a concrete would need at 20 °C to mature as much as it has at its real curing temperatures.", "concrete");
+  G("degree of hydration", "The fraction of the cement in a paste that has already reacted with water, from 0 when mixed to near 1 when fully hydrated.", "concrete");
+  G("austenite", "The form of iron that is stable at red heat (face-centred cubic); it can dissolve up to about 2 % carbon.", "steel");
+  G("ferrite", "The form of iron that is stable at room temperature (body-centred cubic); soft and ductile, it can hold almost no carbon.", "steel");
+  G("pearlite", "A microstructure of thin alternating plates of ferrite and cementite that forms when austenite with 0.76 % carbon cools slowly through 727 °C.", "steel");
+  G("cementite|iron carbide", "Fe₃C, a hard and brittle compound of iron and carbon containing 6.7 % carbon by mass.", "steel");
+  G("martensite", "A very hard, brittle form of steel made by quenching austenite so fast that the carbon is trapped in the iron lattice; it is tempered before use.", "steel");
+  G("lever rule", "The rule that gives the shares of two phases in a mixture from the phase diagram: like a seesaw, the closer the overall composition lies to one phase, the more of that phase there is.", "steel");
+  G("eutectoid", "The composition and temperature (0.76 % carbon, 727 °C in steel) at which one solid phase turns directly into two others on cooling.", "steel");
+  G("carbon equivalent|CEV", "A single number that combines carbon with the alloying elements that act like it, used to judge how easily a steel can be welded without cracking.", "steel");
+  G("iron–carbon diagram|iron-carbon diagram|iron–iron carbide diagram", "The phase diagram of iron and carbon, showing which phases of steel and cast iron are stable at each carbon content and temperature.", "steel");
+  G("annealing", "Heating steel and cooling it slowly in the furnace, which gives soft, coarse pearlite and a ductile steel.", "steel");
+  G("normalising|normalised|normalizing|normalized", "Heating steel and letting it cool in still air, which gives finer pearlite and a somewhat stronger steel than annealing.", "steel");
+  G("tempering", "Reheating quenched steel to a moderate temperature to trade some of martensite's hardness for toughness.", "steel");
+  G("reliability index|safety index", "How many standard deviations the mean safety margin (resistance minus load) lies above zero; a larger value means an exponentially smaller chance of failure.", "load-combinations");
+  G("probability of failure|failure probability", "The chance that the load effect on a member exceeds its resistance during the reference period, for example 50 years.", "load-combinations");
+  G("coefficient of variation|CoV", "The standard deviation of a quantity divided by its mean: a measure of its relative scatter.", "load-combinations");
+  G("design load|design resistance", "A characteristic load multiplied by its partial factor, or a characteristic strength divided by its partial factor, as used in a design check.", "load-combinations");
+  G("load combination|combination of actions", "A rule for adding loads that may act together in a design check, each multiplied by its own partial and combination factors.", "load-combinations");
+  G("limit state|limit state design", "A condition beyond which a structure no longer does its job (collapse, or too much deflection or cracking); limit state design checks each one with partial factors.", "load-combinations");
+  G("design point", "In reliability analysis, the most likely combination of load and resistance at which failure occurs.", "load-combinations");
+  G("allowable stress design|working stress design", "The older design method that keeps stresses under working loads below the strength divided by one overall factor of safety.", "load-combinations");
 
   window.GLOSSARY = out;
 })();

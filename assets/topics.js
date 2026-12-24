@@ -128,6 +128,21 @@ window.TOPICS = [
   { slug: "programme-adjacency", cat: "design", year: 1961, title: "Programme & adjacency: the bubble diagram",
     who: "Richard Muther, Systematic Layout Planning (1961)", paper: "",
     blurb: "A brief lists the spaces, their sizes and which must be near each other; the bubble diagram turns that list into a first arrangement of the plan." },
+  { slug: "gothic-structure", cat: "hist", year: 1144, title: "Gothic structure: pointed arches, ribs & flying buttresses",
+    who: "Abbot Suger (Saint-Denis, 1144); the masons of Paris, Chartres and Amiens", paper: "",
+    blurb: "Gothic builders pointed their vaults to cut the outward push and sent what was left over the aisles on flying buttresses into weighted piers." },
+  { slug: "density-far", cat: "urban", year: null, title: "Density & floor area ratio",
+    who: "", paper: "",
+    blurb: "Floor area ratio is the built floor area divided by the plot area, and the same ratio can be built as low courtyard houses, a perimeter block or towers, with very different streets and open space." },
+  { slug: "concrete", cat: "mat", year: 1824, title: "Concrete: cement, water & strength",
+    who: "Joseph Aspdin (Portland cement, 1824); Duff Abrams (1918); T. C. Powers and T. L. Brownyard (1946–47)", paper: "D. A. Abrams, Design of Concrete Mixtures (1918)",
+    blurb: "Cement reacts with water to make a stone-like paste; every drop of water beyond what the reaction needs leaves a pore, so strength falls as the water–cement ratio rises and grows as the concrete cures." },
+  { slug: "steel", cat: "mat", year: 1856, title: "Steel: iron, carbon & ductility",
+    who: "Henry Bessemer (converter, 1856)", paper: "",
+    blurb: "Steel is iron with a little carbon; the carbon content and the cooling set the mix of soft ferrite and hard pearlite that trades strength against ductility and weldability." },
+  { slug: "load-combinations", cat: "loads", year: null, title: "Load combinations & safety factors",
+    who: "C. Allin Cornell (1969); B. Ellingwood, T. V. Galambos, J. G. MacGregor and C. A. Cornell (1980)", paper: "C. A. Cornell, A Probability-Based Structural Code (1969)",
+    blurb: "Designs multiply the loads up and divide the strengths down because both are uncertain; the gap between the two spreads sets the chance of failure." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

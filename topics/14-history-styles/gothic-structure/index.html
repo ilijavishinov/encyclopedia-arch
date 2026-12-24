@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gothic structure: pointed arches, ribs &amp; flying buttresses</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="gothic-structure">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A stone vault over a nave is an arch that never stops pushing. Its weight wants to fall, and because the stones can only press on each other, part of that weight comes out sideways at the top of the walls, trying to spread them apart. Romanesque builders answered with thick walls and small windows. Gothic builders did two cleverer things. They pointed their arches, which makes them taller and steeper, so the same weight pushes outwards less. Then they caught what was left of the push high up, with a slanting prop of stone, the flying buttress, which leaps over the aisle roof and hands the push to a heavy pier standing outside the building. Freed from holding back the vault, the walls between those piers could become windows. A pier standing on its own would tip under that sideways shove, so it is made heavy, and often crowned with a pinnacle: extra weight that bends the push downwards so that it reaches the ground inside the pier's footprint.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The vault's weight is carried by stones that can only press on each other, so at its springing it pushes down (V) and outwards (the thrust H).</li>
+    <li>Pointing the arch makes it taller for the same span: with a larger rise, the same weight produces a smaller thrust.</li>
+    <li>The flying buttress, a stone strut over the aisle roof, catches the thrust high on the wall and carries it outwards and downwards to a buttress pier.</li>
+    <li>In the pier, its own weight and the pinnacle on top add vertical load, which bends the line of thrust steeply down towards the ground.</li>
+    <li>If the line of thrust reaches the ground inside the pier's base, the pier stands (inside the middle third, the whole base stays pressed); if it falls outside, the pier tips over its outer edge.</li>
+  </ol>
+</div>
+<h2>From Saint-Denis to Beauvais</h2>
+<p>In 1144 Abbot Suger consecrated the new choir of the abbey church of Saint-Denis, north of Paris, and wrote a booklet about it. Its pointed arches, rib vaults and wide windows are usually taken as the start of Gothic architecture. None of these elements was new on its own, but together they let the builders make walls thinner and windows larger. Within a generation the masons of Paris had added the flying buttress: early flyers were built in the 1160s and 1170s, and those of the nave of Notre-Dame de Paris around 1180 are among the earliest on a great cathedral. Over the next century the vaults of Chartres, Reims and Amiens rose ever higher. The race ended at Beauvais, whose choir vault, about 48 m high, partly collapsed in 1284 and was rebuilt with extra piers between the old ones.</p>
+<p>The medieval masons had no theory of thrust; they worked with geometrical rules and with what had stood before. The structural explanation came much later. In the nineteenth century Eugène Viollet-le-Duc described the Gothic cathedral as a rational skeleton of ribs, flyers and piers balancing each other's thrusts. In the twentieth century Jacques Heyman showed that masonry is safe when a line of thrust can be found inside it (see <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches and the line of thrust</a>), and Robert Mark tested plastic models of cathedral sections under simulated weight and wind. Mark concluded that the ribs were mainly useful during construction, as a frame for laying the vault, rather than being essential to the finished vault. Today engineers assess cathedrals the same way: by asking whether the thrusts can find a <a href="../../01-forces-loads/load-paths/index.html">path to the ground</a> inside the stone.</p>
+<h2>Why a pointed vault pushes less</h2>
+<p>Cut the vault at its crown and look at one half. Its weight, $W/2$, hangs at the half-vault's centre of gravity, a distance $\bar{x}$ in from the springing. The other half pushes on it horizontally at the crown with the thrust $H$, and the wall holds it at the springing. Taking moments about the springing gives the thrust.</p>
+$$ H = \frac{(W/2)\,\bar{x}}{f} $$
+<span class="fx"><b>In words:</b> the thrust is the turning effect of the half-vault's weight about its springing, divided by the height of the crown above the springing. A pointed arch has a much larger rise for the same span, while its weight stays at almost the same distance from the springing, so its thrust is smaller. This is the same balance as $H = M_0 / y_T$ on the page about <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches</a>, read at the crown.<span class="sym">$H$ — horizontal thrust at the springing (kN per bay, on each side); $W$ — weight of one bay of vault (kN); $\bar{x}$ — horizontal distance from the springing to the centre of gravity of the half-vault (m); $f$ — rise of the crown above the springing (m)</span></span>
+<p>For a 12 m span and the same weight, the lab's model gives a thrust of 0.18 $W$ for a semicircular vault, 0.12 $W$ for a pointed one whose arcs have a radius of 0.75 of the span, and 0.10 $W$ for the "equilateral" pointed arch whose arcs have a radius equal to the span: almost half the semicircle's push.</p>
+<h2>Where the thrust goes: flyer and pier</h2>
+<p>A flying buttress is a strut. Leaning at an angle $\alpha$ below the horizontal, it can only push along its own length, so to hold back the thrust $H$ it must carry a force $F = H / \cos\alpha$, and it presses on the top of the pier with the thrust plus a downward part, $H \tan\alpha$. Lower down in the pier, the pier's own weight and the pinnacle join in.</p>
+$$ e = \frac{H\,h - H\tan\alpha \cdot b/2}{N}, \qquad N = H\tan\alpha + P + W_p $$
+<span class="fx"><b>In words:</b> at the base of the pier, the resultant of all the forces above crosses the ground at a distance $e$ from the centre of the base. The thrust, acting a height $h$ above the ground, pushes that point outwards; the flyer's downward push on the pier's inner edge pulls it back a little; and everything is divided by the total weight $N$ pressing down. More weight (a heavier pier or pinnacle) or a lower landing point makes $e$ smaller.<span class="sym">$e$ — distance of the resultant from the centre of the base, positive outwards (m); $h$ — height of the flyer's landing above the base (m); $b$ — length of the pier's base across the building (m); $P$ — weight of the pinnacle (kN); $W_p$ — weight of the pier (kN); $N$ — total vertical force on the base (kN)</span></span>
+$$ |e| \le \frac{b}{6} \ \text{(whole base pressed)}, \qquad |e| \le \frac{b}{2} \ \text{(the pier stands)} $$
+<span class="fx"><b>In words:</b> masonry cannot pull, so the resultant must cross the base inside the pier. In the middle third of the base, the pressure is spread over the whole base; outside it, the inner edge of the joint lifts and opens a crack, though the pier still stands. When the resultant reaches the outer edge, the pier can tip over that edge as a rigid block.<span class="sym">$b/6$ — the edge of the middle third, or kern, measured from the centre (m)</span></span>
+<p>Without flyers, the thrust has to be held by the nave wall alone, at the top of a tall, slender wall. The lab shows how thick a solid wall would have to be to do that: this is the Romanesque answer, and the reason Romanesque windows are small.</p>
+<div class="callout"><b>Pitfalls</b>The thrust does not vanish when an arch is pointed: it gets smaller, and something must still hold it. Pinnacles are not only ornament, but neither are they the main weight: most of the stabilising weight is the pier itself. And a buttress pier is safer the more weight sits above the point where the flyer lands, which is why piers are often stepped, thick at the bottom. Wind on the high roof adds a second sideways push that the upper flyers of many cathedrals carry; this lab leaves wind out.</div>
+<p><b>About the model.</b> A two-dimensional section across one bay of a symmetric nave, with the dimensions held fixed: a 12 m span springing at 24 m above the floor, a nave wall 1.2 m thick, a 7 m aisle, and a buttress pier 3.5 m long across the building and 1.2 m wide, rising 2 m above the flyer's landing. Masonry weighs 22 kN/m³ (real stone is about 20 to 26 kN/m³). The vault is a thin arch whose weight is spread evenly along its length, its thrust taken from the line of thrust through the centre of the crown and of the springing. That line strays up to about 0.5 m from the arch's centre line (0.66 m for the semicircle), so the vault is drawn 1 m deep, roughly rib, shell and solid springer together; a different line inside the stone would give a somewhat different thrust. The default 600 kN per bay is roughly a 0.25 m stone shell over a 12 m by 6 m bay. A real rib vault is three-dimensional and gathers its weight at the corners of each bay, which this section ignores. The flyer is a weightless straight strut that takes all of the thrust; the pier is a rigid block that cannot pull, never crushes and never slides. "Without flyers" puts the thrust on top of a solid wall 1.2 m thick and 2 m wide per bay instead. These are simplified teaching models: real cathedrals are assessed by structural engineers experienced with historic masonry, and any work on them needs their design and the heritage authorities' consent.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a pointed vault (radius 0.75 of the span) weighing 600 kN per bay pushes outwards with 74 kN on each side. The resultant meets the ground 0.62 m outside the centre of the pier's 3.5 m base, just beyond the middle third (0.58 m): the pier stands, but the inner edge of its base joint has just started to lift.</li>
+  <li>Make the vault semicircular: the thrust rises to 109 kN and the resultant moves out to 0.90 m. Now make it equilateral (pointedness 1): 60 kN and 0.50 m, back inside the middle third.</li>
+  <li>Back at the start values, set the pinnacle from 0 to 600 kN: the resultant moves in from 0.68 m to 0.53 m, into the middle third. The pinnacle helps, but the pier's own 2000 kN or so does most of the work.</li>
+  <li>Press ▶ to keep adding weight to the vault until the pier tips. The pointed vault tips the pier at about 1775 kN per bay, the equilateral one at about 2200 kN, a semicircular vault already at about 1200 kN. Then tick "without flyers": with the start values the bare 1.2 m wall tips at once; it would need to be about 1.6 m thick just to stand and 2.7 m thick to keep its whole base pressed.</li>
+</ul></div>
+<div class="refs">References: J. Heyman, "The Stone Skeleton: Structural Engineering of Masonry Architecture" (Cambridge University Press, 1995), the chapter "Some structural elements" on walls and flying buttresses; R. Mark, "Experiments in Gothic Structure" (MIT Press, 1982); Suger, "Libellus alter de consecratione ecclesiae Sancti Dionysii" (1144).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- Gothic nave section per bay: vault thrust -> flyer -> buttress pier (rigid, no-tension masonry; 2-D statics) ----
+const SPAN = 12, HS = 24, TW = 1.2, AISLE = 7, BP = 3.5, BW = 1.2, GAM = 22, WALLW = 2.0, ABOVE = 2;
+const XW0 = SPAN / 2, XW1 = XW0 + TW, XI = XW1 + AISLE, XC = XI + BP / 2, XO = XI + BP;
+const NB = 60;
+function vaultOf(p, W) {      // right half-vault: arc of radius r centred at (XW0 - r, HS), from the springing (theta = 0) to the crown at x = 0
+  const r = SPAN / 2 * (1 + p), thc = Math.acos((r - SPAN / 2) / r), f = r * Math.sin(thc), cx = XW0 - r;
+  const pts = L.range(NB + 1).map((i) => { const t = thc * i / NB; return [cx + r * Math.cos(t), HS + r * Math.sin(t)]; });
+  const mids = L.range(NB).map((i) => { const t = thc * (i + 0.5) / NB; return cx + r * Math.cos(t); });
+  const w = W / 2 / NB, xbar = L.mean(mids.map((x) => XW0 - x)), H = (W / 2) * xbar / f, yc = HS + f;
+  // thrust line from the crown outwards: y = yc - sum of w (x - xi) over blocks between the crown and x, divided by H
+  const tl = []; for (let j = 0; j <= 80; j++) { const x = XW0 * j / 80; let m = 0; for (const xi of mids) if (xi < x) m += w * (x - xi); tl.push([x, yc - m / H]); }
+  return { r, f, H, xbar, pts, tl, yc };
+}
+function pierOf(H, alpha, P) {
+  const yl = HS - AISLE * Math.tan(alpha), yt = yl + ABOVE, gA = GAM * BP * BW, Vf = H * Math.tan(alpha);
+  const at = (y) => { if (y >= yl) return { x: XC, N: P + gA * (yt - y) };
+    const N = P + Vf + gA * (yt - y); return { x: (P * XC + Vf * XI + gA * (yt - y) * XC + H * (yl - y)) / N, N }; };
+  const base = at(0);
+  return { yl, yt, Vf, F: H / Math.cos(alpha), Wp: gA * yt, at, e: base.x - XC, N: base.N };
+}
+function wallOf(H, V) {       // no flyers: the thrust sits on top of a solid wall TW thick, WALLW wide per bay
+  const Ww = GAM * TW * WALLW * HS, N = V + Ww, e = (H * HS - V * TW / 2) / N, c = GAM * WALLW * HS, M = H * HS;
+  return { e, N, tStand: (-V + Math.sqrt(V * V + 2 * c * M)) / c, tKern: (-4 * V + Math.sqrt(16 * V * V + 24 * c * M)) / (2 * c) };
+}
+const P1 = new L.Plot("#c", { aspect: 0.92, xlim: [-19.5, 19.5], ylim: [-1.5, 37], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  p: { label: "pointedness (0 = semicircle, 1 = equilateral)", min: 0, max: 1.5, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) + " (arc radius " + (0.5 * (1 + v)).toFixed(2) + " × span)" },
+  W: { label: "vault weight per bay", min: 200, max: 3000, step: 25, value: 600, fmt: (v) => v + " kN" },
+  a: { label: "flyer angle below horizontal", min: 10, max: 50, step: 1, value: 30, fmt: (v) => v + "°" },
+  P: { label: "pinnacle weight", min: 0, max: 600, step: 10, value: 200, fmt: (v) => v + " kN" },
+  nofly: { type: "check", label: "without flyers (the wall holds the thrust alone)", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Load the vault until it fails", primary: true, id: "play" }, { label: "Reset", onClick: () => { ui.set("W", 600, false); init(); draw(); } }] },
+}, () => draw());
+function solveNow() {
+  const p = ui.v.p, W = ui.v.W, alpha = ui.v.a * Math.PI / 180, P = ui.v.P, V = W / 2;
+  const v = vaultOf(p, W), semi = vaultOf(0, W), pr = pierOf(v.H, alpha, P), wl = wallOf(v.H, V);
+  const nofly = ui.v.nofly, e = nofly ? wl.e : pr.e, half = nofly ? TW / 2 : BP / 2;
+  const status = Math.abs(e) <= half / 3 ? "kern" : Math.abs(e) <= half ? "stands" : "topples";
+  return { p, W, alpha, P, V, v, semi, pr, wl, nofly, e, half, status };
+}
+let S0 = null;
+function mirror(pts) { return pts.map(([x, y]) => [-x, y]); }
+function drawSide(sg) {      // sg = +1 right, -1 left
+  const c = P1.ctx, X = (x) => P1.X(sg * x), Y = (y) => P1.Y(y), s = S0, fail = s.status === "topples";
+  const stone = L.col("ink2"), box = (x0, y0, x1, y1, a = 0.16, col = stone) => { c.save(); c.fillStyle = col; c.globalAlpha = a; c.beginPath(); c.rect(Math.min(X(x0), X(x1)), Y(y1), Math.abs(X(x1) - X(x0)), Y(y0) - Y(y1)); c.fill(); c.globalAlpha = 1; c.strokeStyle = col; c.lineWidth = 1; c.stroke(); c.restore(); };
+  // nave wall (arcade + clerestory) up to the roof
+  const wallFail = fail && s.nofly;
+  if (wallFail) box(XW0, 0, XW1, HS + 3, 0.22, L.col("s8"));
+  else box(XW0, 0, XW1, HS + 3);
+  if (s.nofly) box(XI, 0, XI + 0.8, HS - 10.5);     // a plain aisle wall instead of the buttress pier
+  // aisle roof (lean-to) and aisle vault
+  c.save(); c.strokeStyle = stone; c.globalAlpha = 0.5; c.lineWidth = 1.2; c.beginPath(); c.moveTo(X(XW1), Y(HS - 6.5)); c.lineTo(X(XI), Y(HS - 10.5)); c.stroke();
+  c.beginPath(); for (let i = 0; i <= 30; i++) { const t = Math.PI * i / 30, x = XW1 + AISLE / 2 - AISLE / 2 * Math.cos(t), y = 12 + 3.2 * Math.sin(t); i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); } c.stroke(); c.restore();
+  // buttress pier (tilted if it topples) and pinnacle
+  const pr = s.pr;
+  if (!s.nofly) {
+    c.save();
+    box(XI, 0, XO, pr.yt, fail ? 0.22 : 0.16, fail ? L.col("s8") : stone);
+    const ph = 1.5 + 5.5 * Math.sqrt(s.P / 600);
+    if (s.P > 0) { c.fillStyle = L.col("s4"); c.globalAlpha = 0.55; c.beginPath(); c.moveTo(X(XC - 0.6), Y(pr.yt)); c.lineTo(X(XC + 0.6), Y(pr.yt)); c.lineTo(X(XC), Y(pr.yt + ph)); c.closePath(); c.fill(); c.globalAlpha = 1; }
+    // middle third
+    c.setLineDash([4, 4]); c.strokeStyle = L.col("s3"); c.lineWidth = 1.2;
+    [XC - BP / 6, XC + BP / 6].forEach((x) => { c.beginPath(); c.moveTo(X(x), Y(0)); c.lineTo(X(x), Y(pr.yl)); c.stroke(); }); c.setLineDash([]);
+    c.restore();
+    // flyer: a straight strut with an arched underside
+    c.save(); c.strokeStyle = stone; c.fillStyle = stone; c.globalAlpha = 0.25; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(X(XW1), Y(HS + 0.6)); c.lineTo(X(XI), Y(pr.yl + 0.6));
+    for (let i = 0; i <= 20; i++) { const u = 1 - i / 20, x = XW1 + AISLE * u, y = HS - AISLE * Math.tan(s.alpha) * u - (1.2 + 1.0 * Math.sin(Math.PI * u)); c.lineTo(X(x), Y(y)); }
+    c.closePath(); c.fill(); c.restore();
+  } else {
+    c.save(); c.setLineDash([4, 4]); c.strokeStyle = L.col("s3"); c.lineWidth = 1.2;
+    [XW0 + TW / 3, XW0 + 2 * TW / 3].forEach((x) => { c.beginPath(); c.moveTo(X(x), Y(0)); c.lineTo(X(x), Y(HS)); c.stroke(); }); c.restore();
+  }
+  // vault band
+  const v = s.v; c.save(); c.strokeStyle = stone; c.globalAlpha = 0.45; c.lineWidth = Math.max(4, P1.sx(1.0)); c.beginPath();
+  v.pts.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke(); c.restore();
+  // thrust line: vault -> (flyer -> pier) or (wall)
+  const tcol = fail ? L.col("s8") : L.col("s2"), line = v.tl.slice();
+  if (!s.nofly) { line.push([XW1, HS], [XI, pr.yl]); for (let k = 0; k <= 40; k++) { const y = pr.yl * (1 - k / 40); line.push([pr.at(y).x, y]); } }
+  else { for (let k = 0; k <= 40; k++) { const y = HS * (1 - k / 40), N = s.V + GAM * TW * WALLW * (HS - y); line.push([XW0 + (s.v.H * (HS - y) + GAM * TW * WALLW * (HS - y) * (TW / 2)) / N, y]); } }
+  c.save(); c.strokeStyle = tcol; c.lineWidth = 2.6; c.beginPath(); line.forEach(([x, y], i) => (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke(); c.restore();
+  const [bx] = line[line.length - 1]; P1.dot(sg * bx, 0, { r: 5, color: tcol });
+}
+function draw() {
+  S0 = solveNow(); const s = S0, c = P1.ctx;
+  P1.clear();
+  c.save(); c.strokeStyle = L.col("axis"); c.lineWidth = 1.5; c.beginPath(); c.moveTo(P1.X(-19.5), P1.Y(0)); c.lineTo(P1.X(19.5), P1.Y(0)); c.stroke(); c.restore();
+  drawSide(1); drawSide(-1);
+  c.save(); c.setLineDash([3, 5]); c.strokeStyle = L.col("ink2"); c.globalAlpha = 0.5; c.beginPath(); c.moveTo(P1.X(0), P1.Y(0)); c.lineTo(P1.X(0), P1.Y(s.v.yc + 1)); c.stroke(); c.restore();
+  // labels and force arrows (right side)
+  const H = s.v.H, sc = 3.5 / 150;
+  P1.arrow(XW0 - 0.2, HS - 1.6, XW0 - 0.2 + Math.max(0.6, H * sc), HS - 1.6, { color: L.col("s2"), width: 2, head: 7 });
+  P1.text("H = " + L.fmt(H, 0) + " kN", XW0 + 0.4, HS - 3.2, { size: 11, color: L.col("s2"), weight: 600, align: "left" });
+  if (!s.nofly) P1.text("F = " + L.fmt(s.pr.F, 0) + " kN", (XW1 + XI) / 2 + 0.8, (HS + s.pr.yl) / 2 + 2.6, { size: 11, color: L.col("ink2"), align: "left" });
+  const msg = s.status === "topples" ? (s.nofly ? "the bare wall tips outwards" : "the pier tips over its outer edge")
+    : s.status === "stands" ? "stands, but the base's inner edge lifts" : "stands: whole base pressed";
+  P1.text(msg, P1.W / 2, P1.H - 18, { px: true, size: 12, weight: 600, color: s.status === "topples" ? L.col("s8") : L.col("ink2"), align: "center" });
+  P1.text("half section of one bay, to scale", P1.W / 2, 14, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  const e = s.e;
+  L.readout("#ro", {
+    "vault thrust H (each side)": L.fmt(H, 0) + " kN",
+    "a semicircular vault would push": L.fmt(s.semi.H, 0) + " kN",
+    "rise of the crown f": L.fmt(s.v.f, 1) + " m",
+    [s.nofly ? "wall base: resultant at" : "pier base: resultant at"]: L.fmt(e, 2) + " m from the centre (kern " + L.fmt(s.half / 3, 2) + ", edge " + L.fmt(s.half, 2) + " m)",
+    ...(s.nofly ? { "solid wall needed": L.fmt(s.wl.tStand, 2) + " m to stand, " + L.fmt(s.wl.tKern, 2) + " m to keep the base pressed" }
+      : { "flyer force F": L.fmt(s.pr.F, 0) + " kN", "pier weight": L.fmt(s.pr.Wp, 0) + " kN" }),
+    status: s.status === "kern" ? "stands, whole base pressed" : s.status === "stands" ? "stands, outside the middle third" : "topples",
+  });
+}
+P1.ondraw = draw;
+L.legend("#leg", [{ label: "line of thrust", color: L.col("s2"), kind: "line" }, { label: "line of thrust escaping", color: L.col("s8"), kind: "line" }, { label: "middle third of the base", color: L.col("s3"), kind: "dash" }, { label: "pinnacle", color: L.col("s4"), kind: "box" }]);
+let failW = null;
+const loop = L.loop(() => {
+  if (S0 && S0.status === "topples") { failW = ui.v.W; return false; }
+  if (ui.v.W >= 3000) return false;
+  ui.set("W", Math.min(3000, ui.v.W + 25), false); draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Load the vault until it fails", "⏸ Pause"]);
+function init() { failW = null; }
+
+// ---- mechanism flow: the start values, half section ----
+(() => {
+  const p = 0.5, W = 600, alpha = 30 * Math.PI / 180, P = 200, v = vaultOf(p, W), semi = vaultOf(0, W), pr = pierOf(v.H, alpha, P), wl = wallOf(v.H, W / 2);
+  const pierLine = L.range(31).map((k) => { const y = pr.yl * (1 - k / 30); return [pr.at(y).x, y]; });
+  const wallLine = L.range(31).map((k) => { const y = HS * (1 - k / 30), N = W / 2 + GAM * TW * WALLW * (HS - y); return [XW0 + (v.H * (HS - y) + GAM * TW * WALLW * (HS - y) * TW / 2) / N, y]; });
+  const T = (g) => { const k = Math.min((g.H - 30) / 34, (g.W * 0.62) / 39), cx = 14 + 19.5 * k; return { k, cx, R: cx + 19.5 * k + 14, X: (x) => cx + x * k, Y: (y) => g.H - 14 - y * k }; };
+  function scene(g, o = {}) {
+    const { k, cx, R, X, Y } = T(g), ctx = g.ctx;
+    g.line([[cx - 19.5 * k, Y(0)], [cx + 19.5 * k, Y(0)]], { color: "axis", lw: 1.5 });
+    for (const sg of [1, -1]) {
+      const Xs = (x) => cx + sg * x * k, one = sg === 1;
+      const rect = (x0, y0, x1, y1, tone, a) => { ctx.save(); ctx.fillStyle = g.c(tone); ctx.globalAlpha = a; ctx.fillRect(Math.min(Xs(x0), Xs(x1)), Y(y1), (x1 - x0) * k, (y1 - y0) * k); ctx.restore(); };
+      rect(XW0, 0, XW1, HS + 3, one && o.wall || "ink2", one && o.wall ? 0.35 : 0.18);
+      if (!o.nofly) {
+        rect(XI, 0, XO, pr.yt, one && o.pier || "ink2", one && o.pier ? 0.35 : 0.18);
+        ctx.save(); ctx.fillStyle = g.c("s4"); ctx.globalAlpha = one && o.pin ? 0.85 : 0.4; ctx.beginPath(); ctx.moveTo(Xs(XC - 0.6), Y(pr.yt)); ctx.lineTo(Xs(XC + 0.6), Y(pr.yt)); ctx.lineTo(Xs(XC), Y(pr.yt + 3.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+        g.line([[Xs(XW1), Y(HS)], [Xs(XI), Y(pr.yl)]], { color: one && o.fly ? "s1" : "ink2", lw: one && o.fly ? 6 : 4, alpha: one && o.fly ? 0.8 : 0.35 });
+      } else rect(XI, 0, XI + 0.8, HS - 10.5, "ink2", 0.18);
+      g.line((o.semi ? semi : v).pts.map(([x, y]) => [Xs(x), Y(y)]), { color: o.vault ? "s1" : "ink2", lw: 5, alpha: o.vault ? 0.7 : 0.4 });
+      if (o.semi) g.line(v.pts.map(([x, y]) => [Xs(x), Y(y)]), { color: "ink2", lw: 2, dash: [4, 4] });
+    }
+    return { X, Y, k, R };
+  }
+  const chipAt = (g, s, i, tone, a = 1) => g.chip(T(g).R, 40 + i * 30, s, { tone, align: "left", alpha: a });
+  const steps = [
+    { how: 0, title: "The vault's weight", dur: 3.5, text: "One bay of the pointed vault weighs 600 kN: 300 kN on each half. The stones only press on each other, so this weight has to find its way down through the arch to the springing.",
+      draw(g, p) { const { X, Y } = scene(g, { vault: 1 }); for (let i = 0; i < 7; i++) { const [x, y] = v.pts[Math.round(4 + i * 8)]; g.arrow(X(x), Y(y) - 4, X(x), Y(y) + 4 + 14 * p, { color: "s1", lw: 2, head: 6 }); } chipAt(g, "half-vault W/2 = 300 kN", 0, "s1", p); } },
+    { how: 0, title: "Thrust at the springing", dur: 3.5, text: "Taking moments about the springing: $H = (W/2)\\,\\bar{x} / f = 300 \\times " + v.xbar.toFixed(2) + " / " + v.f.toFixed(2) + " = " + v.H.toFixed(0) + "$ kN outwards, plus 300 kN downwards.",
+      draw(g, p) { const { X, Y } = scene(g, { vault: 1 }); g.line(v.tl.map(([x, y]) => [X(x), Y(y)]), { color: "s2", lw: 2.5, alpha: g.seg(p, 0, 0.5) });
+        g.arrow(X(XW0), Y(HS - 1), X(XW0) + 50 * g.seg(p, 0.4, 1) + 2, Y(HS - 1), { color: "s2", lw: 2.5 }); g.arrow(X(XW0) - 3, Y(HS), X(XW0) - 3, Y(HS) + 40 * g.seg(p, 0.4, 1) + 2, { color: "ink2", lw: 2.5 });
+        chipAt(g, "H = " + v.H.toFixed(0) + " kN outwards", 0, "s2", g.seg(p, 0.4, 1)); chipAt(g, "V = 300 kN down", 1, "ink2", g.seg(p, 0.5, 1)); } },
+    { how: 1, title: "Pointing cuts the thrust", dur: 4, text: "A semicircular vault of the same span and weight has a rise of only 6.0 m instead of " + v.f.toFixed(1) + " m, and pushes with " + semi.H.toFixed(0) + " kN. Pointing the arch removes about a third of the push.",
+      draw(g, p) { scene(g, { semi: 1, vault: 1 }); g.bars(T(g).R, 40, Math.max(120, g.W - T(g).R - 12), 120, [semi.H * Math.min(1, p * 2), v.H * Math.min(1, p * 2)], { tone: "s2", labels: ["semicircle " + semi.H.toFixed(0) + " kN", "pointed " + v.H.toFixed(0) + " kN"] }); } },
+    { how: 2, title: "The flyer carries it over the aisle", dur: 4, text: "The flying buttress leans at 30°. To hold back 74 kN it carries $F = H/\\cos 30° = " + pr.F.toFixed(0) + "$ kN along its length, and lands on the pier 20 m above the ground, pressing it outwards and down (" + pr.Vf.toFixed(0) + " kN).",
+      draw(g, p) { const { X, Y } = scene(g, { fly: 1 }); const path = [[X(XW1), Y(HS)], [X(XI), Y(pr.yl)]]; for (let i = 0; i < 3; i++) { const u = (p * 1.3 + i / 3) % 1; const [x, y] = g.along(path, u); g.dot(x, y, 5, { tone: "s2" }); } chipAt(g, "F = " + pr.F.toFixed(0) + " kN in the flyer", 0, "s1", p); } },
+    { how: 3, title: "Weight bends the line down", dur: 4.5, text: "Inside the pier the thrust meets the pier's own weight (" + pr.Wp.toFixed(0) + " kN) and the 200 kN pinnacle. With every metre down, more weight joins, and the line of thrust turns steeply towards the ground.",
+      draw(g, p) { const { X, Y } = scene(g, { pier: "s4", pin: 1 }); g.line([[X(XW1), Y(HS)], [X(XI), Y(pr.yl)]], { color: "s2", lw: 2.5 }); const n = Math.max(2, Math.round(pierLine.length * p)); g.line(pierLine.slice(0, n).map(([x, y]) => [X(x), Y(y)]), { color: "s2", lw: 2.5 });
+        chipAt(g, "pier " + pr.Wp.toFixed(0) + " kN + pinnacle 200 kN", 0, "s4", p); } },
+    { how: 4, title: "Inside the base: it stands", dur: 4, text: "The resultant meets the ground " + pr.e.toFixed(2) + " m outside the centre of the 3.5 m base, just outside the middle third (0.58 m): the pier stands, with " + (1.75 - pr.e).toFixed(2) + " m in hand before its outer edge.",
+      draw(g, p) { const { X, Y } = scene(g, {}); g.line([[X(XW1), Y(HS)], [X(XI), Y(pr.yl)]], { color: "s2", lw: 2.5 }); g.line(pierLine.map(([x, y]) => [X(x), Y(y)]), { color: "s2", lw: 2.5 });
+        [XC - BP / 6, XC + BP / 6].forEach((x) => g.line([[X(x), Y(0)], [X(x), Y(pr.yl)]], { color: "s3", lw: 1.5, dash: [4, 4], alpha: p }));
+        g.dot(X(XC + pr.e), Y(0), 6, { tone: "s2" }); chipAt(g, "e = " + pr.e.toFixed(2) + " m (kern 0.58 m)", 0, "s3", p); chipAt(g, "stands", 1, "good", g.seg(p, 0.5, 1)); } },
+    { how: 4, title: "Without the flyer: the wall tips", dur: 4.5, text: "Without flyers the same 74 kN acts on top of the 1.2 m wall, 24 m up. Its resultant lands " + wl.e.toFixed(2) + " m out, beyond the wall's edge (0.60 m). A solid wall would need to be " + wl.tStand.toFixed(1) + " m thick just to stand.",
+      draw(g, p) { const { X, Y } = scene(g, { nofly: 1, wall: "s8" }); const n = Math.max(2, Math.round(wallLine.length * p)); g.line(wallLine.slice(0, n).map(([x, y]) => [X(x), Y(y)]), { color: "s8", lw: 2.5 });
+        chipAt(g, "e = " + wl.e.toFixed(2) + " m > 0.60 m", 0, "s8", p); chipAt(g, "needs " + wl.tStand.toFixed(1) + " m of wall", 1, "s8", g.seg(p, 0.5, 1)); } },
+  ];
+  L.flow({ title: "Watch the thrust find the ground", steps, height: (w) => Math.max(320, Math.min(420, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>
