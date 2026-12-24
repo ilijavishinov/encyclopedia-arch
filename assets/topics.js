@@ -188,6 +188,21 @@ window.TOPICS = [
   { slug: "thermal-bridges", cat: "phys", year: null, title: "Thermal bridges",
     who: "", paper: "",
     blurb: "Where a concrete slab or a steel stud cuts through the insulation, heat takes the short cut: the inner surface gets cold, damp and mouldy, and the extra loss is counted with a psi-value." },
+  { slug: "effective-stress", cat: "geo", year: 1925, title: "Effective stress",
+    who: "Karl Terzaghi (1925, 1936)", paper: "Erdbaumechanik auf bodenphysikalischer Grundlage (1925)",
+    blurb: "Soil grains carry the total stress minus the water pressure in the pores, and that effective stress, not the total, sets how strong and how stiff the ground is." },
+  { slug: "resonance-damping", cat: "dyn", year: null, title: "Resonance & damping",
+    who: "", paper: "",
+    blurb: "Push a building in rhythm with its own natural period and the sway grows far beyond the static push; damping is what sets the limit." },
+  { slug: "soft-storey", cat: "dyn", year: null, title: "Modes & soft storeys",
+    who: "", paper: "",
+    blurb: "A building sways in several mode shapes, and one storey much softer than the rest, often an open ground floor, takes most of the sway and the damage." },
+  { slug: "stack-effect", cat: "phys", year: null, title: "Stack effect",
+    who: "", paper: "",
+    blurb: "Warm indoor air is lighter than cold outdoor air, so a tall building draws air in at the bottom and pushes it out at the top, around a neutral pressure plane." },
+  { slug: "sound-decibels", cat: "lux", year: 1929, title: "Sound: decibels, frequency & adding sources",
+    who: "", paper: "W. H. Martin, \"Decibel — the name for the transmission unit\" (1929)",
+    blurb: "Sound levels are logarithmic: two equal sources add only 3 decibels, and every doubling of distance in the open takes 6 away." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

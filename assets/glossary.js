@@ -95,10 +95,10 @@
   G("friction angle|angle of internal friction", "The soil's resistance to sliding expressed as an angle: the steeper it is, the more shear strength the soil gains from the pressure on it.", "bearing-capacity");
   G("cohesion", "The part of a soil's shear strength that does not depend on the pressure on it, like the stickiness of clay.", "bearing-capacity");
   G("overburden pressure|effective overburden", "The vertical pressure from the weight of the soil above a given depth (with buoyancy subtracted below the water table).", "bearing-capacity");
-  G("water table|groundwater table", "The level below which the soil's pores are filled with water.", "bearing-capacity");
+  G("water table|groundwater table", "The level below which the soil's pores are filled with water.", "effective-stress");
   G("factor of safety", "How many times the capacity exceeds the load actually applied; a classic value for footings is about 3.", "bearing-capacity");
   G("allowable bearing pressure", "The ultimate bearing capacity divided by a factor of safety: the pressure a footing may put on the soil in service.", "bearing-capacity");
-  G("effective stress", "The part of the stress in a soil carried by the grains, the total stress minus the pore water pressure; it controls strength and compression.", "consolidation");
+  G("effective stress", "The part of the stress in a soil carried by the grains, the total stress minus the pore water pressure; it controls strength and compression.", "effective-stress");
   G("pore water pressure|pore pressure|excess pore pressure", "The pressure of the water in the pores of a soil; a new load first raises it, and it falls again as water drains away.", "consolidation");
   G("consolidation|consolidation settlement", "The slow compression of a saturated clay as water squeezes out of its pores under a new load.", "consolidation");
   G("coefficient of consolidation", "A soil property (m²/year) that sets how fast a clay consolidates; it combines permeability and compressibility.", "consolidation");
@@ -112,8 +112,8 @@
 
   G("natural period|fundamental period", "The time a structure takes for one full free swing there and back after a push; it grows with the mass and falls with the stiffness.", "natural-period");
   G("natural frequency", "The number of free swings per second, one over the natural period, in hertz (Hz).", "natural-period");
-  G("damping ratio", "How quickly a free vibration dies out: the fraction of the critical damping a structure has; buildings have roughly 1 to 5 %.", "natural-period");
-  G("mode shape|vibration mode|fundamental mode", "One of the patterns in which a structure can vibrate freely, each with its own period; the slowest is the fundamental mode.", "natural-period");
+  G("damping ratio", "How quickly a free vibration dies out: the fraction of the critical damping a structure has; buildings have roughly 1 to 5 %.", "resonance-damping");
+  G("mode shape|vibration mode|fundamental mode", "One of the patterns in which a structure can vibrate freely, each with its own period; the slowest is the fundamental mode.", "soft-storey");
   G("shear building", "A teaching model of a multi-storey frame: rigid floors that carry the mass, joined by massless columns that act as springs.", "natural-period");
   G("lateral stiffness|storey stiffness", "The sideways force needed to move a structure or one storey sideways by one unit, for example in kN/mm.", "lateral-systems");
   G("storey drift|inter-storey drift|drift ratio", "The sideways movement of one floor relative to the floor below, often given as a fraction of the storey height.", "lateral-systems");
@@ -121,7 +121,7 @@
   G("shear wall", "A solid wall, usually of concrete or masonry, that resists sideways forces in its own plane and so stiffens a building against wind and earthquakes.", "lateral-systems");
   G("moment frame|moment-resisting frame|rigid frame", "A frame whose beam-to-column joints are rigid, so it resists sideways forces by bending its beams and columns; it keeps bays open but is flexible.", "lateral-systems");
   G("braced frame|cross-bracing|chevron brace", "A frame stiffened by diagonal members that turn its rectangles into triangles and carry sideways forces as tension and compression.", "lateral-systems");
-  G("soft storey|soft story|weak storey", "A storey much more flexible or weaker than those above it, often an open ground floor; sideways movement concentrates there, and it has caused many earthquake collapses.", "lateral-systems");
+  G("soft storey|soft story|weak storey", "A storey much more flexible or weaker than those above it, often an open ground floor; sideways movement concentrates there, and it has caused many earthquake collapses.", "soft-storey");
   G("overturning moment", "The tipping effect of sideways forces acting high up on a building, resisted by a pull in the columns on one side and a push on the other.", "lateral-systems");
   G("direct stiffness method|stiffness method", "The matrix method of structural analysis: assemble the stiffness of every member into one system of equations and solve for the joint displacements.", "lateral-systems");
   G("thermal conductivity|lambda value", "How well a material conducts heat: the heat flow through 1 m of it per square metre and per degree of temperature difference, in W/(m·K).", "u-values");
@@ -157,14 +157,14 @@
   G("mean free path", "The average distance a sound path travels between two hits on the room's surfaces, four times the volume divided by the surface area.", "reverberation-time");
   G("image source|image-source method|mirror-image source", "A reflection treated as sound coming straight from a mirror image of the source behind the wall; images of images give the higher-order reflections.", "reverberation-time");
   G("diffuse field|diffuse sound field", "A sound field in which sound arrives equally from all directions with the same energy everywhere, the assumption behind the Sabine and Eyring formulas.", "reverberation-time");
-  G("decibel|dB", "A logarithmic unit for ratios of sound energy: every 10 dB is a factor of ten, so 60 dB is a factor of a million.", "reverberation-time");
+  G("decibel|dB", "A logarithmic unit for ratios of sound energy: every 10 dB is a factor of ten, so 60 dB is a factor of a million.", "sound-decibels");
 
   G("control layer|control layers", "One continuous layer of a building envelope that does one job: stopping rain, air, vapour or heat. Each must run unbroken around the whole building.", "control-layers");
   G("water-resistive barrier|rain control layer|WRB", "The membrane or board behind the cladding that stops water which gets past the cladding and leads it down and out.", "control-layers");
   G("air barrier|air control layer", "The continuous layer that stops air leaking through the envelope, and with it most of the heat and moisture that leaking air would carry.", "control-layers");
   G("rain screen|rainscreen", "A cladding held off the wall by a drained, vented cavity, so that wind pressure does not push water through its joints (G. K. Garden, 1963).", "control-layers");
   G("flashing|sill pan", "A formed strip or tray of metal or membrane that turns water out of a joint, for example under a window sill, and laps over the layer below it.", "control-layers");
-  G("stack effect", "The pressure difference from warm indoor air being lighter than cold outdoor air: in winter it pushes air out at the top of a building and draws it in at the bottom.", "control-layers");
+  G("stack effect", "The pressure difference from warm indoor air being lighter than cold outdoor air: in winter it pushes air out at the top of a building and draws it in at the bottom.", "stack-effect");
   G("exfiltration|infiltration", "Air leaking out of (exfiltration) or into (infiltration) a building through gaps in its envelope, driven by wind, the stack effect or fans.", "control-layers");
   G("blower-door test|blower door", "An airtightness test in which a fan in a doorway pressurises or depressurises the building (often to 50 Pa) and measures how much air it leaks.", "control-layers");
   G("discharge coefficient", "A factor, about 0.6 for a sharp-edged hole, that says how much less air passes an opening than an ideal frictionless jet would.", "control-layers");
@@ -359,6 +359,36 @@
   G("linear thermal transmittance|psi-value|psi value", "The extra heat loss of a junction (a balcony, a slab edge, a window reveal) per metre of its length and per kelvin, on top of the losses of the plain elements; in W/(m·K).", "thermal-bridges");
   G("temperature factor|fRsi", "Where the coldest inner surface temperature lies between outside (0) and inside (1) air temperature; dwellings should reach at least 0.75 to avoid mould.", "thermal-bridges");
   G("thermal break|thermal-break element", "An insulating piece placed where a structural element must cross the insulation, for example a block with stainless steel bars that carries a balcony across the insulation layer.", "thermal-bridges");
+
+  G("total stress|total vertical stress", "The whole vertical pressure at a depth in the ground: the weight of all the soil, water and load above each square metre, before splitting it between grains and pore water.", "effective-stress");
+  G("buoyant unit weight|submerged unit weight", "The unit weight of a saturated soil minus that of water, about 10 kN/m³: what each metre of soil below the water table adds to the effective stress.", "effective-stress");
+  G("hydraulic gradient|critical hydraulic gradient", "The head of water lost per metre of flow through soil; when water flows upward at a gradient of about one, it cancels the grains' buoyant weight and sand turns quick.", "effective-stress");
+  G("quicksand|quick condition|boiling sand", "Sand through which water flows upward hard enough to make the effective stress zero, so the grains float apart and the sand has no strength.", "effective-stress");
+  G("liquefaction|soil liquefaction", "The loss of strength of loose saturated sand in an earthquake: shaking raises the pore water pressure until the effective stress is nearly zero and the sand flows like a liquid.", "effective-stress");
+  G("Mohr–Coulomb|Mohr-Coulomb criterion", "The rule that a soil's shear strength is a cohesion plus the effective stress times the tangent of its friction angle.", "effective-stress");
+  G("artesian pressure|artesian head", "Groundwater pressure in a confined layer that is higher than the water table above it would give, so the water pushes upward.", "effective-stress");
+
+  G("resonance|resonant", "The large build-up of vibration when a structure is pushed repeatedly at, or near, its own natural period, so every push adds energy to the motion.", "resonance-damping");
+  G("dynamic amplification factor|dynamic amplification", "How many times larger the steady sway under a rhythmic force is than the sway the same force would cause if applied slowly and held.", "resonance-damping");
+  G("frequency ratio", "The forcing frequency divided by the natural frequency (equal to the natural period divided by the forcing period); resonance is at a ratio of one.", "resonance-damping");
+  G("forcing period|forcing frequency", "The period (or its inverse, the frequency) of a repeated push on a structure, such as gusts, footsteps, machines or ground shaking.", "resonance-damping");
+  G("tuned mass damper|TMD", "A heavy mass on springs and dampers near the top of a tall building or a bridge, tuned to swing against the structure's motion and soak up its energy.", "resonance-damping");
+  G("aeroelastic flutter", "A self-feeding vibration in which a structure's own motion changes the wind forces on it so that they push it further; it destroyed the Tacoma Narrows bridge in 1940.", "resonance-damping");
+
+  G("vertical irregularity|structural irregularity", "A design-code term for an abrupt change up the height of a building, such as a soft or weak storey or a sudden change of mass, that brings extra seismic design requirements.", "soft-storey");
+  G("eigenvalue problem|eigenproblem", "The matrix equation whose solutions are a structure's natural modes: each mode shape with its own natural frequency.", "soft-storey");
+  G("infill wall|masonry infill", "A wall of brick or block built inside a structural frame as a partition or facade; though not designed to carry load, it stiffens the frame and can create a soft storey where it is left out.", "soft-storey");
+
+  G("neutral plane|neutral pressure plane|neutral pressure level", "The height in a building at which the inside and outside air pressures are equal, so air neither leaks in nor out; the stack effect pushes air in below it and out above it.", "stack-effect");
+  G("reverse stack effect", "The summer stack effect in a cooled building: the inside air is heavier than the outside air, so air enters at the top and leaves at the bottom.", "stack-effect");
+  G("door opening force", "The force needed at the handle to open a door, from its closer plus any air pressure difference across it; codes limit it so that people can escape through exit doors.", "stack-effect");
+
+  G("sound pressure level|SPL", "The loudness of sound at a point in decibels: 20 times the logarithm of the sound pressure divided by 20 µPa, about the faintest tone a young ear can hear.", "sound-decibels");
+  G("A-weighting|A-weighted", "A standard filter in sound level meters that turns down low (and very high) frequencies the way the ear does; levels measured with it are given in dB(A).", "sound-decibels");
+  G("inverse square law", "The rule that the intensity of sound (or light) from a small source falls with the square of the distance, because the same energy spreads over a sphere of area 4πr²: −6 dB per doubling of distance.", "sound-decibels");
+  G("sound power level", "The total acoustic power a source radiates, in decibels relative to 1 picowatt; unlike the sound pressure level, it does not depend on where you listen.", "sound-decibels");
+  G("equal-loudness contour|equal-loudness curve", "A curve of the sound levels at which tones of different frequency sound equally loud, first measured by Fletcher and Munson in 1933.", "sound-decibels");
+  G("free field", "Open space with no reflecting surfaces, where sound from a source simply spreads outwards and the level falls by 6 dB per doubling of distance.", "sound-decibels");
 
   window.GLOSSARY = out;
 })();

@@ -60,7 +60,7 @@ Form and efficiency: material per span | for the same span and load a beam needs
 
 ## Foundations & soils
 Soils: grains, water & classification | soils are named by grain size and plasticity, and sand, silt and clay behave so differently under load and water that the name predicts the foundation
-Effective stress | soil grains carry the total stress minus the water pressure in the pores, and that effective stress, not the total, controls soil strength and settlement
+Effective stress | soil grains carry the total stress minus the water pressure in the pores, and that effective stress, not the total, controls soil strength and settlement | effective-stress
 Stress under a footing: the pressure bulb | load from a footing spreads and fades with depth, so a wide footing stresses soil much deeper than a narrow one, and nearby footings' bulbs overlap
 Bearing capacity | soil under a footing fails by a wedge pushing soil sideways and up, and its capacity grows with soil friction, cohesion, footing width and depth | bearing-capacity
 Settlement & consolidation | clay settles slowly as water squeezes out of its pores, with time that grows with the square of the drainage path | consolidation
@@ -73,10 +73,10 @@ Slope stability | a slope fails when the driving weight along a curved slip surf
 
 ## Earthquakes & wind
 Vibration: mass, stiffness & natural period | a building sways back and forth at a natural period set by its mass and stiffness, about a tenth of a second per storey | natural-period
-Resonance & damping | shaking at a building's natural period makes the sway grow far beyond the static push, and damping limits that peak
+Resonance & damping | shaking at a building's natural period makes the sway grow far beyond the static push, and damping limits that peak | resonance-damping
 Earthquakes: waves, magnitude & intensity | a fault rupture sends fast P waves and slower S waves, magnitude measures energy released while intensity measures shaking at a place
 Response spectrum | running one ground motion through buildings of every natural period and plotting the peak response gives the response spectrum, which codes use to set design forces
-Modes & soft storeys | multi-storey buildings sway in several mode shapes, and a weak or flexible storey concentrates the drift and damage in that one level
+Modes & soft storeys | multi-storey buildings sway in several mode shapes, and a weak or flexible storey concentrates the drift and damage in that one level | soft-storey
 Lateral systems: braces, shear walls & moment frames | buildings resist sideways loads with diagonal bracing, solid shear walls or rigid frames, which differ greatly in stiffness, openness and cost | lateral-systems
 Diaphragms & torsion | floors act as horizontal diaphragms that deliver lateral load to walls, and when the stiff walls sit off-centre the building twists
 Ductility & capacity design | a ductile structure survives a big earthquake by yielding in chosen places, so engineers make columns stronger than beams so hinges form in the beams
@@ -97,14 +97,14 @@ Humid air & the dew point | warm air can hold more water vapour, and cooling air
 Condensation in walls: the Glaser method | vapour diffuses from warm humid inside to cold outside, and where the actual vapour pressure reaches the saturation pressure inside a wall it condenses | glaser-condensation
 Surface condensation & mould | cold inside surfaces, at corners and thermal bridges, raise the local humidity, and mould grows where surface humidity stays above about 80 percent
 Airtightness & blower-door testing | uncontrolled leaks waste heat and carry moisture into walls, and a blower door measures them by pressurising the house and recording the flow
-Stack effect | warm indoor air is lighter than cold outdoor air, so tall buildings suck air in at the bottom and push it out at the top around a neutral pressure plane
+Stack effect | warm indoor air is lighter than cold outdoor air, so tall buildings suck air in at the bottom and push it out at the top around a neutral pressure plane | stack-effect
 Thermal comfort | comfort depends on air and radiant temperature, air speed, humidity, clothing and activity, combined in a predicted-vote index
 
 ## Light & sound
 Light: lumens, lux & the inverse-square law | a lamp's light spreads out so the illuminance falls with distance squared and with the cosine of the angle it strikes the surface
 Daylight factor & room depth | daylight inside is a fraction of the outdoor overcast-sky light, falling fast with distance from the window, so deep rooms are dark at the back | daylight-factor
 Electric lighting: the lumen method | the number of luminaires for a room follows from target illuminance, room area and how much light reaches the work plane, and spacing sets uniformity
-Sound: decibels, frequency & adding sources | sound level is logarithmic, so two equal sources add only 3 decibels and doubling distance in the open loses 6
+Sound: decibels, frequency & adding sources | sound level is logarithmic, so two equal sources add only 3 decibels and doubling distance in the open loses 6 | sound-decibels
 Reverberation time | sound in a room dies away as surfaces absorb it, and the time to fall 60 decibels grows with volume and falls with total absorption | reverberation-time
 Echoes, focusing & room shape | reflections arriving late are heard as echoes and concave walls focus them, so room shape matters as much as absorption
 Sound insulation & the mass law | a heavier wall blocks more sound, about 6 decibels more per doubling of mass, and double walls do better except near their mass-air-mass resonance

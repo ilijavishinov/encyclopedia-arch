@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound: decibels, frequency &amp; adding sources</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="sound-decibels">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Sound is a tiny, fast shiver of the air pressure. A whisper and a jet engine differ in pressure by a factor of about a million, and our ears handle that whole range by noticing ratios rather than differences: going from one machine to two sounds like a small step, going from one to ten like a clear but not tenfold step up. Acoustics therefore counts in decibels, a logarithmic scale on which every 10 dB means ten times the sound energy. That has odd-looking but simple consequences. Two equally loud machines are not twice as many decibels, only 3 dB more. A quiet machine next to a loud one adds almost nothing. And out in the open, where the sound spreads in all directions, stepping twice as far away takes 6 dB off, whatever the starting level.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Sound is a wave of tiny pressure swings travelling at about 343 m/s; the ear hears swings from about 20 µPa up to 20 Pa and more, a range of a million.</li>
+    <li>Because the range is so huge, levels are given in decibels: every 10 dB is ten times the sound energy, every 20 dB ten times the pressure swing.</li>
+    <li>Independent sources add their energies, not their decibels: turn each level into energy, add, turn back. Two equal sources give +3 dB, ten give +10 dB.</li>
+    <li>A quieter source adds little: one that is 10 dB below the loudest adds only 0.4 dB.</li>
+    <li>In the open, the energy of a small source spreads over a sphere of area $4\pi r^2$: twice the distance spreads it over four times the area, −6 dB.</li>
+    <li>The ear hears low notes less well: the A-weighting turns a measured level into dB(A), which follows loudness and the risk to hearing more closely.</li>
+  </ol>
+</div>
+<h2>From the telephone to noise limits</h2>
+<p>The decibel comes from telephone engineering. Engineers at the Bell System measured how much a signal weakened along a line on a logarithmic scale, and in 1929 W. H. Martin of Bell Telephone Laboratories proposed the name decibel, a tenth of a "bel" named after Alexander Graham Bell. Acousticians adopted it because the ear itself works on ratios. In 1933 Harvey Fletcher and Wilden Munson measured how loud tones of different pitch sound at the same level; their equal-loudness curves are the origin of the A-weighting built into every sound level meter, which turns down the low frequencies the ear hears poorly. Building acoustics starts from the decibel: the noise of traffic outside a window, of plant on a roof or of a neighbour's music, the insulation of walls and floors, and the way a room's sound dies away, the <a href="../../08-light-sound/reverberation-time/index.html">reverberation time</a>, are all expressed in it. Hearing protection is too: the European directive on noise at work requires employers to act at a daily exposure of 80 dB(A) and to provide hearing protection at 85 dB(A), with an exposure limit of 87 dB(A).</p>
+$$ L_p = 10 \log_{10}\!\frac{p^2}{p_0^2} = 20 \log_{10}\!\frac{p}{p_0}, \qquad p_0 = 20\ \mu\text{Pa} $$
+<span class="fx"><b>In words:</b> the sound pressure level compares the pressure swing (its root-mean-square value) with a reference of 20 micropascals, about the quietest 1000 Hz tone a young ear can hear. The energy of sound grows with the square of the pressure, so the level is 10 times the logarithm of the energy ratio, or 20 times the logarithm of the pressure ratio. 0 dB is the reference itself, 60 dB a pressure 1000 times larger (0.02 Pa), 120 dB a million times larger (20 Pa).<span class="sym">$L_p$ — sound pressure level (dB); $p$ — root-mean-square sound pressure (Pa); $p_0$ — reference pressure, 20 µPa</span></span>
+$$ L_{total} = 10 \log_{10}\!\left( \sum_i 10^{L_i/10} \right) $$
+<span class="fx"><b>In words:</b> to add sound levels, turn each back into an energy ratio ($10^{L/10}$), add those, and take the logarithm again. For $n$ equal sources this gives $L + 10\log_{10} n$: +3.0 dB for two, +6.0 for four, +10 for ten. When one source is much louder than the rest, the total is almost the loudest alone: a second source 10 dB quieter raises the total by 0.4 dB, one 20 dB quieter by less than 0.05 dB. That is why reducing noise means tackling the loudest source first.<span class="sym">$L_{total}$ — combined level (dB); $L_i$ — level of source $i$ at the same point (dB)</span></span>
+$$ L_p(r) = L_W - 20 \log_{10}\!\frac{r}{1\ \text{m}} - 11\ \text{dB} $$
+<span class="fx"><b>In words:</b> a small source in free space sends its sound power out over a growing sphere, whose area is $4\pi r^2$. The intensity falls with the square of the distance (the inverse square law), so the level drops by 20 times the logarithm of the distance: 6 dB for every doubling, 20 dB for every tenfold step. The 11 dB is $10\log_{10}(4\pi)$, the area of the sphere at 1 m. A long line of traffic spreads sound over a cylinder instead and loses only 3 dB per doubling.<span class="sym">$L_W$ — sound power level of the source (dB re 1 pW); $r$ — distance from the source (m); $L_p(r)$ — sound pressure level at distance $r$ (dB)</span></span>
+$$ \lambda = \frac{c}{f} $$
+<span class="fx"><b>In words:</b> the wavelength is the distance between two pressure peaks: the speed of sound divided by the frequency. The audible range of about 20 Hz to 20 000 Hz spans wavelengths from 17 m down to 17 mm, which is why low notes bend around walls and pass through gaps while high notes are easily blocked.<span class="sym">$\lambda$ — wavelength (m); $c$ — speed of sound, 343 m/s in air at 20 °C; $f$ — frequency (Hz)</span></span>
+<div class="callout safety"><b>Safety first</b>Loud noise damages hearing for good, and the damage builds up without pain. Power tools such as saws, grinders, breakers and nailers are often far above 85 dB(A) at the operator's ear: wear hearing protection when you use them, and keep the exposure short.</div>
+<div class="callout"><b>Pitfalls</b>Decibels never add like ordinary numbers: 60 dB plus 60 dB is 63 dB, not 120 dB. A 3 dB change is a doubling of energy, but most listeners judge a change of about 10 dB as "twice as loud". The 6 dB per doubling of distance holds only in the open, away from reflecting walls and for a source small compared with the distance; indoors the reflected sound keeps the level up. And identical sources playing exactly the same signal, two loudspeakers fed from one amplifier, can add up to 6 dB where their waves meet in step and cancel where they meet out of step; ordinary independent sources add as energies.</div>
+<p><b>About the model.</b> The lab places up to ten small, independent sources 0.5 m apart in a free field (no ground, walls or air absorption) and gives each its level at 1 m. The listener's level is the energy sum of the sources, each falling by $20\log_{10} r$ with its own distance. Each source is treated as a pure tone at the chosen frequency, so the A-weighted level is the level plus the standard A-weighting correction at that frequency (IEC 61672-1). The wavefronts are drawn in slow motion, at about 1/80 of the real speed, and for high frequencies only every few wavelengths. Real noise assessments use measured spectra, ground and barrier effects and the methods of the local standards.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: one source of 80 dB at 1 m, listener at 10 m: 60.0 dB. Drag the listener to 20 m: 54.0 dB, and to 40 m: 48.0 dB. Every doubling takes 6 dB.</li>
+  <li>Back at 10 m, add a second equal source: 63.0 dB. Four sources: 66.0 dB. Ten: 69.9 dB, almost exactly +10 dB (the outer sources are a little farther away).</li>
+  <li>With two sources, turn the second one down to 70 dB at 1 m: the total is 60.4 dB, only 0.4 dB above the loud one alone. At 60 dB it adds 0.04 dB: nothing you could hear.</li>
+  <li>One source, 10 m away: switch the frequency from 1000 Hz to 125 Hz. The level stays 60.0 dB but the A-weighted level falls to 43.9 dB(A), because the ear is less sensitive to the low note.</li>
+</ul></div>
+<div class="refs">References: W. H. Martin, "Decibel — the name for the transmission unit", Bell System Technical Journal 8 (1929); H. Fletcher and W. A. Munson, "Loudness, its definition, measurement and calculation", Journal of the Acoustical Society of America 5 (1933); L. E. Kinsler, A. R. Frey, A. B. Coppens and J. V. Sanders, "Fundamentals of Acoustics" (Wiley, 4th ed. 2000); M. D. Egan, "Architectural Acoustics" (McGraw-Hill, 1988); ISO 9613-2 "Acoustics — Attenuation of sound during propagation outdoors" (ISO, 1996); IEC 61672-1 "Electroacoustics — Sound level meters" (IEC, 2013); Directive 2003/10/EC on the exposure of workers to noise, Article 3 (European Union, 2003).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- independent point sources in a free field; energy sum at the listener; A-weighting of a pure tone ----
+const CS = 343, PREF = 20e-6, SPACE = 0.5, VIS = 343 / 80;
+const AW = { 63: -26.2, 125: -16.1, 250: -8.6, 500: -3.2, 1000: 0, 2000: 1.2, 4000: 1.0, 8000: -1.1 };
+const PS = new L.Plot("#c", { height: 300, xlim: [-5, 87], ylim: [-1, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PL = new L.Plot("#c2", { height: 240, xlim: [0, 6.2], ylim: [20, 100], pad: { l: 52, b: 34, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  n: { label: "number of sources", min: 1, max: 10, step: 1, value: 1, fmt: (v) => v },
+  L1: { label: "level of source 1 at 1 m", min: 40, max: 110, step: 1, value: 80, fmt: (v) => v + " dB" },
+  L2: { label: "level of each other source at 1 m", min: 40, max: 110, step: 1, value: 80, fmt: (v) => v + " dB" },
+  r: { label: "listener distance r (or drag the listener)", min: 1, max: 64, step: 1, value: 10, fmt: (v) => v + " m" },
+  f: { type: "select", label: "frequency", options: { 63: "63 Hz", 125: "125 Hz", 250: "250 Hz", 500: "500 Hz", 1000: "1000 Hz", 2000: "2000 Hz", 4000: "4000 Hz", 8000: "8000 Hz" }, value: "1000" },
+  btns: { type: "buttons", items: [{ label: "▶ Play the waves", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+const ys = (n) => L.range(n).map((i) => (i - (n - 1) / 2) * SPACE);
+const lev = (i) => i === 0 ? ui.v.L1 : ui.v.L2;
+function levels(r, n) {   // level of each source at the listener and the energy sum
+  const y = ys(n), Li = y.map((yy, i) => lev(i) - 20 * Math.log10(Math.hypot(r, yy)));
+  return { Li, tot: 10 * Math.log10(L.sum(Li.map((v) => Math.pow(10, v / 10)))) };
+}
+let t = 0;
+function draw() {
+  const n = ui.v.n, r = ui.v.r, f = +ui.v.f, lam = CS / f, S = levels(r, n), LA = S.tot + AW[f];
+  PS.clear();
+  const c = PS.ctx, ox = PS.X(0), oy = PS.H / 2, k = PS.sx(1);   // pixels per metre
+  // wavefronts (slow motion), every m-th wavelength so that rings are at least 1.5 m apart
+  const m = Math.max(1, Math.ceil(1.5 / lam)), d = m * lam, ph = (t * VIS) % d;
+  c.save(); c.beginPath(); c.rect(0, 0, PS.X(70), PS.H); c.clip();
+  for (let R = ph; R < 72; R += d) { if (R < 0.3) continue; c.beginPath(); c.arc(ox, oy, R * k, 0, 2 * Math.PI); c.strokeStyle = L.col("s1"); c.globalAlpha = 0.55 * Math.max(0.08, 1 - R / 72); c.lineWidth = 1.5; c.stroke(); }
+  c.restore(); c.globalAlpha = 1;
+  // distance scale
+  [2, 4, 8, 16, 32, 64].forEach((s) => { c.strokeStyle = L.col("grid"); c.lineWidth = 1; c.beginPath(); c.moveTo(PS.X(s), PS.H - 22); c.lineTo(PS.X(s), PS.H - 16); c.stroke(); PS.text(s + (s === 64 ? " m" : ""), PS.X(s), PS.H - 6, { px: true, size: 10, color: L.col("ink2"), align: "center" }); });
+  c.strokeStyle = L.col("axis"); c.beginPath(); c.moveTo(PS.X(0), PS.H - 19); c.lineTo(PS.X(64), PS.H - 19); c.stroke();
+  // sources and listener
+  ys(n).forEach((yy, i) => PS.dot(PS.ix(ox), PS.iy(oy + yy * k * 6), { r: 5, color: L.col(i === 0 ? "s2" : "s4") }));
+  PS.text(n === 1 ? "source" : n + " sources", ox, oy + (n - 1) * SPACE * k * 3 + 12, { px: true, size: 11, weight: 700, color: L.col("ink"), align: "center", baseline: "top" });
+  const lx = PS.X(r);
+  c.strokeStyle = L.col("ink2"); c.setLineDash([3, 3]); c.beginPath(); c.moveTo(ox, oy); c.lineTo(lx, oy); c.stroke(); c.setLineDash([]);
+  PS.dot(r, PS.iy(oy), { r: 8, color: L.col("s7") });
+  PS.text("listener " + S.tot.toFixed(1) + " dB", lx, oy - 16, { px: true, size: 12, weight: 700, color: L.col("ink"), align: lx > PS.X(55) ? "right" : "center" });
+  PS.text("λ = " + (lam >= 1 ? lam.toFixed(2) + " m" : (lam * 1000).toFixed(0) + " mm") + (m > 1 ? ", rings every " + m + " wavelengths" : ", rings one wavelength apart"), 8, 16, { px: true, size: 11, color: L.col("ink2"), align: "left" });
+  PS.text("sources spaced 0.5 m (drawn 6 × wider)", 8, 32, { px: true, size: 10.5, color: L.col("ink2"), align: "left" });
+  // meter (dB(A)) on the right
+  const mx0 = PS.X(72), mx1 = PS.X(76.5), my0 = PS.H - 30, my1 = 30, MY = (v) => my0 + (my1 - my0) * L.clamp(v, 0, 130) / 130;
+  c.strokeStyle = L.col("ink"); c.lineWidth = 1.2; c.strokeRect(mx0, my1, mx1 - mx0, my0 - my1);
+  c.fillStyle = L.col(LA >= 85 ? "s8" : "s3"); c.fillRect(mx0 + 1, MY(LA), mx1 - mx0 - 2, my0 - MY(LA));
+  [0, 40, 80, 120].forEach((v) => PS.text(v, mx0 - 4, MY(v), { px: true, size: 10, color: L.col("ink2"), align: "right", baseline: "middle" }));
+  [[80, "80"], [85, "85"], [87, "87"]].forEach(([v]) => { c.strokeStyle = L.col("s8"); c.beginPath(); c.moveTo(mx1, MY(v)); c.lineTo(mx1 + 5, MY(v)); c.stroke(); });
+  PS.text("EU 80/85/87", mx1 + 6, MY(86) - 6, { px: true, size: 9.5, color: L.col("s8"), align: "left", baseline: "bottom" });
+  PS.text("dB(A)", (mx0 + mx1) / 2, my1 - 8, { px: true, size: 11, weight: 700, color: L.col("ink"), align: "center" });
+  PS.text(LA.toFixed(1), (mx0 + mx1) / 2, my0 + 14, { px: true, size: 11, weight: 700, color: L.col("ink"), align: "center" });
+  // level against distance
+  const rs = L.linspace(0, 6.2, 125).map((u) => Math.pow(2, u)), tot = rs.map((rr) => levels(rr, n).tot), one = rs.map((rr) => ui.v.L1 - 20 * Math.log10(rr));
+  const hi = Math.ceil((tot[0] + 4) / 10) * 10, lo = Math.floor((Math.min(...one) - 4) / 10) * 10;
+  PL.setLimits([0, 6.2], [lo, hi]);
+  PL.clear().axes({ xlabel: "distance r (m), each step is a doubling", ylabel: "level (dB)", xticks: [0, 1, 2, 3, 4, 5, 6], xfmt: (v) => String(Math.round(Math.pow(2, v))) });
+  PL.line(L.linspace(0, 6.2, 125), one, { color: L.col("s2"), width: 1.6, dash: [5, 4] });
+  PL.line(L.linspace(0, 6.2, 125), tot, { color: L.col("s1"), width: 2.4 });
+  PL.vline(Math.log2(r), { color: L.col("ink2"), width: 1, dash: [3, 3] });
+  PL.dot(Math.log2(r), S.tot, { r: 5.5, color: L.col("s7") });
+  L.legend("#leg2", [{ label: n === 1 ? "the source" : "all " + n + " sources", color: L.col("s1"), kind: "line" }, { label: "source 1 alone", color: L.col("s2"), kind: "dash" }, { label: "listener", color: L.col("s7"), kind: "dot" }]);
+  const alone = S.Li[0];
+  L.readout("#ro", {
+    "level at the listener": S.tot.toFixed(1) + " dB", "A-weighted (pure tone)": LA.toFixed(1) + " dB(A)  (A = " + (AW[f] > 0 ? "+" : "") + String(AW[f]).replace("-", "−") + " dB)",
+    "source 1 alone": alone.toFixed(1) + " dB", "added by the others": n > 1 ? "+" + (S.tot - alone).toFixed(2) + " dB" : "–",
+    "sound pressure": (PREF * Math.pow(10, S.tot / 20) >= 0.01 ? (PREF * Math.pow(10, S.tot / 20)).toFixed(3) + " Pa" : (1e3 * PREF * Math.pow(10, S.tot / 20)).toFixed(2) + " mPa"),
+    "wavelength c/f": (lam >= 1 ? lam.toFixed(2) + " m" : (lam * 1000).toFixed(0) + " mm"),
+  });
+}
+PS.ondraw = draw; PL.ondraw = draw;
+PS.interact({ down: (x) => Math.abs(PS.X(x) - PS.X(ui.v.r)) < 18, drag: (x) => { ui.set("r", Math.round(L.clamp(x, 1, 64)), false); draw(); } });
+L.legend("#leg", [{ label: "source 1", color: L.col("s2"), kind: "dot" }, { label: "other sources", color: L.col("s4"), kind: "dot" }, { label: "wavefronts (slow motion)", color: L.col("s1"), kind: "line" }, { label: "listener", color: L.col("s7"), kind: "dot" }]);
+const loop = L.loop((dt) => { t += dt; draw(); if (t > 20) { t = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Play the waves", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: one 80 dB source heard at 10 m, then more sources, distance and frequency ----
+(() => {
+  const L10 = 80 - 20, two = 10 * Math.log10(2 * Math.pow(10, L10 / 10)), q = 10 * Math.log10(Math.pow(10, 6) + Math.pow(10, 5)), p60 = PREF * 1000;
+  const energy = (g, bars, o = {}) => {   // stacked energy bars on the right: [value in units of 10^6, tone, label]
+    const x0 = g.W * 0.56, w = g.W * 0.36, y0 = g.H * 0.78, unit = g.H * 0.22;
+    let y = y0; bars.forEach(([v, tone, lab], i) => { const h = unit * v; g.box(x0, y - h, w * 0.4, h, { tone, fill: tone, alpha: o.alpha ? o.alpha[i] : 1 }); if (lab) g.text(x0 + w * 0.45, y - h / 2, lab, { size: 11, color: "ink", align: "left", base: "middle" }); y -= h; });
+    g.text(x0, y0 + 16, "sound energy", { size: 11, color: "ink2", align: "left" });
+  };
+  const source = (g, x, y, tone = "s2") => g.dot(x, y, 7, { tone });
+  const waves = (g, x, y, p, max) => { for (let k = 0; k < 6; k++) { const R = ((p * 2 + k / 6) % 1) * max; if (R > 4) g.ring(x, y, R, { tone: "s1", lw: 1.5 }); } };
+  const steps = [
+    { how: 0, title: "A wave of tiny pressure swings", dur: 4,
+      text: "A source sends out pressure swings at 343 m/s. At 1000 Hz the peaks are $343/1000 = 0.343$ m apart. 10 m from an 80 dB source the swing is only about " + p60.toFixed(2) + " Pa, a five-millionth of the air pressure.",
+      draw(g, p) { const y = g.H * 0.45, x0 = g.W * 0.08, x1 = g.W * 0.92; source(g, x0, y); waves(g, x0, y, p, g.W * 0.4);
+        g.line(L.linspace(0, 1, 200).map((u) => [g.W * 0.5 + u * (x1 - g.W * 0.5), g.H * 0.78 - 26 * Math.sin(2 * Math.PI * (u * 4 - p * 3))]), { color: "s1", lw: 2 });
+        g.text(g.W * 0.5, g.H * 0.78 + 40, "pressure along the way: peaks 0.343 m apart", { size: 11, color: "ink2", align: "left" }); } },
+    { how: 1, title: "Counting in decibels", dur: 4.5,
+      text: "Levels compare the pressure swing with 20 µPa: 0 dB is 20 µPa, 60 dB is 1000 times more (0.02 Pa), 120 dB a million times more (20 Pa). Each 10 dB step is ten times the energy.",
+      draw(g, p) { const x = g.W * 0.18, y0 = g.H * 0.85, y1 = g.H * 0.12, Y = (v) => y0 + (y1 - y0) * v / 120;
+        g.line([[x, y0], [x, y1]], { color: "axis", lw: 2 });
+        [[0, "20 µPa"], [20, "200 µPa"], [40, "2 mPa"], [60, "0.02 Pa"], [80, "0.2 Pa"], [100, "2 Pa"], [120, "20 Pa"]].forEach(([v, s], i) => { const a = g.seg(p, i / 8, (i + 1) / 8);
+          g.line([[x - 6, Y(v)], [x + 6, Y(v)]], { color: "ink" }); g.text(x - 12, Y(v), v + " dB", { size: 11, color: "ink", align: "right", base: "middle", alpha: a }); g.chip(x + 16, Y(v), s, { tone: v === 60 ? "s7" : "s1", align: "left", alpha: a }); });
+        g.wrap(g.W * 0.52, g.H * 0.3, "every +20 dB: ten times the pressure; every +10 dB: ten times the energy", g.W * 0.4, { size: 12 }); } },
+    { how: 2, title: "Two equal sources: +3 dB", dur: 4.5,
+      text: "A second identical source doubles the energy at the listener: $10\\log_{10}(2 \\times 10^{6}) = " + two.toFixed(1) + "$ dB, not 120 dB. Four sources would give 66 dB, ten 70 dB.",
+      draw(g, p) { const y = g.H * 0.45; source(g, g.W * 0.1, y - 12); if (p > 0.2) source(g, g.W * 0.1, y + 12, "s4"); g.dot(g.W * 0.42, y, 8, { tone: "s7" });
+        energy(g, [[1, "s2", "60 dB alone"], [g.seg(p, 0.2, 0.6), "s4", "+ the same again"]]);
+        g.chip(g.W * 0.42, y - 30, (p > 0.6 ? two.toFixed(1) : "60.0") + " dB", { tone: "s7" }); } },
+    { how: 3, title: "A quieter source adds little", dur: 4,
+      text: "Replace the second source by one 10 dB quieter: it brings a tenth of the energy, and the total is $10\\log_{10}(10^6 + 10^5) = " + q.toFixed(1) + "$ dB, only 0.4 dB above the loud one alone.",
+      draw(g, p) { const y = g.H * 0.45; source(g, g.W * 0.1, y - 12); source(g, g.W * 0.1, y + 12, "s4"); g.dot(g.W * 0.42, y, 8, { tone: "s7" });
+        energy(g, [[1, "s2", "60 dB"], [0.1 * g.seg(p, 0.2, 0.6), "s4", "50 dB: a tenth"]]);
+        g.chip(g.W * 0.42, y - 30, (p > 0.6 ? q.toFixed(1) : "60.0") + " dB", { tone: "s7" }); } },
+    { how: 4, title: "Twice as far: −6 dB", dur: 5,
+      text: "The sound of a small source spreads over a sphere. Walk from 10 m to 20 m and the same energy covers four times the area: $60 - 20\\log_{10} 2 = 54.0$ dB. At 40 m: 48.0 dB.",
+      draw(g, p) { const y = g.H * 0.5, x0 = g.W * 0.08, sc = g.W * 0.38 / 40, r = 10 + 30 * g.seg(p, 0.1, 0.9), Lr = 80 - 20 * Math.log10(r);
+        source(g, x0, y); [10, 20, 40].forEach((R) => g.ring(x0, y, R * sc, { tone: "ink2", lw: 1, dash: [4, 4] }));
+        g.dot(x0 + r * sc, y, 8, { tone: "s7" }); g.chip(x0 + r * sc, y - 26, r.toFixed(0) + " m: " + Lr.toFixed(1) + " dB", { tone: "s7" });
+        g.text(x0 + 10 * sc, y + 34, "10 m", { size: 11, color: "ink2", align: "center" }); g.text(x0 + 20 * sc, y + 34, "20 m", { size: 11, color: "ink2", align: "center" }); g.text(x0 + 40 * sc, y + 34, "40 m", { size: 11, color: "ink2", align: "center" }); } },
+    { how: 5, title: "Low notes sound quieter: dB(A)", dur: 4.5,
+      text: "The ear is less sensitive to low notes. A 125 Hz tone at 60 dB is weighted down by 16.1 dB to 43.9 dB(A); at 1000 Hz the weighting is 0, at 2000 Hz +1.2 dB.",
+      draw(g, p) { const fs = [63, 125, 250, 500, 1000, 2000, 4000, 8000], x0 = g.W * 0.12, w = g.W * 0.76, y0 = g.H * 0.3, sc = g.H * 0.018;
+        g.line([[x0, y0], [x0 + w, y0]], { color: "axis" });
+        fs.forEach((f, i) => { const x = x0 + w * (i + 0.5) / fs.length, a = g.seg(p, i / 9, (i + 1) / 9), h = AW[f] * sc * a;
+          g.box(x - w / 22, Math.min(y0, y0 - h), w / 11, Math.max(2, Math.abs(h)), { tone: f === 125 ? "s8" : "s1", fill: f === 125 ? "s8" : "s1" });
+          g.text(x, g.H * 0.9, f >= 1000 ? f / 1000 + "k" : String(f), { size: 11, color: "ink", align: "center" });
+          g.text(x, (AW[f] < 0 ? y0 - h + 12 : y0 - h - 6), (AW[f] > 0 ? "+" : "") + String(AW[f]).replace("-", "−"), { size: 10.5, color: "ink", align: "center", alpha: a }); });
+        g.text(x0, g.H * 0.9 + 16, "Hz", { size: 11, color: "ink2", align: "left" });
+        g.chip(x0, y0 - 44, "A-weighting (dB)", { tone: "s1", align: "left" }); } },
+  ];
+  L.flow({ title: "Watch sound levels add and fade", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

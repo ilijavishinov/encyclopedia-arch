@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack effect</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="stack-effect">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A tall heated building in winter is a chimney. The warm air inside is lighter than the cold air outside, so it tends to rise, just as smoke rises up a chimney stack. It presses outwards against the upper floors and leaks out through every gap there, while cold outdoor air is sucked in through the gaps at the bottom to replace it. Somewhere in between there is a height where the air neither comes in nor goes out: the neutral plane. The farther a floor is from it, the harder the push. In a skyscraper that push is strong enough to make lobby doors hard to open, to whistle through lift doors and to pull cold draughts across the ground floor. In summer, when the air-conditioned inside is cooler than the street, the whole pattern turns upside down.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Warm air is lighter: at 21 °C a cubic metre of air weighs about 1.20 kg, at −10 °C about 1.34 kg.</li>
+    <li>Air pressure falls with height by the weight of the air above, $\rho g$ per metre; it falls faster in the heavier cold air outside than in the warm air inside.</li>
+    <li>At one height, the neutral plane, the inside and outside pressures are equal.</li>
+    <li>Below it the outside pressure is higher and cold air is pushed in through every gap; above it the inside pressure is higher and warm air is pushed out. The push grows in proportion to the distance from the neutral plane.</li>
+    <li>The air that comes in must equal the air that goes out, so the neutral plane moves towards the bigger openings: an open lobby pulls it down, open roof vents pull it up.</li>
+    <li>In summer, with the inside cooler than the outside, everything reverses: air comes in at the top and leaves at the bottom.</li>
+  </ol>
+</div>
+<h2>Chimneys, skyscrapers and smoke</h2>
+<p>The stack effect is the force that makes a chimney draw: the column of hot flue gas is lighter than the same column of outdoor air, so the outdoor air pushes it up and out. Every heated building is a weak chimney, and the effect grows with height. In a house the pressure differences are a few pascals, enough to drive a large part of the winter air leakage through the envelope's <a href="../../09-envelope-roofs/control-layers/index.html">air barrier</a>. In a 300 m tower on a cold day they reach hundreds of pascals: lift doors fail to close, revolving doors and vestibules are used at entrances to keep the lobby usable, and warm moist air pushed out through the upper facade can condense inside it. Engineers measured the stack effect in tall Canadian buildings in the 1960s (G. T. Tamura and A. G. Wilson), and it became a central topic of smoke control: in a fire, the same rising air carries smoke up stairs and lift shafts to floors far above the fire, which is why stairs are enclosed, doors close by themselves and many tall buildings pressurise their stairs with fans.</p>
+$$ \rho = \frac{p}{R\,T} \approx \frac{353}{T} $$
+<span class="fx"><b>In words:</b> air is an ideal gas: at a fixed pressure its density is inversely proportional to its absolute temperature. At sea-level pressure that gives about 353 divided by the temperature in kelvin, in kg/m³. A temperature difference of 31 K between −10 °C and 21 °C makes the outdoor air about 12 % heavier.<span class="sym">$\rho$ — air density (kg/m³); $p$ — atmospheric pressure, 101 325 Pa at sea level; $R$ — gas constant of dry air, 287 J/(kg·K); $T$ — absolute temperature (K), °C + 273.15</span></span>
+$$ \Delta p(h) = (\rho_o - \rho_i)\, g\, (h_n - h) \approx 3460 \left(\frac{1}{T_o} - \frac{1}{T_i}\right)(h_n - h) $$
+<span class="fx"><b>In words:</b> the pressure difference across the outer wall at height $h$ (outside minus inside) is the difference in the weight of one cubic metre of outdoor and indoor air, times the height distance to the neutral plane. Positive below the neutral plane (air is pushed in), negative above it (air is pushed out), zero at it. The second form, used in smoke-control engineering, puts in the numbers: 3460 Pa·K/m is $g\,p/R$ at sea level. With −10 °C outside and 21 °C inside it is about 1.39 Pa for every metre from the neutral plane.<span class="sym">$\Delta p$ — pressure difference across the envelope, outside minus inside (Pa); $\rho_o, \rho_i$ — outdoor and indoor air density (kg/m³); $g$ — 9.81 m/s²; $h_n$ — height of the neutral plane (m); $h$ — height of the opening (m); $T_o, T_i$ — outdoor and indoor absolute temperature (K)</span></span>
+$$ \frac{h_n}{H} = \frac{1}{1 + \left(A_1 / A_2\right)^2\, T_i / T_o} $$
+<span class="fx"><b>In words:</b> for a building with one opening at the bottom and one at the top, height $H$ apart, the mass of air flowing in must equal the mass flowing out. The flow through each opening grows with its area and with the square root of its pressure difference, so the neutral plane settles nearer to the larger opening: with equal openings it is about halfway up, with a bottom opening twice as large as the top one it is at about a fifth of the height. Leaks spread over the whole height behave like many such openings, and the lab finds the balance numerically.<span class="sym">$H$ — height between the two openings (m); $A_1$ — area of the bottom opening (m²); $A_2$ — area of the top opening (m²)</span></span>
+$$ F = F_{dc} + \frac{W A\, \Delta p}{2\,(W - d)} $$
+<span class="fx"><b>In words:</b> to open a door against a pressure difference you must overcome its self-closer and turn the pressure force on the door leaf, which acts at the middle of the door, about the hinges, by pulling at the handle near the far edge. A larger door, a stronger pressure or a handle closer to the hinges all mean more force. Smoke-control engineering and building codes use this formula; the US Life Safety Code limits the force to open an exit door to 133 N (30 lbf), a design-code limit.<span class="sym">$F$ — force at the handle (N); $F_{dc}$ — force to overcome the door closer (N); $W$ — door width (m); $A$ — door area (m²); $\Delta p$ — pressure difference across the door (Pa); $d$ — distance from the handle to the latch edge of the door (m)</span></span>
+<div class="callout"><b>Pitfalls</b>The stack effect is not caused by heating "rising" through the floors: it is a pressure pattern over the whole height, and it acts even if the warm air never moves up. It does not need a chimney or an atrium: stairs, lift shafts, service risers and gaps around pipes connect the floors well enough. Inner walls, floors and shaft doors take part of the pressure difference, so the outer wall of a well-compartmented building sees less than the lab's single open interior. And wind and ventilation fans add their own pressures on top; on a windy day they can dominate.</div>
+<p><b>About the model.</b> The lab treats the inside of the building as one well-connected volume of air at a single temperature (no floors or shaft walls resisting the vertical flow), with no wind and no fans. Each 4 m storey has the same leakage area of 0.05 m² in its outer wall, except that the "open lobby" setting gives the ground storey twenty times as much and the "open roof vents" setting does the same for the top storey. The flow through each leak is that of a sharp-edged orifice with a discharge coefficient of 0.6, and the neutral plane is found by balancing the mass of air coming in against the air going out. The door is 0.9 × 2.1 m with its handle 75 mm from the edge; the readout gives the extra force from the pressure only, without the closer. Real air leakage, smoke control and door design are work for building services and fire engineers to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 100 m tower, 21 °C inside, −10 °C outside, leaks spread evenly. The neutral plane is at 49 m, slightly below mid-height because the cold air coming in is denser, the lobby door sees an inward push of 67 Pa, and opening it takes an extra 69 N on top of its closer.</li>
+  <li>Make the tower 300 m tall: the lobby pressure grows to 203 Pa and the door force to 209 N, far above the 133 N that the US Life Safety Code allows for an exit door. This is why tall buildings have vestibules and revolving doors.</li>
+  <li>Choose "open lobby" at 100 m: the neutral plane drops to 23 m, the lobby pressure falls to 31 Pa, but the top storey now sees air pushed out at 104 Pa instead of 68 Pa. "Open roof vents" does the opposite: the plane rises to 74 m and the lobby push grows to 102 Pa.</li>
+  <li>Set the outside to 32 °C and the inside to 24 °C (an air-conditioned building in summer): the arrows reverse, air comes in at the top and leaves at the bottom, and the pressures are less than a quarter of the winter ones (15 Pa at the lobby).</li>
+</ul></div>
+<div class="refs">References: ASHRAE, "ASHRAE Handbook — Fundamentals" (ASHRAE, 2021), chapter on ventilation and infiltration; J. H. Klote, J. A. Milke, P. G. Turnbull, A. Kashef and M. J. Ferreira, "Handbook of Smoke Control Engineering" (ASHRAE, 2012); J. H. Klote, "A general routine for analysis of stack effect", NISTIR 4588 (NIST, 1991); J. H. Klote, "Design of smoke control systems for areas of refuge", NISTIR 5132 (NIST, 1993); G. T. Tamura and A. G. Wilson, "Pressure differences caused by chimney effect in three high buildings", ASHRAE Transactions 73 (1967); NFPA 101 "Life Safety Code" (NFPA).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- stack effect in a tall building: one interior zone, leaks on every storey, mass balance for the neutral plane ----
+const G0 = 9.81, P0 = 101325, RAIR = 287.05, HST = 4, A0 = 0.05, CD = 0.6, DW = 0.9, DH = 2.1, DD = 0.075;
+const PB = new L.Plot("#c", { height: 380, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PP = new L.Plot("#c2", { height: 260, xlim: [-100, 100], ylim: [0, 100], pad: { l: 52, b: 34, r: 14, t: 12 } });
+const ui = L.controls("#ctl", {
+  H: { label: "building height H", min: 12, max: 400, step: 4, value: 100, fmt: (v) => v + " m (" + Math.round(v / HST) + " storeys)" },
+  Ti: { label: "inside temperature", min: 15, max: 30, step: 1, value: 21, fmt: (v) => v + " °C" },
+  To: { label: "outside temperature", min: -30, max: 40, step: 1, value: -10, fmt: (v) => v + " °C" },
+  leak: { type: "select", label: "where the leaks are", options: { even: "spread evenly over the height", lobby: "open lobby (ground storey 20 × leakier)", roof: "open roof vents (top storey 20 × leakier)" }, value: "even" },
+  btns: { type: "buttons", items: [{ label: "▶ Let the air flow", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { init(); draw(); });
+const rho = (tc) => P0 / (RAIR * (tc + 273.15));
+function stack(H, Ti, To, leak) {
+  const N = Math.max(1, Math.round(H / HST)), ro = rho(To), ri = rho(Ti), dr = ro - ri;
+  const fl = L.range(N).map((i) => ({ h: HST * (i + 0.5), a: A0 * ((leak === "lobby" && i === 0) || (leak === "roof" && i === N - 1) ? 20 : 1) }));
+  const mass = (hn) => L.sum(fl.map((f) => { const dp = dr * G0 * (hn - f.h); return dp >= 0 ? CD * f.a * Math.sqrt(2 * ro * dp) : -CD * f.a * Math.sqrt(2 * ri * -dp); }));
+  let hn = NaN;
+  if (Math.abs(dr) > 1e-9) { let lo = -H, hi = 2 * H; const flo = mass(lo); for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; (mass(mid) > 0) === (flo > 0) ? lo = mid : hi = mid; } hn = (lo + hi) / 2; }
+  const dp = (h) => isNaN(hn) ? 0 : dr * G0 * (hn - h);
+  fl.forEach((f) => { f.dp = dp(f.h); f.q = CD * f.a * Math.sqrt(2 * Math.abs(f.dp) / (f.dp >= 0 ? ro : ri)); });   // m³/s, + in / − out by sign of dp
+  const dpDoor = dp(DH / 2), door = DW * DW * DH * Math.abs(dpDoor) / (2 * (DW - DD));
+  const qin = L.sum(fl.filter((f) => f.dp > 0).map((f) => f.q));
+  return { H, N, ro, ri, dr, fl, hn, dp, dpDoor, door, qin, dpTop: dp(H - HST / 2) };
+}
+const cur = () => stack(ui.v.H, ui.v.Ti, ui.v.To, ui.v.leak);
+let t = 0;
+function draw() {
+  const S = cur(), c = PB.ctx, W = PB.W, Hh = PB.H, gy = Hh - 28, top = 26, bx0 = W * 0.33, bx1 = W * 0.67, Y = (h) => gy - (gy - top) * h / S.H;
+  PB.clear();
+  c.globalAlpha = 0.12; c.fillStyle = L.col(ui.v.Ti >= ui.v.To ? "s2" : "s1"); c.fillRect(bx0, top, bx1 - bx0, gy - top); c.globalAlpha = 1;
+  c.strokeStyle = L.col("ink2"); c.lineWidth = 1; const every = S.N <= 30 ? 1 : Math.ceil(S.N / 30);
+  for (let i = 1; i < S.N; i += every) { c.beginPath(); c.moveTo(bx0, Y(i * HST)); c.lineTo(bx1, Y(i * HST)); c.globalAlpha = 0.35; c.stroke(); c.globalAlpha = 1; }
+  c.strokeStyle = L.col("ink"); c.lineWidth = 2; c.strokeRect(bx0, top, bx1 - bx0, gy - top);
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.4; c.fillRect(W * 0.08, gy, W * 0.84, 6); c.globalAlpha = 1;
+  // arrows at a selection of storeys
+  const qmax = Math.max(...S.fl.map((f) => f.q), 1e-9), pick = new Set([0, S.N - 1]), step = Math.max(1, Math.ceil(S.N / 11));
+  for (let i = 0; i < S.N; i += step) pick.add(i);
+  [...pick].forEach((i) => { const f = S.fl[i], y = Y(f.h), Lr = 10 + 60 * f.q / qmax, inflow = f.dp > 0;
+    if (f.q / qmax < 0.01) return;
+    const col = L.col(inflow ? "s1" : "s8");
+    [[bx0, -1], [bx1, 1]].forEach(([xw, sgn]) => { const xa = xw + sgn * (Lr + 6), xb = xw + sgn * 6;
+      inflow ? PB.arrow(PB.ix(xa), PB.iy(y), PB.ix(xb - sgn * 12), PB.iy(y), { color: col, width: 2.4, head: 8 }) : PB.arrow(PB.ix(xb - sgn * 12), PB.iy(y), PB.ix(xa), PB.iy(y), { color: col, width: 2.4, head: 8 });
+      if (t > 0) for (let k = 0; k < 3; k++) { const u = ((t * (0.4 + 1.2 * f.q / qmax) + k / 3 + i * 0.13) % 1), xs0 = inflow ? xa : xb - sgn * 12, xs1 = inflow ? xb - sgn * 12 : xa; PB.dot(PB.ix(xs0 + (xs1 - xs0) * u), PB.iy(y), { r: 2.6, color: col }); } });
+  });
+  if (!isNaN(S.hn)) { const hn = L.clamp(S.hn, 0, S.H), y = Y(hn);
+    c.setLineDash([6, 4]); c.strokeStyle = L.col("s3"); c.lineWidth = 2; c.beginPath(); c.moveTo(bx0 - 80, y); c.lineTo(bx1 + 80, y); c.stroke(); c.setLineDash([]);
+    PB.text("neutral plane " + (S.hn < 0 ? "below the ground" : S.hn > S.H ? "above the roof" : L.fmt(S.hn, 1) + " m"), bx1 + 8, y - 6, { px: true, size: 11.5, weight: 700, color: L.col("s3"), align: "left", baseline: "bottom" }); }
+  else PB.text("no temperature difference: no stack effect", W / 2, Hh / 2, { px: true, size: 13, weight: 700, color: L.col("ink"), align: "center" });
+  PB.text(String(ui.v.To).replace("-", "−") + " °C outside", 8, top + 22, { px: true, size: 12, weight: 700, color: L.col("s1"), align: "left", baseline: "top" });
+  PB.text(String(ui.v.Ti).replace("-", "−") + " °C inside", (bx0 + bx1) / 2, top + 6, { px: true, size: 12, weight: 700, color: L.col("ink"), align: "center", baseline: "top" });
+  PB.text(S.H + " m", bx0 - 6, top, { px: true, size: 10.5, color: L.col("ink2"), align: "right", baseline: "middle" });
+  PB.text("lobby door", (bx0 + bx1) / 2, gy - 8, { px: true, size: 10.5, color: L.col("ink"), align: "center", baseline: "bottom" });
+  // pressure profile
+  const m = Math.max(5, Math.abs(S.dp(0)), Math.abs(S.dp(S.H))) * 1.12;
+  PP.setLimits([-m, m], [0, S.H]);
+  PP.clear().axes({ xlabel: "Δp outside − inside (Pa)", ylabel: "height (m)" });
+  const hs = L.linspace(0, S.H, 120), xs = hs.map((h) => S.dp(h));
+  PP.vline(0, { color: L.col("ink2"), width: 1 });
+  const cc = PP.ctx; [1, -1].forEach((sg) => { cc.beginPath(); cc.moveTo(PP.X(0), PP.Y(0)); hs.forEach((h, k) => cc.lineTo(PP.X(sg * xs[k] > 0 ? xs[k] : 0), PP.Y(h))); cc.lineTo(PP.X(0), PP.Y(S.H)); cc.closePath(); cc.globalAlpha = 0.2; cc.fillStyle = L.col(sg > 0 ? "s1" : "s8"); cc.fill(); cc.globalAlpha = 1; });
+  PP.line(xs, hs, { color: L.col("ink"), width: 2.2 });
+  if (!isNaN(S.hn) && S.hn >= 0 && S.hn <= S.H) PP.hline(S.hn, { color: L.col("s3"), width: 1.6, dash: [6, 4] });
+  PP.dot(S.dpDoor, DH / 2, { r: 5, color: L.col("s2") });
+  L.readout("#ro", {
+    "air density outside / inside": S.ro.toFixed(3) + " / " + S.ri.toFixed(3) + " kg/m³",
+    "pressure change per metre (ρo − ρi) g": L.fmt(S.dr * G0, 3) + " Pa/m",
+    "neutral plane": isNaN(S.hn) ? "–" : L.fmt(S.hn, 1) + " m",
+    "push at the lobby door": L.fmt(Math.abs(S.dpDoor), 1) + " Pa " + (S.dpDoor > 0 ? "inwards" : S.dpDoor < 0 ? "outwards" : ""),
+    "extra force to open the door": L.fmt(S.door, 0) + " N" + (S.door > 133 ? " (above 133 N)" : ""),
+    "push at the top storey": L.fmt(Math.abs(S.dpTop), 1) + " Pa " + (S.dpTop < 0 ? "outwards" : S.dpTop > 0 ? "inwards" : ""),
+    "outdoor air leaking in": L.fmt(S.qin, 2) + " m³/s (" + L.fmt(S.qin * 3600, 0) + " m³/h)",
+  });
+}
+PB.ondraw = draw; PP.ondraw = draw;
+L.legend("#leg", [{ label: "air pushed in", color: L.col("s1"), kind: "line" }, { label: "air pushed out", color: L.col("s8"), kind: "line" }, { label: "neutral plane", color: L.col("s3"), kind: "dash" }, { label: "lobby door", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { t += dt; draw(); if (t > 12) { t = 0; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Let the air flow", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: a 100 m tower, −10 °C outside, 21 °C inside ----
+(() => {
+  const E = stack(100, 21, -10, "even"), Lb = stack(100, 21, -10, "lobby"), Su = stack(100, 24, 32, "even");
+  const tower = (g, S, o = {}) => {   // building with arrows and the neutral plane
+    const gy = g.H * 0.9, top = g.H * 0.1, x0 = g.W * 0.2, x1 = g.W * 0.42, Y = (h) => gy - (gy - top) * h / 100, ctx = g.ctx;
+    ctx.globalAlpha = 0.12; ctx.fillStyle = g.c(o.summer ? "s1" : "s2"); ctx.fillRect(x0, top, x1 - x0, gy - top); ctx.globalAlpha = 1;
+    ctx.strokeStyle = g.c("ink"); ctx.lineWidth = 2; ctx.strokeRect(x0, top, x1 - x0, gy - top);
+    g.line([[g.W * 0.04, gy], [g.W * 0.58, gy]], { color: "ink2", lw: 5 });
+    if (o.arrows) { const qm = Math.max(...S.fl.map((f) => f.q));
+      [0, 4, 8, 12, 16, 20, 24].forEach((i) => { const f = S.fl[i], y = Y(f.h), Lr = 8 + 40 * f.q / qm, inn = f.dp > 0, tone = inn ? "s1" : "s8";
+        if (f.q / qm < 0.02) return;
+        inn ? g.arrow(x0 - 6 - Lr, y, x0 - 4, y, { color: tone, lw: 2.4, head: 7, p: o.arrows }) : g.arrow(x0 - 4, y, x0 - 6 - Lr, y, { color: tone, lw: 2.4, head: 7, p: o.arrows });
+        inn ? g.arrow(x1 + 6 + Lr, y, x1 + 4, y, { color: tone, lw: 2.4, head: 7, p: o.arrows }) : g.arrow(x1 + 4, y, x1 + 6 + Lr, y, { color: tone, lw: 2.4, head: 7, p: o.arrows }); }); }
+    if (o.np) { const y = Y(S.hn); g.line([[x0 - 50, y], [x1 + 50, y]], { color: "s3", lw: 2, dash: [6, 4] });
+      g.chip(x1 + 56, y, "neutral plane " + S.hn.toFixed(0) + " m", { tone: "s3", align: "left", alpha: o.np }); }
+    return { Y, x0, x1, gy, top };
+  };
+  const right = (g, rows) => rows.forEach(([txt, tone, a], k) => g.chip(g.W * 0.62, g.H * 0.2 + 30 * k, txt, { tone, align: "left", alpha: a === undefined ? 1 : a }));
+  const steps = [
+    { how: 0, title: "Warm air is lighter", dur: 3.5,
+      text: "One cubic metre of air at −10 °C weighs " + E.ro.toFixed(2) + " kg; at 21 °C only " + E.ri.toFixed(2) + " kg. The outdoor air is about 12 % heavier.",
+      draw(g, p) { const s = Math.min(g.W * 0.18, g.H * 0.42), y = g.H * 0.3;
+        g.box(g.W * 0.12, y, s, s, { tone: "s1", text: "−10 °C", sub: E.ro.toFixed(2) + " kg/m³", alpha: g.seg(p, 0, 0.4) });
+        g.box(g.W * 0.12 + s + 40, y + s * 0.11 * g.seg(p, 0.4, 1), s, s, { tone: "s2", text: "21 °C", sub: E.ri.toFixed(2) + " kg/m³", alpha: g.seg(p, 0.2, 0.6) });
+        g.chip(g.W * 0.12 + 2 * s + 60, y + s / 2, "353 / T", { tone: "s7", align: "left", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 1, title: "Pressure falls faster outside", dur: 4.5,
+      text: "Going up 100 m, the outdoor pressure falls by $" + E.ro.toFixed(3) + " \\times 9.81 \\times 100 = " + (E.ro * G0 * 100).toFixed(0) + "$ Pa, the indoor pressure by only " + (E.ri * G0 * 100).toFixed(0) + " Pa: a difference of " + (E.dr * G0 * 100).toFixed(0) + " Pa over the height.",
+      draw(g, p) { const T = tower(g, E); const x = g.W * 0.08, xi = (T.x0 + T.x1) / 2, a = g.seg(p, 0, 0.7);
+        g.arrow(x, T.Y(0), x, T.Y(100 * a), { color: "s1", lw: 4, head: 9 }); g.arrow(xi, T.Y(0), xi, T.Y(100 * a), { color: "s2", lw: 4, head: 9 });
+        right(g, [["outside: −" + (E.ro * G0 * 100 * a).toFixed(0) + " Pa", "s1"], ["inside: −" + (E.ri * G0 * 100 * a).toFixed(0) + " Pa", "s2"], ["difference " + (E.dr * G0 * 100).toFixed(0) + " Pa", "s7", g.seg(p, 0.7, 1)]]); } },
+    { how: 2, title: "The neutral plane", dur: 3.5,
+      text: "With the leaks spread evenly, inside and outside pressures are equal at about mid-height, " + E.hn.toFixed(1) + " m: there the air neither comes in nor goes out.",
+      draw(g, p) { tower(g, E, { np: g.seg(p, 0.2, 0.7) }); right(g, [["Δp = 0 at " + E.hn.toFixed(1) + " m", "s3", g.seg(p, 0.4, 0.8)]]); } },
+    { how: 3, title: "In below, out above", dur: 5,
+      text: "Every metre from the neutral plane adds " + (E.dr * G0).toFixed(2) + " Pa. At the lobby, " + (E.hn - DH / 2).toFixed(0) + " m below it, cold air is pushed in at " + E.dpDoor.toFixed(0) + " Pa; at the top storey warm air is pushed out at " + Math.abs(E.dpTop).toFixed(0) + " Pa. Opening the lobby door takes " + E.door.toFixed(0) + " N extra.",
+      draw(g, p) { tower(g, E, { np: 1, arrows: g.seg(p, 0, 0.6) }); right(g, [["lobby: " + E.dpDoor.toFixed(0) + " Pa in", "s1", g.seg(p, 0.4, 0.7)], ["top: " + Math.abs(E.dpTop).toFixed(0) + " Pa out", "s8", g.seg(p, 0.5, 0.8)], ["door: +" + E.door.toFixed(0) + " N", "s2", g.seg(p, 0.7, 1)]]); } },
+    { how: 4, title: "Open the lobby: the plane drops", dur: 5,
+      text: "Air in must equal air out. Make the ground storey 20 times leakier (doors open) and the neutral plane sinks to " + Lb.hn.toFixed(0) + " m: the lobby sees only " + Lb.dpDoor.toFixed(0) + " Pa, but the top storey " + Math.abs(Lb.dpTop).toFixed(0) + " Pa outwards.",
+      draw(g, p) { const S = p < 0.3 ? E : Lb; tower(g, S, { np: 1, arrows: 1 }); right(g, [["lobby: " + S.dpDoor.toFixed(0) + " Pa in", "s1"], ["top: " + Math.abs(S.dpTop).toFixed(0) + " Pa out", "s8"]]); } },
+    { how: 5, title: "Summer: the pattern reverses", dur: 4.5,
+      text: "Air-conditioned to 24 °C on a 32 °C day, the inside air is the heavier one. Now air comes in at the top and leaves at the bottom, with only " + Math.abs(Su.dpDoor).toFixed(0) + " Pa at the lobby.",
+      draw(g, p) { tower(g, Su, { np: 1, arrows: g.seg(p, 0, 0.6), summer: true }); right(g, [["top: " + Su.dpTop.toFixed(0) + " Pa in", "s1", g.seg(p, 0.4, 0.7)], ["lobby: " + Math.abs(Su.dpDoor).toFixed(0) + " Pa out", "s8", g.seg(p, 0.5, 0.8)]]); } },
+  ];
+  L.flow({ title: "Watch a tall building breathe", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

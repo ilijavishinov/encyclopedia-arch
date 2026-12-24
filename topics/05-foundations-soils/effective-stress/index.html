@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective stress</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="effective-stress">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Picture a jar packed with marbles and filled to the brim with water. Press on the lid: part of your push is taken by the marbles pressing on each other, part by the water squeezed between them. Soil is the same: a skeleton of touching grains with water in the pores between them. Only the push that goes through the grain contacts makes the grains grip each other, and that grip is what gives sand its strength. The water pressure in the pores pushes the grains apart, a little like the air cushion under a hovercraft, so it takes away from the grip. Engineers call the share the grains carry the effective stress: the total weight pressing down, minus the pore water pressure. When the water table rises, the water pressure goes up and the grains are pressed together less tightly: the ground gets weaker, although nothing above it has changed.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Soil is a skeleton of touching grains; below the water table the pores between them are full of water.</li>
+    <li>At a depth $z$ everything above presses down: the total stress $\sigma$ is the weight of the soil and water above each square metre.</li>
+    <li>The water in the pores has its own pressure, $u = \gamma_w \times$ (depth below the water table), pushing equally in every direction.</li>
+    <li>The grains carry only what is left over, the effective stress $\sigma' = \sigma - u$, passed down through their contacts.</li>
+    <li>Friction between the grains, and so the soil's strength and stiffness, depends on how hard they are pressed together: on $\sigma'$, not on $\sigma$.</li>
+    <li>Raise the water table and $u$ grows faster than $\sigma$: $\sigma'$ and the strength fall. Lower it by pumping and $\sigma'$ rises: the soil is squeezed and the ground settles.</li>
+  </ol>
+</div>
+<h2>Terzaghi's principle (1925, 1936)</h2>
+<p>Karl Terzaghi used the idea of effective stress in his book "Erdbaumechanik auf bodenphysikalischer Grundlage" (Vienna, 1925) to explain why saturated clay settles slowly under a building, the subject of the page on <a href="../../05-foundations-soils/consolidation/index.html">settlement and consolidation</a>. In his address to the first International Conference on Soil Mechanics and Foundation Engineering at Harvard in 1936 he stated it as a principle: the stress in a saturated soil splits into the pressure of the pore water, which acts equally in all directions, and the excess carried by the grains, and every measurable effect of a change of stress, compression or a change in shearing resistance, comes from a change in that effective stress alone. It became the foundation of soil mechanics. It explains why <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a> drops when the groundwater rises, why pumping water out of the ground makes cities sink, why sand boils into quicksand when water flows up through it, and why saturated sand can liquefy in an earthquake.</p>
+$$ \sigma = \sum \gamma_i\, h_i, \qquad u = \gamma_w\,(z - z_w) $$
+<span class="fx"><b>In words:</b> the total vertical stress at a depth is the weight of everything above one square metre: each layer's unit weight times its thickness, plus any standing water. Above the water table the soil is moist and lighter; below it the pores are full and the soil is heavier. The pore water pressure is simply the depth below the water table times the unit weight of water, as in a swimming pool; above the water table it is taken as zero.<span class="sym">$\sigma$ — total vertical stress (kPa = kN/m²); $\gamma_i$ — unit weight of layer $i$ (kN/m³), typically 16 to 19 above the water table and 18 to 21 when saturated (real values vary); $h_i$ — thickness of layer $i$ (m); $u$ — pore water pressure (kPa); $\gamma_w$ — unit weight of water, 9.81 kN/m³; $z$ — depth (m); $z_w$ — depth of the water table (m)</span></span>
+$$ \sigma' = \sigma - u $$
+<span class="fx"><b>In words:</b> the grains carry the total stress minus the water pressure. Below the water table each extra metre adds $\gamma_{sat}$ to the total but $\gamma_w$ to the water, so the effective stress grows only by the buoyant unit weight $\gamma' = \gamma_{sat} - \gamma_w$, about 10 kN/m³: the grains are buoyed up, like a stone that feels lighter under water. A lake on top of the ground adds the same pressure to $\sigma$ and to $u$, so it changes nothing for the grains.<span class="sym">$\sigma'$ — effective stress (kPa); $\gamma'$ — buoyant (submerged) unit weight (kN/m³)</span></span>
+$$ \tau_f = c' + \sigma' \tan\varphi' $$
+<span class="fx"><b>In words:</b> the shear strength of the soil (the Mohr–Coulomb rule written in effective stress) is a small stickiness plus friction, and the friction part is proportional to how hard the grains are pressed together. For clean sand $c' = 0$, so halve $\sigma'$ and you halve the strength.<span class="sym">$\tau_f$ — shear strength (kPa); $c'$ — effective cohesion (kPa), zero for clean sand; $\varphi'$ — effective friction angle (°), about 30° to 40° for sands (real values vary)</span></span>
+$$ i_c = \frac{\gamma'}{\gamma_w} \approx 1 $$
+<span class="fx"><b>In words:</b> when water flows upward through sand, it loses head as it goes and pushes the grains up. If the head lost per metre of flow, the hydraulic gradient $i$, reaches about one, the upward water pressure cancels the buoyant weight of the grains: the effective stress is zero, the sand has no strength and it boils. This is quicksand, and the reason why the bottoms of excavations below the water table can heave or blow in.<span class="sym">$i_c$ — critical hydraulic gradient (no unit), head lost per metre of flow at which $\sigma' = 0$</span></span>
+<p>Effective stress has consequences at every scale. Pumping lowers the groundwater, raises the effective stress and compresses the soil: clay layers under Mexico City compress so much that, according to satellite studies, parts of the city sink by up to about 35 to 50 cm a year. A rising water table, a flood or a burst water main does the opposite and weakens the ground under footings. In an earthquake, shaking pushes loose saturated sand grains into a denser packing faster than the water can escape; the pore pressure rises until $\sigma'$ falls to nearly zero and the sand flows like a liquid. In Niigata in 1964 whole apartment blocks tipped over on liquefied sand while staying almost undamaged themselves. Basements and buried tanks below the water table feel the same water pressure from below and must be heavy enough, or anchored, not to float up.</p>
+<div class="callout"><b>Pitfalls</b>The total stress does not tell you the strength: two sands with the same total stress can have very different strengths if their pore pressures differ. A rising water table makes the ground slightly heavier (wetter soil), yet weaker, because $u$ grows by 9.81 kPa per metre while $\sigma$ grows by only a few kPa. Above the water table, fine silts and clays can hold water by capillary suction, a negative pore pressure that adds to the effective stress (and the lab leaves out); it disappears when they are soaked. And effective stress is the stress in the grain skeleton averaged over the whole area, not the much higher stress at the tiny contact points.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Lowering groundwater near existing buildings (dewatering for basements and trenches), excavating below the water table, checking basements against uplift and assessing ground for liquefaction. These need site investigation and a geotechnical engineer: wrongly lowered groundwater can make neighbouring buildings settle and crack. This page explains the physics; it is not a design method.</div>
+<p><b>About the model.</b> The lab is a uniform column of sand 12 m deep: one unit weight above the water table and one below it, a water table at any depth (or standing water above the ground), hydrostatic pore pressure and no capillary suction. The optional artesian head adds pore pressure that grows linearly from the water table to the base, as with water flowing upward from a confined aquifer below; where $\sigma'$ reaches zero the sand would boil. The strength readout is the friction of a clean sand with $\varphi' = 32^\circ$ and $c' = 0$. Real ground is layered and needs a site investigation; real foundations are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: water table 3 m down, 18 kN/m³ above it, 20 kN/m³ below, looking at 8 m depth. The total stress is 154 kPa, the pore water pressure 49 kPa and the effective stress 105 kPa; the sand's friction strength there is 65.6 kPa.</li>
+  <li>Press ▶ to raise the water table from 12 m to above the ground. At 8 m the effective stress falls from 144 kPa (water table below 8 m) to 81.5 kPa when the water reaches the surface, 43 % less, while the total stress grows from 144 to 160 kPa.</li>
+  <li>Set the water table to 3 m of water above the ground: the total stress at 8 m grows to 189 kPa and the pore pressure to 108 kPa, but the effective stress stays at 81.5 kPa, the same as with the water table at the surface.</li>
+  <li>With the water table at the surface, add artesian head: at 6 m the effective stress at the base falls from 122 to 63 kPa; at 12.5 m it reaches zero and the whole column turns quick (the critical gradient is $\gamma'/\gamma_w = 10.19/9.81 = 1.04$, 12.5 m of head over 12 m).</li>
+</ul></div>
+<div class="refs">References: K. Terzaghi, "Erdbaumechanik auf bodenphysikalischer Grundlage" (Deuticke, Vienna, 1925); K. Terzaghi, "The shearing resistance of saturated soils and the angle between the planes of shear", Proceedings of the 1st International Conference on Soil Mechanics and Foundation Engineering, vol. 1 (Harvard, 1936); J. A. Knappett and R. F. Craig, "Craig's Soil Mechanics" (CRC Press, 9th ed. 2019), chapters on effective stress and seepage; W. Powrie, "Soil Mechanics: Concepts and Applications" (CRC Press, 3rd ed. 2014); B. M. Das and K. Sobhan, "Principles of Geotechnical Engineering" (Cengage); E. Chaussard et al., "Over a century of sinking in Mexico City", Journal of Geophysical Research: Solid Earth (2021).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a 12 m column of sand: total stress, pore water pressure and effective stress profiles ----
+const GW = 9.81, HC = 12, PHI = 32;
+const P = new L.Plot("#c", { height: 410, xlim: [-0.62, 4.78], ylim: [-13.25, 4.6], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const ui = L.controls("#ctl", {
+  zw: { label: "water table depth", min: -3, max: 12, step: 0.5, value: 3, fmt: (v) => v < 0 ? (-v) + " m of water above the ground" : v === 0 ? "at the ground surface" : v + " m below ground" },
+  g1: { label: "unit weight above the water table γ", min: 15, max: 20, step: 0.5, value: 18, fmt: (v) => v + " kN/m³" },
+  g2: { label: "saturated unit weight below it γsat", min: 18, max: 22, step: 0.5, value: 20, fmt: (v) => v + " kN/m³" },
+  z: { label: "depth of interest z", min: 0.5, max: 12, step: 0.5, value: 8, fmt: (v) => v + " m" },
+  dh: { label: "artesian head pushing up from the base", min: 0, max: 15, step: 0.5, value: 0, fmt: (v) => v + " m" },
+  ghost: { type: "check", label: "show σ′ with the water table deep (dashed)", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the water table", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+function soil(zw, g1, g2, dh) {     // functions of depth z (m); z < 0 is inside standing water
+  const zs = Math.max(zw, 0), hw = Math.max(-zw, 0);
+  const sig = (z) => z < 0 ? GW * (z + hw) : GW * hw + (z <= zs ? g1 * z : g1 * zs + g2 * (z - zs));
+  const u = (z) => Math.max(0, GW * (z - zw)) + (z > zs && HC > zs ? GW * dh * (z - zs) / (HC - zs) : 0);
+  const eff = (z) => sig(z) - u(z);
+  return { zs, hw, sig, u, eff, zw };
+}
+const cur = () => soil(ui.v.zw, ui.v.g1, ui.v.g2, ui.v.dh);
+const R = L.Random(7);
+const grains = L.range(260).map(() => [0.04 + 0.92 * R.u(), -0.15 - 11.75 * R.u()]);
+function poly(pts, col, a) {         // filled polygon in data coordinates
+  const c = P.ctx; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(P.X(x), P.Y(y)) : c.moveTo(P.X(x), P.Y(y))); c.closePath();
+  c.globalAlpha = a; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
+}
+const niceMax = (v) => Math.max(50, Math.ceil(v / 50) * 50);
+function draw() {
+  const S = cur(), z = ui.v.z, zs_ = L.linspace(-S.hw, HC, 241);
+  const smax = niceMax(Math.max(S.sig(HC), S.u(HC), ui.v.g1 * HC));
+  P.clear();
+  // soil column
+  const yw = -S.zw;
+  if (S.zw > 0) poly([[0, 0], [1, 0], [1, -S.zw], [0, -S.zw]], L.col("s4"), 0.22);
+  poly([[0, -S.zs], [1, -S.zs], [1, -HC], [0, -HC]], L.col("s1"), 0.26);
+  if (S.hw > 0) poly([[0, 0], [1, 0], [1, S.hw], [0, S.hw]], L.col("s1"), 0.4);
+  grains.forEach(([x, y]) => P.dot(x, y, { r: 2.1, color: L.col("ink2"), alpha: 0.55 }));
+  P.line([-0.05, 1.05], [0, 0], { color: L.col("ink"), width: 2 });
+  P.line([0, 1], [-HC, -HC], { color: L.col("ink2"), width: 1.2, dash: [4, 3] });
+  P.line([-0.02, 1.08], [yw, yw], { color: L.col("s1"), width: 2 });
+  P.text("▽ water table", 0.5, yw + 0.12, { size: 11, color: L.col("ink"), align: "center", baseline: "bottom" });
+  P.text("sand", 0.5, 4.25, { size: 12, weight: 700, color: L.col("ink"), align: "center", baseline: "bottom" });
+  for (let d = 0; d <= HC; d += 2) P.text(d + (d === HC ? " m" : ""), -0.1, -d, { size: 10.5, color: L.col("ink2"), align: "right", baseline: "middle" });
+  P.text("depth", -0.36, -6, { size: 10.5, color: L.col("ink2"), align: "center" });
+  if (ui.v.dh > 0) P.text("↑ water pushing up " + ui.v.dh + " m", 0.5, -HC - 0.45, { size: 10.5, color: L.col("s1"), align: "center", baseline: "middle" });
+  // three profiles
+  const panels = [
+    { t: "total stress σ", f: S.sig, col: L.col("s2") },
+    { t: "pore pressure u", f: S.u, col: L.col("s1") },
+    { t: "effective stress σ′", f: (zz) => Math.max(S.eff(zz), 0), col: L.col("s3") },
+  ];
+  panels.forEach((pn, i) => {
+    const x0 = 1.32 + 1.17 * i, w = 0.98, X = (s) => x0 + w * s / smax;
+    [0, 0.5, 1].forEach((q) => { P.line([X(q * smax), X(q * smax)], [3.15, -HC], { color: L.col("grid"), width: 1 }); P.text(L.fmt(q * smax, 0), X(q * smax), 3.35, { size: 10, color: L.col("ink2"), align: "center", baseline: "bottom" }); });
+    P.text(pn.t, x0 + w / 2, 4.25, { size: 12, weight: 700, color: pn.col, align: "center", baseline: "bottom" });
+    P.line([x0, x0], [3.15, -HC], { color: L.col("axis"), width: 1.2 });
+    const pts = zs_.map((zz) => [X(pn.f(zz)), -zz]);
+    poly([[x0, S.hw], ...pts, [x0, -HC]], pn.col, 0.2);
+    P.polyline(pts, { color: pn.col, width: 2.4 });
+    if (i === 2 && ui.v.ghost) P.polyline(zs_.filter((zz) => zz >= 0).map((zz) => [X(ui.v.g1 * zz), -zz]), { color: L.col("ink2"), width: 1.4, dash: [5, 4] });
+    const v = pn.f(z);
+    P.dot(X(v), -z, { r: 5, color: pn.col });
+    P.text(L.fmt(v, 0) + " kPa", X(v) + (v > 0.6 * smax ? -0.06 : 0.06), -z + 0.32, { size: 11, weight: 700, color: L.col("ink"), align: v > 0.6 * smax ? "right" : "left", baseline: "bottom" });
+  });
+  P.text("stresses in kPa (kN/m²)", 2.98, -12.85, { size: 10.5, color: L.col("ink2"), align: "center", baseline: "middle" });
+  P.line([0, 4.62], [-z, -z], { color: L.col("ink2"), width: 1, dash: [3, 3] });
+  P.dot(0.5, -z, { r: 5, color: L.col("s7") }); P.text("z = " + z + " m", 0.5, -z - 0.3, { size: 11, weight: 700, color: L.col("ink"), align: "center", baseline: "top" });
+  // quick condition
+  let zq = NaN; for (let zz = 0; zz <= HC + 1e-9; zz += 0.05) if (S.eff(zz) <= 1e-6 && zz > 0.01) { zq = zz; break; }
+  if (!isNaN(zq)) P.text("σ′ = 0 below " + zq.toFixed(1) + " m: quick", 3.6 + 0.49, -HC + 0.5, { size: 11, weight: 700, color: L.col("s8"), align: "center", baseline: "bottom" });
+  const e = Math.max(S.eff(z), 0);
+  L.readout("#ro", {
+    "total stress σ": L.fmt(S.sig(z), 1) + " kPa", "pore water pressure u": L.fmt(S.u(z), 1) + " kPa",
+    "effective stress σ′ = σ − u": L.fmt(e, 1) + " kPa (" + L.fmt(100 * e / S.sig(z), 0) + " % of σ)",
+    "σ′ with the water table deep": L.fmt(ui.v.g1 * z, 1) + " kPa",
+    "sand friction strength σ′ tan 32°": L.fmt(e * Math.tan(PHI * Math.PI / 180), 1) + " kPa",
+    "effective stress at the base (12 m)": S.eff(HC) > 0 ? L.fmt(S.eff(HC), 1) + " kPa" : "0 kPa: quick, the sand boils",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "total stress σ", color: L.col("s2"), kind: "line" }, { label: "pore water pressure u", color: L.col("s1"), kind: "line" }, { label: "effective stress σ′", color: L.col("s3"), kind: "line" }, { label: "σ′ with the water table deep", color: L.col("ink2"), kind: "dash" }]);
+let zwA = 12;
+const loop = L.loop((dt) => { zwA = Math.max(-3, zwA - 2.5 * dt); ui.set("zw", Math.round(zwA * 2) / 2, false); draw(); if (zwA <= -3) { zwA = 12; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Raise the water table", "⏸ Pause"]);
+function init() { zwA = 12; }
+
+// ---- mechanism flow: one point 8 m down, water table 3 m down, then raised to the surface ----
+(() => {
+  const g1 = 18, g2 = 20, z = 8, A = soil(3, g1, g2, 0), B = soil(0, g1, g2, 0);
+  const sA = A.sig(z), uA = A.u(z), eA = A.eff(z), sB = B.sig(z), uB = B.u(z), eB = B.eff(z), tan = Math.tan(PHI * Math.PI / 180);
+  // a loose hexagonal packing of grains in a unit square
+  const G = [], r = 0.082;
+  for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { const x = 0.1 + i * 0.135 + (j % 2) * 0.0675, y = 0.1 + j * 0.13; if (x < 0.95) G.push([x, y]); }
+  const C = []; for (let a = 0; a < G.length; a++) for (let b = a + 1; b < G.length; b++) if (Math.hypot(G[a][0] - G[b][0], G[a][1] - G[b][1]) < 0.15) C.push([a, b]);
+  const column = (g, zw, o = {}) => {
+    const x0 = g.W * 0.05, w = g.W * 0.2, y0 = g.H * 0.12, h = g.H * 0.8, Y = (d) => y0 + h * d / 12, ctx = g.ctx;
+    ctx.globalAlpha = 0.25; ctx.fillStyle = g.c("s4"); ctx.fillRect(x0, y0, w, Y(zw) - y0); ctx.fillStyle = g.c("s1"); ctx.fillRect(x0, Y(zw), w, y0 + h - Y(zw)); ctx.globalAlpha = 1;
+    g.line([[x0 - 6, y0], [x0 + w + 6, y0]], { color: "ink", lw: 2 });
+    g.line([[x0 - 4, Y(zw)], [x0 + w + 4, Y(zw)]], { color: "s1", lw: 2 });
+    g.text(x0 + w / 2, Y(zw) - 4, "▽ water table", { size: 10.5, color: "ink", align: "center", base: "bottom" });
+    if (o.hl) { ctx.globalAlpha = 0.18 + 0.2 * o.hl; ctx.fillStyle = g.c("s2"); ctx.fillRect(x0 + w * 0.3, y0, w * 0.4, Y(z) - y0); ctx.globalAlpha = 1; }
+    g.dot(x0 + w / 2, Y(z), 6, { tone: "s7" });
+    g.text(x0 + w / 2, Y(z) + 10, "z = 8 m", { size: 11, bold: true, color: "ink", align: "center", base: "top" });
+    g.line([[x0 + w / 2 + 6, Y(z)], [g.W * 0.36, g.H * 0.3], [g.W * 0.36, g.H * 0.86], [x0 + w / 2 + 6, Y(z)]], { color: "ink2", lw: 1, dash: [3, 3] });
+    return { Y };
+  };
+  const zoom = (g, o) => {   // o: wet (0..1), contact (0..1 strength), water arrows alpha
+    const s = Math.min(g.W * 0.3, g.H * 0.56), x0 = g.W * 0.36, y0 = g.H * 0.3, ctx = g.ctx;
+    ctx.globalAlpha = 0.3 * o.wet; ctx.fillStyle = g.c("s1"); ctx.fillRect(x0, y0, s, s); ctx.globalAlpha = 1;
+    ctx.strokeStyle = g.c("ink2"); ctx.lineWidth = 1; ctx.strokeRect(x0, y0, s, s);
+    if (o.contact > 0) C.forEach(([a, b]) => g.line([[x0 + s * G[a][0], y0 + s * G[a][1]], [x0 + s * G[b][0], y0 + s * G[b][1]]], { color: "s3", lw: 1 + 5 * o.contact, alpha: 0.9 }));
+    G.forEach(([x, y]) => g.dot(x0 + s * x, y0 + s * y, s * 0.056, { tone: "s4", alpha: 0.9 }));
+    if (o.arrows > 0) [[0.17, 0.16], [0.45, 0.42], [0.72, 0.68], [0.31, 0.81]].forEach(([x, y]) => { const cx = x0 + s * (x + 0.068), cy = y0 + s * (y + 0.065), L0 = s * 0.045;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => g.arrow(cx, cy, cx + dx * L0, cy + dy * L0, { color: "s1", lw: 1.8, head: 5, alpha: o.arrows })); });
+    return { x0, y0, s, xr: x0 + s + 14 };
+  };
+  const chips = (g, x, rows) => rows.forEach(([t, tone, a], k) => g.chip(x, g.H * 0.3 + 30 * k + 8, t, { tone, align: "left", alpha: a === undefined ? 1 : a }));
+  const steps = [
+    { how: 0, title: "Grains with water between them", dur: 3.5,
+      text: "A 12 m column of sand with the water table 3 m down. Zoom in at 8 m depth: touching grains, and pores between them full of water.",
+      draw(g, p) { column(g, 3); const Z = zoom(g, { wet: g.seg(p, 0.2, 0.7), contact: 0, arrows: 0 });
+        chips(g, Z.xr, [["grains touch at contacts", "s4", g.seg(p, 0.3, 0.6)], ["pores full of water", "s1", g.seg(p, 0.5, 0.9)]]); } },
+    { how: 1, title: "Everything above presses down", dur: 4,
+      text: "Total stress at 8 m: 3 m of moist sand at 18 kN/m³ plus 5 m of saturated sand at 20 kN/m³: $\\sigma = 18 \\times 3 + 20 \\times 5 = 154$ kPa.",
+      draw(g, p) { column(g, 3, { hl: p }); const Z = zoom(g, { wet: 1, contact: 0, arrows: 0 });
+        g.arrow(Z.x0 + Z.s / 2, Z.y0 - 44, Z.x0 + Z.s / 2, Z.y0 - 6, { color: "s2", lw: 3.5, head: 10, p: g.seg(p, 0, 0.5) });
+        chips(g, Z.xr, [["18 × 3 = 54 kPa", "s4", g.seg(p, 0.2, 0.5)], ["20 × 5 = 100 kPa", "s1", g.seg(p, 0.4, 0.7)], ["σ = " + L.fmt(sA, 0) + " kPa", "s2", g.seg(p, 0.6, 0.9)]]); } },
+    { how: 2, title: "The pore water has its own pressure", dur: 4,
+      text: "The point is 5 m below the water table, so the pore water presses at $u = 9.81 \\times 5 = " + uA.toFixed(1) + "$ kPa, equally in every direction, as in a swimming pool.",
+      draw(g, p) { column(g, 3); const Z = zoom(g, { wet: 1, contact: 0, arrows: g.seg(p, 0.1, 0.5) });
+        chips(g, Z.xr, [["σ = " + L.fmt(sA, 0) + " kPa", "s2"], ["u = 9.81 × 5 = " + uA.toFixed(1) + " kPa", "s1", g.seg(p, 0.3, 0.7)]]); } },
+    { how: 3, title: "The grains carry the rest", dur: 4,
+      text: "The grain skeleton carries what the water does not: $\\sigma' = \\sigma - u = 154 - " + uA.toFixed(1) + " = " + eA.toFixed(1) + "$ kPa, passed down from contact to contact.",
+      draw(g, p) { column(g, 3); const Z = zoom(g, { wet: 1, contact: g.seg(p, 0.1, 0.6) * eA / 144, arrows: 0.5 });
+        chips(g, Z.xr, [["σ = " + L.fmt(sA, 0) + " kPa", "s2"], ["u = " + uA.toFixed(1) + " kPa", "s1"], ["σ′ = " + eA.toFixed(1) + " kPa", "s3", g.seg(p, 0.4, 0.8)]]); } },
+    { how: 4, title: "Strength comes from the grip", dur: 4,
+      text: "Friction between the grains grows with how hard they are pressed: for a clean sand with $\\varphi' = 32^\\circ$ the shear strength is $\\sigma' \\tan 32^\\circ = " + (eA * tan).toFixed(1) + "$ kPa. The water pressure adds nothing to it.",
+      draw(g, p) { column(g, 3); const Z = zoom(g, { wet: 1, contact: eA / 144, arrows: 0.3 });
+        const yy = Z.y0 + Z.s + 16; g.arrow(Z.x0 + Z.s * 0.2, yy, Z.x0 + Z.s * (0.2 + 0.6 * g.seg(p, 0, 0.6)), yy, { color: "s7", lw: 3, head: 9 });
+        chips(g, Z.xr, [["σ′ = " + eA.toFixed(1) + " kPa", "s3"], ["τ = σ′ tan 32° = " + (eA * tan).toFixed(1) + " kPa", "s7", g.seg(p, 0.3, 0.7)]]); } },
+    { how: 5, title: "Raise the water table to the surface", dur: 5,
+      text: "Now the water rises to the ground surface. At 8 m the total stress grows a little, to " + L.fmt(sB, 0) + " kPa, but the pore pressure jumps to " + uB.toFixed(1) + " kPa: $\\sigma'$ falls to " + eB.toFixed(1) + " kPa and the strength to " + (eB * tan).toFixed(1) + " kPa, about " + Math.round(100 * (1 - eB / eA)) + " % less.",
+      draw(g, p) { const zw = 3 * (1 - g.seg(p, 0, 0.6)), S = soil(zw, g1, g2, 0); column(g, zw); const e = S.eff(z);
+        const Z = zoom(g, { wet: 1, contact: e / 144, arrows: 0.5 + 0.5 * (1 - zw / 3) });
+        chips(g, Z.xr, [["σ = " + L.fmt(S.sig(z), 0) + " kPa", "s2"], ["u = " + S.u(z).toFixed(1) + " kPa", "s1"], ["σ′ = " + e.toFixed(1) + " kPa", "s3"], ["strength " + (e * tan).toFixed(1) + " kPa", "s7"]]); } },
+  ];
+  L.flow({ title: "Watch the grains and the water share the load", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

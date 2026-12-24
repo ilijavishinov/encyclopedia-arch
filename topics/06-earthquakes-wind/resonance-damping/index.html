@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resonance &amp; damping</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="resonance-damping">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a child on a swing. If you push each time the swing is just starting to move away from you, small pushes add up and the swing goes higher and higher. Push at the wrong moments and you fight the swing; it barely moves. That is resonance: a push repeated at the system's own rhythm feeds energy in on every cycle. A building is a mass on springy columns with its own <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a>, and wind gusts, machines, crowds or earthquake waves push it back and forth. If they push in rhythm with it, the sway can become ten or fifty times larger than the same push would cause if it were applied slowly and held. What stops it growing forever is damping: friction in joints, cracks and cladding, which turns a little of the motion into heat on every swing.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Every building has a natural period $T_n$, the time it takes to swing freely there and back.</li>
+    <li>Wind, machines, footsteps or the ground push it back and forth with a forcing period $T_f$; the same force held still would move it only by the static sway $x_{st}$.</li>
+    <li>When $T_f$ is close to $T_n$, each push arrives just as the building is already moving that way, so it adds energy and the sway grows cycle after cycle.</li>
+    <li>Damping takes energy out in proportion to the speed; the sway stops growing when the energy lost per cycle equals what the push adds: at resonance about $1/(2\zeta)$ times the static sway.</li>
+    <li>Away from resonance a slow push is followed almost statically, and a fast push hardly moves the building, because its inertia cannot keep up.</li>
+  </ol>
+</div>
+<h2>From the swing to the swaying bridge</h2>
+<p>Galileo described in 1638 how a heavy pendulum can be set swinging by small puffs of breath, as long as they come in time with its swing. Engineers learned the same lesson the hard way. The collapse of the Broughton suspension bridge near Manchester in 1831 under a column of marching soldiers is the classic reason why troops break step on bridges. On 10 June 2000 the new Millennium Bridge in London opened, swayed sideways under the crowd and was closed two days later: its lowest sideways mode was near 1 Hz, close to the rhythm of walking, and people falling into step with the sway pushed it further. It reopened in 2002 after dozens of dampers had been fitted. In the 1985 Mexico City earthquake the soft lake-bed clay shook with a period of around two seconds for minutes, and buildings of roughly 6 to 15 storeys, with similar natural periods, were damaged most. Today engineers avoid resonance by choosing stiffness and mass so that the natural period stays away from the expected forcing, and add damping where they cannot, for example with the tuned mass dampers of tall towers.</p>
+$$ m\ddot{x} + c\,\dot{x} + k\,x = F_0 \sin(\omega t), \qquad \zeta = \frac{c}{2\sqrt{k m}} $$
+<span class="fx"><b>In words:</b> the force of inertia (mass times acceleration), the damping force (proportional to the speed) and the spring force of the columns (proportional to the sway) together balance the pushing force, which goes back and forth with angular frequency $\omega = 2\pi/T_f$. The damping ratio $\zeta$ measures the damping against the amount that would just stop the building from swinging at all; buildings have about 1 to 5 %.<span class="sym">$m$ — mass (kg); $x$ — sideways sway (m), with $\dot x$ the speed and $\ddot x$ the acceleration; $c$ — damping coefficient (N·s/m); $k$ — lateral stiffness (N/m); $F_0$ — amplitude of the pushing force (N); $\omega$ — forcing angular frequency (rad/s); $t$ — time (s); $\zeta$ — damping ratio (no unit, often given in %)</span></span>
+$$ R_d = \frac{x_{max}}{x_{st}} = \frac{1}{\sqrt{\left(1 - r^2\right)^2 + \left(2\zeta r\right)^2}}, \qquad r = \frac{\omega}{\omega_n} = \frac{T_n}{T_f} $$
+<span class="fx"><b>In words:</b> once the start-up has died away, the building sways at the forcing period with an amplitude $R_d$ times the static sway $x_{st} = F_0/k$. The dynamic amplification $R_d$ depends only on how fast the push is compared with the building ($r$) and on the damping. For a slow push ($r$ near 0) it is 1: the building just follows. At $r = 1$ only the damping term is left. For a fast push ($r$ well above 1) it falls below 1, and the building moves opposite to the push.<span class="sym">$R_d$ — dynamic amplification factor (no unit); $x_{max}$ — steady sway amplitude (m); $x_{st}$ — static sway under $F_0$ (m); $r$ — frequency ratio (no unit); $\omega_n = 2\pi/T_n$ — natural angular frequency (rad/s); $T_n$ — natural period (s); $T_f$ — forcing period (s)</span></span>
+$$ R_d(r = 1) = \frac{1}{2\zeta}, \qquad x(t) \approx \frac{x_{st}}{2\zeta}\left(1 - e^{-\zeta \omega_n t}\right) $$
+<span class="fx"><b>In words:</b> at exact resonance the steady sway is the static sway divided by twice the damping ratio: 25 times for 2 % damping, 10 times for 5 %. Starting from rest, the sway envelope climbs towards that value; it gets 63 % of the way after about $1/(2\pi\zeta)$ cycles, 8 cycles at 2 % damping. Little damping therefore means a bigger final sway but also a slower build-up, which is why short bursts of shaking at the right period do less than long ones.<span class="sym">$e$ — Euler's number, 2.718; the other symbols as above</span></span>
+<div class="callout"><b>Pitfalls</b>Resonance is not the same as a big force: a small push can cause a big sway if it is rhythmic and lasts. The famous collapse of the Tacoma Narrows bridge (1940) is often shown as resonance, but the wind there was steady; the bridge failed by aeroelastic flutter, in which its own motion changed the wind forces on it. Stiffening a building is not always safer: it shortens the natural period and can move it into the range where the ground shakes hardest. And design codes usually draw their earthquake spectra for 5 % damping, a coefficient chosen for typical buildings, not a measured property of yours.</div>
+<p><b>About the model.</b> The lab is the textbook single-degree-of-freedom oscillator: one mass on a spring and a linear viscous damper, pushed by a force that varies as a pure sine and starts at time zero with the building at rest. The force is scaled so that held still it would move the building by $x_{st} = 10$ mm; the sway is computed by step-by-step integration (fourth-order Runge–Kutta) and stays elastic, however large it gets. Real buildings have several modes, damping that is not exactly viscous and columns that yield or crack at large sway, and are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a building with $T_n = 1.0$ s, 2 % damping, pushed every $T_f = 1.5$ s ($r = 0.67$): it settles to a sway of 18 mm, 1.8 times the static 10 mm. Press ▶ and watch the start-up wobble die out.</li>
+  <li>Set $T_f = 1.0$ s, exact resonance: the sway climbs cycle by cycle towards 250 mm, 25 times the static sway (that is $1/(2\zeta)$); after 40 s it has reached 248 mm. Raise the damping to 5 %: only 100 mm, ten times.</li>
+  <li>Now push slowly, $T_f = 3$ s: the building just follows, 11 mm. Push fast, $T_f = 0.5$ s: only about 3.3 mm, a third of the static sway, and it moves opposite to the push.</li>
+  <li>With 0.5 % damping and $T_f = 1.1$ s the sway beats: it grows to about 100 mm, shrinks and grows again while the start-up swing and the forced swing drift in and out of step, and only slowly settles near 58 mm (the formula gives 57.5 mm).</li>
+</ul></div>
+<div class="refs">References: A. K. Chopra, "Dynamics of Structures: Theory and Applications to Earthquake Engineering" (Pearson, 5th ed. 2017), chapter 3; R. W. Clough and J. Penzien, "Dynamics of Structures" (McGraw-Hill, 2nd ed. 1993); P. Dallard et al., "The London Millennium Footbridge", The Structural Engineer 79 (22) (2001); K. Y. Billah and R. H. Scanlan, "Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks", American Journal of Physics 59 (2) (1991); J. Flores, O. Novaro and T. H. Seligman, "Possible resonance effect in the distribution of earthquake damage in Mexico City", Nature 326 (1987); G. Galilei, "Discorsi e dimostrazioni matematiche intorno a due nuove scienze" (1638).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one-storey building (single degree of freedom) under a sine force, from rest; RK4 ----
+const XST = 10;   // static sway under the force amplitude (mm)
+const PB = new L.Plot("#c", { height: 230, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PT = new L.Plot("#c2", { height: 200, xlim: [0, 30], ylim: [-50, 50], pad: { l: 52, b: 32, r: 12, t: 12 } });
+const PF = new L.Plot("#c3", { height: 230, xlim: [0, 3], ylim: [0, 30], pad: { l: 52, b: 34, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  Tn: { label: "natural period of the building Tn", min: 0.2, max: 3, step: 0.05, value: 1, fmt: (v) => v.toFixed(2) + " s" },
+  Tf: { label: "forcing period Tf", min: 0.2, max: 4, step: 0.02, value: 1.5, fmt: (v) => v.toFixed(2) + " s" },
+  z: { label: "damping ratio ζ", min: 0.5, max: 20, step: 0.5, value: 2, fmt: (v) => v + " %" },
+  btns: { type: "buttons", items: [{ label: "▶ Start pushing", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { model = null; init(); draw(); });
+const Rd = (r, z) => 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2);
+function simulate(Tn, Tf, z) {
+  const wn = 2 * Math.PI / Tn, w = 2 * Math.PI / Tf, tmax = Math.min(120, Math.max(30, 5 / (z * wn), 8 * Tf));
+  const dt = Math.min(Tn, Tf) / 120, n = Math.ceil(tmax / dt), every = Math.max(1, Math.floor(n / 3000));
+  const f = (t, x, v) => -2 * z * wn * v - wn * wn * x + wn * wn * XST * Math.sin(w * t);
+  let x = 0, v = 0, t = 0; const ts = [0], xs = [0];
+  for (let i = 1; i <= n; i++) {
+    const k1x = v, k1v = f(t, x, v), k2x = v + dt / 2 * k1v, k2v = f(t + dt / 2, x + dt / 2 * k1x, v + dt / 2 * k1v);
+    const k3x = v + dt / 2 * k2v, k3v = f(t + dt / 2, x + dt / 2 * k2x, v + dt / 2 * k2v), k4x = v + dt * k3v, k4v = f(t + dt, x + dt * k3x, v + dt * k3v);
+    x += dt / 6 * (k1x + 2 * k2x + 2 * k3x + k4x); v += dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); t += dt;
+    if (i % every === 0 || i === n) { ts.push(t); xs.push(x); }
+  }
+  const tail = Math.max(5, 3 * Tf); let amp = 0, peak = 0;
+  ts.forEach((s, i) => { peak = Math.max(peak, Math.abs(xs[i])); if (s >= tmax - tail) amp = Math.max(amp, Math.abs(xs[i])); });
+  return { Tn, Tf, z, r: Tn / Tf, tmax, ts, xs, amp, peak, speed: Math.max(1, tmax / 25) };
+}
+let model = null, t = 0;
+const cur = () => model || (model = simulate(ui.v.Tn, ui.v.Tf, ui.v.z / 100));
+function xAt(M, s) { return M.xs[Math.min(M.ts.length - 1, Math.max(0, Math.round(s / M.tmax * (M.ts.length - 1))))]; }
+function draw() {
+  const M = cur(), x = xAt(M, t), F = Math.sin(2 * Math.PI / M.Tf * t), steady = XST * Rd(M.r, M.z);
+  const lim = Math.max(M.peak, steady, XST) * 1.15;
+  // building
+  PB.clear();
+  const c = PB.ctx, W = PB.W, H = PB.H, cx = W * 0.5, gy = H - 24, top = 46, bw = Math.min(W * 0.36, 220), sc = W * 0.17 / lim, dx = x * sc;
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.3; c.fillRect(cx - bw, gy, 2 * bw, 9); c.globalAlpha = 1;
+  [-bw / 2, bw / 2].forEach((ox) => { c.strokeStyle = L.col("s1"); c.lineWidth = 3; c.beginPath(); for (let s = 0; s <= 1.0001; s += 0.05) { const xx = cx + ox + dx * (3 * s * s - 2 * s * s * s), yy = gy + (top - gy) * s; s ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); });
+  c.fillStyle = L.col("s2"); c.fillRect(cx - bw / 2 - 12 + dx, top - 14, bw + 24, 14);
+  c.setLineDash([4, 4]); c.strokeStyle = L.col("ink2"); c.lineWidth = 1; c.beginPath(); c.moveTo(cx, gy); c.lineTo(cx, top - 26); c.stroke(); c.setLineDash([]);
+  const ay = top - 7;
+  if (t > 0 && Math.abs(F) > 0.05) { const L0 = 46 * Math.abs(F), xl = cx - bw / 2 - 14 + dx, xr = cx + bw / 2 + 14 + dx, [a, b] = F > 0 ? [xl - L0, xl] : [xr + L0, xr];
+    PB.arrow(PB.ix(a), PB.iy(ay), PB.ix(b), PB.iy(ay), { color: L.col("s7"), width: 3, head: 9 }); }
+  PB.text("sway " + (x >= 0 ? "+" : "") + L.fmt(x, 1) + " mm", cx + dx, top - 22, { px: true, size: 12, weight: 700, color: L.col("ink"), align: "center", baseline: "bottom" });
+  PB.text("t = " + t.toFixed(1) + " s", W - 10, 18, { px: true, size: 12, color: L.col("ink"), align: "right" });
+  PB.text("push", 12, 18, { px: true, size: 12, weight: 700, color: L.col("s7"), align: "left" });
+  PB.text("sway drawn exaggerated", W - 10, H - 6, { px: true, size: 10.5, color: L.col("ink2"), align: "right" });
+  // time trace
+  PT.setLimits([0, M.tmax], [-lim, lim]);
+  PT.clear().axes({ xlabel: "time t (s)", ylabel: "sway (mm)" });
+  PT.hline(steady, { color: L.col("s3"), dash: [5, 4], width: 1.3 }); PT.hline(-steady, { color: L.col("s3"), dash: [5, 4], width: 1.3 });
+  PT.hline(XST, { color: L.col("ink2"), dash: [2, 3], width: 1 }); PT.hline(-XST, { color: L.col("ink2"), dash: [2, 3], width: 1 });
+  const n = Math.max(2, Math.round(t / M.tmax * (M.ts.length - 1)) + 1);
+  PT.line(M.ts.slice(0, n), M.xs.slice(0, n), { color: L.col("s1"), width: 1.6 });
+  if (t > 0) PT.dot(t, x, { r: 4.5, color: L.col("s2") });
+  // frequency response
+  const ymax = Math.min(110, Math.max(4, 1.15 / (2 * M.z)));
+  PF.setLimits([0, 3], [0, ymax]);
+  PF.clear().axes({ xlabel: "frequency ratio r = Tn / Tf   (faster push →)", ylabel: "amplification Rd" });
+  PF.clip(true);
+  [0.05, 0.2].forEach((zz) => { if (Math.abs(zz - M.z) > 1e-6) PF.fn((r) => Rd(r, zz), { from: 0, to: 3, n: 400, color: L.col("ink2"), width: 1, dash: [4, 4] }); });
+  PF.fn((r) => Rd(r, M.z), { from: 0, to: 3, n: 600, color: L.col("s1"), width: 2.4 });
+  PF.clip(false);
+  PF.hline(1, { color: L.col("ink2"), width: 1, dash: [2, 3] });
+  PF.vline(1, { color: L.col("s8"), width: 1, dash: [3, 3] });
+  PF.text("resonance", 1.03, ymax * 0.93, { size: 11, color: L.col("s8"), align: "left" });
+  const yv = Rd(M.r, M.z);
+  if (M.r <= 3) { PF.dot(M.r, Math.min(yv, ymax), { r: 6, color: L.col("s2") }); if (t >= M.tmax) PF.marker(M.r, Math.min(M.amp / XST, ymax), { r: 9 }); }
+  L.readout("#ro", {
+    "frequency ratio r = Tn/Tf": M.r.toFixed(2), "amplification Rd (steady)": L.fmt(yv, 2) + " ×",
+    "steady sway Rd·x_st": L.fmt(steady, 1) + " mm (static 10 mm)", "resonant peak 1/(2ζ)": L.fmt(1 / (2 * M.z), 1) + " ×",
+    "measured at the end of the run": t >= M.tmax ? L.fmt(M.amp, 1) + " mm" : "run to " + M.tmax.toFixed(0) + " s to see it",
+  });
+}
+PB.ondraw = draw; PT.ondraw = draw; PF.ondraw = draw;
+L.legend("#leg", [{ label: "push on the floor", color: L.col("s7"), kind: "line" }, { label: "floor", color: L.col("s2"), kind: "box" }, { label: "columns", color: L.col("s1"), kind: "line" }]);
+L.legend("#leg3", [{ label: "Rd at this damping", color: L.col("s1"), kind: "line" }, { label: "Rd at 5 % and 20 %", color: L.col("ink2"), kind: "dash" }, { label: "now (formula)", color: L.col("s2"), kind: "dot" }, { label: "measured at the end of the run", color: L.col("ink"), kind: "dot" }]);
+const loop = L.loop((dt) => { const M = cur(); t = Math.min(M.tmax, t + dt * M.speed); draw(); if (t >= M.tmax) return false; });
+L.playButton(ui.els.play, loop, ["▶ Start pushing", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: Tn = 1 s, 2 % damping, pushed every 1 s; then off resonance ----
+(() => {
+  const RES = simulate(1, 1, 0.02), SLOW = simulate(1, 2, 0.02), FAST = simulate(1, 0.5, 0.02);
+  const xa = (M, s) => M.xs[Math.min(M.xs.length - 1, Math.round(s / M.tmax * (M.xs.length - 1)))];
+  const bldg = (g, x, lim, push) => {   // x in mm, drawn left part
+    const cx = g.W * 0.2, gy = g.H * 0.86, top = g.H * 0.3, bw = Math.min(g.W * 0.2, 120), dx = x / lim * g.W * 0.09;
+    g.line([[cx - bw * 0.85, gy], [cx + bw * 0.85, gy]], { color: "ink2", lw: 6 });
+    [-bw / 2, bw / 2].forEach((ox) => g.line(L.linspace(0, 1, 14).map((s) => [cx + ox + dx * (3 * s * s - 2 * s * s * s), gy + (top - gy) * s]), { color: "s1", lw: 3 }));
+    g.box(cx - bw / 2 - 10 + dx, top - 14, bw + 20, 14, { tone: "s2", fill: "s2" });
+    if (push !== undefined && Math.abs(push) > 0.05) { const L0 = 40 * Math.abs(push), xl = cx - bw / 2 - 14 + dx, xr = cx + bw / 2 + 14 + dx;
+      push > 0 ? g.arrow(xl - L0, top - 7, xl, top - 7, { color: "s7", lw: 3, head: 9 }) : g.arrow(xr + L0, top - 7, xr, top - 7, { color: "s7", lw: 3, head: 9 }); }
+    const xr0 = Math.round(x) || 0; g.text(cx + dx, top - 22, (xr0 > 0 ? "+" : "") + xr0 + " mm", { size: 12, bold: true, color: "ink", align: "center", base: "bottom" });
+  };
+  const trace = (g, M, t1, lim, o = {}) => {   // right-hand plot of the trace from 0 to t1
+    const x0 = g.W * 0.42, x1 = g.W - 16, ym = g.H * 0.55, A = g.H * 0.3, X = (s) => x0 + (x1 - x0) * s / o.tspan, Y = (v) => ym - A * v / lim;
+    g.line([[x0, ym], [x1, ym]], { color: "axis" }); g.line([[x0, ym - A], [x0, ym + A]], { color: "axis" });
+    if (o.band) { g.line([[x0, Y(o.band)], [x1, Y(o.band)]], { color: "s3", dash: [5, 4] }); g.line([[x0, Y(-o.band)], [x1, Y(-o.band)]], { color: "s3", dash: [5, 4] }); }
+    const pts = []; for (let i = 0; i < M.ts.length; i++) { if (M.ts[i] < 0) continue; if (M.ts[i] > Math.min(t1, o.tspan)) break; pts.push([X(M.ts[i]), Y(M.xs[i])]); }
+    if (pts.length > 1) g.line(pts, { color: "s1", lw: 2 });
+    g.text(x1, ym + A + 14, "time →", { size: 11, color: "ink2", align: "right" });
+    g.text(x0 + 4, ym - A - 4, "sway (mm)", { size: 11, color: "ink2", align: "left", base: "bottom" });
+  };
+  const steps = [
+    { how: 0, title: "The building's own rhythm", dur: 4,
+      text: "A one-storey building with a natural period of 1.0 s: pushed once and let go, it swings there and back once a second, and with 2 % damping the swing slowly dies away.",
+      draw(g, p) { const s = 3 * p, x = 60 * Math.exp(-0.02 * 2 * Math.PI * s) * Math.cos(2 * Math.PI * s); bldg(g, x, 60);
+        const x0 = g.W * 0.42, x1 = g.W - 16, ym = g.H * 0.55, A = g.H * 0.3;
+        g.line([[x0, ym], [x1, ym]], { color: "axis" });
+        g.line(L.linspace(0, p, 120).map((u) => [x0 + (x1 - x0) * u, ym - A * Math.exp(-0.02 * 2 * Math.PI * 3 * u) * Math.cos(2 * Math.PI * 3 * u)]), { color: "s1", lw: 2 });
+        g.chip(x1, ym - A - 10, "Tn = 1.0 s", { tone: "s3", align: "right" }); } },
+    { how: 1, title: "A rhythmic push", dur: 4,
+      text: "Now a force pushes back and forth once a second, $T_f = 1.0$ s. Applied slowly and held, the same force would move the floor only 10 mm, the static sway.",
+      draw(g, p) { const F = Math.sin(2 * Math.PI * 2 * p); bldg(g, 10 * F * g.seg(p, 0, 0.2), 60, F);
+        const x0 = g.W * 0.42, x1 = g.W - 16, ym = g.H * 0.55, A = g.H * 0.3;
+        g.line([[x0, ym], [x1, ym]], { color: "axis" });
+        g.line(L.linspace(0, p, 120).map((u) => [x0 + (x1 - x0) * u, ym - A * 0.5 * Math.sin(2 * Math.PI * 2 * u)]), { color: "s7", lw: 2 });
+        g.chip(x1, ym - A - 10, "push, Tf = 1.0 s", { tone: "s7", align: "right" }); g.chip(x1, ym + A + 4, "held still: 10 mm", { tone: "ink2", align: "right" }); } },
+    { how: 2, title: "In step: every push adds energy", dur: 5,
+      text: "Because the push has the building's own rhythm, each push comes as the floor is already moving that way. The sway grows cycle by cycle: " + Math.abs(xa(RES, 1)).toFixed(0) + " mm, then " + RES.xs.filter((_, i) => RES.ts[i] <= 3.05).reduce((a, v) => Math.max(a, Math.abs(v)), 0).toFixed(0) + " mm after three cycles.",
+      draw(g, p) { const s = 6 * p; bldg(g, xa(RES, s), 260, Math.sin(2 * Math.PI * s)); trace(g, RES, s, 260, { tspan: 6 }); } },
+    { how: 3, title: "Damping sets the limit", dur: 5.5,
+      text: "Damping takes more energy out the faster the floor moves. After about " + (1 / (2 * Math.PI * 0.02)).toFixed(0) + " cycles the sway is 63 % of its limit, and it settles at $x_{st}/(2\\zeta) = 10/0.04 = 250$ mm, 25 times the static sway (run: " + RES.amp.toFixed(0) + " mm).",
+      draw(g, p) { const s = RES.tmax * p; bldg(g, xa(RES, s), 260, Math.sin(2 * Math.PI * s)); trace(g, RES, s, 260, { tspan: RES.tmax, band: 250 });
+        g.chip(g.W - 16, g.H * 0.55 - g.H * 0.3 * 250 / 260 - 12, "limit 250 mm", { tone: "s3", align: "right", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "Off resonance: slow follows, fast barely moves", dur: 5.5,
+      text: "Push every 2 s instead and the sway settles at " + SLOW.amp.toFixed(1) + " mm, close to the static 10 mm. Push every 0.5 s and it is only " + FAST.amp.toFixed(1) + " mm, moving against the push: the heavy floor cannot follow.",
+      draw(g, p) { const M = p < 0.5 ? SLOW : FAST, s = M.tmax - 4 + 4 * Math.min(1, p < 0.5 ? p / 0.5 : (p - 0.5) / 0.5); bldg(g, xa(M, s), 15, Math.sin(2 * Math.PI / M.Tf * s)); trace(g, { ts: M.ts.map((u) => u - (M.tmax - 4)), xs: M.xs }, s - (M.tmax - 4), 15, { tspan: 4 });
+        g.chip(g.W - 16, g.H * 0.2, p < 0.5 ? "Tf = 2 s: " + SLOW.amp.toFixed(1) + " mm" : "Tf = 0.5 s: " + FAST.amp.toFixed(1) + " mm", { tone: p < 0.5 ? "s3" : "s8", align: "right" }); } },
+  ];
+  L.flow({ title: "Watch resonance build up", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

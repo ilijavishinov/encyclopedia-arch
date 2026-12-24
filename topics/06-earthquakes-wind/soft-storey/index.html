@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modes &amp; soft storeys</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="soft-storey">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stack five heavy books on five sponges, one sponge between each pair, and shake the table sideways. If all the sponges are equally firm, every layer leans a little and the stack sways as one gentle curve. Now replace the bottom sponge with a much softer one: the four upper books ride on it almost as a solid block, and nearly all the leaning happens in that one soft layer. A building behaves the same way. Each floor is a heavy mass, each storey's columns and walls are a sideways spring, and in an earthquake every storey must pass down the sideways forces of all the floors above it. If one storey is much more flexible than the others, often a ground floor left open for shops, parking or a lobby while the floors above are full of walls, the sway piles up there, the columns of that storey are bent far beyond what they can take, and the building can drop by a whole storey.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each floor is a heavy mass; the columns and walls of each storey act as a sideways spring with a storey stiffness $k_i$.</li>
+    <li>Left to vibrate, a five-storey building has five mode shapes, each with its own period; in the slowest, the fundamental mode, all floors sway the same way, most at the top.</li>
+    <li>In an earthquake the ground jerks the base back and forth; the floors' inertia resists, and their sideways forces add up going down, so each storey carries the shear of all the floors above it.</li>
+    <li>Each storey's drift, how far its top moves relative to its bottom, is its shear divided by its stiffness: $\delta_i = V_i / k_i$.</li>
+    <li>If one storey is much softer than the rest, it takes most of the drift while the storeys above ride on it almost as a rigid box: damage and collapse concentrate there.</li>
+  </ol>
+</div>
+<h2>Why open ground floors collapse</h2>
+<p>Many buildings are stiff above and open below: apartments over parking, offices over shop fronts, modernist blocks on slender columns. In the 1989 Loma Prieta earthquake many wood-frame apartment houses with garages in their ground floors leaned over or collapsed in San Francisco's Marina District. In the 1994 Northridge earthquake the Northridge Meadows apartments, three storeys of flats over an open parking level, collapsed onto that level; all 16 people who died there lived on the ground floor. Engineers now call such a storey a soft storey (too flexible) or a weak storey (too little strength); both concentrate the damage. The American loading standard ASCE 7 treats a soft storey as a vertical irregularity that brings extra requirements in the higher seismic design categories, and several Californian cities, Los Angeles among them in 2015, have made the strengthening of existing soft-storey buildings mandatory. To see why one storey takes the damage, it helps to look at how a multi-storey building vibrates: its modes.</p>
+$$ \mathbf{K}\,\boldsymbol{\phi}_j = \omega_j^2\, \mathbf{M}\,\boldsymbol{\phi}_j, \qquad T_j = \frac{2\pi}{\omega_j} $$
+<span class="fx"><b>In words:</b> a mode is a pattern of floor movements $\boldsymbol{\phi}_j$ in which the spring forces of the storeys are exactly in step with the inertia of the floors, so the building can swing in that shape alone. Solving this eigenvalue problem gives one mode per floor: five for five storeys, each with its own period $T_j$. The first, slowest mode dominates the sway of most low and mid-rise buildings; the higher modes swing faster with floors moving in opposite directions. Uniform buildings have the periods of the shear-building stack on the page on <a href="../../06-earthquakes-wind/natural-period/index.html">natural periods</a>.<span class="sym">$\mathbf{K}$ — stiffness matrix of the storeys (N/m); $\mathbf{M}$ — mass matrix, the floor masses on its diagonal (kg); $\boldsymbol{\phi}_j$ — mode shape $j$, one number per floor; $\omega_j$ — angular frequency of mode $j$ (rad/s); $T_j$ — period of mode $j$ (s)</span></span>
+$$ V_i = \sum_{j \ge i} F_j, \qquad \delta_i = \frac{V_i}{k_i}, \qquad \theta_i = \frac{\delta_i}{h_i} $$
+<span class="fx"><b>In words:</b> the storey shear is the sum of the sideways inertia forces of the floor it holds up and of every floor above it, so it is largest at the bottom. The storey drift is that shear divided by the storey stiffness, and the drift ratio is the drift over the storey height. A soft ground storey carries the largest shear with the smallest stiffness: both work against it. Many codes cap the drift ratio under the design earthquake at about 2 % of the storey height, a design-code limit (see <a href="../../06-earthquakes-wind/lateral-systems/index.html">lateral systems</a>).<span class="sym">$V_i$ — shear of storey $i$ (N); $F_j$ — sideways force on floor $j$ (N); $\delta_i$ — drift of storey $i$ (m); $k_i$ — lateral stiffness of storey $i$ (N/m); $\theta_i$ — drift ratio (no unit, often in %); $h_i$ — storey height (m)</span></span>
+<p>ASCE 7-16 (Table 12.3-2) defines a stiffness–soft storey as one whose lateral stiffness is less than 70 % of that of the storey above, or less than 80 % of the average of the three storeys above; an extreme soft storey falls below 60 % or 70 %. These are design-code thresholds, not a sharp physical boundary, and the standard attaches further rules to them. A soft storey is dangerous for more than its drift: the columns of the soft storey bend in double curvature over its full height, and the weight of the whole building above, shifted sideways by the drift, adds bending of its own (the <a href="../../03-beams-columns-trusses/column-buckling/index.html">P-delta effect</a>), which can turn a large sway into a collapse. The cures are to make the open storey stiffer and stronger, with added walls, steel frames or braces (see <a href="../../06-earthquakes-wind/lateral-systems/index.html">lateral systems</a>), or to make the storeys above less stiff in comparison.</p>
+<div class="callout"><b>Pitfalls</b>A soft storey is not always at the bottom: a storey with taller columns, fewer walls or a change of structural system halfway up does the same thing. Infill walls of masonry that nobody counted in the design can make the upper storeys stiff and the open ground floor soft by comparison. Stiffness and strength are different: a weak storey (too little strength) concentrates damage even if its stiffness is regular. And the lab's elastic model understates the problem: once the columns of a soft storey yield, their stiffness falls further and even more drift goes into them.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Opening up the ground floor of a building (removing walls for a shop front, a garage or an open-plan room) can create a soft storey, and strengthening an existing soft-storey building needs an engineered design. Both are work for a structural engineer, usually with a building permit. This page explains how soft storeys behave; it is not a guide to altering a structure.</div>
+<p><b>About the model.</b> The lab is a "shear building": five rigid floors of 400 t each on massless storeys 3.5 m high, whose sideways stiffness you set as a percentage of 700 MN/m (700 kN/mm). The modes come from the eigenvalues of the stiffness and mass matrices. The shaking is a seeded synthetic ground motion (random-phase waves with most of their energy around periods of 0.4 s, scaled to a peak ground acceleration of 0.3 g, 16 s long), and the response is the sum of the five modes, each with 5 % damping, integrated step by step. Columns stay elastic, so real damage and collapse are not modelled. Real buildings are analysed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (all storeys 100 %): the first mode has a period of 0.53 s and the second 0.18 s. Press ▶: the peak drifts fall gently from the ground storey (0.46 % of the storey height) to the top (0.13 %).</li>
+  <li>Press "soft ground storey": the ground storey keeps 30 % of its stiffness. The first period grows to 0.73 s, the first mode shape becomes almost a rigid box on a spring, and the ground storey's peak drift jumps to 1.17 %, while the storeys above drift only 0.09 % to 0.29 %: four times the storey above it.</li>
+  <li>Watch the code check as you lower the ground storey: at 75 % it is flagged as soft (below 80 % of the average of the three storeys above), at 65 % as extreme soft (below 70 % of that average). Its peak drift is then 0.69 %, against 0.46 % in the uniform building.</li>
+  <li>Press "soft third storey": the sway now concentrates in the middle, where the drift reaches 1.03 %, and the storeys above it move almost together.</li>
+</ul></div>
+<div class="refs">References: A. K. Chopra, "Dynamics of Structures: Theory and Applications to Earthquake Engineering" (Pearson, 5th ed. 2017), chapters 10–13; ASCE/SEI 7-16 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures", Table 12.3-2 (ASCE, 2017), as quoted in the NCSEA "ASCE 7-16 Irregularity Guide"; FEMA P-749 "Earthquake-Resistant Design Concepts" (FEMA, 2010); FEMA P-807 "Seismic Evaluation and Retrofit of Multi-Unit Wood-Frame Buildings with Weak First Stories" (FEMA, 2012); C. Arnold and R. Reitherman, "Building Configuration and Seismic Design" (Wiley, 1982).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- five-storey shear building: modes from the eigenproblem, response to a seeded synthetic ground motion ----
+const NS = 5, M0 = 400, K0 = 700, HS = 3.5, ZETA = 0.05, PGA = 0.3 * 9.81, DUR = 16, DT = 0.004;
+const PB = new L.Plot("#c", { height: 360, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PM = new L.Plot("#c2", { height: 230, xlim: [-1.15, 1.15], ylim: [0, 5.3], pad: { l: 46, b: 32, r: 12, t: 10 } });
+const ksl = (i) => ({ label: "storey " + (i + 1) + (i === 0 ? " (ground)" : i === 4 ? " (top)" : "") + " stiffness", min: 10, max: 200, step: 5, value: 100, fmt: (v) => v + " % (" + Math.round(K0 * v / 100) + " MN/m)" });
+const ui = L.controls("#ctl", {
+  k5: ksl(4), k4: ksl(3), k3: ksl(2), k2: ksl(1), k1: ksl(0),
+  pre: { type: "buttons", items: [
+    { label: "uniform", onClick: () => preset([100, 100, 100, 100, 100]) },
+    { label: "soft ground storey", onClick: () => preset([30, 100, 100, 100, 100]) },
+    { label: "soft third storey", onClick: () => preset([100, 100, 30, 100, 100]) }] },
+  btns: { type: "buttons", items: [{ label: "▶ Shake the ground", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { model = null; init(); draw(); });
+function preset(a) { a.forEach((v, i) => ui.set("k" + (i + 1), v, false)); model = null; init(); draw(); }
+const kOf = () => L.range(NS).map((i) => K0 * ui.v["k" + (i + 1)] / 100);
+// seeded synthetic ground acceleration (m/s²): random-phase waves shaped like a firm-soil spectrum, enveloped, scaled to PGA
+const AG = (() => {
+  const R = L.Random(11), comps = [], fg = 2.5, zg = 0.6;
+  for (let j = 0; j < 80; j++) { const f = 0.3 * Math.pow(10 / 0.3, j / 79), rr = f / fg, Hs = (1 + 4 * zg * zg * rr * rr) / ((1 - rr * rr) ** 2 + 4 * zg * zg * rr * rr), fh = f * f / (f * f + 0.25);
+    comps.push([2 * Math.PI * f, Math.sqrt(Hs * f) * fh, 2 * Math.PI * R.u()]); }
+  const env = (t) => t < 2 ? (t / 2) ** 2 : t < 8 ? 1 : Math.exp(-(t - 8) / 2);
+  const raw = (t) => env(t) * comps.reduce((s, [w, a, ph]) => s + a * Math.sin(w * t + ph), 0);
+  let pk = 0; for (let t = 0; t <= DUR; t += DT / 2) pk = Math.max(pk, Math.abs(raw(t)));
+  const n = Math.round(DUR / (DT / 2)), arr = new Float64Array(n + 1); for (let i = 0; i <= n; i++) arr[i] = raw(i * DT / 2) * PGA / pk;
+  return arr;
+})();
+function modal(ks) {   // ks in MN/m, ground storey first; returns modes sorted by period
+  const A = L.zeros(NS, NS);
+  for (let i = 0; i < NS; i++) { A[i][i] += ks[i]; if (i + 1 < NS) { A[i][i] += ks[i + 1]; A[i][i + 1] = -ks[i + 1]; A[i + 1][i] = -ks[i + 1]; } }
+  const E = L.eigSym(A.map((r) => r.map((v) => v * 1e3 / M0)));   // (MN/m)/t = 1000 1/s²
+  const md = L.range(NS).map((j) => { let phi = L.range(NS).map((i) => E.vectors[i][j]); const nn = Math.sqrt(L.dot(phi, phi)); phi = phi.map((v) => v / nn); if (phi[NS - 1] < 0) phi = phi.map((v) => -v);
+    const w = Math.sqrt(Math.max(E.values[j], 1e-9)); return { w, T: 2 * Math.PI / w, phi, G: L.sum(phi) }; });
+  return md.sort((a, b) => b.T - a.T);
+}
+function respond(ks) {
+  const md = modal(ks), n = Math.round(DUR / DT), every = 4, frames = [], pk = new Array(NS).fill(0);
+  const q = md.map(() => [0, 0]);
+  const f = (m, x, v, a) => -2 * ZETA * m.w * v - m.w * m.w * x - m.G * a;
+  for (let s = 0; s < n; s++) {
+    const a0 = AG[2 * s], a1 = AG[2 * s + 1], a2 = AG[2 * s + 2];
+    md.forEach((m, j) => { const [x, v] = q[j];
+      const k1x = v, k1v = f(m, x, v, a0), k2x = v + DT / 2 * k1v, k2v = f(m, x + DT / 2 * k1x, v + DT / 2 * k1v, a1);
+      const k3x = v + DT / 2 * k2v, k3v = f(m, x + DT / 2 * k2x, v + DT / 2 * k2v, a1), k4x = v + DT * k3v, k4v = f(m, x + DT * k3x, v + DT * k3v, a2);
+      q[j] = [x + DT / 6 * (k1x + 2 * k2x + 2 * k3x + k4x), v + DT / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)]; });
+    const u = L.range(NS).map((i) => md.reduce((acc, m, j) => acc + m.phi[i] * q[j][0], 0));
+    for (let i = 0; i < NS; i++) pk[i] = Math.max(pk[i], Math.abs(u[i] - (i ? u[i - 1] : 0)));
+    if (s % every === 0) frames.push(u);
+  }
+  return { ks, md, frames, fdt: DT * every, peak: pk.map((d) => 100 * d / HS) };   // peak drift ratio in %
+}
+function codeCheck(ks) {   // ASCE 7-16 Table 12.3-2, types 1a and 1b, from stiffness only
+  return ks.map((k, i) => {
+    if (i === NS - 1) return "";
+    const above = ks[i + 1], three = i + 3 < NS ? (ks[i + 1] + ks[i + 2] + ks[i + 3]) / 3 : null;
+    if (k < 0.6 * above || (three && k < 0.7 * three)) return "extreme soft";
+    if (k < 0.7 * above || (three && k < 0.8 * three)) return "soft";
+    return "";
+  });
+}
+let model = null, t = 0;
+const cur = () => model || (model = respond(kOf()));
+function draw() {
+  const Mo = cur(), fi = Math.min(Mo.frames.length - 1, Math.floor(t / Mo.fdt)), u = t > 0 ? Mo.frames[fi] : new Array(NS).fill(0), flags = codeCheck(Mo.ks);
+  const c = PB.ctx, W = PB.W, H = PB.H, gy = H - 30, top = 40, sh = (gy - top) / NS, cx = W * 0.25, bw = Math.min(W * 0.24, 150);
+  const umax = Math.max(...Mo.frames.map((f) => Math.abs(f[NS - 1])), 1e-6), sc = W * 0.1 / umax;
+  PB.clear();
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.3; c.fillRect(cx - bw * 0.85, gy, bw * 1.7, 8); c.globalAlpha = 1;
+  const dx = [0, ...u].map((v) => v * sc);
+  for (let i = 0; i < NS; i++) {
+    const a = dx[i], b = dx[i + 1], y0 = gy - i * sh, y1 = gy - (i + 1) * sh, kp = ui.v["k" + (i + 1)];
+    c.strokeStyle = flags[i] ? L.col("s8") : L.col("s1"); c.lineWidth = 1 + 2.2 * Math.sqrt(kp / 100);
+    [-bw / 2, 0, bw / 2].forEach((ox) => { c.beginPath(); for (let s = 0; s <= 1.0001; s += 0.1) { const xx = cx + ox + a + (b - a) * (3 * s * s - 2 * s * s * s), yy = y0 + (y1 - y0) * s; s ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); });
+    c.fillStyle = L.col("s2"); c.fillRect(cx - bw / 2 - 8 + b, y1 - 3, bw + 16, 7);
+    PB.text(kp + " %", cx - bw / 2 - 14, (y0 + y1) / 2, { px: true, size: 10.5, color: L.col("ink2"), align: "right", baseline: "middle" });
+  }
+  PB.text("t = " + (t > 0 ? t.toFixed(1) : "0.0") + " s", 10, H - 8, { px: true, size: 12, color: L.col("ink"), align: "left" });
+  PB.text("storey stiffness", cx - bw / 2 - 14, top - 18, { px: true, size: 10.5, color: L.col("ink2"), align: "right" });
+  PB.text("sway exaggerated", cx, gy + 20, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  // peak drift bars
+  const bx0 = W * 0.6, bx1 = W - 70, dmax = Math.max(1, Math.ceil(Math.max(...Mo.peak) * 2) / 2), Xd = (d) => bx0 + (bx1 - bx0) * d / dmax;
+  PB.text("peak drift (% of storey height)", (bx0 + bx1) / 2, top - 18, { px: true, size: 11, weight: 700, color: L.col("ink"), align: "center" });
+  [0, dmax / 2, dmax].forEach((d) => { c.strokeStyle = L.col("grid"); c.lineWidth = 1; c.beginPath(); c.moveTo(Xd(d), top - 6); c.lineTo(Xd(d), gy); c.stroke(); PB.text(String(Math.round(d * 100) / 100), Xd(d), gy + 14, { px: true, size: 10, color: L.col("ink2"), align: "center" }); });
+  const now = u.map((v, i) => 100 * Math.abs(v - (i ? u[i - 1] : 0)) / HS);
+  const shown = t >= DUR - 1e-6 || t === 0 ? Mo.peak : Mo.peak.map((p, i) => Math.min(p, Mo.frames.slice(0, fi + 1).reduce((m, f) => Math.max(m, 100 * Math.abs(f[i] - (i ? f[i - 1] : 0)) / HS), 0)));
+  for (let i = 0; i < NS; i++) {
+    const yc = gy - (i + 0.5) * sh, hb = Math.min(22, sh * 0.5);
+    c.globalAlpha = 0.85; c.fillStyle = flags[i] ? L.col("s8") : L.col("s1"); c.fillRect(Xd(0), yc - hb / 2, Xd(shown[i]) - Xd(0), hb); c.globalAlpha = 1;
+    if (t > 0 && t < DUR) { c.fillStyle = L.col("ink"); c.fillRect(Xd(now[i]) - 1.5, yc - hb / 2 - 3, 3, hb + 6); }
+    PB.text(L.fmt(shown[i], 2) + " %", Xd(shown[i]) + 5, yc, { px: true, size: 11, weight: 700, color: L.col("ink"), align: "left", baseline: "middle" });
+    if (flags[i]) PB.text(flags[i] + " (code)", Xd(0) + 4, yc - hb / 2 - 4, { px: true, size: 10.5, weight: 700, color: L.col("s8"), align: "left", baseline: "bottom" });
+  }
+  if (t === 0) PB.text("bars: peak of the whole run", (bx0 + bx1) / 2, gy + 28, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+  // mode shapes
+  PM.clear().axes({ xlabel: "mode shape (largest floor movement = 1)", ylabel: "floor", yticks: [0, 1, 2, 3, 4, 5], xticks: [-1, 0, 1] });
+  PM.vline(0, { color: L.col("ink2"), width: 1 });
+  Mo.md.slice(0, 3).forEach((m, j) => { const mx = Math.max(...m.phi.map(Math.abs)), xs = [0, ...m.phi.map((v) => v / mx)], ys = L.range(NS + 1);
+    PM.line(xs, ys, { color: L.series(j), width: 2.2 }); PM.points(xs.slice(1).map((x, i) => [x, i + 1]), { r: 3.5, color: L.series(j) }); });
+  L.legend("#leg2", Mo.md.slice(0, 3).map((m, j) => ({ label: "mode " + (j + 1) + ": T = " + m.T.toFixed(2) + " s", color: L.series(j), kind: "line" })));
+  const g = Mo.peak[0], above = Math.max(...Mo.peak.slice(1));
+  const worst = Mo.peak.indexOf(Math.max(...Mo.peak));
+  L.readout("#ro", {
+    "periods T1, T2, T3": Mo.md.slice(0, 3).map((m) => m.T.toFixed(2)).join(", ") + " s",
+    "largest peak drift": L.fmt(Mo.peak[worst], 2) + " % in storey " + (worst + 1),
+    "ground storey vs. largest above": L.fmt(g, 2) + " % vs " + L.fmt(above, 2) + " %",
+    "code check (ASCE 7-16, stiffness)": flags.some((x) => x) ? flags.map((x, i) => x ? "storey " + (i + 1) + ": " + x : "").filter((x) => x).join("; ") : "regular",
+  });
+}
+PB.ondraw = draw; PM.ondraw = draw;
+L.legend("#leg", [{ label: "columns (thicker = stiffer)", color: L.col("s1"), kind: "line" }, { label: "flagged soft by the code check", color: L.col("s8"), kind: "box" }, { label: "floors, 400 t each", color: L.col("s2"), kind: "box" }, { label: "drift now", color: L.col("ink"), kind: "line" }]);
+const loop = L.loop((dt) => { t = Math.min(DUR, t + dt); draw(); if (t >= DUR) return false; });
+L.playButton(ui.els.play, loop, ["▶ Shake the ground", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: forces of the first mode on a uniform and on a soft-ground-storey building ----
+(() => {
+  const SA = 5;   // spectral acceleration of mode 1 used for both buildings, m/s² (for comparison only)
+  const build = (pc) => { const ks = pc.map((p) => K0 * p / 100), md = modal(ks), m1 = md[0];
+    const F = m1.phi.map((v) => M0 * m1.G * v * SA / 1000);   // MN: t·m/s² = kN → /1000
+    const V = L.range(NS).map((i) => L.sum(F.slice(i))), d = V.map((v, i) => 1000 * v / ks[i]);   // drift mm
+    return { pc, ks, md, F, V, d }; };
+  const U = build([100, 100, 100, 100, 100]), S = build([30, 100, 100, 100, 100]);
+  const frame = (g, B, o = {}) => {   // o.shape: 0..1 sway in mode 1; o.F, o.V, o.d: show labels
+    const gy = g.H * 0.9, top = g.H * 0.1, sh = (gy - top) / NS, cx = g.W * 0.22, bw = Math.min(g.W * 0.2, 120);
+    const u = []; let acc = 0; B.d.forEach((d) => { acc += d; u.push(acc); });
+    const sc = (o.shape || 0) * g.W * 0.1 / Math.max(...u), dx = [0, ...u.map((v) => v * sc)];
+    g.line([[cx - bw * 0.85, gy], [cx + bw * 0.85, gy]], { color: "ink2", lw: 6 });
+    for (let i = 0; i < NS; i++) { const a = dx[i], b = dx[i + 1], y0 = gy - i * sh, y1 = gy - (i + 1) * sh, soft = B.pc[i] < 70;
+      [-bw / 2, bw / 2].forEach((ox) => g.line(L.linspace(0, 1, 10).map((s) => [cx + ox + a + (b - a) * (3 * s * s - 2 * s * s * s), y0 + (y1 - y0) * s]), { color: soft ? "s8" : "s1", lw: soft ? 1.6 : 3 }));
+      g.box(cx - bw / 2 - 8 + b, y1 - 4, bw + 16, 8, { tone: "s2", fill: "s2" });
+      const yl = y1 + 2;
+      if (o.F) { g.arrow(cx + bw / 2 + 14 + b, y1, cx + bw / 2 + 14 + b + 70 * B.F[i] / Math.max(...B.F) * o.F, y1, { color: "s7", lw: 2.5, head: 8 });
+        g.text(cx + bw / 2 + 92 + b, y1, B.F[i].toFixed(1) + " MN", { size: 11, color: "ink", align: "left", base: "middle", alpha: o.F }); }
+      if (o.V) g.chip(g.W * 0.74, (y0 + y1) / 2, "V" + (i + 1) + " = " + B.V[i].toFixed(1) + " MN", { tone: "s4", align: "left", alpha: g.seg(o.V, (NS - 1 - i) / NS, (NS - i) / NS) });
+      if (o.d) g.chip(g.W * 0.74, (y0 + y1) / 2, "drift " + B.d[i].toFixed(1) + " mm (" + (100 * B.d[i] / 1000 / HS).toFixed(2) + " %)", { tone: soft ? "s8" : "s1", align: "left", alpha: o.d });
+    }
+  };
+  const modeFig = (g, md, p) => {   // three mode shapes side by side
+    const gy = g.H * 0.88, top = g.H * 0.14, sh = (gy - top) / NS;
+    md.slice(0, 3).forEach((m, j) => { const cx = g.W * (0.22 + 0.27 * j), mx = Math.max(...m.phi.map(Math.abs)), a = g.seg(p, j / 3, (j + 1) / 3), sw = Math.cos(2 * Math.PI * p * (j + 1));
+      g.line([[cx, gy], [cx, top]], { color: "ink2", lw: 1, dash: [3, 3] });
+      const pts = [[cx, gy], ...m.phi.map((v, i) => [cx + g.W * 0.09 * v / mx * sw * (a > 0 ? 1 : 0), gy - (i + 1) * sh])];
+      g.line(pts, { color: ["s1", "s2", "s3"][j], lw: 3 }); pts.slice(1).forEach(([x, y]) => g.dot(x, y, 5, { tone: ["s1", "s2", "s3"][j] }));
+      g.chip(cx, gy + 14, "mode " + (j + 1) + ": " + m.T.toFixed(2) + " s", { tone: ["s1", "s2", "s3"][j] }); });
+  };
+  const steps = [
+    { how: 0, title: "Masses on springs", dur: 3.5,
+      text: "Five floors of 400 t, each storey a sideways spring of 700 MN/m (700 kN/mm), 3.5 m high: the shear-building model of the lab.",
+      draw(g, p) { frame(g, U, {}); g.chip(g.W * 0.74, g.H * 0.3, "5 × 400 t", { tone: "s2", align: "left", alpha: g.seg(p, 0.2, 0.5) }); g.chip(g.W * 0.74, g.H * 0.45, "k = 700 MN/m per storey", { tone: "s1", align: "left", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "Five ways to sway", dur: 5,
+      text: "Solving the eigenproblem gives five modes; here are the first three. Mode 1 (" + U.md[0].T.toFixed(2) + " s) sways all floors the same way, mode 2 (" + U.md[1].T.toFixed(2) + " s) bends the building into an S, mode 3 (" + U.md[2].T.toFixed(2) + " s) into a double S.",
+      draw(g, p) { modeFig(g, U.md, p); } },
+    { how: 2, title: "Inertia forces add up going down", dur: 5,
+      text: "Shaken in mode 1 at an acceleration of 5 m/s² (about 0.5 g), the floors push sideways with forces that grow with height, " + U.F[0].toFixed(1) + " MN at floor 1 up to " + U.F[4].toFixed(1) + " MN at the roof. Each storey carries the sum above it: the ground storey " + U.V[0].toFixed(1) + " MN.",
+      draw(g, p) { frame(g, U, { F: g.seg(p, 0, 0.4), V: g.seg(p, 0.35, 1) }); } },
+    { how: 3, title: "Drift = shear / stiffness", dur: 4.5,
+      text: "With equal storeys, each drift is its shear over 700 MN/m: " + U.d[0].toFixed(1) + " mm in the ground storey down to " + U.d[4].toFixed(1) + " mm at the top. The sway is a gentle curve.",
+      draw(g, p) { frame(g, U, { shape: g.seg(p, 0, 0.6), d: g.seg(p, 0.3, 0.8) }); } },
+    { how: 4, title: "A soft ground storey takes it all", dur: 5.5,
+      text: "Cut the ground storey to 30 % of the stiffness, an open ground floor. Mode 1 slows to " + S.md[0].T.toFixed(2) + " s and, at the same acceleration, the ground storey drifts " + S.d[0].toFixed(1) + " mm, " + (S.d[0] / S.d[1]).toFixed(1) + " times the storey above: the floors above ride on it as a block.",
+      draw(g, p) { frame(g, S, { shape: g.seg(p, 0, 0.6), d: g.seg(p, 0.3, 0.8) }); } },
+  ];
+  L.flow({ title: "Watch the sway gather in a soft storey", steps, height: (w) => Math.max(320, Math.min(400, w * 0.62)) });
+})();
+init(); draw();
+</script>
+</body></html>
