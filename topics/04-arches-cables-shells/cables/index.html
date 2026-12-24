@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cables &amp; suspension structures</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="cables" data-noterms="sagging">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>A tensioned cable stores a lot of energy. A guy wire, a cable railing, a tie rod or a post-tensioning tendon that is cut, or whose anchor gives way, can whip back with enough force to kill. Never cut, loosen or climb on a tensioned cable or its anchor; that work belongs to specialists.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Hang a washing line between two posts and peg a heavy towel in the middle. The line bends sharply at the towel and runs straight to each post. A cable cannot bend or push; it can only pull along its own line, so the only way it can hold a weight is to change direction where the weight hangs. A whole deck of weights, hanging evenly along it, bends it into a smooth curve. Now try to pull the line tight so that it hardly sags. However hard you pull, it never goes straight, and the posts start to lean inwards. The flatter the cable, the harder it must pull to hold the same load: halve the sag and the pull doubles. That is why suspension bridges hang their cables in deep curves from tall towers, and why their ends are tied into enormous anchor blocks.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A cable can only pull along its own line, so it carries a load by changing direction where the load acts.</li>
+    <li>Under a set of loads it settles into the shape of their bending-moment diagram, scaled down: a kink under a point load, a parabola under an even load.</li>
+    <li>With only vertical loads, the horizontal part of the pull, $H$, is the same all along the cable; the vertical part grows from zero at the lowest point to the support reactions at the ends.</li>
+    <li>So the pull is largest at the supports, where the cable is steepest.</li>
+    <li>Make the sag smaller and $H$ grows in proportion: half the sag, twice the pull. The anchorages must hold it.</li>
+  </ol>
+</div>
+<h2>From iron chains to steel wire</h2>
+<p>Rope bridges are ancient, but the modern suspension bridge began with iron. Thomas Telford's Menai Suspension Bridge in Wales, opened in 1826, hung its deck from sixteen wrought-iron chains of pinned eyebars over a main span of about 176 m. In 1883 the Brooklyn Bridge, designed by John Roebling and completed by his son Washington and Emily Warren Roebling, opened with a main span of 486 m: the first major bridge hung from cables of steel wire, spun in place wire by wire. Steel wire is many times stronger than wrought iron, and every later record was set with it. The Akashi Kaikyō Bridge in Japan, completed in 1998, spans 1,991 m. Its two main cables are 1.12 m thick, each made of 290 strands of 127 wires, with a sag of one tenth of the span and wire of about 1,770 MPa tensile strength. Cables also hold up roofs, masts and canopies, and the shape rule below is the same one that, turned upside down, shapes <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches</a>.</p>
+$$ y(x) = \frac{M(x)}{H}, \qquad H = \frac{M_{max}}{f} \;\;\Rightarrow\;\; H = \frac{w L^2}{8 f} \ \text{for an even load} $$
+<span class="fx"><b>In words:</b> the cable's depth below the line between its supports, at every point, is the <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">bending moment</a> that a simple beam with the same loads and span would have there, divided by the horizontal pull $H$. The beam would resist that moment by bending; the cable resists it by hanging lower, with $H$ times its depth as the lever. At the deepest point the depth is the sag $f$, which fixes $H$. For an even load the moment diagram is a parabola with maximum $wL^2/8$, the formula met on the page on <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular shapes</a>.<span class="sym">$y$ — depth of the cable below the chord at position $x$ (m); $M(x)$ — bending moment of a simply supported beam with the same loads (kNm); $H$ — horizontal component of the cable force, the same everywhere (kN); $f$ — sag, the largest depth (m); $w$ — load per metre of span (kN/m); $L$ — span (m)</span></span>
+$$ T(x) = \sqrt{H^2 + V(x)^2}, \qquad T_{max} = \sqrt{H^2 + \left(\tfrac{w L}{2}\right)^2} $$
+<span class="fx"><b>In words:</b> the force along the cable has a horizontal part $H$ and a vertical part $V$, which is the shear force of the same simple beam. At the lowest point $V$ is zero and the cable pulls with just $H$. Towards the supports $V$ grows to the support reaction, so the pull is largest where the cable meets its supports. For a flat cable $H$ is so large that $T_{max}$ is hardly more than $H$.<span class="sym">$T$ — tension along the cable (kN); $V(x)$ — vertical component of the cable force at $x$, equal to the beam's shear force (kN)</span></span>
+$$ L_c \approx L\left(1 + \frac{8}{3}\left(\frac{f}{L}\right)^2\right) $$
+<span class="fx"><b>In words:</b> a parabolic cable is only a little longer than its span. With a sag of a tenth of the span it is 2.7 % longer; with a sag of a twentieth only 0.7 %. Turned around, this is why a cable can never be pulled straight: shortening it by a fraction of a percent makes the sag shrink a lot, and the pull climbs steeply. Real cables also stretch elastically under the pull, which adds to their length and keeps them from going straight.<span class="sym">$L_c$ — length of the cable (m)</span></span>
+<h2>Deep or flat?</h2>
+<p>Suspension bridges are usually given a sag of between about one twelfth and one eighth of the span; the Akashi Kaikyō Bridge uses one tenth. A deeper sag pulls less and needs less cable steel, but it needs taller towers, and a long flexible cable changes shape when a heavy load moves across it, which is why suspension bridges have a stiff deck to spread the loads. In a cable-stayed bridge, by contrast, straight cables run from the towers directly to points along the deck. The anchorages of a suspension bridge must hold the full horizontal pull of the main cables, so they are among the biggest concrete blocks in civil engineering. Roofs hung from cables meet the same trade-off on a smaller scale. A flat cable roof needs huge pulls at its edges, and its light weight lets wind lift it. Cable-net roofs therefore curve in two opposite directions and are pulled tight against each other (prestressed) so that they stay stiff.</p>
+<div class="callout"><b>Pitfalls</b>A cable is not stiff the way a beam is. Move a point load along it and the whole shape changes; take away the load and it slackens. The force is largest at the supports, not in the middle where the cable hangs lowest. And "straight" is impossible: a guy line pulled taut with a small sag carries many times its own load as pull, which is why over-tightening a wire or a cable railing can tear out its anchors.</div>
+<p><b>About the model.</b> The lab's cable is perfectly flexible and does not stretch, with its two supports at the same height. The even load is spread along the span, as a deck hanging from many hangers is, so the shape is exactly a parabola; the cable's own weight along its length (which would give a catenary) and the stiffness of a deck are left out. The steel weight assumes the steel works at 700 MPa everywhere, an illustrative figure of about 40 % of the strength of bridge wire, not a design rule. Towers, backstays and anchor blocks are a sketch. Real cable structures are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 100 m span, a sag of one tenth (10 m), 20 kN/m. The horizontal pull is 2,500 kN everywhere; the cable pulls hardest at the supports, 2,693 kN, where it is steepest at 21.8°. The cable is 102.61 m long.</li>
+  <li>Halve the sag to 1/20: the pull doubles to 5,000 kN. At 1/50 it is 12,500 kN, five times the start value, while the cable has become only 2.5 m shorter (100.11 m). Press ▶ to watch the pull climb as the cable is drawn tight.</li>
+  <li>Go the other way to 1/4: the pull falls to 1,000 kN and the steel needed drops from 3.0 t to 1.5 t, but the cable is 114.78 m long and hangs 25 m below the tower tops.</li>
+  <li>Back at 1/10, set the even load to 0 and hang a point load of 500 kN at 30 %: the cable runs in two straight lines with a kink under the load, like the moment diagram of a beam with one point load. The left side, nearer the load, is steeper and pulls 1,107 kN, the right side 1,061 kN.</li>
+</ul></div>
+<div class="refs">References: H. M. Irvine, "Cable Structures" (MIT Press, 1981); N. J. Gimsing and C. T. Georgakis, "Cable Supported Bridges: Concept and Design" (Wiley, 3rd ed. 2012); E. Allen and W. Zalewski, "Form and Forces" (Wiley, 2010); American Society of Civil Engineers, historic civil engineering landmarks: "Brooklyn Bridge" and "Menai Suspension Bridge"; Federal Highway Administration, "The world's longest suspension bridge", Public Roads (July/August 1998), on the Akashi Kaikyō Bridge; Japan Society of Civil Engineers, papers on the high-strength wire of the Akashi Kaikyō Bridge cables (1995); D. P. Billington, "The Tower and the Bridge" (Princeton University Press, 1985).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- inextensible cable, level supports: shape = simple-beam moment / H ----
+const SIG = 700e3, RHO = 7850;                                               // working stress (kN/m², illustrative), steel density (kg/m³)
+function beam(S, w, P, a) {                                                  // simple beam: reactions, M(x), V(x)
+  const xa = a * S, RA = w * S / 2 + P * (1 - a), RB = w * S / 2 + P * a;
+  const M = (x) => w * x * (S - x) / 2 + (x <= xa ? P * (1 - a) * x : P * a * (S - x)), V = (x) => RA - w * x - (x > xa ? P : 0);
+  let mx = 0, xm = S / 2; for (let i = 0; i <= 600; i++) { const x = S * i / 600, m = M(x); if (m > mx) { mx = m; xm = x; } }
+  if (P > 0 && M(xa) >= mx) { mx = M(xa); xm = xa; }
+  return { RA, RB, M, V, Mmax: mx, xm, xa };
+}
+function solveCable(S, n, w, P, a) {
+  const B = beam(S, w, P, a), f = n * S, ok = B.Mmax > 1e-9, H = ok ? B.Mmax / f : 0;
+  const y = (x) => (ok ? B.M(x) / H : f * 4 * x * (S - x) / (S * S)), T = (x) => Math.hypot(H, B.V(x));
+  let len = 0, steel = 0; const N = 800; for (let i = 0; i < N; i++) { const x0 = S * i / N, x1 = S * (i + 1) / N, ds = Math.hypot(x1 - x0, y(x1) - y(x0)), Tm = T((x0 + x1) / 2); len += ds; steel += Tm * ds; }
+  const TL = Math.hypot(H, B.RA), TR = Math.hypot(H, B.RB);
+  return { S, n, w, P, a, f, H, y, T, B, len, TL, TR, Tmax: Math.max(TL, TR), angL: Math.atan2(B.RA, H) * 180 / Math.PI, angR: Math.atan2(B.RB, H) * 180 / Math.PI, tons: RHO * steel / SIG / 1000, ok };
+}
+const P1 = new L.Plot("#c", { height: 260, xlim: [-40, 140], ylim: [-50, 15], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 0.3], ylim: [0, 1], pad: { l: 64, b: 38, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  S: { label: "span L", min: 20, max: 500, step: 10, value: 100, fmt: (v) => v + " m" },
+  n: { label: "sag f as a share of the span", min: 0.01, max: 0.3, step: 0.005, value: 0.1, fmt: (v) => "1/" + L.fmt(1 / v, 1 / v < 10 ? 1 : 0) },
+  w: { label: "even load w (the deck)", min: 0, max: 50, step: 1, value: 20, fmt: (v) => v + " kN/m" },
+  P: { label: "point load", min: 0, max: 2000, step: 50, value: 0, fmt: (v) => v + " kN" },
+  a: { label: "position of the point load", min: 0.1, max: 0.9, step: 0.05, value: 0.3, fmt: (v) => Math.round(v * 100) + " % of the span" },
+  btns: { type: "buttons", items: [{ label: "▶ Pull the cable tight", primary: true, id: "play" }] },
+}, () => draw());
+let C = null;
+function drawShape() {
+  const { S, f } = C, deck = -(f + 0.06 * S), reach = 0.15 * S, ext = reach + 0.2 * S; P1.setLimits([-ext, S + ext], [deck - 0.09 * S, 0.1 * S]); P1.clear();
+  const ink2 = L.col("ink2"), tw = Math.max(3, P1.sx(S * 0.012));
+  P1.line([-ext, S + ext], [deck - 0.03 * S, deck - 0.03 * S], { color: ink2, width: 1 });
+  [0, S].forEach((x) => P1.line([x, x], [deck - 0.03 * S, 0], { color: ink2, width: tw }));
+  if (C.w > 0) { P1.line([0, S], [deck, deck], { color: L.col("ink"), width: 3 }); for (let i = 1; i < 20; i++) { const x = S * i / 20; P1.line([x, x], [-C.y(x), deck], { color: ink2, width: 1 }); } }
+  // backstays to anchor blocks, at the same angle as the main cable (sketch)
+  [[0, -1, C.angL], [S, 1, C.angR]].forEach(([x, s, ang]) => { const t = Math.tan(ang * Math.PI / 180), dx = Math.min(reach, Math.abs(deck - 0.03 * S) / Math.max(t, 1e-3)), xa = x + s * dx, ya = -dx * t;
+    P1.line([x, xa], [0, ya], { color: L.col("ink"), width: 2.5 }); P1.rect(xa - 0.025 * S, ya - 0.03 * S, xa + 0.025 * S, ya + 0.01 * S, { fill: ink2, alpha: 0.45, stroke: ink2 });
+    const l = 0.09 * S; P1.arrow(xa + s * 0.03 * S + s * l, ya - 0.01 * S, xa + s * 0.03 * S, ya - 0.01 * S, { color: L.col("s3"), width: 3.5, head: 10 });
+    P1.text("H = " + L.fmt(C.H, 0) + " kN", xa + s * 0.03 * S + s * l / 2, ya - 0.01 * S, { size: 11.5, weight: 700, color: L.col("s3"), align: "center", dy: 14 }); });
+  const N = 120; for (let i = 0; i < N; i++) { const x0 = S * i / N, x1 = S * (i + 1) / N, t = C.T((x0 + x1) / 2) / C.Tmax; P1.line([x0, x1], [-C.y(x0), -C.y(x1)], { color: L.rgbStr(L.seq(0.15 + 0.85 * Math.max(0, (t - C.H / C.Tmax) / Math.max(1e-6, 1 - C.H / C.Tmax)))), width: 5 }); }
+  const xm = C.B.xm; P1.arrow(xm, 0, xm, -C.f, { color: L.col("ink2"), width: 1.2, head: 7 }); P1.line([0, S], [0, 0], { color: ink2, width: 1, dash: [4, 4] }); P1.text("f = " + L.fmt(C.f, 1) + " m", xm, -C.f / 2, { size: 11.5, color: L.col("ink"), dx: 8 });
+  if (C.P > 0) { const x = C.B.xa, yd = C.w > 0 ? deck : -C.y(x); P1.arrow(x, yd - 0.005 * S, x, yd - 0.005 * S - 0.06 * S - 0.06 * S * C.P / 2000, { color: L.col("s2"), width: 4, head: 11 }); P1.text(C.P + " kN", x, yd - 0.07 * S - 0.06 * S * C.P / 2000, { size: 12, weight: 700, color: L.col("s2"), align: "center", dy: 12 }); if (C.w > 0) P1.line([x, x], [-C.y(x), deck], { color: L.col("s2"), width: 1.6 }); }
+  if (C.w > 0) P1.text(C.w + " kN/m on the deck", S * 0.7, deck - 0.03 * S, { size: 11.5, weight: 700, color: L.col("s2"), align: "center", dy: 13 });
+  P1.text("T = " + L.fmt(C.TL, 0) + " kN", 0, 0, { size: 11.5, weight: 700, color: L.col("ink"), align: "left", dx: 10, dy: -12 }); P1.text("T = " + L.fmt(C.TR, 0) + " kN", S, 0, { size: 11.5, weight: 700, color: L.col("ink"), align: "right", dx: -10, dy: -12 });
+}
+function drawChart() {
+  const B = C.B, Hn = (n) => B.Mmax / (n * C.S), Vm = Math.max(B.RA, B.RB), top = 1.15 * Hn(0.025);
+  P2.setLimits([0, 0.3], [0, top]); P2.clear();
+  P2.rect(1 / 12, 0, 1 / 8, top, { fill: L.col("s3"), alpha: 0.14 }); P2.text("usual for bridges", 0.104, top, { size: 10.5, color: L.col("ink"), align: "center", dy: 10 });
+  P2.axes({ xlabel: "sag f / span L", ylabel: "force (kN)", xticks: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3], xfmt: (v) => (v ? "1/" + L.fmt(1 / v, 0) : "0"), yfmt: (v) => L.fmt(v, 0) });
+  P2.clip(true); P2.fn((n) => Math.hypot(Hn(n), Vm), { from: 0.01, to: 0.3, color: L.col("s2"), width: 2, dash: [6, 4] }); P2.fn(Hn, { from: 0.01, to: 0.3, color: L.col("s1"), width: 2.6 }); P2.clip(false);
+  P2.dot(C.n, Math.min(top, C.H), { r: 6, color: L.col("s1") }); P2.dot(C.n, Math.min(top, C.Tmax), { r: 5, color: L.col("s2") });
+}
+function draw() {
+  C = solveCable(ui.v.S, ui.v.n, ui.v.w, ui.v.P, ui.v.a);
+  if (!C.ok) { P1.clear(); P1.text("no load: the cable just hangs", P1.W / 2, P1.H / 2, { px: true, size: 13, color: L.col("ink2"), align: "center" }); P2.clear(); L.readout("#ro", { "horizontal pull H": "0 kN" }); return; }
+  drawShape(); drawChart();
+  L.readout("#ro", { "horizontal pull H (anchorages)": L.fmt(C.H, 0) + " kN", "sag f": L.fmt(C.f, 1) + " m", "largest tension, at a support": L.fmt(C.Tmax, 0) + " kN", "cable angle at the supports": L.fmt(C.angL, 1) + "° / " + L.fmt(C.angR, 1) + "°", "cable length": L.fmt(C.len, 2) + " m", "steel needed at 700 MPa": L.fmt(C.tons, 1) + " t", "total load": L.fmt(C.w * C.S + C.P, 0) + " kN" });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "cable, low pull", color: L.rgbStr(L.seq(0.15)), kind: "line" }, { label: "cable, high pull", color: L.rgbStr(L.seq(1)), kind: "line" }, { label: "loads", color: L.col("s2"), kind: "line" }, { label: "pull on the anchorages", color: L.col("s3"), kind: "line" }]);
+L.legend("#leg2", [{ label: "horizontal pull H", color: L.col("s1"), kind: "line" }, { label: "largest tension at the supports", color: L.col("s2"), kind: "dash" }, { label: "now", color: L.col("s1"), kind: "dot" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 4.5); ui.set("n", Math.round((0.25 - 0.23 * Math.sqrt(tt)) * 200) / 200, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Pull the cable tight", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: 100 m span, 10 m sag ----
+(() => {
+  const S = 100, A = solveCable(S, 0.1, 0, 200, 0.5), U = solveCable(S, 0.1, 20, 0, 0.5), U5 = solveCable(S, 0.05, 20, 0, 0.5), U2 = solveCable(S, 0.02, 20, 0, 0.5), f0 = (v) => L.fmt(v, 0);
+  const map = (g) => { const k = g.W * 0.7 / S, x0 = g.W * 0.15, y0 = g.H * 0.3; return { k, X: (x, y) => [x0 + x * k, y0 - y * k] }; };
+  const towers = (g, G) => [0, S].forEach((x) => { const [a, b] = G.X(x, 0), [, c] = G.X(x, -22); g.line([[a, b], [a, c]], { color: "ink2", lw: 4 }); });
+  const cable = (g, G, C0, tone, lw = 4.5, k = 1) => g.line(L.range(61).map((i) => G.X(S * i / 60, -k * C0.y(S * i / 60))), { color: tone || "s1", lw });
+  const heat = (g, G, C0) => { for (let i = 0; i < 40; i++) { const x0 = S * i / 40, x1 = S * (i + 1) / 40, t = (C0.T((x0 + x1) / 2) - C0.H) / (C0.Tmax - C0.H); g.line([G.X(x0, -C0.y(x0)), G.X(x1, -C0.y(x1))], { color: L.rgbStr(L.seq(0.15 + 0.85 * t)), lw: 6 }); } };
+  const steps = [
+    { how: 0, title: "A cable can only pull", dur: 4, text: "A cable 100 m long between two towers, with one weight of 200 kN hung in the middle. The cable cannot bend, so it kinks at the weight and runs straight to each tower, sagging 10 m. Each half pulls with " + f0(A.TL) + " kN along its own line.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.1, 0.7); towers(g, G); cable(g, G, A, "s1", 4.5, a); const [mx, my] = G.X(50, -10 * a); g.arrow(mx, my, mx, my + 46, { color: "s2", lw: 4, head: 11 }); g.text(mx, my + 60, "200 kN", { color: "s2", bold: true, align: "center", size: 12.5 }); const t = g.seg(p, 0.7, 1); [[25, -5, -1], [75, -5, 1]].forEach(([x, y]) => { const [u, v] = G.X(x, y * a); g.chip(u, v - 22, f0(A.TL) + " kN", { tone: "s1", alpha: t }); }); } },
+    { how: 1, title: "The shape of the moment diagram", dur: 5, text: "Now hang a deck of 20 kN per metre instead. A beam of 100 m would bend with a moment of up to 20 × 100² / 8 = 25,000 kNm. The cable takes that same parabola as its shape, scaled down so that its deepest point sits 10 m below the towers.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.05, 0.4), b = g.seg(p, 0.5, 0.95), [x0, yb] = G.X(0, -28), [x1] = G.X(S, 0), Dm = 0.1 * g.H; towers(g, G);
+        const pts = L.range(41).map((i) => { const x = S * i / 40, [X, Yc] = G.X(x, -U.y(x)); return [X, g.lerp(yb + Dm * 4 * x * (S - x) / (S * S), Yc, b)]; });
+        if (b <= 0) { g.line([[x0, yb], [x1, yb]], { color: "ink", lw: 3 }); g.line([[x0, yb], ...pts, [x1, yb]], { color: g.a("s8", a), lw: 2, fill: g.a("s8", 0.15 * a), close: true }); } else g.line(pts, { color: b > 0.95 ? "s1" : "s8", lw: 2 + 2.5 * b });
+        g.chip(G.X(50, 0)[0], b <= 0 ? yb + Dm + 22 : G.X(50, -10)[1] + 28, b <= 0 ? "moment of a 100 m beam: up to 25,000 kNm" : "÷ H = " + f0(U.H) + " kN → sag 10 m", { tone: b <= 0 ? "s8" : "s1", alpha: b <= 0 ? a : 1 }); } },
+    { how: 2, title: "The horizontal pull is the same everywhere", dur: 5, text: "Split the cable force into a horizontal and a vertical part. The horizontal part is " + f0(U.H) + " kN at every point. The vertical part is zero at the middle and grows to 1,000 kN at each tower, half of the 2,000 kN deck.",
+      draw(g, p) { const G = map(g); towers(g, G); cable(g, G, U, "s1"); [8, 30, 50, 72].forEach((x, i) => { const a = g.seg(p, 0.1 + i * 0.15, 0.35 + i * 0.15), [X, Y] = G.X(x, -U.y(x)), h = 44, v = h * U.B.V(x) / U.H; g.arrow(X, Y, X + h * a, Y, { color: "s3", lw: 2.5, head: 8 }); if (Math.abs(v) > 1) g.arrow(X, Y, X, Y + v * a, { color: "s7", lw: 2.5, head: 8 }); g.text(X + h / 2, Y - 10, f0(U.H), { size: 11, color: "s3", align: "center", alpha: a, bold: true }); if (Math.abs(v) > 1) g.text(X - 6, Y + v / 2, f0(Math.abs(U.B.V(x))), { size: 11, color: "s7", align: "right", alpha: a, bold: true }); }); } },
+    { how: 3, title: "Largest pull at the towers", dur: 4.5, text: "Add the two parts: the pull is " + f0(U.H) + " kN at the bottom of the curve and " + f0(U.Tmax) + " kN where the cable meets the towers at " + L.fmt(U.angL, 1) + "°. The colour shows the pull along the cable.",
+      draw(g, p) { const G = map(g); towers(g, G); heat(g, G, U); const a = g.seg(p, 0.3, 0.8), [l] = [G.X(0, 0)], [r] = [G.X(S, 0)], [m] = [G.X(50, -10)]; g.chip(l[0] + 16, l[1] - 18, f0(U.Tmax) + " kN", { tone: "s8", align: "left", alpha: a }); g.chip(r[0] - 16, r[1] - 18, f0(U.Tmax) + " kN", { tone: "s8", align: "right", alpha: a }); g.chip(m[0], m[1] + 22, f0(U.H) + " kN", { tone: "s1", alpha: a }); } },
+    { how: 4, title: "Pull it tighter", dur: 5.5, text: "Shorten the cable so that the sag drops from 10 m to 5 m and then to 2 m. The horizontal pull climbs from " + f0(U.H) + " to " + f0(U5.H) + " and then " + f0(U2.H) + " kN, and the anchorages behind the towers must hold every kilonewton of it.",
+      draw(g, p) { const G = map(g), st = p < 0.33 ? U : p < 0.66 ? U5 : U2, k = p < 0.33 ? 0 : p < 0.66 ? 1 : 2; towers(g, G); cable(g, G, U, g.a("s1", 0.25), 2); if (k) cable(g, G, U5, g.a("s1", k === 1 ? 1 : 0.25), k === 1 ? 4.5 : 2); if (k === 2) cable(g, G, U2, "s1"); const [l] = [G.X(0, 0)], [r] = [G.X(S, 0)], len = 30 + 70 * st.H / U2.H;
+        [[l, -1], [r, 1]].forEach(([q, s]) => { g.line([q, [q[0] + s * 40, q[1] + 70]], { color: "ink", lw: 2.5 }); g.box(q[0] + s * 40 - 14, q[1] + 70, 28, 18, { fill: g.a("ink2", 0.45), stroke: "ink2" }); g.arrow(q[0] + s * (40 + 14 + len), q[1] + 79, q[0] + s * (40 + 16), q[1] + 79, { color: "s3", lw: 3 + 3 * st.H / U2.H, head: 11 }); }); g.chip(G.X(50, 0)[0], G.X(0, -26)[1], "sag " + f0(st.f) + " m: H = " + f0(st.H) + " kN", { tone: "s3", size: 14 }); } },
+  ];
+  L.flow({ title: "Watch a cable carry its load", steps, height: (w) => Math.max(260, Math.min(330, w * 0.48)) });
+})();
+init(); draw();
+</script>
+</body></html>

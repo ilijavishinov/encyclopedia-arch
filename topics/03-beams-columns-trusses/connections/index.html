@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections: bolts, welds &amp; moment joints</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="connections">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A steel frame arrives on site as separate pieces (beams, columns, braces), and every joint between them has to hand the forces of one piece on to the next. How a joint is made decides what it can hand on. A beam end held by a few bolts through its thin web behaves like a door hinge: it passes the beam's weight down into the column but lets the end turn. Bolt a thick plate across the full depth of the beam onto the column and the corner can no longer turn: the joint now passes a bending moment as well, as a <a href="../../03-beams-columns-trusses/portal-frames/index.html">portal frame</a> needs. Inside a joint the bolts share the work, but not always equally. A load that acts off to one side of the bolts also tries to twist the joint, and the bolts farthest from the middle of the group do most of the resisting.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A joint passes forces from one member to the next through bolts or welds; every force needs an unbroken path through them.</li>
+    <li>A load that does not pass through the middle of the bolt group can be replaced by the same load at the middle plus a twist: the load times its offset.</li>
+    <li>The load itself is shared equally: each of the $n$ bolts takes $P/n$.</li>
+    <li>The twist turns the plate a tiny amount about the middle. Bolts far from the middle are dragged further, so they push back harder, at right angles to the line joining them to the middle.</li>
+    <li>Each bolt's force is the two parts added as arrows. The corner bolts on the side of the load get the most.</li>
+    <li>Whether the whole joint acts as a hinge or as a rigid corner depends on how much it lets the member's end turn under the moment.</li>
+  </ol>
+</div>
+<h2>From rivets to high-strength bolts</h2>
+<p>For most of the 19th century and the first half of the 20th, iron and steel were joined with rivets: hot pins hammered into the holes, which shrank as they cooled and pulled the plates together. Ordinary bolts were used only to hold the pieces while they were being erected. In 1947 engineers and manufacturers in the United States formed the Research Council on Riveted and Bolted Structural Joints, and in 1951 it published a specification of three pages for joints made with high-strength steel bolts. Tightened hard, such bolts clamp the plates together, and in tests on railway bridges they stayed tight longer than rivets under the same vibration. Within a few decades they replaced rivets. Welding grew up alongside them. Welded joints can make a member fully continuous, but they are expensive to make on site, so steel parts are mostly welded in the factory and bolted together on site.</p>
+$$ F_d = \frac{P}{n}, \qquad F_{t,i} = \frac{P\,e\,r_i}{\sum_j r_j^2} $$
+<span class="fx"><b>In words:</b> the elastic method for a bolt group. The direct part $F_d$ is the same for every bolt and points along the load. The twisting part grows with the bolt's distance from the middle of the group and points at right angles to that distance, as if the plate turned slightly about the middle. The sum of $r^2$ in the denominator measures how well the group as a whole resists twist: bolts placed far apart resist much better than bolts bunched together. A bolt's total force is the arrow sum of the two parts.<span class="sym">$P$ — load on the bracket (kN); $n$ — number of bolts; $e$ — horizontal distance from the middle of the group to the line of the load, the eccentricity (mm); $r_i$ — distance of bolt $i$ from the middle of the group (mm); $F_d, F_{t,i}$ — direct and twisting parts of the force on bolt $i$ (kN)</span></span>
+$$ F_{v,Rd} = \frac{\alpha_v\, f_{ub}\, A_s}{\gamma_{M2}} = \frac{0.6 \times 800 \times 245}{1.25} \approx 94\ \text{kN} $$
+<span class="fx"><b>In words:</b> a design-code formula, Eurocode 3 (EN 1993-1-8, Table 3.4), for the shear a bolt may carry per shear plane, with the example values of a common M20 bolt of class 8.8 sheared through its thread. Only part of the steel's ultimate strength is used, and the code's partial factor $\gamma_{M2}$ takes a further step back. The lab compares its most loaded bolt with this 94 kN as an example. A real joint also needs checks of the plates around the holes, the welds and the members, which this page leaves out.<span class="sym">$\alpha_v$ — factor for the bolt class and where the shear plane passes (0.6 here); $f_{ub}$ — ultimate tensile strength of the bolt (N/mm²); $A_s$ — tensile stress area of the threaded part (mm²); $\gamma_{M2}$ — partial safety factor (1.25 recommended; national annexes can change it)</span></span>
+<h2>Hinge or rigid corner?</h2>
+<p>A beam joint is never perfectly hinged or perfectly rigid: it is a stiff or a soft spring against turning. Its <b>rotational stiffness</b> $S_j$ is the moment it takes to turn the joint by one radian. What matters is how stiff the joint is compared with the beam it holds, so the lab uses the ratio $\kappa = S_j L / (E I)$. For a beam under an even load with equal springs at both ends, simple beam theory gives how much of the fully fixed end moment the joint actually takes:</p>
+$$ M_{end} = \frac{w L^2}{12}\cdot\frac{\kappa}{\kappa + 2}, \qquad \kappa = \frac{S_j\,L}{E\,I_b} $$
+<span class="fx"><b>In words:</b> as the joint stiffens from nothing to infinity, the end moment climbs from zero (a hinge) to $wL^2/12$ (a fully fixed end). Halfway there, at half the fixed-end moment, the joint is exactly as stiff as $2EI/L$. Whatever the ends do not take stays in the middle of the span, which carries $wL^2/8 - M_{end}$.<span class="sym">$M_{end}$ — moment at each beam end (kNm); $w$ — load on the beam (kN/m); $L$ — span (m); $S_j$ — rotational stiffness of each joint (kNm per radian); $E I_b$ — bending stiffness of the beam (kNm²); $\kappa$ — joint stiffness compared with the beam</span></span>
+<p>Eurocode 3 (EN 1993-1-8, clause 5.2.2.5) uses the same ratio to sort joints into three classes. A joint with $\kappa \le 0.5$ may be treated as <b>nominally pinned</b>; by the formula above it takes at most a fifth of the fixed-end moment. A joint is <b>rigid</b> if $\kappa \ge 8$ in a frame whose bracing cuts its sway by at least 80 %, or $\kappa \ge 25$ in other frames, where the joints themselves have to keep the frame upright. Everything in between is <b>semi-rigid</b> and must be modelled as a spring. In British practice the usual simple connections are fin plates and partial-depth end plates with M20 class 8.8 bolts in 22 mm holes. Moment connections use extended end plates, often with stiffeners, and portal frames almost always have a haunch at the eaves to give the bolts a longer lever arm.</p>
+<div class="callout"><b>Pitfalls</b>Do not divide the load by the number of bolts and stop there: as soon as the load is off-centre, the corner bolts can carry several times the average. A single bolt, or a single row of bolts close together, can hardly resist a twist at all. A "pinned" joint must also be able to turn: a stiff end plate on a beam designed as simply supported attracts moment it was never designed for, and something cracks. And a joint is only as good as its weakest part: the plate can tear around the holes, a weld can be too short, or a bolt can be pulled in tension by a prying flange long before the bolts run out of shear strength.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing, replacing or loosening bolts in a building's frame, welding onto existing steelwork, drilling new holes in beams or plates, or swapping one kind of connector for another. As the lab shows, losing one bolt can raise the force on its neighbours by a large margin. Such work needs a structural engineer, and the right bolts, tightening method and inspection; this page explains how joints work, not how to alter them.</div>
+<p><b>About the model.</b> The bolt group uses the textbook elastic method: the bracket plate is perfectly rigid, all bolts are the same size and act like identical springs, and each carries a force in proportion to how far it is dragged. The load is vertical and in the plane of the bolts. Only the shear in the bolts is computed. The elastic method is on the safe side: since its 8th edition the AISC steel manual tabulates bolt groups by the instantaneous centre of rotation method instead, which allows the bolts to yield and share the load more evenly. The joint chart is a beam of constant section with an even load and identical linear springs at both ends. Real joints are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 6 bolts in 2 columns of 3, 70 mm apart, and 100 kN acting 200 mm from the middle of the group. The direct share is 16.7 kN per bolt, yet the two corner bolts on the load side carry 67.2 kN, 4.0 times as much.</li>
+  <li>Set the offset to 0: every bolt carries 16.7 kN. Press ▶ to swing the load out to 400 mm: the corner bolt climbs to 124.5 kN, above the 94 kN of the example M20 bolt.</li>
+  <li>Back at 200 mm, choose "2 columns of 4": the worst bolt drops to 43.3 kN. Choose "one column of 4" instead: only 4 bolts, close to one line, and the worst carries 89.3 kN.</li>
+  <li>With 2 columns of 3 again, click the most loaded bolt to take it out: the group's middle moves, the offset grows, and the worst of the 5 remaining bolts carries 89.2 kN.</li>
+  <li>Slide the joint stiffness: at 0.5 the beam end takes 20 % of the fixed-end moment, at 8 it takes 80 %, at 25 it takes 93 %.</li>
+</ul></div>
+<div class="refs">References: EN 1993-1-8, Eurocode 3: Design of steel structures, Part 1-8: Design of joints (Table 3.4 and clause 5.2.2.5); IDEA StatiCa knowledge base, "Joint classification (EN)"; SteelConstruction.info, "Simple connections" and "Moment resisting connections" (Steel Construction Institute and partners); Research Council on Structural Connections (formerly on Riveted and Bolted Structural Joints), history of the specification for structural joints using high-strength bolts; G. L. Kulak, J. W. Fisher and J. H. A. Struik, "Guide to Design Criteria for Bolted and Riveted Joints" (2nd ed., AISC, 2001); C. G. Salmon, J. E. Johnson and F. A. Malhas, "Steel Structures: Design and Behavior" (Pearson), chapter on eccentric shear connections; D. Brandt, "Rapid determination of ultimate strength of eccentrically loaded bolt groups", AISC Engineering Journal (1982).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- bolt group in eccentric shear (elastic method) and joint stiffness ----
+const FVRD = 0.6 * 800 * 245 / 1.25 / 1000;                                   // kN, EN 1993-1-8 Table 3.4: M20 class 8.8, one shear plane through the thread
+const PRE = {
+  g23: { label: "2 columns of 3", pts: [[-35, -70], [35, -70], [-35, 0], [35, 0], [-35, 70], [35, 70]] },
+  g22: { label: "2 columns of 2", pts: [[-35, -35], [35, -35], [-35, 35], [35, 35]] },
+  g24: { label: "2 columns of 4", pts: [[-35, -105], [35, -105], [-35, -35], [35, -35], [-35, 35], [35, 35], [-35, 105], [35, 105]] },
+  c4: { label: "one column of 4", pts: [[0, -105], [0, -35], [0, 35], [0, 105]] },
+  g33: { label: "3 columns of 3", pts: [[-70, -70], [0, -70], [70, -70], [-70, 0], [0, 0], [70, 0], [-70, 70], [0, 70], [70, 70]] },
+  r4: { label: "one row of 4", pts: [[-105, 0], [-35, 0], [35, 0], [105, 0]] },
+};
+function solveGroup(pts, on, P, e) {                                         // P down (kN) on the line x = e (mm from the middle of the full pattern)
+  const B = pts.map((p, i) => ({ x: p[0], y: p[1], i })).filter((b) => on[b.i]), n = B.length;
+  if (!n) return { n, B, ok: false };
+  const cx = L.mean(B.map((b) => b.x)), cy = L.mean(B.map((b) => b.y)), J = L.sum(B.map((b) => (b.x - cx) ** 2 + (b.y - cy) ** 2)), ee = e - cx, M = P * ee;
+  if (J < 1e-9 && Math.abs(M) > 1e-9) return { n, B, ok: false, cx, cy, ee };
+  B.forEach((b) => { const dx = b.x - cx, dy = b.y - cy, k = J > 0 ? M / J : 0; b.d = [0, -P / n]; b.t = [k * dy, -k * dx]; b.f = [b.d[0] + b.t[0], b.d[1] + b.t[1]]; b.F = Math.hypot(...b.f); b.T = Math.hypot(...b.t); });
+  const top = B.reduce((a, b) => (b.F > a.F + 1e-9 ? b : a), B[0]);
+  return { n, B, ok: true, cx, cy, J, ee, M, Fd: P / n, Fmax: top.F, top };
+}
+const endShare = (k) => k / (k + 2);
+const BEAM = { L: 6, w: 30, EI: 210e6 * 16270e-8 };                          // IPE 360, 6 m, 30 kN/m (example)
+
+const P1 = new L.Plot("#c", { height: 360, xlim: [-200, 500], ylim: [-210, 230], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [-1.3, 2], ylim: [0, 105], pad: { l: 50, b: 38, r: 12, t: 22 } });
+const ui = L.controls("#ctl", {
+  pre: { type: "select", label: "bolt pattern (click a bolt to take it out)", options: Object.fromEntries(Object.entries(PRE).map(([k, v]) => [k, v.label])), value: "g23" },
+  P: { label: "load P on the bracket", min: 0, max: 300, step: 5, value: 100, fmt: (v) => v + " kN" },
+  e: { label: "offset e of the load", min: 0, max: 400, step: 10, value: 200, fmt: (v) => v + " mm" },
+  parts: { type: "check", label: "show the direct and twisting parts", value: true },
+  kap: { label: "joint stiffness κ = S·L / (E·I), log scale", min: -1.3, max: 2, step: 0.05, value: 0, fmt: (v) => L.fmt(10 ** v, 10 ** v < 1 ? 2 : 1) },
+  btns: { type: "buttons", items: [{ label: "▶ Swing the load out", primary: true, id: "play" }, { label: "Put all bolts back", onClick: () => { reset(); draw(); } }] },
+}, (k) => { if (k === "pre") reset(); draw(); });
+let on = [], R = null;
+function reset() { on = PRE[ui.v.pre].pts.map(() => true); }
+function drawGroup() {
+  const pts = PRE[ui.v.pre].pts, P = ui.v.P, e = ui.v.e, xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), y0 = Math.min(...ys) - 55, y1 = Math.max(...ys) + 55, x0 = Math.min(...xs) - 50;
+  P1.setLimits([-175, Math.max(250, e + 100)], [-205, 235]); P1.clear();
+  const c = P1.ctx; c.save(); c.fillStyle = L.rgba(L.col("ink2"), 0.1); c.fillRect(P1.X(-150), P1.Y(235), P1.X(-150 + 300) - P1.X(-150), P1.Y(-215) - P1.Y(235)); c.restore();
+  P1.text("column flange behind", -145, 222, { size: 10.5, color: L.col("ink2") });
+  const xr = Math.max(Math.max(...xs) + 50, e + 30); P1.rect(x0, y0, xr, y1, { fill: L.col("s4"), alpha: 0.16, stroke: L.col("s4"), width: 1.5 });
+  P1.text("bracket plate", xr - 6, y0 + 12, { size: 10.5, color: L.col("ink2"), align: "right" });
+  if (P > 0) { P1.arrow(e, y1 + 75, e, y1 + 4, { color: L.col("s2"), width: 4, head: 12 }); P1.text("P = " + P + " kN", e, y1 + 75, { size: 12, weight: 700, color: L.col("s2"), align: "center", dy: -9 }); P1.line([e, e], [y0 - 10, y1], { color: L.col("s2"), width: 1, dash: [4, 4] }); }
+  if (R.ok || R.n) { P1.cross(R.cx, R.cy, { size: 7, color: L.col("ink2") }); if (R.ok && Math.abs(R.ee) > 1) { const yd = y0 - 26; P1.line([R.cx, e], [yd, yd], { color: L.col("ink2"), width: 1.2 }); [R.cx, e].forEach((x) => P1.line([x, x], [yd - 6, yd + 6], { color: L.col("ink2"), width: 1.2 })); P1.text("e = " + L.fmt(R.ee, 0) + " mm", (R.cx + e) / 2, yd, { size: 11.5, color: L.col("ink"), align: "center", dy: 11 }); } }
+  const sc = R.ok ? 62 / Math.max(R.Fmax, 1e-9) : 0;
+  pts.forEach((p, i) => { if (!on[i]) { P1.dot(p[0], p[1], { r: 7, color: L.col("surface"), stroke: L.col("ink2") }); P1.text("×", p[0], p[1], { size: 13, color: L.col("ink2"), align: "center" }); } });
+  if (R.ok) R.B.forEach((b) => { const big = b === R.top || Math.abs(b.F - R.Fmax) < 1e-6;
+    if (ui.v.parts && R.M) { P1.arrow(b.x, b.y, b.x + b.d[0] * sc, b.y + b.d[1] * sc, { color: L.col("s1"), width: 2, head: 7 }); P1.arrow(b.x, b.y, b.x + b.t[0] * sc, b.y + b.t[1] * sc, { color: L.col("s7"), width: 2, head: 7 }); }
+    if (b.F > 1e-6) P1.arrow(b.x, b.y, b.x + b.f[0] * sc, b.y + b.f[1] * sc, { color: L.col("s8"), width: big ? 4.5 : 3, head: big ? 12 : 9 });
+    if (big) P1.marker(b.x, b.y, { r: 13, color: L.col("s8") });
+    P1.text(L.fmt(b.F, 1), b.x, b.y, { size: big ? 12.5 : 11, weight: big ? 700 : 500, color: L.col(big ? "s8" : "ink"), align: "center", dx: b.f[0] > 0 ? -20 : 20, dy: b.f[1] > 0 ? 14 : -14 }); });
+  R.ok && R.B.forEach((b) => P1.dot(b.x, b.y, { r: 7, color: L.col("ink"), stroke: L.col("surface") }));
+  if (!R.ok) P1.text(R.n ? "one bolt cannot stop the twist: the plate spins" : "no bolts: nothing holds the bracket", 90, 0, { size: 13, weight: 700, color: L.col("s8"), align: "center" });
+}
+function drawJoint() {
+  const k = 10 ** ui.v.kap, lg = (v) => Math.log10(v); P2.clear();
+  P2.rect(-1.3, 0, lg(0.5), 105, { fill: L.col("s3"), alpha: 0.13 }); P2.rect(lg(8), 0, 2, 105, { fill: L.col("s1"), alpha: 0.12 });
+  P2.axes({ xlabel: "joint stiffness κ = S·L / (E·I), log scale", ylabel: "moment, % (see legend)", xticks: [-1, lg(0.5), 0, lg(2), lg(8), lg(25), 2], xfmt: (v) => L.fmt(10 ** v, 10 ** v < 1 ? 1 : 0), yticks: [0, 20, 40, 60, 80, 100] });
+  P2.vline(lg(25), { color: L.col("s1"), dash: [5, 4], width: 1.2 });
+  P2.text("nominally pinned", (-1.3 + lg(0.5)) / 2, 105, { size: 10.5, color: L.col("ink"), align: "center", dy: -10 }); P2.text("semi-rigid", (lg(0.5) + lg(8)) / 2, 105, { size: 10.5, color: L.col("ink"), align: "center", dy: -10 }); P2.text("rigid (braced frame)", (lg(8) + 2) / 2, 105, { size: 10.5, color: L.col("ink"), align: "center", dy: -10 });
+  P2.text("rigid if unbraced →", lg(25), 60, { size: 10.5, color: L.col("s1"), align: "right", dx: -4 });
+  P2.fn((t) => 100 * endShare(10 ** t), { from: -1.3, to: 2, color: L.col("s8"), width: 2.5 }); P2.fn((t) => 100 * (1 - (2 / 3) * endShare(10 ** t)), { from: -1.3, to: 2, color: L.col("s1"), width: 2.5 });
+  P2.dot(ui.v.kap, 100 * endShare(k), { r: 6, color: L.col("s8") }); P2.dot(ui.v.kap, 100 * (1 - (2 / 3) * endShare(k)), { r: 6, color: L.col("s1") }); P2.vline(ui.v.kap, { color: L.col("ink2"), dash: [3, 3], width: 1 });
+}
+function draw() {
+  R = solveGroup(PRE[ui.v.pre].pts, on, ui.v.P, ui.v.e); drawGroup(); drawJoint();
+  const k = 10 ** ui.v.kap, Mf = BEAM.w * BEAM.L ** 2 / 12, cls = k <= 0.5 ? "nominally pinned" : k >= 25 ? "rigid, braced or not" : k >= 8 ? "rigid in a braced frame" : "semi-rigid";
+  L.readout("#ro", { "bolts": R.n, "direct share P / n": R.ok ? L.fmt(R.Fd, 1) + " kN" : "–", "twist P · e": R.ok ? L.fmt(R.M / 1000, 1) + " kNm" : "–", "most loaded bolt": R.ok ? L.fmt(R.Fmax, 1) + " kN" : "fails", "compared with 94 kN (M20 8.8, EN 1993-1-8)": R.ok ? L.fmt(100 * R.Fmax / FVRD, 0) + " %" : "–",
+    "beam end moment, % of fixed": L.fmt(100 * endShare(k), 0) + " %", "joint class (EN 1993-1-8)": cls, "6 m IPE 360 at 30 kN/m: end / mid-span": L.fmt(Mf * endShare(k), 0) + " / " + L.fmt(1.5 * Mf - Mf * endShare(k), 0) + " kNm" });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+P1.interact({ click: (x, y) => { const pts = PRE[ui.v.pre].pts, i = P1.nearest(pts, x, y, 16); if (i >= 0) { on[i] = !on[i]; draw(); } } });
+L.legend("#leg", [{ label: "force on the bolt", color: L.col("s8"), kind: "line" }, { label: "direct part P / n", color: L.col("s1"), kind: "line" }, { label: "twisting part", color: L.col("s7"), kind: "line" }, { label: "load", color: L.col("s2"), kind: "line" }, { label: "middle of the group", color: L.col("ink2"), kind: "dot" }]);
+L.legend("#leg2", [{ label: "beam end moment, % of a fully fixed end", color: L.col("s8"), kind: "line" }, { label: "mid-span moment, % of a simple beam", color: L.col("s1"), kind: "line" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 4); ui.set("e", Math.round(40 * tt) * 10, false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Swing the load out", "⏸ Pause"]);
+function init() { tt = 0; reset(); }
+
+// ---- mechanism flow: 6 bolts, 100 kN at 200 mm ----
+(() => {
+  const pts = PRE.g23.pts, S0 = solveGroup(pts, pts.map(() => true), 100, 200), f1 = (v) => v.toFixed(1), top = S0.top;
+  const map = (g) => { const k = Math.min(g.W / 560, g.H / 330) * 0.78, ox = g.W * 0.38, oy = g.H * 0.58; return { k, X: (x, y) => [ox + x * k, oy - y * k] }; };
+  const plate = (g, G) => { const [a, b] = G.X(-85, 125), [c, d] = G.X(240, -125); g.box(a, b, c - a, d - b, { fill: g.a("s4", 0.16), stroke: "s4" }); const [u] = G.X(-150, 0), [v] = G.X(150, 0); g.ctx.save(); g.ctx.fillStyle = g.a("ink2", 0.1); g.ctx.fillRect(u, 0, v - u, g.H); g.ctx.restore(); };
+  const bolts = (g, G, hl) => S0.B.forEach((b) => { const [x, y] = G.X(b.x, b.y); g.dot(x, y, 7, { tone: hl && hl(b) ? "s8" : "ink" }); });
+  const vec = (g, G, b, v, tone, s, lw = 2.5) => { const [x, y] = G.X(b.x, b.y); g.arrow(x, y, x + v[0] * s * G.k, y - v[1] * s * G.k, { color: tone, lw, head: 9 }); };
+  const load = (g, G, x, al = 1) => { const [X, Y] = G.X(x, 125); g.arrow(X, Y - 70, X, Y - 4, { color: g.a("s2", al), lw: 4, head: 12 }); g.text(X, Y - 82, "100 kN", { color: "s2", bold: true, align: "center", size: 12.5, alpha: al }); };
+  const sc = 1.6;
+  const steps = [
+    { how: 0, title: "A bracket on a column", dur: 3.5, text: "A steel bracket is bolted to a column flange with 6 bolts, 70 mm apart. A beam rests on the bracket and puts 100 kN on it, 200 mm out from the middle of the bolts. Every kilonewton must pass through the bolts.",
+      draw(g, p) { const G = map(g); plate(g, G); bolts(g, G); load(g, G, 200, g.seg(p, 0.1, 0.5)); const [cx, cy] = G.X(0, 0), [lx] = G.X(200, 0); g.line([[cx, cy + 105 * G.k], [lx, cy + 105 * G.k]], { color: "ink2", lw: 1.2 }); g.text((cx + lx) / 2, cy + 105 * G.k + 14, "200 mm", { size: 12, color: "ink", align: "center" }); } },
+    { how: 1, title: "Move the load to the middle", dur: 4, text: "100 kN at 200 mm does the same to the bolts as 100 kN at the middle of the group plus a twist of 100 kN × 0.2 m = 20 kNm, turning clockwise.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.1, 0.6); plate(g, G); bolts(g, G); load(g, G, 200 * (1 - a), 1); const [cx, cy] = G.X(0, 0), r = 120 * G.k, b = g.seg(p, 0.55, 0.95); if (b > 0) { const c = g.ctx; c.save(); c.strokeStyle = g.c("s7"); c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, r, -2.4, -2.4 + 2.2 * b); c.stroke(); c.restore(); const t = -2.4 + 2.2 * b; g.arrow(cx + r * Math.cos(t - 0.15), cy + r * Math.sin(t - 0.15), cx + r * Math.cos(t), cy + r * Math.sin(t), { color: "s7", lw: 3, head: 11 }); g.chip(cx + r + 34, cy - r * 0.5, "20 kNm", { tone: "s7", align: "left", alpha: b }); } } },
+    { how: 2, title: "The load is shared equally", dur: 3.5, text: "The 100 kN pushes every bolt the same way, so each takes 100 / 6 = " + f1(S0.Fd) + " kN, straight down.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.1, 0.7); plate(g, G); S0.B.forEach((b) => vec(g, G, b, b.d, "s1", sc * a)); bolts(g, G); const [x, y] = G.X(35, -70); g.chip(x + 40, y + 44, f1(S0.Fd) + " kN each", { tone: "s1", alpha: a }); } },
+    { how: 3, title: "The twist drags the far bolts most", dur: 4.5, text: "The 20 kNm turns the plate a tiny amount about the middle. The corner bolts, 78 mm from the middle, take " + f1(top.T) + " kN each; the two middle bolts, 35 mm away, only " + f1(S0.B[2].T) + " kN. Each force is at right angles to the line to the middle.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.1, 0.7); plate(g, G); const [cx, cy] = G.X(0, 0); S0.B.forEach((b) => { const [x, y] = G.X(b.x, b.y); g.line([[cx, cy], [x, y]], { color: "ink2", lw: 1, dash: [3, 3] }); vec(g, G, b, b.t, "s7", sc * a); }); bolts(g, G); const [x, y] = G.X(35, 70); g.chip(x + 70, y - 8, f1(top.T) + " kN", { tone: "s7", align: "left", alpha: a }); const [u, v] = G.X(35, 0); g.chip(u + 30, v - 18, f1(S0.B[3].T) + " kN", { tone: "s7", align: "left", alpha: a }); } },
+    { how: 4, title: "Add the two parts", dur: 4.5, text: "Each bolt's force is the arrow sum. On the load side the parts point the same way, so the two corner bolts there carry " + f1(top.F) + " kN, four times the average. The bolt at the far middle carries only " + f1(S0.B[2].F) + " kN.",
+      draw(g, p) { const G = map(g), a = g.seg(p, 0.1, 0.6); plate(g, G); S0.B.forEach((b) => { vec(g, G, b, b.d, g.a("s1", 1 - 0.6 * a), sc, 1.8); vec(g, G, b, b.t, g.a("s7", 1 - 0.6 * a), sc, 1.8); vec(g, G, b, [b.f[0] * a, b.f[1] * a], "s8", sc, 3.5); }); bolts(g, G, (b) => Math.abs(b.F - top.F) < 1e-6 && a > 0.9); S0.B.filter((b) => Math.abs(b.F - top.F) < 1e-6).forEach((b) => { const [x, y] = G.X(b.x, b.y); g.ring(x, y, 14, { tone: "s8", lw: 2.5 }); g.chip(x + 100, y + (b.y > 0 ? 34 : -34), f1(b.F) + " kN", { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); }); } },
+    { how: 5, title: "Hinge or rigid corner", dur: 5, text: "The same idea at the scale of a joint: a few bolts in the beam web let the end turn (joint stiffness 0.3: it takes " + f1(100 * endShare(0.3)) + " % of the fixed-end moment). A thick end plate bolted top and bottom holds it (stiffness 25: " + f1(100 * endShare(25)) + " %).",
+      draw(g, p) { const two = (x0, k, lab, kind) => { const y0 = g.H * 0.3, col = x0 - 20, bw = g.W * 0.3, tR = 0.16 * (1 - endShare(k)) * g.seg(p, 0.15, 0.6);
+          g.box(col - 14, y0 - 70, 14, 170, { fill: g.a("ink2", 0.35), stroke: "ink2" }); const c = g.ctx; c.save(); c.translate(col, y0); c.rotate(tR); c.fillStyle = g.c("s1"); c.fillRect(0, -14, bw, 28); c.restore();
+          if (kind === "fin") { g.box(col, y0 - 12, 30, 24, { fill: g.a("s4", 0.6), stroke: "s4" }); [-6, 6].forEach((d) => g.dot(col + 18, y0 + d, 3.5, { tone: "ink" })); } else { g.box(col, y0 - 32, 10, 64, { fill: g.a("s4", 0.7), stroke: "s4" }); [-26, -8, 8, 26].forEach((d) => g.dot(col + 5, y0 + d, 3.5, { tone: "ink" })); }
+          g.text(col + bw / 2, y0 + 76, lab, { size: 12.5, bold: true, color: "ink", align: "center" }); g.chip(col + bw / 2, y0 + 100, "end moment " + f1(100 * endShare(k)) + " %", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); };
+        two(g.W * 0.12, 0.3, "fin plate: a hinge", "fin"); two(g.W * 0.62, 25, "extended end plate: rigid", "end"); } },
+  ];
+  L.flow({ title: "Watch the bolts share an off-centre load", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangulation &amp; rigidity</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="triangulation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Screw four strips of wood together at the corners, one screw each, and push on the top. The square leans over into a diamond without any strip bending or stretching: only the corners turn. Now do the same with three strips. However you push, nothing moves, because the lengths of three sides fix the shape of a triangle completely. That is the whole secret of roof trusses, cranes, pylons and the diagonal braces in a wall: a <b>triangle</b> can only change shape if one of its sides changes length, and steel or timber bars hardly do that. A frame that can move without any bar changing length is called a <b>mechanism</b>; a frame that cannot is <b>rigid</b>.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Pin four bars together in a square. The corners are hinges, so a small push makes it lean, and all four bars keep their length.</li>
+    <li>While the square leans, something does change: the distance across one diagonal grows and across the other it shrinks.</li>
+    <li>Put a bar along one diagonal. It keeps that distance fixed, so the square cannot lean any more: it has become two triangles, and the push turns into a pull or a squeeze along the bars.</li>
+    <li>To add one more joint to a rigid frame you need two more bars, not in one line. So a frame with $j$ joints needs at least $2j - 3$ bars.</li>
+    <li>The count is not enough: the bars must also be in the right places. Two diagonals in one square leave its neighbour free to lean.</li>
+  </ol>
+</div>
+<h2>Maxwell counts the bars (1864)</h2>
+<p>Carpenters braced roofs with diagonals long before anyone could say how many were needed. In 1864 James Clerk Maxwell gave the answer as a count. A point in a plane has two coordinates, so $j$ joints have $2j$; three of them only say where the whole frame sits and how it is turned. That leaves $2j-3$ numbers that describe the shape, and every bar fixes one distance. Maxwell put it carefully: with that many lengths the shape is determined <i>if</i> the lengths are independent of each other, and he explained that extra bars crowded into one part of a frame do not help the rest. In 1978 Christopher Calladine wrote the correction as one tidy equation, which today is used far beyond buildings, from domes to crystals.</p>
+$$ b \ge 2j - 3 $$
+<span class="fx"><b>In words:</b> a flat frame with hinged joints needs at least this many bars to be rigid on its own. A triangle has 3 joints and needs 3 bars; a square has 4 joints and needs 5, which is why its four sides are not enough. In space every joint has three coordinates and the count becomes $3j - 6$.<span class="sym">$b$ — number of bars; $j$ — number of joints, all hinged</span></span>
+$$ b - (2j - 3) = s - m $$
+<span class="fx"><b>In words:</b> compare the bars you have with the bars you need. A shortage always means free motions. A surplus or an exact match proves nothing by itself, because a frame can have a redundant bar in one place and a free motion in another, and the two cancel in the count. To see $s$ and $m$ separately you need the frame's actual geometry: the lab works them out from the <a href="../../01-forces-loads/equilibrium/index.html">equilibrium</a> equations of all joints.<span class="sym">$m$ — number of independent ways the frame can move without changing any bar length (mechanisms); $s$ — number of independent sets of bar forces that balance each other with no load at all (states of self-stress), one for each redundant bar</span></span>
+<h2>Bracing a grid</h2>
+<p>Building frames are mostly rectangles, so the practical question is which rectangles to brace. For a plain grid of hinged squares there is a neat rule: with $r$ rows and $c$ columns of squares you need at least $r + c - 1$ braced squares, and they must link all rows and columns together. Think of each braced square as tying "its" row to "its" column; if you can get from any row or column to any other through such ties, the grid is rigid. Ethan Bolker and Henry Crapo worked this out in the 1970s, starting with the question of how to brace a one-storey building.</p>
+$$ N_{brace} = \frac{H}{\cos\theta} $$
+<span class="fx"><b>In words:</b> the diagonal of a braced bay carries the whole sideways push of that bay, and because it is sloped its force is larger than the push. At 45° it is 1.41 times the push; a steep brace in a tall narrow bay needs much more. Push from the other side and the pull becomes a squeeze of the same size.<span class="sym">$N_{brace}$ — force along the diagonal (kN); $H$ — horizontal push carried by the bay (kN); $\theta$ — angle of the diagonal from the horizontal</span></span>
+<h2>Where you meet it</h2>
+<p><a href="../../03-beams-columns-trusses/truss-method-of-joints/index.html">Trusses</a> are rows of triangles, and <a href="../../03-beams-columns-trusses/truss-forms/index.html">their patterns</a> differ only in how the triangles are arranged. Braced bays give a frame its stiffness against wind and earthquakes (<a href="../../06-earthquakes-wind/lateral-systems/index.html">lateral systems</a>), and a thin steel rod is enough if every bay has two, one for each direction, since a slender bar can pull but buckles when pushed. There are two other ways to stop a square from leaning: fill it with a stiff panel, as a plywood wall does, or make the corners themselves stiff, so that they cannot turn. That last way needs no diagonal, but it bends the bars: see <a href="../../03-beams-columns-trusses/portal-frames/index.html">portal frames</a>.</p>
+<div class="callout"><b>Pitfalls</b>"The count is right, so it stands" is the classic mistake: always look for a rectangle with no diagonal and no stiff corner. The opposite mistake is to think of a frame as safe because it holds one particular push. A leaning square holds a load that acts straight down its posts, until something nudges it. And a structure is not rigid during construction just because the finished one is: frames and roof trusses have fallen because the bracing was to be added later.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Taking out or cutting a diagonal in a wall, roof or frame, even a thin rod or strap that looks loose. As the lab shows, removing one bar can turn a rigid frame into a mechanism. Such changes need a structural engineer, and usually a permit; if you find a cut or missing brace, keep people away from the area and have it looked at.</div>
+<p><b>About the model.</b> A flat grid of 3 m squares with perfect hinges, straight weightless bars, a pin at the bottom left and a roller at the bottom right (3 reactions, just enough to hold the frame in place). Bars never buckle or stretch noticeably. The page finds the free motions from the equilibrium matrix, and when there are more bars than needed it shares the forces by assuming all bars have the same cross-section. The push is always 10 kN. Real joints are bolted or welded plates with some stiffness of their own; real frames are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start with "square, no diagonal": 4 joints, 4 bars, 5 needed. Press ▶ and it leans over. Click the faint diagonal: it locks, and that diagonal now carries 14.1 kN, which is 10 kN divided by cos 45°.</li>
+  <li>Choose "3 × 2 grid, 4 braces well placed": 21 bars, exactly the 21 needed, rigid. Click any brace to remove it: the count drops by one and part of the grid is free again.</li>
+  <li>Choose "same count, badly placed": also 21 bars for 21 needed, yet it moves. One bar is wasted (the amber ones hold each other), so one motion is free: $s = 1$ and $m = 1$.</li>
+  <li>In the badly placed grid, change the push to "down": the frame carries it, although it still has a free motion. A mechanism can look stable as long as nobody pushes it the wrong way.</li>
+</ul></div>
+<div class="refs">References: J. C. Maxwell, "On the calculation of the equilibrium and stiffness of frames", Philosophical Magazine 27 (1864); J. C. Maxwell, "On reciprocal figures, frames, and diagrams of forces", Transactions of the Royal Society of Edinburgh 26 (1870), section "On the degrees of freedom and constraint of frames"; C. R. Calladine, "Buckminster Fuller's 'tensegrity' structures and Clerk Maxwell's rules for the construction of stiff frames", International Journal of Solids and Structures 14 (1978); E. D. Bolker and H. Crapo, "Bracing rectangular frameworks. I", SIAM Journal on Applied Mathematics 36 (1979); S. Pellegrino and C. R. Calladine, "Matrix analysis of statically and kinematically indeterminate frameworks", International Journal of Solids and Structures 22 (1986).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- pin-jointed grid: mechanisms and self-stress from the equilibrium matrix ----
+const CELL = 3, PUSH = 10;
+const PRE = {
+  sq: { label: "square, no diagonal", nx: 1, ny: 1, d: [] },
+  sqd: { label: "square with one diagonal", nx: 1, ny: 1, d: ["0,0,/"] },
+  g0: { label: "3 × 2 grid, no braces", nx: 3, ny: 2, d: [] },
+  g4: { label: "3 × 2 grid, 4 braces well placed", nx: 3, ny: 2, d: ["0,0,/", "1,0,/", "2,0,\\", "0,1,/"] },
+  bad: { label: "3 × 2 grid, same count, badly placed", nx: 3, ny: 2, d: ["0,0,/", "0,0,\\", "1,0,/", "0,1,/"] },
+  x5: { label: "3 × 2 grid, 5 braces (one more than needed)", nx: 3, ny: 2, d: ["0,0,/", "1,0,/", "2,0,\\", "0,1,/", "2,1,\\"] },
+};
+const P = new L.Plot("#c", { height: 350, xlim: [-1.6, 4.6], ylim: [-1.1, 4.4], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const ui = L.controls("#ctl", {
+  pre: { type: "select", label: "start from", options: Object.fromEntries(Object.entries(PRE).map(([k, v]) => [k, v.label])), value: "sq" },
+  dir: { type: "select", label: "push of 10 kN (click a joint to move it)", options: { r: "to the right", l: "to the left", d: "down" }, value: "r" },
+  btns: { type: "buttons", items: [{ label: "▶ Push", primary: true, id: "play" }, { label: "Reset the bars", onClick: () => { load(); draw(); } }] },
+}, (k) => { if (k === "pre") load(); else analyse(); draw(); });
+let G = null, on = [], pj = 2, R = null, pose = 0.45;
+function makeGrid(nx, ny) {                                                 // joints and all possible bars
+  const J = [], C = [], id = (i, j) => j * (nx + 1) + i;
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) J.push([i * CELL, j * CELL]);
+  for (let j = 0; j <= ny; j++) for (let i = 0; i < nx; i++) C.push({ a: id(i, j), b: id(i + 1, j), k: "h" });
+  for (let j = 0; j < ny; j++) for (let i = 0; i <= nx; i++) C.push({ a: id(i, j), b: id(i, j + 1), k: "v" });
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { C.push({ a: id(i, j), b: id(i + 1, j + 1), k: i + "," + j + ",/" }); C.push({ a: id(i + 1, j), b: id(i, j + 1), k: i + "," + j + ",\\" }); }
+  // free coordinates: all but x,y of joint 0 (pin) and y of joint nx (roller)
+  const dof = []; J.forEach((q, n) => [0, 1].forEach((c) => { if (n === 0 || (n === nx && c === 1)) return; dof.push([n, c]); }));
+  return { nx, ny, J, C, dof };
+}
+const eqm = (g, X, bars) => g.dof.map(([n, c]) => bars.map((q) => {          // free coordinates x bars, entries = direction cosines
+  if (q.a !== n && q.b !== n) return 0; const A = X[q.a], B = X[q.b], l = Math.hypot(B[0] - A[0], B[1] - A[1]); return (q.a === n ? -1 : 1) * (B[c] - A[c]) / l; }));
+function nullOf(M) { const e = L.eigSym(M), out = []; e.values.forEach((v, k) => { if (v < 1e-7) out.push(M.map((_, i) => e.vectors[i][k])); }); return out; }
+const gram = (A) => A.map((r) => A.map((q) => { let s = 0; for (let k = 0; k < r.length; k++) s += r[k] * q[k]; return s; }));
+const put = (g, X, d, f) => { const Y = X.map((q) => q.slice()); g.dof.forEach(([n, c], i) => { Y[n][c] += f * d[i]; }); return Y; };
+function study(g, bars, f) {                                                 // f = load on the free coordinates (kN)
+  const A = eqm(g, g.J, bars), F = g.dof.length, Z = bars.length ? nullOf(gram(A)) : L.range(F).map((i) => L.range(F).map((k) => +(i === k)));
+  const m = Z.length, s = bars.length - (F - m), len = bars.map((q) => L.norm([g.J[q.b][0] - g.J[q.a][0], g.J[q.b][1] - g.J[q.a][1]]));
+  const c = Z.map((z) => L.dot(z, f)), work = Math.sqrt(L.sum(c.map((v) => v * v))) / PUSH;
+  const wasted = bars.map(() => false); if (s > 0) nullOf(gram(L.T(A))).forEach((z) => z.forEach((v, i) => { if (Math.abs(v) > 1e-4) wasted[i] = true; }));
+  let N = null; if (work < 1e-5) {                                           // the load does not push along a free motion: bar forces exist
+    const K = A.map((r) => A.map((q) => { let t = 0; for (let k = 0; k < r.length; k++) t += r[k] * q[k] / len[k]; return t; }));
+    Z.forEach((z) => { for (let i = 0; i < F; i++) for (let k = 0; k < F; k++) K[i][k] += z[i] * z[k]; });
+    const u = L.solve(K, f); N = bars.map((_, k) => { let t = 0; for (let i = 0; i < F; i++) t += A[i][k] * u[i]; return t / len[k]; }); }
+  // finite motion: follow the free direction, pulling the bar lengths back to their true values after every small step
+  let path = null, small = false;
+  if (m) { let d = L.range(F).map((i) => L.sum(Z.map((z, k) => z[i] * (work < 1e-5 ? (k === 0 ? 1 : 0) : c[k])))); const nm = L.norm(d); d = d.map((v) => v / nm); let hi = Math.max(...d.map(Math.abs));
+    path = [g.J]; let X = g.J; const ds = 0.09;
+    for (let it = 0; it < 18; it++) { const Zk = nullOf(gram(eqm(g, X, bars))); let q = L.range(F).map(() => 0); Zk.forEach((z) => { const t = L.dot(z, d); q = q.map((v, i) => v + t * z[i]); }); const n1 = L.norm(q); if (n1 < 0.3) { small = it < 3; break; } d = q.map((v) => v / n1); hi = Math.max(...d.map(Math.abs));
+      let Y = put(g, X, d, ds / hi), bad = 1;
+      for (let r = 0; r < 5; r++) { const B = eqm(g, Y, bars), er = bars.map((b, k) => len[k] - L.norm([Y[b.b][0] - Y[b.a][0], Y[b.b][1] - Y[b.a][1]])); bad = Math.max(...er.map(Math.abs)); if (bad < 1e-7) break; const M = gram(B); M.forEach((row, i) => { row[i] += 1e-7; }); Y = put(g, Y, L.solve(M, B.map((row) => L.dot(row, er))), 1); }
+      if (bad > 1e-3) { small = it < 3; break; } X = Y; path.push(X); }
+    if (small) path = L.range(6).map((i) => put(g, g.J, d, 0.04 * i / hi)); }
+  return { m, s, N, work, wasted, path, small, len };
+}
+function loadVec(g, n, dir) { const f = g.dof.map(() => 0); g.dof.forEach(([j, c], i) => { if (j === n) { if (c === 0 && dir !== "d") f[i] = dir === "r" ? PUSH : -PUSH; if (c === 1 && dir === "d") f[i] = -PUSH; } }); return f; }
+const curBars = () => G.C.filter((_, i) => on[i]);
+function analyse() { R = study(G, curBars(), loadVec(G, pj, ui.v.dir)); R.bars = curBars(); }
+function load() { const p = PRE[ui.v.pre]; G = makeGrid(p.nx, p.ny); on = G.C.map((c) => c.k === "h" || c.k === "v" || p.d.includes(c.k)); pj = p.ny * (p.nx + 1); pose = 0.45; P.setLimits([-1.7, p.nx * CELL + 1.7], [-1.1, p.ny * CELL + 1.3]); analyse(); }
+const at = (path, q) => { const u = L.clamp(q, 0, 1) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(u)), t = u - i; return i < 0 ? path[0] : path[i].map((a, n) => [L.lerp(a[0], path[i + 1][n][0], t), L.lerp(a[1], path[i + 1][n][1], t)]); };
+const moving = () => R.m > 0 && R.work >= 1e-5;
+const shape = () => (moving() ? at(R.path, pose) : G.J);
+function draw() {
+  const X = shape(), c = P.ctx, mv = moving(), ink = L.col("ink"), wid = G.nx === 1 ? 7 : 5;
+  P.clear();
+  G.C.forEach((q, i) => { if (on[i]) return; P.line([X[q.a][0], X[q.b][0]], [X[q.a][1], X[q.b][1]], { color: L.col("ink2"), width: 1.2, dash: [2, 6], alpha: 0.6 }); });
+  if (mv) R.bars.forEach((q) => P.line([G.J[q.a][0], G.J[q.b][0]], [G.J[q.a][1], G.J[q.b][1]], { color: L.col("ink2"), width: 1.2, dash: [5, 4], alpha: 0.55 }));
+  R.bars.forEach((q, i) => { const xs = [X[q.a][0], X[q.b][0]], ys = [X[q.a][1], X[q.b][1]]; if (R.wasted[i]) P.line(xs, ys, { color: L.col("s4"), width: wid + 7, alpha: 0.38 });
+    const n = R.N ? R.N[i] : 0, z = Math.abs(n) < 0.05; P.line(xs, ys, { color: !R.N ? ink : z ? L.col("ink2") : L.col(n > 0 ? "s1" : "s8"), width: !R.N || z ? 3 : 3 + (wid - 3) * Math.min(1, Math.abs(n) / 14) + 0.5 }); });
+  if (R.N) R.bars.forEach((q, i) => { const n = R.N[i]; if (Math.abs(n) < 0.05) return; const dg = q.k.length > 1, t = dg ? 0.3 : 0.5; P.text((n > 0 ? "+" : "−") + Math.abs(n).toFixed(1), L.lerp(X[q.a][0], X[q.b][0], t), L.lerp(X[q.a][1], X[q.b][1], t), { size: 11.5, weight: 700, color: L.col(n > 0 ? "s1" : "s8"), align: "center", dy: q.k === "h" ? -11 : 0, dx: q.k === "v" ? 18 : 0 }); });
+  // supports
+  [0, G.nx].forEach((n, k) => { const x = P.X(X[n][0]), y = P.Y(X[n][1]) + 6; c.save(); c.strokeStyle = L.col("ink2"); c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 10, y + 15); c.lineTo(x + 10, y + 15); c.closePath(); c.stroke(); if (k) { c.beginPath(); c.arc(x - 5, y + 19, 3, 0, 7); c.arc(x + 5, y + 19, 3, 0, 7); c.stroke(); } c.beginPath(); c.moveTo(x - 16, y + (k ? 23 : 16)); c.lineTo(x + 16, y + (k ? 23 : 16)); c.stroke(); c.restore(); });
+  X.forEach((q) => P.dot(q[0], q[1], { r: 5.5, color: L.col("surface"), stroke: ink })); X.forEach((q) => P.marker(q[0], q[1], { r: 5, color: ink }));
+  const q = X[pj], dx = ui.v.dir === "r" ? 1 : ui.v.dir === "l" ? -1 : 0, dy = ui.v.dir === "d" ? 1 : 0, l = 0.95, o = 0.17;
+  P.arrow(q[0] - dx * (l + o), q[1] + dy * (l + o), q[0] - dx * o, q[1] + dy * o, { color: L.col("s2"), width: 4, head: 12 });
+  P.text("10 kN", q[0] - dx * (l + o) * 0.65, q[1] + dy * (l + o), { size: 12, weight: 700, color: L.col("s2"), align: "center", dy: dy ? -9 : -15 });
+  const need = 2 * G.J.length - 3, b = R.bars.length;
+  const verdict = R.m === 0 ? (R.s ? "rigid, with " + R.s + " bar" + (R.s > 1 ? "s" : "") + " to spare" : "rigid, no bar to spare") : mv ? (R.small ? "shakes: a very small free motion" : "a mechanism: it moves") : "holds this push, but can still move";
+  L.readout("#ro", { "joints j": G.J.length, "bars b": b, "bars needed, 2j − 3": need, "free motions m": R.m, "redundant bars s": R.s, "largest bar force": R.N ? L.fmt(Math.max(0, ...R.N.map(Math.abs)), 1) + " kN" : "no balance", "verdict": verdict });
+}
+P.ondraw = draw;
+P.interact({ click: (x, y) => { const X = shape(), jn = P.nearest(X, x, y, 13); if (jn >= 0) { if (jn !== 0) { pj = jn; analyse(); draw(); } return; }
+  let best = -1, bd = 0.42; G.C.forEach((q, i) => { const A = X[q.a], B = X[q.b], vx = B[0] - A[0], vy = B[1] - A[1], t = L.clamp(((x - A[0]) * vx + (y - A[1]) * vy) / (vx * vx + vy * vy), 0, 1), d = Math.hypot(x - A[0] - t * vx, y - A[1] - t * vy); if (d < bd) { bd = d; best = i; } });
+  if (best >= 0) { on[best] = !on[best]; pose = 0.45; analyse(); draw(); } } });
+L.legend("#leg", [{ label: "bar pulled", color: L.col("s1"), kind: "line" }, { label: "bar squeezed", color: L.col("s8"), kind: "line" }, { label: "redundant group of bars", color: L.col("s4"), kind: "box" }, { label: "click to add or remove a bar", color: L.col("ink2"), kind: "dash" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt += dt; pose = moving() ? 0.5 - 0.5 * Math.cos(tt * 2.1) : 0.45; draw(); if (tt >= 4 * Math.PI / 2.1) { tt = 0; pose = 0.45; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Push", "⏸ Pause"]);
+function init() { tt = 0; load(); }
+
+// ---- mechanism flow: one square of 3 m, then its neighbour ----
+(() => {
+  const a = 3, bar = (g, A, B, c, lw = 5) => g.line([A, B], { color: c || "ink", lw }), pin = (g, q, t) => g.dot(q[0], q[1], 6, { tone: t || "surface", stroke: "ink" });
+  const sq = (g, deg) => { const s = Math.min(g.H * 0.56, g.W * 0.34), x0 = g.W * 0.33, y0 = g.H * 0.84, f = deg * Math.PI / 180, dx = s * Math.sin(f), dy = s * Math.cos(f); return { s, p: [[x0, y0], [x0 + s, y0], [x0 + s + dx, y0 - dy], [x0 + dx, y0 - dy]] }; };
+  const frame = (g, q, c) => { const p = q.p; [[0, 1], [1, 2], [2, 3], [3, 0]].forEach(([i, j]) => bar(g, p[i], p[j], c)); };
+  const push = (g, q, al = 1) => { const A = q.p[3]; g.arrow(A[0] - 74, A[1], A[0] - 12, A[1], { color: g.a("s2", al), lw: 4, head: 11 }); g.text(A[0] - 48, A[1] - 15, "10 kN", { color: "s2", bold: true, size: 12.5, align: "center", alpha: al }); };
+  const D = (deg) => [2 * a * Math.cos((90 - deg) / 2 * Math.PI / 180), 2 * a * Math.sin((90 - deg) / 2 * Math.PI / 180)];
+  const f2 = (v) => v.toFixed(2);
+  const steps = [
+    { how: 0, title: "Four bars lean", dur: 4, text: "Four bars of 3 m, hinged at the corners. A push at the top makes the square lean by 10°, and every bar is still exactly 3 m long.",
+      draw(g, p) { const t = 10 * g.seg(p, 0.15, 0.85), q = sq(g, t); g.line([...sq(g, 0).p, sq(g, 0).p[0]], { color: "axis", lw: 1.5, dash: [5, 4] }); frame(g, q); q.p.forEach((x) => pin(g, x)); push(g, q); g.chip(q.p[1][0] + 34, (q.p[1][1] + q.p[2][1]) / 2, "bars: 3 m, always", { align: "left", tone: "s1" }); } },
+    { how: 1, title: "The diagonals change", dur: 4.5, text: "Both diagonals start at 4.24 m. At 10° of lean one has grown to " + f2(D(10)[0]) + " m and the other has shrunk to " + f2(D(10)[1]) + " m. The lean and the diagonals go together: no change of diagonal, no lean.",
+      draw(g, p) { const t = 10 * g.seg(p, 0.1, 0.85), q = sq(g, t), d = D(t); g.line([q.p[0], q.p[2]], { color: "s1", lw: 2.5, dash: [7, 5] }); g.line([q.p[1], q.p[3]], { color: "s8", lw: 2.5, dash: [7, 5] }); frame(g, q, "ink2"); q.p.forEach((x) => pin(g, x)); g.chip(q.p[2][0] + 14, q.p[2][1] + 4, f2(d[0]) + " m", { tone: "s1", align: "left" }); g.chip(q.p[3][0] - 14, q.p[3][1] + 4, f2(d[1]) + " m", { tone: "s8", align: "right" }); } },
+    { how: 2, title: "One diagonal bar locks it", dur: 4.5, text: "A bar along the diagonal keeps it at 4.24 m, so the lean is impossible. The 10 kN push becomes a pull of 14.1 kN along the diagonal and a squeeze of 10 kN in the right-hand post.",
+      draw(g, p) { const q = sq(g, 0), k = g.seg(p, 0, 0.35), f = g.seg(p, 0.45, 0.85), m = [g.lerp(q.p[0][0], q.p[2][0], k), g.lerp(q.p[0][1], q.p[2][1], k)]; frame(g, q, "ink2"); if (f > 0) { bar(g, q.p[1], q.p[2], g.a("s8", f), 7); bar(g, q.p[2], q.p[3], g.a("s8", f), 7); } bar(g, q.p[0], m, f > 0.5 ? "s1" : "ink", 7); q.p.forEach((x) => pin(g, x)); push(g, q, g.seg(p, 0.35, 0.5));
+        g.chip((q.p[0][0] + q.p[2][0]) / 2, (q.p[0][1] + q.p[2][1]) / 2, "+14.1 kN", { tone: "s1", alpha: f }); g.chip(q.p[1][0] + 14, (q.p[1][1] + q.p[2][1]) / 2, "−10 kN", { tone: "s8", align: "left", alpha: f }); g.chip((q.p[2][0] + q.p[3][0]) / 2, q.p[2][1] - 18, "−10 kN", { tone: "s8", alpha: f }); } },
+    { how: 3, title: "Two bars per new joint", dur: 5, text: "Start with a triangle: 3 joints, 3 bars. Every new joint is held by two new bars, so 4 joints need 5 bars, 5 need 7 and 6 need 9: always $2j - 3$.",
+      draw(g, p) { const s = Math.min(g.W * 0.2, g.H * 0.5), x0 = g.W * 0.5 - s * 1.35, y0 = g.H * 0.8, T = [[0, 0], [1, 0], [0.5, 0.87], [1.5, 0.87], [2, 0], [2.5, 0.87]].map(([x, y]) => [x0 + x * s, y0 - y * s]), n = Math.min(3, Math.floor(p * 4)), B = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [3, 5], [4, 5]];
+        B.slice(0, 3 + 2 * n).forEach(([i, j], k) => bar(g, T[i], T[j], n > 0 && k >= 1 + 2 * n ? "s3" : "ink", 5)); T.slice(0, 3 + n).forEach((x, k) => pin(g, x, n > 0 && k === 2 + n ? "s3" : null)); g.chip(g.W / 2, g.H * 0.13, (3 + n) + " joints: " + (3 + 2 * n) + " bars", { tone: "s1", size: 15 }); } },
+    { how: 4, title: "Right count, wrong place", dur: 5, text: "Six joints need 9 bars, and here there are 9. But both diagonals sit in the left square, where one of them is wasted, so the right square still leans.",
+      draw(g, p) { const s = Math.min(g.H * 0.5, g.W * 0.26), x0 = g.W * 0.5 - s, y0 = g.H * 0.84, t = 11 * g.seg(p, 0.25, 0.9) * Math.PI / 180;
+        // the left square stays; the right square's far post leans and its top bar follows
+        const A = [x0, y0], B = [x0 + s, y0], C = [x0 + s, y0 - s], D0 = [x0, y0 - s], E = [x0 + 2 * s * 1 - s * (1 - 1), y0], h = [x0 + 2 * s, y0];
+        const Er = [B[0] + s * Math.cos(t), B[1] - s * Math.sin(t)], Fr = [C[0] + s * Math.cos(t), C[1] - s * Math.sin(t)];
+        g.line([B, h, [h[0], h[1] - s], C], { color: "axis", lw: 1.5, dash: [5, 4] });
+        [[A, B], [B, C], [C, D0], [D0, A]].forEach(([u, v]) => bar(g, u, v)); [[A, C], [B, D0]].forEach(([u, v]) => bar(g, u, v, "s4", 7)); [[B, Er], [Er, Fr], [Fr, C]].forEach(([u, v]) => bar(g, u, v)); [A, B, C, D0, Er, Fr].forEach((x) => pin(g, x));
+        g.chip(x0 + s / 2, y0 - s - 24, "one bar too many", { tone: "s4" }); g.chip(x0 + s * 1.55, y0 - s - 34, "one bar too few", { tone: "s8" }); g.arrow(Er[0] + 22, y0 - 4, Er[0] + 22, y0 - 58, { p: g.seg(p, 0.1, 0.4), color: "s2", lw: 4, head: 11 }); } },
+  ];
+  L.flow({ title: "Watch a square become a structure", steps, height: (w) => Math.max(290, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

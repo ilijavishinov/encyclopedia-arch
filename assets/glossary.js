@@ -87,7 +87,7 @@
   G("abutment", "The heavy support at the end of an arch, vault or bridge that takes its vertical load and horizontal thrust.", "arches-thrust-line");
   G("intrados|extrados", "The inner (lower) and the outer (upper) curved surfaces of an arch.", "arches-thrust-line");
   G("springing", "The point or level where an arch starts to curve up from its support.", "arches-thrust-line");
-  G("haunch|haunches", "The parts of an arch roughly halfway between the springing and the crown.", "arches-thrust-line");
+  G("haunch|haunches", "In an arch, the parts roughly halfway between the springing and the crown. In a steel or concrete frame, a deepened end of a beam or rafter where it meets the column, placed where the bending moment is largest.", "arches-thrust-line");
   G("safe theorem|lower bound theorem", "Heyman's rule for masonry: if any line of thrust in balance with the loads fits inside the arch everywhere, the arch is safe from collapse.", "arches-thrust-line");
   G("collapse mechanism|four-hinge mechanism", "The way a masonry arch fails: joints open as hinges where the line of thrust reaches the edge, and with four hinges the pieces can move.", "arches-thrust-line");
   G("bearing capacity|ultimate bearing capacity", "The pressure under a footing at which the soil fails in shear and the footing plunges.", "bearing-capacity");
@@ -421,6 +421,38 @@
   G("nickel sulphide|nickel sulfide|nickel sulphide inclusion", "A tiny impurity in glass that can slowly grow and make a toughened pane shatter without warning; a heat-soak test finds most of them.", "glass");
   G("float process", "The way flat glass is made: molten glass spreads on a bath of liquid tin and comes out flat on both sides.", "glass");
   G("membrane action", "The extra stiffness and strength of a thin plate that has bowed so far that it also stretches, like a drum skin.", "glass");
+
+  G("portal frame|portal frames", "A frame of two columns and a beam or a pair of sloping rafters joined by rigid corners, so it resists sideways loads by bending and keeps a wide opening free of diagonals.", "portal-frames");
+  G("rigid joint|rigid corner|rigid joints", "A joint between members that keeps the angle between them unchanged under load, so it passes bending moment from one member to the other.", "portal-frames");
+  G("Vierendeel girder|Vierendeel truss", "A girder made only of rectangles, with no diagonals, that relies on stiff corners and bending in its members (Arthur Vierendeel, 1896).", "portal-frames");
+  G("moment distribution|moment distribution method", "Hardy Cross's hand method (1930) for frames with rigid joints: lock every joint, then release them one at a time and share out the unbalanced moments until they settle.", "portal-frames");
+  G("triangulation|triangulated frame|triangulated", "Bracing a frame by dividing it into triangles, which cannot change shape unless a bar changes length, so the frame is rigid with hinged joints.", "triangulation");
+  G("Maxwell's rule|Maxwell's counting rule", "A flat frame with j hinged joints needs at least 2j − 3 bars to be rigid on its own (3j − 6 in space); Maxwell, 1864. The count is necessary but not sufficient.", "triangulation");
+  G("state of self-stress|self-stress", "A set of bar forces in a frame that balance each other with no load at all; each one marks a redundant bar.", "triangulation");
+  G("redundant bar|redundant member", "A bar that could be removed without the frame becoming a mechanism; its force depends on the stiffness of the bars around it.", "triangulation");
+  G("one-way slab|one-way spanning", "A slab that carries its load in one direction only, to two opposite supports, like a wide beam; also the middle of a panel more than about twice as long as wide.", "slabs");
+  G("two-way slab|two-way spanning", "A slab supported on all four edges that carries its load in both directions, mostly along the shorter span.", "slabs");
+  G("plate stiffness|flexural rigidity of a plate", "The bending stiffness of a slab per metre of width, D = E h³ / (12 (1 − ν²)); thickness enters as a cube.", "slabs");
+  G("twisting moment|torsional moment in a slab", "The moment that twists a slab as neighbouring strips bend by different amounts; it couples the two directions and makes a two-way slab stiffer than crossing strips.", "slabs");
+  G("bolt group", "Several bolts that together connect two parts; an off-centre load makes the bolts far from the group's middle carry the most.", "connections");
+  G("elastic method for bolt groups|elastic method", "Sharing an off-centre load among bolts as a direct part P/n plus a twisting part proportional to each bolt's distance from the middle of the group; simple and on the safe side.", "connections");
+  G("instantaneous centre of rotation|instantaneous center of rotation", "A more realistic method for bolt groups under an off-centre load: the plate turns about a point found by trial, and the bolts' forces follow their measured load-slip curves.", "connections");
+  G("nominally pinned joint|simple connection|nominally pinned", "A joint that passes shear but so little moment that the member can be designed as if hinged; under EN 1993-1-8 its stiffness is at most 0.5 E I / L.", "connections");
+  G("semi-rigid joint|semi-rigid connection", "A joint between a hinge and a rigid corner, whose rotational stiffness must be included in the analysis as a spring.", "connections");
+  G("moment connection|moment-resisting connection|moment joint", "A joint designed to pass bending moment as well as shear, such as an extended end plate or a welded joint.", "connections");
+  G("rotational stiffness|joint stiffness", "The moment needed to turn a joint by one radian (kNm per radian); compared with E I / L of the beam it decides whether the joint acts as a hinge or a rigid corner.", "connections");
+  G("fin plate|fin plate connection", "A single plate welded to a column or beam and bolted through the web of the supported beam; the usual nominally pinned connection in British practice.", "connections");
+  G("end plate|extended end plate|full depth end plate", "A plate welded across the end of a beam and bolted to the column; partial-depth plates act as hinges, extended and stiffened ones as moment connections.", "connections");
+  G("high-strength bolt|preloaded bolt|high-strength bolts", "A heat-treated steel bolt (for example class 8.8 or 10.9) strong enough to be tightened hard, clamping plates together; it replaced rivets from the 1950s.", "connections");
+  G("rivet|riveted joint|rivets", "A hot steel or iron pin hammered into matching holes, which shrinks as it cools and clamps the plates; the standard joint of iron and steel structures before high-strength bolts.", "connections");
+  G("shear plane", "A plane through which a bolt is sheared when the plates it joins slide past each other; a bolt joining three plates has two.", "connections");
+  G("suspension bridge|suspension bridges", "A bridge whose deck hangs from cables draped over towers and anchored at both ends; the cables carry the load in tension.", "cables");
+  G("sag ratio|sag-to-span ratio", "The sag of a cable divided by its span; suspension bridges usually use about 1/12 to 1/8, and the pull grows as the ratio shrinks.", "cables");
+  G("cable-stayed bridge", "A bridge whose deck is held by straight cables running from the towers directly to points along the deck.", "cables");
+  G("backstay|backstays", "The part of a suspension or guyed structure's cable that runs from the top of a tower down to an anchorage, balancing the pull of the main span.", "cables");
+  G("anchor block|cable anchorage", "A massive block of concrete, or anchoring into rock, that holds the end of a main cable against its full horizontal pull.", "cables");
+  G("cable-net roof|cable net", "A roof of crossing cables that curve in opposite directions and are pulled against each other, so the net is stiff despite its light weight.", "cables");
+  G("guy wire|guy cable", "A tensioned cable that steadies a mast, pole or tower by tying it back to an anchor in the ground.", "cables");
 
   window.GLOSSARY = out;
 })();

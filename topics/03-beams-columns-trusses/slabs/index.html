@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-way &amp; two-way slabs</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="slabs">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Lay a plank across two bricks and stand on it: it bends along its length, like a beam. A floor slab resting on two walls does the same. It is just a very wide beam, and all of its load travels one way, across to the two walls: a <b>one-way slab</b>. Now rest the same slab on four walls. Every bit of load suddenly has a choice: it can travel to the near walls or to the far ones. It goes both ways, but mostly the short way, because a short strip of slab is far stiffer than a long one. That is a <b>two-way slab</b>. A square panel supported all round sags only a third as much as the same panel on two edges, so it can be thinner, while in the middle of a long, narrow panel the slab behaves almost as if its two far ends were not there.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A load on a slab has to travel sideways to a support, and the slab carries it there by bending.</li>
+    <li>Supported on two opposite edges, the only way out is across the gap: the slab bends like a wide beam and every kilonewton goes to those two edges.</li>
+    <li>Supported on all four edges, picture two strips crossing at the middle, one in each direction. Where they cross they must sag by the same amount.</li>
+    <li>A strip's sag grows with the fourth power of its span, so the short strip is much stiffer and takes most of the load.</li>
+    <li>A real slab is more than two strips: neighbouring strips also twist against each other, which makes it stiffer still. Once a panel is about twice as long as it is wide, its middle works almost like a one-way strip; only the parts near the short edges still send their load there.</li>
+  </ol>
+</div>
+<h2>From Sophie Germain to the concrete floor</h2>
+<p>How a flat plate bends was one of the hard problems of the early 19th century. The Paris Academy set a prize for a theory of vibrating plates. Sophie Germain's entry of 1811 did not win, but Joseph-Louis Lagrange used it to write down the correct fourth-order equation, now named after both of them, and Germain's third entry won the prize in 1816: the first prize the Academy gave to a woman. In 1820 Claude-Louis Navier solved the case that matters for floors: a rectangular plate resting on all four edges under any load, written as a sum of sine waves. Gustav Kirchhoff put the theory on its modern footing in 1850. A century later reinforced concrete had made such plates the ordinary floor of most buildings, and engineers still use the same equation, today mostly through computer programs that cut the slab into small pieces, as this lab does.</p>
+$$ \delta = \frac{5\,q\,L^4}{384\,D}, \qquad D = \frac{E\,h^3}{12\,(1-\nu^2)} $$
+<span class="fx"><b>In words:</b> a strip of slab one metre wide, resting on two edges, sags like a <a href="../../03-beams-columns-trusses/beam-deflection/index.html">simply supported beam</a>. The span enters as its fourth power: a strip twice as long sags sixteen times as much. Thickness enters as a cube, so a slab 25 % thinner sags about 2.4 times as much. $D$ is the slab's bending stiffness per metre of width; the small factor $1-\nu^2$ appears because a slab, unlike a narrow beam, cannot freely widen and narrow as it bends.<span class="sym">$\delta$ — sag at mid-span (m); $q$ — load per square metre, including the slab's own weight (kN/m²); $L$ — span (m); $D$ — plate stiffness (kNm); $E$ — Young's modulus of the concrete (kN/m²); $h$ — thickness (m); $\nu$ — Poisson's ratio, about 0.2 for concrete</span></span>
+$$ \frac{q_x}{q} = \frac{L_y^4}{L_x^4 + L_y^4} $$
+<span class="fx"><b>In words:</b> the crossing-strips picture. Split the load into a part $q_x$ carried by the strip along $x$ and a part $q_y$ carried along $y$, and demand that both strips sag the same at the crossing. Because sag goes with the fourth power of span, the short direction wins by a lot: for a 6 m by 9 m panel it takes $9^4/(6^4+9^4) = 83.5\%$ of the load. It shows why a ratio of 2 is the usual dividing line: there the strips give the short way 94 %. But it is a rough model. It ignores twisting, so the lab's plate sags less than the strips predict, and it says nothing about how the load reaches the edges, which follows a simpler pattern (below).<span class="sym">$q_x$ — share of the load carried along $x$, to the two edges at the ends of the $x$ span (kN/m²); $L_x, L_y$ — the two spans (m)</span></span>
+$$ \frac{\partial^4 w}{\partial x^4} + 2\,\frac{\partial^4 w}{\partial x^2\,\partial y^2} + \frac{\partial^4 w}{\partial y^4} = \frac{q}{D} $$
+<span class="fx"><b>In words:</b> the plate equation of Germain and Lagrange. The first and last terms are the two families of strips bending, each like a beam. The middle term is what the strips leave out: the twisting of the slab, which ties every strip to its neighbours. That coupling is why a real two-way slab sags less than the crossing strips predict. The lab solves this equation on a grid of up to 28 by 28 points.<span class="sym">$w$ — downward deflection at the point $(x, y)$ (m); $x, y$ — position in the panel (m)</span></span>
+$$ w_{max} = \alpha\,\frac{q\,a^4}{D} $$
+<span class="fx"><b>In words:</b> Navier's result in the form of the classic tables: the largest sag of a simply supported panel is a pure number $\alpha$ times the load, the fourth power of the short span and one over the stiffness. A strip on two edges has $\alpha = 5/384 = 0.0130$. A square panel on four edges has $\alpha = 0.00406$, less than a third as much; a panel twice as long as wide has $0.0101$, already close to the strip. The lab's grid reproduces these numbers.<span class="sym">$\alpha$ — sag coefficient, depends only on the panel's shape and edges; $a$ — the shorter span (m)</span></span>
+<h2>When is a slab one-way?</h2>
+<p>Eurocode 2 (EN 1992-1-1, clause 5.3.1) says that a slab carrying mainly evenly spread load may be treated as one-way spanning if it has two free, roughly parallel edges, or if it is the central part of a roughly rectangular slab supported on four edges whose longer span is more than twice the shorter. American design guides use the same ratio of 2. The lab lets you check the rule. At a ratio of 2 the middle of a simply supported panel sags 78 % as much as a wide beam over the short span, and its moment across the short span is 80 % of the wide beam's, so designing that part as one-way is slightly on the safe side. The short edges still collect the load near them, 26.6 % of the total here, so the walls or beams under them are never without load. A two-way slab needs reinforcing bars in both directions. The bars for the short span, which carry the larger moment, are usually placed in the outer layer, where they sit furthest from the opposite face and work hardest (see <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a>). Over a support where the slab continues into the next panel, the moment changes sign and the bars move to the top, as in a <a href="../../03-beams-columns-trusses/continuous-beams/index.html">continuous beam</a>.</p>
+<p>The same idea runs through the whole floor. A one-way slab hands its load to two beams or walls; a two-way slab hands it to all four, and the load reaching each edge is close to the simple 45° rule: draw lines at 45° from the corners, and each edge collects the area next to it, a triangle for each short edge and a trapezoid for each long one. For a 6 m by 9 m panel the two triangles hold a third of the load; the lab's plate sends 35.4 % to the short edges. That rule is the basis of the <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas</a> used to work out the load on each beam, and the first link in the building's <a href="../../01-forces-loads/load-paths/index.html">load path</a>.</p>
+<div class="callout"><b>Pitfalls</b>"Supported" means resting on something much stiffer than the slab, such as a wall or a deep beam. A slab on slender beams sags together with them and sends more load along the stiffer direction than this lab shows. The corners of a two-way slab resting freely on its walls try to curl up as the middle sags, so they must be held down by the walls above or reinforced with extra bars top and bottom; otherwise they crack diagonally. And the lab's sag is the short-term figure for uncracked concrete: real slabs crack and creep, and their long-term sag is usually several times larger. Deflection, not strength, very often decides how thick a slab must be.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Cutting a new opening in a floor slab, coring large holes for pipes, or removing a wall or beam that a slab rests on. Taking away an edge support can turn a two-way slab into a one-way slab with three times the sag and moments it was never reinforced for. Post-tensioned slabs contain steel tendons under very high tension that can injure or kill when cut. This page explains how slabs carry load; such changes need a structural engineer, a scan of the slab and usually a permit.</div>
+<p><b>About the model.</b> A thin, uncracked concrete plate (Kirchhoff plate theory) with E = 30 GPa and ν = 0.2, under a uniform load that includes its own weight, solved by finite differences on a grid of up to 28 squares per side. Supported edges are rigid lines. "Fixed" means fully clamped, as in a slab continuing over a stiff support into identical neighbouring panels. With two free edges the slab is computed as a wide beam (cylindrical bending), ignoring the slight extra sag at free edges from Poisson's ratio. The load shares are the shear forces arriving at each edge; the small forces that hold down the corners are left out. Cracking, creep, reinforcement and all code factors are left out too: real slabs are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 6 m by 6 m panel, 200 mm thick, 10 kN/m², simply supported on all four edges. Each edge receives a quarter of the load and the slab sags 2.5 mm. Choose "top and bottom edges only": the same slab now spans 6 m as a wide beam and sags 8.1 mm, 3.2 times as much.</li>
+  <li>Back on four edges, set the span along y to 9 m. The middle sags 4.8 mm, 59 % of the wide beam, while the crossing strips predict 6.8 mm. The short edges receive 35.4 %, close to the third that the 45° triangles hold.</li>
+  <li>Set it to 12 m, twice the width: the sag is 6.3 mm, 78 % of the wide beam: the middle is nearly one-way. The short edges still receive 26.6 % (the 45° triangles: 25 %). Press ▶ to watch the panel stretch.</li>
+  <li>Back at 6 m by 6 m, choose "fixed": the sag drops to 0.8 mm, and the largest moment is no longer in the middle (7.6 kNm per metre) but at the middle of each edge (18.4 kNm per metre, bending the other way).</li>
+  <li>Make the simply supported slab 150 mm thick: the sag rises from 2.5 to 6 mm, by the cube of 200/150.</li>
+</ul></div>
+<div class="refs">References: S. Timoshenko and S. Woinowsky-Krieger, "Theory of Plates and Shells" (McGraw-Hill, 2nd ed. 1959), chapter on simply supported rectangular plates (Navier's solution) and its tables of deflection coefficients; G. Kirchhoff, "Über das Gleichgewicht und die Bewegung einer elastischen Scheibe", Journal für die reine und angewandte Mathematik 40 (1850); L. L. Bucciarelli and N. Dworsky, "Sophie Germain: An Essay in the History of the Theory of Elasticity" (Reidel, 1980); EN 1992-1-1, Eurocode 2: Design of concrete structures, clause 5.3.1; A. H. Nilson, D. Darwin and C. W. Dolan, "Design of Concrete Structures" (McGraw-Hill), chapters on slabs; R. Szilard, "Theories and Applications of Plate Analysis" (Wiley, 2004), finite-difference methods.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- thin plate (Kirchhoff) on a finite-difference grid: uncracked concrete, uniform load ----
+const E = 30e6, NU = 0.2;                                                    // kN/m², Poisson's ratio
+const PRE = {
+  ss4: { label: "all four edges, simply supported", e: "ssss" },
+  fix4: { label: "all four edges, fixed (continuous slab)", e: "ffff" },
+  lrf: { label: "left and right fixed, top and bottom simply supported", e: "ffss" },
+  tb: { label: "top and bottom edges only (spans along y)", e: "nnss" },
+  lr: { label: "left and right edges only (spans along x)", e: "ssnn" },
+};
+const plateD = (h) => E * h ** 3 / (12 * (1 - NU * NU));
+function stripW(x, Lp, a, b, q, D) {                                         // one-way strip with ends a, b = "s" (simple) or "f" (fixed)
+  if (a === "s" && b === "s") return q * x * (Lp ** 3 - 2 * Lp * x * x + x ** 3) / (24 * D);
+  if (a === "f" && b === "f") return q * x * x * (Lp - x) ** 2 / (24 * D);
+  const t = a === "f" ? x : Lp - x; return q * t * t * (3 * Lp * Lp - 5 * Lp * t + 2 * t * t) / (48 * D);
+}
+const cache = new Map();
+function solvePlate(Lx, Ly, h, q, code) {                                    // code: edges left, right, bottom, top
+  const key = [Lx, Ly, h, q, code].join(); if (cache.has(key)) return cache.get(key);
+  const D = plateD(h), e = code.split(""), h0 = Math.max(Lx, Ly) / 28, nx = Math.max(8, Math.round(Lx / h0)), ny = Math.max(8, Math.round(Ly / h0)), hx = Lx / nx, hy = Ly / ny;
+  const W = new Float64Array((nx + 1) * (ny + 1)), id = (i, j) => j * (nx + 1) + i, g = (c) => (c === "s" ? -1 : 1);
+  const one = e.includes("n"), alongX = e[2] === "n";
+  if (one) { for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) W[id(i, j)] = alongX ? stripW(i * hx, Lx, e[0], e[1], q, D) : stripW(j * hy, Ly, e[2], e[3], q, D); }
+  else {
+    const m = nx - 1, k = ny - 1, xf = m <= k, n = m * k, b = 2 * Math.min(m, k), S = b + 1, B = new Float64Array(n * S);
+    const ix = (i, j) => (xf ? i - 1 + m * (j - 1) : j - 1 + k * (i - 1));
+    const ax = 1 / hx ** 4, ay = 1 / hy ** 4, axy = 2 / (hx * hx * hy * hy);
+    const NB = [[1, 0, -4 * ax - 2 * axy], [-1, 0, -4 * ax - 2 * axy], [0, 1, -4 * ay - 2 * axy], [0, -1, -4 * ay - 2 * axy], [2, 0, ax], [-2, 0, ax], [0, 2, ay], [0, -2, ay], [1, 1, axy], [1, -1, axy], [-1, 1, axy], [-1, -1, axy]];
+    for (let j = 1; j <= k; j++) for (let i = 1; i <= m; i++) {
+      const r = ix(i, j); let d = 6 * ax + 6 * ay + 4 * axy;                 // 13-point stencil; the ghost point beyond an edge mirrors this node
+      if (i === 1) d += ax * g(e[0]); if (i === m) d += ax * g(e[1]); if (j === 1) d += ay * g(e[2]); if (j === k) d += ay * g(e[3]);
+      B[r * S] += d;
+      for (const [di, dj, v] of NB) { const a = i + di, c = j + dj; if (a < 1 || c < 1 || a > m || c > k) continue; const col = ix(a, c); if (col < r) B[r * S + r - col] += v; }
+    }
+    for (let i = 0; i < n; i++) { const j0 = Math.max(0, i - b);                // banded Cholesky
+      for (let j = j0; j <= i; j++) { let s = B[i * S + i - j]; for (let t = Math.max(j0, j - b); t < j; t++) s -= B[i * S + i - t] * B[j * S + j - t]; B[i * S + i - j] = j === i ? Math.sqrt(s) : s / B[j * S]; } }
+    const y = new Float64Array(n);
+    for (let i = 0; i < n; i++) { let s = q / D; for (let t = Math.max(0, i - b); t < i; t++) s -= B[i * S + i - t] * y[t]; y[i] = s / B[i * S]; }
+    for (let i = n - 1; i >= 0; i--) { let s = y[i]; for (let r = i + 1; r <= Math.min(n - 1, i + b); r++) s -= B[r * S + r - i] * y[r]; y[i] = s / B[i * S]; }
+    for (let j = 1; j <= k; j++) for (let i = 1; i <= m; i++) W[id(i, j)] = y[ix(i, j)];
+  }
+  const w = (i, j) => (i < 0 ? g(e[0]) * w(-i, j) : i > nx ? g(e[1]) * w(2 * nx - i, j) : j < 0 ? g(e[2]) * w(i, -j) : j > ny ? g(e[3]) * w(i, 2 * ny - j) : W[id(i, j)]);
+  const wxx = (i, j) => (w(i + 1, j) - 2 * w(i, j) + w(i - 1, j)) / (hx * hx), wyy = (i, j) => (w(i, j + 1) - 2 * w(i, j) + w(i, j - 1)) / (hy * hy), lap = (i, j) => wxx(i, j) + wyy(i, j);
+  let wmax = 0, Mx = -1e9, My = -1e9, Mh = 0;
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const v = W[id(i, j)]; if (v > wmax) wmax = v; const mx = -D * (wxx(i, j) + NU * wyy(i, j)), my = -D * (wyy(i, j) + NU * wxx(i, j)); Mx = Math.max(Mx, mx); My = Math.max(My, my); Mh = Math.min(Mh, mx, my); }
+  let fl = { L: 0, R: 0, B: 0, T: 0 };                                       // shear arriving at each edge, integrated along it
+  if (one) { if (alongX) fl = { L: 0.5, R: 0.5, B: 0, T: 0 }; else fl = { L: 0, R: 0, B: 0.5, T: 0.5 }; }
+  else { const tr = (n, f) => { let s = 0; for (let t = 0; t <= n; t++) s += (t === 0 || t === n ? 0.5 : 1) * f(t); return s; };
+    fl.L = Math.abs(tr(ny, (j) => (-3 * lap(0, j) + 4 * lap(1, j) - lap(2, j)) / (2 * hx)) * hy * D); fl.R = Math.abs(tr(ny, (j) => (3 * lap(nx, j) - 4 * lap(nx - 1, j) + lap(nx - 2, j)) / (2 * hx)) * hy * D);
+    fl.B = Math.abs(tr(nx, (i) => (-3 * lap(i, 0) + 4 * lap(i, 1) - lap(i, 2)) / (2 * hy)) * hx * D); fl.T = Math.abs(tr(nx, (i) => (3 * lap(i, ny) - 4 * lap(i, ny - 1) + lap(i, ny - 2)) / (2 * hy)) * hx * D);
+    const tot = fl.L + fl.R + fl.B + fl.T; fl.raw = tot / (q * Lx * Ly); for (const s of ["L", "R", "B", "T"]) fl[s] /= tot; }
+  const C = (a, b) => (a === "f" && b === "f" ? 1 : a === "f" || b === "f" ? 384 / 185 : 5), kx = 1 / (C(e[0], e[1]) * Lx ** 4), ky = 1 / (C(e[2], e[3]) * Ly ** 4);
+  const res = { Lx, Ly, h, q, code, e, D, nx, ny, hx, hy, W, w, wmax, Mx, My, Mh, fl, sx: fl.L + fl.R, sy: fl.B + fl.T, strip: one ? (alongX ? 1 : 0) : kx / (kx + ky), alpha: wmax * D / (q * Math.min(Lx, Ly) ** 4) };
+  if (cache.size > 60) cache.clear(); cache.set(key, res); return res;
+}
+const interp = (S, x, y) => { if (x < 0 || y < 0 || x > S.Lx || y > S.Ly) return -1; const u = Math.min(S.nx - 1e-9, x / S.hx), v = Math.min(S.ny - 1e-9, y / S.hy), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+  return (1 - a) * (1 - b) * S.w(i, j) + a * (1 - b) * S.w(i + 1, j) + (1 - a) * b * S.w(i, j + 1) + a * b * S.w(i + 1, j + 1); };
+
+const P1 = new L.Plot("#c", { height: 360, xlim: [-2, 8], ylim: [-2, 8], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 6], ylim: [-10, 1], pad: { l: 52, b: 36, r: 10 } });
+const ui = L.controls("#ctl", {
+  sup: { type: "select", label: "edge supports", options: Object.fromEntries(Object.entries(PRE).map(([k, v]) => [k, v.label])), value: "ss4" },
+  Lx: { label: "span along x", min: 3, max: 12, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  Ly: { label: "span along y", min: 3, max: 12, step: 0.5, value: 6, fmt: (v) => v + " m" },
+  h: { label: "slab thickness", min: 0.12, max: 0.3, step: 0.01, value: 0.2, fmt: (v) => Math.round(v * 1000) + " mm" },
+  q: { label: "load, own weight included", min: 2, max: 20, step: 0.5, value: 10, fmt: (v) => v + " kN/m²" },
+  btns: { type: "buttons", items: [{ label: "▶ Stretch the panel", primary: true, id: "play" }] },
+}, () => draw());
+let S = null;
+const pct = (v) => (100 * v).toFixed(1) + " %";
+function edgeLine(Q, p0, p1, type, out) {                                    // out = outward unit vector
+  if (type === "n") { Q.line([p0[0], p1[0]], [p0[1], p1[1]], { color: L.col("ink2"), width: 1.5, dash: [6, 5] }); return; }
+  Q.line([p0[0], p1[0]], [p0[1], p1[1]], { color: L.col("ink"), width: 4 });
+  if (type === "f") { const n = 14, d = Q.ix(9) - Q.ix(0); for (let t = 0; t <= n; t++) { const x = L.lerp(p0[0], p1[0], t / n), y = L.lerp(p0[1], p1[1], t / n); Q.line([x, x + out[0] * d + (out[1] ? d * 0.6 : 0)], [y, y + out[1] * d + (out[0] ? d * 0.6 : 0)], { color: L.col("ink2"), width: 1.2 }); } }
+}
+function drawPlan() {
+  const { Lx, Ly, wmax, e } = S, big = Math.max(Lx, Ly), pad = 0.22 * big + 0.45; P1.setLimits([-pad, Lx + pad], [-pad, Ly + pad]); P1.clear();
+  const M = []; for (let r = 0; r <= S.ny; r++) { const row = []; for (let i = 0; i <= S.nx; i++) row.push(S.W[(S.ny - r) * (S.nx + 1) + i]); M.push(row); }
+  P1.matrix(M, (v) => L.seq(0.08 + 0.84 * v / wmax), [0, 0, Lx, Ly], { smooth: true });
+  P1.contour((x, y) => interp(S, x, y), [0.2, 0.4, 0.6, 0.8].map((t) => t * wmax), { color: L.col("ink"), width: 1, alpha: 0.45, step: 5 });
+  P1.line([0, Lx], [Ly / 2, Ly / 2], { color: L.col("s1"), width: 2, dash: [7, 5] }); P1.line([Lx / 2, Lx / 2], [0, Ly], { color: L.col("s2"), width: 2, dash: [7, 5] });
+  edgeLine(P1, [0, 0], [0, Ly], e[0], [-1, 0]); edgeLine(P1, [Lx, 0], [Lx, Ly], e[1], [1, 0]); edgeLine(P1, [0, 0], [Lx, 0], e[2], [0, -1]); edgeLine(P1, [0, Ly], [Lx, Ly], e[3], [0, 1]);
+  const arr = [[S.fl.L, [0, Ly / 2], [-1, 0], "s1"], [S.fl.R, [Lx, Ly / 2], [1, 0], "s1"], [S.fl.B, [Lx / 2, 0], [0, -1], "s2"], [S.fl.T, [Lx / 2, Ly], [0, 1], "s2"]];
+  arr.forEach(([f, p, o, c]) => { if (f < 0.003) return; const l = 0.12 * big * (0.35 + 1.3 * f), s = 0.04 * big; P1.arrow(p[0] + o[0] * s, p[1] + o[1] * s, p[0] + o[0] * (s + l), p[1] + o[1] * (s + l), { color: L.col(c), width: 2 + 9 * f, head: 10 + 8 * f });
+    P1.text(pct(f), p[0] + o[0] * (s + l), p[1] + o[1] * (s + l), { size: 12.5, weight: 700, color: L.col(c), align: o[0] < 0 ? "right" : o[0] > 0 ? "left" : "center", dx: 6 * o[0], dy: -15 * o[1] }); });
+  P1.text(L.fmt(Lx, 1) + " m along x", Lx * 0.2, 0, { size: 11.5, color: L.col("ink2"), align: "center", dy: 16 });
+  P1.text(L.fmt(Ly, 1) + " m along y", 0, Ly * 0.84, { size: 11.5, color: L.col("ink2"), align: "right", dx: -10 });
+}
+function drawCuts() {
+  const { Lx, Ly } = S, big = Math.max(Lx, Ly), a = Math.min(Lx, Ly), D = S.D, sw = (x) => stripW(x, a, "s", "s", S.q, D) * 1000, ref = sw(a / 2), lo = 1.12 * Math.max(ref, S.wmax * 1000);
+  P2.setLimits([0, big], [-lo, 0.08 * lo]); P2.clear().axes({ xlabel: "distance from the edge (m)", ylabel: "sag (mm)" });
+  P2.fn((x) => -sw(x), { from: 0, to: a, color: L.col("ink2"), width: 1.6, dash: [5, 4] });
+  const jc = S.ny / 2, ic = S.nx / 2, at = (i, j) => (Number.isInteger(j) ? S.w(i, j) : 0.5 * (S.w(i, Math.floor(j)) + S.w(i, Math.ceil(j)))), at2 = (i, j) => (Number.isInteger(i) ? S.w(i, j) : 0.5 * (S.w(Math.floor(i), j) + S.w(Math.ceil(i), j)));
+  P2.line(L.range(S.nx + 1).map((i) => i * S.hx), L.range(S.nx + 1).map((i) => -1000 * at(i, jc)), { color: L.col("s1"), width: 2.6 });
+  P2.line(L.range(S.ny + 1).map((j) => j * S.hy), L.range(S.ny + 1).map((j) => -1000 * at2(ic, j)), { color: L.col("s2"), width: 2.6 });
+}
+function draw() {
+  S = solvePlate(ui.v.Lx, ui.v.Ly, ui.v.h, ui.v.q, PRE[ui.v.sup].e); drawPlan(); drawCuts();
+  const a = Math.min(S.Lx, S.Ly), xs = S.Lx <= S.Ly, mc = Math.max(S.Mx, S.My);
+  const wb = stripW(a / 2, a, "s", "s", S.q, S.D), Cs = (u, v) => (u === "f" && v === "f" ? 1 : u === "f" || v === "f" ? 384 / 185 : 5), ss = S.strip * Cs(S.e[0], S.e[1]) * S.q * S.Lx ** 4 / (384 * S.D);
+  const same = S.e.every((c) => c === S.e[0]), tri = S.Lx <= S.Ly ? 1 - S.Lx / (2 * S.Ly) : S.Ly / (2 * S.Lx);
+  L.readout("#ro", { "largest sag": L.fmt(S.wmax * 1000, 1) + " mm (short span / " + L.fmt(a / S.wmax, 0) + ")", "compared with a wide beam over the short span": L.fmt(100 * S.wmax / wb, 1) + " %", "crossing strips predict": S.e.includes("n") ? "–" : L.fmt(ss * 1000, 1) + " mm", "load reaching left + right / bottom + top edges": pct(S.sx) + " / " + pct(S.sy), "45° rule (triangles and trapezoids)": same ? pct(tri) + " / " + pct(1 - tri) : "–", "largest moment in the middle": L.fmt(mc, 1) + " kNm/m", "largest moment at fixed edges": S.e.includes("f") ? L.fmt(-S.Mh, 1) + " kNm/m" : "–" });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "small sag", color: L.rgbStr(L.seq(0.1)), kind: "box" }, { label: "large sag", color: L.rgbStr(L.seq(0.9)), kind: "box" }, { label: "supported edge", color: L.col("ink"), kind: "line" }, { label: "free edge", color: L.col("ink2"), kind: "dash" }, { label: "load reaching left and right edges", color: L.col("s1"), kind: "line" }, { label: "load reaching bottom and top edges", color: L.col("s2"), kind: "line" }]);
+L.legend("#leg2", [{ label: "cut along x through the middle", color: L.col("s1"), kind: "line" }, { label: "cut along y through the middle", color: L.col("s2"), kind: "line" }, { label: "one-way strip over the short span", color: L.col("ink2"), kind: "dash" }]);
+let tt = 0, y0 = 6;
+const loop = L.loop((dt) => { if (tt === 0) y0 = ui.v.Lx; tt = Math.min(1, tt + dt / 4.5); ui.set("Ly", Math.min(12, Math.round(2 * (y0 + (Math.min(12, 2 * y0) - y0) * tt)) / 2), false); draw(); if (tt >= 1) { tt = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Stretch the panel", "⏸ Pause"]);
+function init() { tt = 0; }
+
+// ---- mechanism flow: a 9 m by 6 m panel, 200 mm, 10 kN/m² ----
+(() => {
+  const q = 10, h = 0.2, A = solvePlate(9, 6, h, q, "ssss"), C = solvePlate(12, 6, h, q, "ssss"), D = plateD(h), st = stripW(3, 6, "s", "s", q, D) * 1000, sh = 1 - A.strip, f1 = (v) => v.toFixed(1);
+  const box = (g, Lx, Ly) => { const k = Math.min(g.W * 0.6 / Lx, g.H * 0.46 / Ly), x0 = g.W / 2 - Lx * k / 2, y0 = g.H * 0.5 + Ly * k / 2; return { k, X: (x, y) => [x0 + x * k, y0 - y * k], x0, y0 }; };
+  const edges = (g, G, Lx, Ly, on) => { const P = [[0, 0, 0, Ly], [Lx, 0, Lx, Ly], [0, 0, Lx, 0], [0, Ly, Lx, Ly]]; P.forEach((p, i) => g.line([G.X(p[0], p[1]), G.X(p[2], p[3])], on[i] ? { color: "ink", lw: 5 } : { color: "ink2", lw: 1.5, dash: [6, 5] })); };
+  const heat = (g, G, S0, al = 1) => { const c = g.ctx; c.save(); c.globalAlpha = al; for (let j = 0; j < S0.ny; j++) for (let i = 0; i < S0.nx; i++) { const v = (S0.W[j * (S0.nx + 1) + i] + S0.W[(j + 1) * (S0.nx + 1) + i + 1]) / 2; c.fillStyle = L.rgbStr(L.seq(0.08 + 0.84 * v / S0.wmax)); const [x, y] = G.X(i * S0.hx, (j + 1) * S0.hy); c.fillRect(x, y, S0.hx * G.k + 0.6, S0.hy * G.k + 0.6); } c.restore(); };
+  const flowArrow = (g, G, x, y, ox, oy, f, tone, lab, al = 1) => { const s = 8, l = 14 + 44 * f, [X, Y] = G.X(x, y); g.arrow(X + ox * s, Y - oy * s, X + ox * (s + l), Y - oy * (s + l), { color: g.a(tone, al), lw: 2 + 9 * f, head: 10 + 8 * f }); g.chip(X + ox * (s + l + 26), Y - oy * (s + l + 16), lab, { tone, alpha: al }); };
+  const tokens = (g, G, Lx, Ly, p, dir) => { for (let k = 0; k < 18; k++) { const x0 = Lx * ((k * 0.37) % 1), y0 = Ly * ((k * 0.61 + 0.2) % 1); let x = x0, y = y0; const u = g.seg(p, 0.1, 0.9);
+      if (dir === "y") y = y0 < Ly / 2 ? L.lerp(y0, 0, u) : L.lerp(y0, Ly, u); else if (dir === "both") { if (k % 6 === 0) x = x0 < Lx / 2 ? L.lerp(x0, 0, u) : L.lerp(x0, Lx, u); else y = y0 < Ly / 2 ? L.lerp(y0, 0, u) : L.lerp(y0, Ly, u); }
+      g.dot(...G.X(x, y), 5, { tone: k % 6 === 0 && dir === "both" ? "s1" : "s2" }); } };
+  const steps = [
+    { how: 0, title: "Load lands on the slab", dur: 3.5, text: "A panel 9 m long and 6 m wide, 200 mm thick, with 10 kN on every square metre: 540 kN in all. Every bit of it has to reach an edge, carried there by bending.",
+      draw(g, p) { const G = box(g, 9, 6); g.box(G.x0, G.y0 - 6 * G.k, 9 * G.k, 6 * G.k, { fill: g.a("s4", 0.14), stroke: "axis" }); edges(g, G, 9, 6, [1, 1, 1, 1]); for (let k = 0; k < 18; k++) { const [x, y] = G.X(9 * ((k * 0.37) % 1), 6 * ((k * 0.61 + 0.2) % 1)); g.dot(x, y - 30 * (1 - g.seg(p, k / 30, k / 30 + 0.4)), 5, { tone: "s2", alpha: g.seg(p, k / 30, k / 30 + 0.2) }); } g.chip(g.W / 2, G.y0 + 26, "9 m × 6 m, 10 kN/m² = 540 kN", { tone: "s4" }); } },
+    { how: 1, title: "On two edges: a wide beam", dur: 4, text: "Supported only on its two long edges, the slab is a wide beam with a 6 m span. All 540 kN goes to those two edges, and the middle sags " + f1(st) + " mm.",
+      draw(g, p) { const G = box(g, 9, 6); g.box(G.x0, G.y0 - 6 * G.k, 9 * G.k, 6 * G.k, { fill: g.a("s2", 0.1), stroke: "axis" }); edges(g, G, 9, 6, [0, 0, 1, 1]); tokens(g, G, 9, 6, p, "y"); const a = g.seg(p, 0.5, 0.9); flowArrow(g, G, 4.5, 0, 0, -1, 0.5, "s2", "50 %", a); flowArrow(g, G, 4.5, 6, 0, 1, 0.5, "s2", "50 %", a); g.chip(G.x0 + 9 * G.k + 12, G.y0 - 3 * G.k, "sag " + f1(st) + " mm", { tone: "s8", align: "left", alpha: a }); } },
+    { how: 2, title: "On four edges: two crossing strips", dur: 4.5, text: "Now all four edges hold it. Picture a strip 9 m long and a strip 6 m long crossing at the middle. They are the same piece of concrete there, so they must sag by the same amount.",
+      draw(g, p) { const G = box(g, 9, 6), a = g.seg(p, 0.1, 0.5), b = g.seg(p, 0.4, 0.8); g.box(G.x0, G.y0 - 6 * G.k, 9 * G.k, 6 * G.k, { fill: g.a("s4", 0.08), stroke: "axis" }); edges(g, G, 9, 6, [1, 1, 1, 1]); const [x0, y0] = G.X(0, 3.5), [x1] = G.X(9, 2.5); g.box(x0, y0, (x1 - x0) * a, G.k, { tone: "s1", fill: g.a("s1", 0.4) }); const [u0, v0] = G.X(4, 6), [, v1] = G.X(5, 0); g.box(u0, v0, G.k, (v1 - v0) * b, { tone: "s2", fill: g.a("s2", 0.4) }); g.chip(x0 + 50, y0 - 14, "9 m strip", { tone: "s1", alpha: a }); g.chip(u0 + G.k + 10, v0 + 20, "6 m strip", { tone: "s2", align: "left", alpha: b }); const [cx, cy] = G.X(4.5, 3); g.ring(cx, cy, 14 * g.seg(p, 0.75, 1), { tone: "s8", lw: 3 }); } },
+    { how: 3, title: "The short strip is far stiffer", dur: 5, text: "Sag grows with span to the fourth power: 9⁴ = 6561 against 6⁴ = 1296, so the 6 m strip is 5.1 times stiffer. To sag equally at the crossing it must take " + f1(100 * sh) + " % of the load there, the 9 m strip only " + f1(100 - 100 * sh) + " %. Both would then sag " + f1(st * sh) + " mm.",
+      draw(g, p) { const G = box(g, 9, 6), a = g.seg(p, 0.15, 0.6); g.box(G.x0, G.y0 - 6 * G.k, 9 * G.k, 6 * G.k, { fill: g.a("s4", 0.08), stroke: "axis" }); edges(g, G, 9, 6, [1, 1, 1, 1]); const [x0, y0] = G.X(0, 3.5), [x1] = G.X(9, 2.5); g.box(x0, y0, x1 - x0, G.k, { tone: "s1", fill: g.a("s1", 0.25 + 0.3 * (1 - sh)) }); const [u0, v0] = G.X(4, 6), [, v1] = G.X(5, 0); g.box(u0, v0, G.k, v1 - v0, { tone: "s2", fill: g.a("s2", 0.25 + 0.3 * sh) });
+        const W0 = 9 * G.k, yb = G.y0 + 16, w2 = W0 * sh * a; g.box(G.x0, yb, w2, 18, { tone: "s2", fill: g.a("s2", 0.55) }); g.box(G.x0 + w2, yb, (W0 - w2), 18, { tone: "s1", fill: g.a("s1", 0.55) }); g.text(G.x0 + 6, yb + 9, "6 m strip " + f1(100 * sh * a) + " %", { size: 12, bold: true, color: "ink", align: "left" }); g.text(G.x0 + W0 - 6, yb + 9, f1(100 - 100 * sh * a) + " %", { size: 12, bold: true, color: "ink", align: "right" }); } },
+    { how: 4, title: "The real slab also twists", dur: 5, text: "Solving the plate equation adds the twisting between neighbouring strips: the slab sags " + f1(A.wmax * 1000) + " mm, less than the strips' " + f1(st * sh) + " mm. The load reaches the edges much as the 45° rule says: " + f1(100 * A.sy) + " % to the long edges and " + f1(100 * A.sx) + " % to the short ones, whose triangles hold 33.3 %.",
+      draw(g, p) { const G = box(g, 9, 6), a = g.seg(p, 0.05, 0.5), b = g.seg(p, 0.5, 0.9); heat(g, G, A, a); edges(g, G, 9, 6, [1, 1, 1, 1]); flowArrow(g, G, 4.5, 0, 0, -1, A.fl.B, "s2", f1(100 * A.fl.B) + " %", b); flowArrow(g, G, 4.5, 6, 0, 1, A.fl.T, "s2", f1(100 * A.fl.T) + " %", b); flowArrow(g, G, 0, 3, -1, 0, A.fl.L, "s1", f1(100 * A.fl.L) + " %", b); flowArrow(g, G, 9, 3, 1, 0, A.fl.R, "s1", f1(100 * A.fl.R) + " %", b); const [cx, cy] = G.X(4.5, 3); g.chip(cx, cy, "sag " + f1(A.wmax * 1000) + " mm", { tone: "s8", alpha: b }); } },
+    { how: 4, title: "Twice as long: one-way in the middle", dur: 4.5, text: "Stretch the panel to 12 m by 6 m. Its middle sags " + f1(C.wmax * 1000) + " mm, " + f1(100 * C.wmax * 1000 / st) + " % of the wide beam on two edges: there it works almost as a one-way slab. The short edges still receive " + f1(100 * C.sx) + " %, the triangles of load near them.",
+      draw(g, p) { const G = box(g, 12, 6), a = g.seg(p, 0.05, 0.5), b = g.seg(p, 0.5, 0.9); heat(g, G, C, a); edges(g, G, 12, 6, [1, 1, 1, 1]); flowArrow(g, G, 6, 0, 0, -1, C.fl.B, "s2", f1(100 * C.fl.B) + " %", b); flowArrow(g, G, 6, 6, 0, 1, C.fl.T, "s2", f1(100 * C.fl.T) + " %", b); flowArrow(g, G, 0, 3, -1, 0, C.fl.L, "s1", f1(100 * C.fl.L) + " %", b); flowArrow(g, G, 12, 3, 1, 0, C.fl.R, "s1", f1(100 * C.fl.R) + " %", b); const [cx, cy] = G.X(6, 3); g.chip(cx, cy, "sag " + f1(C.wmax * 1000) + " mm", { tone: "s8", alpha: b }); } },
+  ];
+  L.flow({ title: "Watch the load choose its way", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

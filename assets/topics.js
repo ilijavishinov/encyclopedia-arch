@@ -218,6 +218,21 @@ window.TOPICS = [
   { slug: "glass", cat: "mat", year: 1959, title: "Glass: annealed, toughened & laminated",
     who: "Alastair Pilkington (float process, announced 1959)", paper: "",
     blurb: "Glass breaks at tiny surface flaws; toughening squeezes the surface so the flaws stay shut, and laminating holds the pieces when it breaks anyway." },
+  { slug: "triangulation", cat: "elem", year: 1864, title: "Triangulation & rigidity",
+    who: "James Clerk Maxwell (1864)", paper: "On the calculation of the equilibrium and stiffness of frames (1864)",
+    blurb: "Why a pinned square folds and a triangle does not, and how counting bars and joints tells you whether a frame is a structure or a mechanism." },
+  { slug: "portal-frames", cat: "elem", year: null, title: "Portal frames & rigid joints",
+    who: "", paper: "",
+    blurb: "Stiff corners let two columns and a beam stand up to a sideways push without a diagonal, at the price of bending in every member." },
+  { slug: "slabs", cat: "elem", year: 1820, title: "One-way & two-way slabs",
+    who: "Sophie Germain and Joseph-Louis Lagrange (1811–1816), Claude-Louis Navier (1820)", paper: "",
+    blurb: "A slab on two edges is a wide beam; on four edges it sends its load both ways, mostly the short way, so a square panel can be thinner." },
+  { slug: "connections", cat: "elem", year: 1951, title: "Connections: bolts, welds & moment joints",
+    who: "", paper: "",
+    blurb: "Joints pass forces from one member to the next; how they are made decides whether they act as hinges or rigid corners, and an off-centre load loads the far bolts most." },
+  { slug: "cables", cat: "form", year: 1883, title: "Cables & suspension structures",
+    who: "Thomas Telford (Menai, 1826), John and Washington Roebling (Brooklyn, 1883)", paper: "",
+    blurb: "A cable carries load in pure tension and takes the shape of the load's moment diagram; its pull grows as the sag shrinks, about wL²/8f." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

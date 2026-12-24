@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal frames &amp; rigid joints</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="portal-frames">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A table with loose legs folds when you push it sideways. You can nail a diagonal across the legs, as in <a href="../../03-beams-columns-trusses/triangulation/index.html">a triangle</a>, or you can make the joint between legs and top so stiff that the right angle cannot change. In the second case nothing blocks the space under the table, but the push now has to be carried by bending the legs and the top. A <b>portal frame</b> is that second table at building size: two columns and a beam (or a pair of sloping rafters) joined by <b>rigid joints</b>. It is the usual skeleton of warehouses, sports halls and shopfronts, wherever a wide opening must stay free of diagonals.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>With hinges at the corners and at the feet, the frame has nothing against a sideways push: it folds.</li>
+    <li>Make the two corners rigid. The beam and the column must now turn together, so the angle between them stays a right angle.</li>
+    <li>The sideways push bends the columns, the columns try to turn the corners, and the beam resists by bending into an S. The frame sways, but it holds.</li>
+    <li>Load on the beam also reaches the corners: the beam ends cannot turn freely, so part of the bending moves from mid-span to the corners and down into the columns.</li>
+    <li>Bent columns push their feet outwards, so the foundations must hold an outward thrust as well as the weight.</li>
+  </ol>
+</div>
+<h2>Frames without diagonals</h2>
+<p>Timber frames have always had some stiffness in their corners from braces and pegged joints, but only riveted steel and cast concrete made truly rigid corners easy. In 1896 the Belgian engineer Arthur Vierendeel patented a girder made of rectangles only, with no diagonals at all, relying entirely on stiff corners; the first steel bridge of this type was built at Avelgem in 1902. The drawback was the arithmetic: a frame with rigid joints is <a href="../../03-beams-columns-trusses/continuous-beams/index.html">statically indeterminate</a>, so its forces depend on the stiffness of every member. Hardy Cross's ten-page paper of 1930 on moment distribution made such frames practical to calculate by hand. Today a computer solves them with the same idea that runs in this lab: find the rotations and movements of the joints that bring everything into balance.</p>
+$$ M_{corner} = \frac{w L^2}{4\,(2k + 3)}, \qquad k = \frac{I_b}{I_c}\,\frac{h}{L} $$
+<span class="fx"><b>In words:</b> under an even load on the beam, how much bending goes to the corners depends on how stiff the columns are compared with the beam. Stiff, short columns make $k$ small and hold the beam ends firmly, up to $wL^2/12$. Slender, tall columns make $k$ large and the beam works almost as if it were on hinges. What the corners take is subtracted from the middle: mid-span has $wL^2/8 - M_{corner}$. This form is for pinned feet.<span class="sym">$M_{corner}$ — moment at each corner, stretching the outer face (kNm); $w$ — load on the beam (kN/m); $L$ — span (m); $h$ — column height (m); $I_b, I_c$ — second moments of area of beam and column</span></span>
+$$ M_{sway} = \frac{H h}{2} $$
+<span class="fx"><b>In words:</b> a push at beam level is shared by the two columns, each like a <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">cantilever</a> hanging from its corner. At the hinged feet the moment is zero, at the top it is half the push times the height. It adds to the load's moment at one corner and subtracts at the other.<span class="sym">$M_{sway}$ — moment at each corner from the push alone, pinned feet (kNm); $H$ — horizontal push at beam level (kN)</span></span>
+$$ \Delta = \frac{H h^3}{6 E I_c} + \frac{H h^2 L}{12 E I_b} $$
+<span class="fx"><b>In words:</b> the sway has two parts: the columns bend, and the beam bends and lets the corners turn. A stiff column on a floppy beam still sways. Height is punishing: in the first part it enters as a cube, so a frame twice as tall is much more than twice as flexible. This is why the <a href="../../03-beams-columns-trusses/beam-deflection/index.html">stiffness</a> of a portal frame, not its strength, often decides its size.<span class="sym">$\Delta$ — sideways movement at beam level, pinned feet (m); $E$ — Young's modulus (kN/m²); $I$ in m⁴</span></span>
+<h2>Portal or brace?</h2>
+<p>A braced frame resists sideways load by pulling and squeezing bars, and bars are very stiff that way. A portal frame resists by bending, which is a much less efficient use of steel, so its members must be heavier for the same sway. What you buy is a clear opening. Most portal buildings use both: portals across the width, where trucks and people need space, and ordinary bracing along the length, in the walls and the roof. The SteelConstruction.info guide gives spans of 15 to 50 m for steel portals, with 25 to 35 m the most efficient. The corner between column and rafter usually gets a <b>haunch</b>, a wedge of extra depth about a tenth of the span long, because that is where the moment is largest. In tall buildings the same principle, repeated in every bay, is the <a href="../../06-earthquakes-wind/lateral-systems/index.html">moment frame</a>.</p>
+<p>The feet can be fixed too. A fixed base cuts the sway sharply, but the foundation must then resist a moment, which means a bigger footing and firm soil. The same guide notes that in most cases a nominally pinned base is chosen.</p>
+<div class="callout"><b>Pitfalls</b>A corner drawn as rigid is only rigid if it is built that way: whether a bolted or welded joint really holds its angle is the subject of <a href="../../03-beams-columns-trusses/connections/index.html">connections</a>. The outward thrust exists even without wind, so a portal on weak ground that lets the feet spread loses part of its corner moments. And the moment stretches the <i>outer</i> face at the corner but the <i>lower</i> face at mid-span, so concrete frames need their bars in different places along the member.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Cutting an opening in a wall and framing it with a portal ("box frame" or "picture frame"), cutting away or drilling a haunch, or removing a brace because a door is in the way. A portal that replaces a wall or a brace must be designed for stiffness as well as strength, together with its foundations. This page explains the behaviour; the work needs a structural engineer, and usually a permit.</div>
+<p><b>About the model.</b> A flat-topped steel frame solved by a small direct stiffness program: linear elastic members, E = 210 GPa, bending and axial stretch included, perfectly rigid or perfectly hinged joints, rigid ground. The load on the beam includes the self-weight. The brace is a single 20 mm steel rod from the left foot to the right corner. Left out: the extra moments from the weight acting on the swayed shape (the <a href="../../03-beams-columns-trusses/column-buckling/index.html">P-delta effect</a>), <a href="../../03-beams-columns-trusses/column-buckling/index.html">buckling</a>, haunches, sloping rafters and all code factors. Real frames are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (8 m span, 4 m high, IPE 300 throughout, 15 kN/m and a 20 kN push): the push gives 40 kNm at each corner and the load 60 kNm. They add up to 100 kNm at the right corner and leave only 20 kNm at the left one. The frame sways 24.3 mm.</li>
+  <li>Set the push to 0: both corners read 60 kNm, and so does mid-span. With hinged corners the middle would carry all 120 kNm. The feet push outwards with 15 kN each.</li>
+  <li>With the 20 kN push back, fix the feet: the sway falls to 5.2 mm. Choose "hinged corners with a diagonal rod" and pinned feet instead: 3.5 mm, with a rod that weighs about 22 kg.</li>
+  <li>Try to match the braced frame's sway with rigid corners and pinned feet: even IPE 500 members everywhere (1.45 t of steel instead of 0.68 t) still sway 4.2 mm.</li>
+  <li>Hinge the corners and the feet, without the rod: the frame folds under any push.</li>
+</ul></div>
+<div class="refs">References: SteelConstruction.info, "Portal frames" (Steel Construction Institute and partners); H. Cross, "Analysis of continuous frames by distributing fixed-end moments", Proceedings of the American Society of Civil Engineers (May 1930), and Transactions ASCE 96 (1932); A. Kleinlogel, "Rigid Frame Formulas" (Frederick Ungar); R. C. Hibbeler, "Structural Analysis" (Pearson), chapters on slope-deflection and the stiffness method; B. Espion, papers on the history of the Vierendeel girder (Université libre de Bruxelles).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- plane frame by direct stiffness: two columns, a beam, an optional brace ----
+const E = 210e6, SEC = { i300: { name: "IPE 300", I: 8.36e-5, A: 53.8e-4, g: 42.2 }, i400: { name: "IPE 400", I: 2.313e-4, A: 84.5e-4, g: 66.3 }, i500: { name: "IPE 500", I: 4.82e-4, A: 116e-4, g: 90.7 } };   // m4, m2, kg/m
+const ROD = Math.PI * 0.01 * 0.01, secOpt = Object.fromEntries(Object.entries(SEC).map(([k, s]) => [k, s.name]));
+function solveFrame(o) {                                                     // o: span, h, w, H, corner rigid|hinge|brace, base pin|fix, col, beam
+  const { L0, h, w, H } = o, Sc = SEC[o.col], Sb = SEC[o.beam], X = [[0, 0], [0, h], [L0, h], [L0, 0]];
+  // unknowns: u1 v1 u2 v2 | column-top and beam-end rotations | foot rotations
+  const id = { u1: 0, v1: 1, u2: 2, v2: 3, c1: 4, c2: 5 }; let n = 6; if (o.corner === "rigid") { id.b1 = 4; id.b2 = 5; } else { id.b1 = n++; id.b2 = n++; } if (o.base === "pin") { id.f1 = n++; id.f2 = n++; } else { id.f1 = id.f2 = -1; }
+  const K = L.zeros(n, n), F = Array(n).fill(0);
+  const mem = [{ a: 0, b: 1, S: Sc, q: 0, d: [-1, -1, id.f1, id.u1, id.v1, id.c1] }, { a: 1, b: 2, S: Sb, q: w, d: [id.u1, id.v1, id.b1, id.u2, id.v2, id.b2] }, { a: 3, b: 2, S: Sc, q: 0, d: [-1, -1, id.f2, id.u2, id.v2, id.c2] }];
+  mem.forEach((m) => { const dx = X[m.b][0] - X[m.a][0], dy = X[m.b][1] - X[m.a][1], l = Math.hypot(dx, dy), c = dx / l, s = dy / l, a = E * m.S.A / l, e = E * m.S.I; m.l = l; m.EI = e;
+    const k = [[a, 0, 0, -a, 0, 0], [0, 12 * e / l ** 3, 6 * e / l ** 2, 0, -12 * e / l ** 3, 6 * e / l ** 2], [0, 6 * e / l ** 2, 4 * e / l, 0, -6 * e / l ** 2, 2 * e / l], [-a, 0, 0, a, 0, 0], [0, -12 * e / l ** 3, -6 * e / l ** 2, 0, 12 * e / l ** 3, -6 * e / l ** 2], [0, 6 * e / l ** 2, 2 * e / l, 0, -6 * e / l ** 2, 4 * e / l]];
+    const T = [[c, s, 0, 0, 0, 0], [-s, c, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, c, s, 0], [0, 0, 0, -s, c, 0], [0, 0, 0, 0, 0, 1]], fe = [0, m.q * l / 2, m.q * l * l / 12, 0, m.q * l / 2, -m.q * l * l / 12];   // reactions of the clamped member
+    const kg = L.matmul(L.T(T), L.matmul(k, T)), fg = L.matvec(L.T(T), fe); Object.assign(m, { k, T, fe, c, s });
+    m.d.forEach((i, p) => { if (i < 0) return; F[i] -= fg[p]; m.d.forEach((j, r) => { if (j >= 0) K[i][j] += kg[p][r]; }); }); });
+  const ld = Math.hypot(L0, h), cb = L0 / ld, sb = h / ld, kb = E * ROD / ld;
+  if (o.corner === "brace") { K[2][2] += kb * cb * cb; K[2][3] += kb * cb * sb; K[3][2] += kb * cb * sb; K[3][3] += kb * sb * sb; }
+  F[0] += H; const falls = o.corner === "hinge" && o.base === "pin"; if (falls) { K[0][0] += 1e-3 * E * 1e-3; F[0] = 0; }
+  const u = L.solve(K, F), g = (i) => (i < 0 ? 0 : u[i]);
+  mem.forEach((m) => { m.ul = L.matvec(m.T, m.d.map(g)); m.f = L.matvec(m.k, m.ul).map((v, i) => v + m.fe[i]); m.M = (x) => -m.f[2] + m.f[1] * x - m.q * x * x / 2; });
+  const M = { L: mem[0].M(h), R: mem[2].M(h), fL: mem[0].M(0), fR: mem[2].M(0) }; let mid = { v: -1e9, x: 0 }; for (let i = 0; i <= 400; i++) { const x = L0 * i / 400, v = mem[1].M(x); if (v > mid.v) mid = { v, x }; }
+  const Mb = [mem[1].M(0), mem[1].M(L0)], g1 = (m) => m.c * m.f[0] - m.s * m.f[1], g2 = (m) => m.s * m.f[0] + m.c * m.f[1], Nb = o.corner === "brace" ? kb * (cb * u[2] + sb * u[3]) : 0;
+  return { o, X, mem, u, falls, M, Mb, mid, sway: u[2], swayL: u[0], RxL: g1(mem[0]) - Nb * cb, RyL: g2(mem[0]) - Nb * sb, RxR: g1(mem[2]), RyR: g2(mem[2]), Nb, kg: 2 * h * Sc.g + L0 * Sb.g + (o.corner === "brace" ? ROD * 7850 * ld : 0) };
+}
+function memberPt(S, m, x, ex, off = 0) {                                    // deflected point (m), movements times ex, plus an offset to the "right" of the member
+  const l = m.l, t = x / l, u = m.ul, N1 = 1 - 3 * t * t + 2 * t ** 3, N2 = l * (t - 2 * t * t + t ** 3), N3 = 3 * t * t - 2 * t ** 3, N4 = l * (t ** 3 - t * t);
+  const ax = u[0] + (u[3] - u[0]) * t, v = N1 * u[1] + N2 * u[2] + N3 * u[4] + N4 * u[5] - m.q * x * x * (l - x) ** 2 / (24 * m.EI), a = S.X[m.a], p = x + ax * ex, q = v * ex - off;
+  return [a[0] + m.c * p - m.s * q, a[1] + m.s * p + m.c * q];
+}
+const P1 = new L.Plot("#c", { height: 300, xlim: [-3, 11], ylim: [-1.6, 6], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const P2 = new L.Plot("#c2", { height: 280, xlim: [-3, 11], ylim: [-1.6, 6], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const ui = L.controls("#ctl", {
+  corner: { type: "select", label: "beam-to-column corners", options: { rigid: "rigid", brace: "hinged, with a diagonal rod", hinge: "hinged, no diagonal" }, value: "rigid" },
+  base: { type: "select", label: "feet", options: { pin: "pinned", fix: "fixed" }, value: "pin" },
+  H: { label: "sideways push H at beam level", min: 0, max: 40, step: 1, value: 20, fmt: (v) => v + " kN" },
+  w: { label: "load w on the beam", min: 0, max: 30, step: 1, value: 15, fmt: (v) => v + " kN/m" },
+  L0: { label: "span L", min: 4, max: 16, step: 0.5, value: 8, fmt: (v) => v + " m" },
+  h: { label: "height h", min: 3, max: 8, step: 0.5, value: 4, fmt: (v) => v + " m" },
+  col: { type: "select", label: "columns", options: secOpt, value: "i300" }, beam: { type: "select", label: "beam", options: secOpt, value: "i300" },
+  btns: { type: "buttons", items: [{ label: "▶ Let the push grow", primary: true, id: "play" }] },
+}, () => draw());
+let S = null, topple = 0.35;
+const cur = () => ({ L0: ui.v.L0, h: ui.v.h, w: ui.v.w, H: ui.v.H, corner: ui.v.corner, base: ui.v.base, col: ui.v.col, beam: ui.v.beam });
+function foot(Q, x, y, fixed) { const c = Q.ctx, X = Q.X(x), Y = Q.Y(y); c.save(); c.strokeStyle = L.col("ink2"); c.fillStyle = L.col("surface"); c.lineWidth = 1.6; c.beginPath(); if (fixed) { c.fillStyle = L.rgba(L.col("ink2"), 0.35); c.rect(X - 15, Y, 30, 9); } else { c.moveTo(X, Y); c.lineTo(X - 9, Y + 13); c.lineTo(X + 9, Y + 13); c.closePath(); } c.fill(); c.stroke(); c.restore(); }
+const joint = (Q, p, hinge) => { if (hinge) { Q.dot(p[0], p[1], { r: 5, color: L.col("surface"), stroke: L.col("ink") }); Q.marker(p[0], p[1], { r: 4.5, color: L.col("ink") }); } else Q.rect(p[0] - Q.ix(5) + Q.ix(0), p[1] - Q.iy(0) + Q.iy(5), p[0] + Q.ix(5) - Q.ix(0), p[1] + Q.iy(0) - Q.iy(5), { color: L.col("ink"), alpha: 1 }); };
+function drawFrame() {
+  const { L0, h, w, H, corner, base } = S.o, hin = corner !== "rigid"; P1.clear();
+  const outline = (Q, st) => { Q.line([0, 0, L0, L0], [0, h, h, 0], st); };
+  outline(P1, { color: L.col("ink2"), width: 1.4, dash: [5, 4] });
+  let C1, C2;
+  if (S.falls && H > 0) { const t = topple, dx = h * Math.sin(t), dy = h * Math.cos(t); C1 = [dx, dy]; C2 = [L0 + dx, dy]; P1.line([0, C1[0], C2[0], L0], [0, C1[1], C2[1], 0], { color: L.col("s8"), width: 5 }); P1.text("no balance: it folds", L0 / 2, h * 0.45, { size: 14, weight: 700, color: L.col("s8"), align: "center" }); }
+  else { const pts = S.mem.map((m) => L.range(41).map((i) => [m, m.l * i / 40])), big = Math.max(1e-6, ...pts.flat().map(([m, x]) => { const a = memberPt(S, m, x, 1), b = [S.X[m.a][0] + m.c * x, S.X[m.a][1] + m.s * x]; return Math.hypot(a[0] - b[0], a[1] - b[1]); })), ex = Math.min(60, 0.16 * h / big);
+    pts.forEach((q, k) => P1.polyline(q.map(([m, x]) => memberPt(S, m, x, ex)), { color: L.col(k === 1 ? "s7" : "s1"), width: 5 })); C1 = memberPt(S, S.mem[1], 0, ex); C2 = memberPt(S, S.mem[1], L0, ex);
+    if (corner === "brace") { P1.line([0, C2[0]], [0, C2[1]], { color: L.col("s3"), width: 2.5 }); P1.text("rod " + (S.Nb >= 0 ? "+" : "−") + L.fmt(Math.abs(S.Nb), 1) + " kN", L0 * 0.5, h * 0.5, { size: 12, weight: 700, color: L.col("s3"), align: "center", dy: 16 }); }
+    P1.text("movements drawn " + L.fmt(ex, 0) + " times too large", P1.W / 2, P1.H - 9, { px: true, size: 10.5, color: L.col("ink2"), align: "center" }); }
+  if (w) { const y0 = h + 0.5 + 0.35, k = Math.max(6, Math.round(L0 * 1.4)); for (let i = 0; i <= k; i++) { const x = L0 * i / k; P1.arrow(x, y0 + 0.25 + 0.6 * w / 30, x, y0 - 0.45, { color: L.col("s2"), width: 1.3, head: 5 }); } P1.text(w + " kN/m", L0 / 2, y0 + 0.25 + 0.6 * w / 30, { size: 12, weight: 700, color: L.col("s2"), align: "center", dy: -10 }); }
+  if (H) { const l = 0.5 + 1.1 * H / 40; P1.arrow(C1[0] - 0.2 - l, C1[1], C1[0] - 0.2, C1[1], { color: L.col("s2"), width: 4, head: 11 }); P1.text(H + " kN", C1[0] - 0.2 - l, C1[1], { size: 12, weight: 700, color: L.col("s2"), align: "center", dy: 16, dx: 8 }); }
+  [[0, S.RxL, S.RyL], [L0, S.RxR, S.RyR]].forEach(([x, rx, ry], i) => { foot(P1, x, 0, base === "fix"); if (S.falls && H > 0) return; const s = Math.sign(rx), a = Math.abs(rx); if (a > 0.05) { const l = 0.4 + 0.9 * Math.min(1, a / 40); P1.arrow(x - s * (l + 0.25), -0.12, x - s * 0.25, -0.12, { color: L.col("s3"), width: 3, head: 9 }); }
+    P1.text("↔ " + L.fmt(a, 1) + " kN   ↕ " + L.fmt(ry, 1) + " kN", x, 0, { size: 11, weight: 600, color: L.col("ink"), align: "center", dy: 29 }); });
+  joint(P1, C1, hin); joint(P1, C2, hin);
+}
+function drawMoments() {
+  const { L0, h } = S.o; P2.clear(); const un = S.falls && S.o.H > 0, mx = Math.max(20, ...S.mem.flatMap((m) => L.range(41).map((i) => Math.abs(m.M(m.l * i / 40))))), sc = 0.27 * Math.min(h, 5) / mx;
+  if (!un) S.mem.forEach((m) => { const b = [], e = []; for (let i = 0; i <= 60; i++) { const x = m.l * i / 60, a = S.X[m.a], o = m.M(x) * sc; b.push([a[0] + m.c * x, a[1] + m.s * x]); e.push([a[0] + m.c * x + m.s * o, a[1] + m.s * x - m.c * o]); }
+    const c = P2.ctx; c.save(); c.fillStyle = L.rgba(L.col("s8"), 0.2); c.beginPath(); [...b, ...e.reverse()].forEach((p, i) => (i ? c.lineTo(P2.X(p[0]), P2.Y(p[1])) : c.moveTo(P2.X(p[0]), P2.Y(p[1])))); c.fill(); c.restore(); P2.polyline(e, { color: L.col("s8"), width: 2 }); });
+  P2.line([0, 0, L0, L0], [0, h, h, 0], { color: L.col("ink"), width: 3 }); [0, L0].forEach((x) => foot(P2, x, 0, S.o.base === "fix")); [[0, h], [L0, h]].forEach((p) => joint(P2, p, S.o.corner !== "rigid"));
+  if (un) { P2.text("no moments: nothing is in balance", L0 / 2, h / 2, { size: 13, color: L.col("ink2"), align: "center" }); return; }
+  const T = (s, x, y, o) => P2.text(s, x, y, { size: 12, weight: 700, color: L.col("ink"), ...o });
+  if (S.o.corner === "rigid") { T(L.fmt(Math.abs(S.M.L), 1), 0, h, { align: "right", dx: -8 - (S.M.L < 0 ? Math.abs(S.M.L) * sc * P2.sx(1) : 0), dy: 14 }); T(L.fmt(Math.abs(S.M.R), 1), L0, h, { align: "left", dx: 8 + (S.M.R > 0 ? S.M.R * sc * P2.sx(1) : 0), dy: 14 }); }
+  if (S.mid.v > 1) { T(L.fmt(S.mid.v, 1), S.mid.x, h - S.mid.v * sc, { align: "center", dy: 14 }); }
+  if (S.o.base === "fix") { T(L.fmt(Math.abs(S.M.fL), 1), 0, 0, { align: "right", dx: -20, dy: 4 }); T(L.fmt(Math.abs(S.M.fR), 1), L0, 0, { align: "left", dx: 20, dy: 4 }); }
+  P2.text("bending moment in kNm, drawn on the stretched side of each member", P2.W / 2, P2.H - 9, { px: true, size: 10.5, color: L.col("ink2"), align: "center" });
+}
+function draw() {
+  S = solveFrame(cur()); const { L0, h, H } = S.o, un = S.falls && H > 0, pad = 0.4 * h + 1.6; [P1, P2].forEach((Q, i) => Q.setLimits([-pad, L0 + pad], i ? [-1.1, h + 1.2] : [-1.35, h + 2.2]));
+  drawFrame(); drawMoments(); const mm = Math.abs(S.sway) * 1000, mc = Math.max(Math.abs(S.M.L), Math.abs(S.M.R));
+  L.readout("#ro", { "sway at beam level": un ? "folds" : L.fmt(mm, 1) + " mm" + (mm > 0.05 ? " (h/" + L.fmt(h * 1000 / mm, 0) + ")" : ""), "largest corner moment": un ? "–" : L.fmt(S.o.corner === "rigid" ? mc : 0, 1) + " kNm", "largest moment in the beam span": un ? "–" : L.fmt(Math.max(0, S.mid.v), 1) + " kNm", "moment at the feet": un ? "–" : L.fmt(Math.max(Math.abs(S.M.fL), Math.abs(S.M.fR)), 1) + " kNm", "steel used": L.fmt(S.kg, 0) + " kg" });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "columns", color: L.col("s1"), kind: "line" }, { label: "beam", color: L.col("s7"), kind: "line" }, { label: "before loading", color: L.col("ink2"), kind: "dash" }, { label: "loads", color: L.col("s2"), kind: "line" }, { label: "thrust at the feet; rod", color: L.col("s3"), kind: "line" }, { label: "bending moment (below)", color: L.col("s8"), kind: "box" }]);
+let tt = 0;
+const loop = L.loop((dt) => { tt = Math.min(1, tt + dt / 3.5); ui.set("H", Math.round(40 * tt), false); topple = 0.05 + 1.1 * tt * tt; draw(); if (tt >= 1) { tt = 0; topple = 0.35; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Let the push grow", "⏸ Pause"]);
+function init() { tt = 0; topple = 0.35; }
+
+// ---- mechanism flow: 8 m x 4 m frame of IPE 300 ----
+(() => {
+  const b0 = { L0: 8, h: 4, w: 0, H: 20, corner: "rigid", base: "pin", col: "i300", beam: "i300" }, A = solveFrame(b0), B = solveFrame({ ...b0, w: 15, H: 0 }), f1 = (v) => Math.abs(v).toFixed(1), EX = 26;
+  const geo = (g, lift = 0) => { const k = Math.min(g.W * 0.56 / 8, g.H * 0.56 / 4), x0 = g.W / 2 - 4 * k, y0 = g.H * (0.86 - lift); return { k, X: (p) => [x0 + p[0] * k, y0 - p[1] * k] }; };
+  const base = (g, G) => [[0, 0], [8, 0]].forEach((p) => { const q = G.X(p); g.line([q, [q[0] - 9, q[1] + 13], [q[0] + 9, q[1] + 13]], { color: "ink2", fill: g.a("surface", 1), close: true }); });
+  const ghost = (g, G) => g.line([[0, 0], [0, 4], [8, 4], [8, 0]].map(G.X), { color: "axis", lw: 1.5, dash: [5, 4] });
+  const bent = (g, G, S0, ex) => S0.mem.forEach((m, k) => g.line(L.range(31).map((i) => G.X(memberPt(S0, m, m.l * i / 30, ex))), { color: k === 1 ? "s7" : "s1", lw: 5.5 }));
+  const moment = (g, G, S0, a) => S0.mem.forEach((m) => { const pt = (x, o) => G.X([S0.X[m.a][0] + m.c * x + m.s * o, S0.X[m.a][1] + m.s * x - m.c * o]), e = L.range(31).map((i) => { const x = m.l * i / 30; return pt(x, m.M(x) * 0.017 * a); }); g.line([pt(0, 0), ...e, pt(m.l, 0)], { color: "s8", lw: 1.6, fill: g.a("s8", 0.2), close: true }); });
+  const push = (g, G, p, al = 1) => { const q = G.X(p); g.arrow(q[0] - 78, q[1], q[0] - 10, q[1], { color: g.a("s2", al), lw: 4, head: 11 }); g.text(q[0] - 50, q[1] - 15, "20 kN", { color: "s2", bold: true, size: 12.5, align: "center", alpha: al }); };
+  const top = (S0, ex) => memberPt(S0, S0.mem[1], 0, ex), corner = (g, G, S0, ex) => [0, 8].forEach((x) => { const q = G.X(memberPt(S0, S0.mem[1], x, ex)), s = 11; g.box(q[0] - s, q[1] - s, 2 * s, 2 * s, { tone: "s4", fill: g.a("s4", 0.45) }); });
+  const steps = [
+    { how: 0, title: "All hinges: it folds", dur: 3.5, text: "Two columns of 4 m and a beam of 8 m, with a hinge at every corner and foot. A push of 20 kN meets no resistance at all.",
+      draw(g, p) { const G = geo(g), t = 0.62 * g.seg(p, 0.15, 0.95), d = [4 * Math.sin(t), 4 * Math.cos(t)], q = [[0, 0], d, [8 + d[0], d[1]], [8, 0]]; ghost(g, G); g.line(q.map(G.X), { color: "ink", lw: 5.5 }); base(g, G); q.forEach((x) => g.dot(...G.X(x), 6, { tone: "surface", stroke: "ink" })); push(g, G, d); } },
+    { how: 1, title: "Make the corners rigid", dur: 3.5, text: "Now the corners are stiff blocks. Beam and column can still bend, but where they meet, the right angle is kept.",
+      draw(g, p) { const G = geo(g), a = g.seg(p, 0.1, 0.6); g.line([[0, 0], [0, 4], [8, 4], [8, 0]].map(G.X), { color: "ink", lw: 5.5 }); base(g, G); [0, 8].forEach((x, i) => { const q = G.X([x, 4]), s = 11 * a, r = 30, o = i ? -1 : 1; g.box(q[0] - s, q[1] - s, 2 * s, 2 * s, { tone: "s4", fill: g.a("s4", 0.45) }); g.line([[q[0] + o * r, q[1] + 4], [q[0] + o * r, q[1] + r], [q[0] + o * 4, q[1] + r]], { color: "s4", lw: 2 }); g.chip(q[0] + o * 60, q[1] + r + 20, "stays 90°", { tone: "s4", alpha: a }); }); } },
+    { how: 2, title: "The push bends everything", dur: 5, text: "Each column carries half the push, 10 kN over 4 m: 40 kNm at each corner. The beam bends into an S and the frame sways " + f1(A.sway * 1000) + " mm (drawn " + EX + " times larger).",
+      draw(g, p) { const G = geo(g), a = g.seg(p, 0.1, 0.6), ex = EX * a; ghost(g, G); moment(g, G, A, g.seg(p, 0.55, 0.95)); bent(g, G, A, ex); base(g, G); corner(g, G, A, ex); push(g, G, top(A, ex)); const m = g.seg(p, 0.6, 0.9), q = G.X([0, 3]), r = G.X([8, 3.2]); g.chip(q[0] + 58, q[1] + 6, "40 kNm", { tone: "s8", align: "left", alpha: m }); g.chip(r[0] + 62, r[1], "40 kNm", { tone: "s8", align: "left", alpha: m }); const c = G.X([4, 4]); g.chip(c[0], c[1] - 24, "sway " + f1(A.sway * 1000 * a) + " mm", { tone: "s1" }); } },
+    { how: 3, title: "Load on the beam reaches the corners", dur: 5, text: "Instead of the push, 15 kN/m on the beam. With hinged ends the middle would carry 120 kNm. The rigid corners take 60 kNm and leave 60 kNm at mid-span.",
+      draw(g, p) { const G = geo(g), a = g.seg(p, 0.1, 0.5); moment(g, G, B, g.seg(p, 0.4, 0.9)); bent(g, G, B, 18 * a); base(g, G); corner(g, G, B, 18 * a); for (let i = 0; i <= 14; i++) { const q = G.X([8 * i / 14, 4]); g.arrow(q[0], q[1] - 40, q[0], q[1] - 14, { color: "s2", lw: 1.4, head: 5 }); } const t = G.X([4, 4]), m = g.seg(p, 0.6, 0.9); g.text(t[0], t[1] - 52, "15 kN/m", { color: "s2", bold: true, align: "center", size: 12.5 }); g.chip(t[0], t[1] + 1.02 * G.k + 20, "60 kNm", { tone: "s8", alpha: m }); g.chip(G.X([0, 0])[0] - 1.1 * G.k - 8, G.X([0, 3.4])[1], "60 kNm", { tone: "s8", align: "right", alpha: m }); g.chip(G.X([8, 0])[0] + 1.1 * G.k + 8, G.X([0, 3.4])[1], "60 kNm", { tone: "s8", align: "left", alpha: m }); } },
+    { how: 4, title: "The feet push outwards", dur: 4.5, text: "The bent columns want to spread at the bottom. The ground holds each foot in with 60 kNm / 4 m = 15 kN, on top of the 60 kN of weight it carries.",
+      draw(g, p) { const G = geo(g, 0.1), a = g.seg(p, 0.1, 0.6); ghost(g, G); bent(g, G, B, 18); base(g, G); corner(g, G, B, 18); [0, 8].forEach((x, i) => { const q = G.X([x, 0]), o = i ? 1 : -1; g.arrow(q[0] + o * 84, q[1] + 6, q[0] + o * 16, q[1] + 6, { p: a, color: "s3", lw: 4, head: 11 }); g.chip(q[0] + o * 54, q[1] - 16, "15 kN", { tone: "s3", alpha: a }); g.arrow(q[0], q[1] + 50, q[0], q[1] + 18, { p: a, color: "ink2", lw: 3, head: 9 }); g.text(q[0] + 12, q[1] + 40, "60 kN", { size: 12, color: "ink2", align: "left", alpha: a }); }); } },
+  ];
+  L.flow({ title: "Watch stiff corners replace a diagonal", steps, height: (w) => Math.max(300, Math.min(370, w * 0.54)) });
+})();
+init(); draw();
+</script>
+</body></html>
