@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retaining walls: sliding, tipping and drainage</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="retaining-walls">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a licensed professional</b>Any wall that holds back more than about knee height of soil, or stands near a slope, a driveway, a building or a neighbour's land. A cubic metre of soil weighs about 1.8 tonnes, and walls can fail without much warning. The same goes for cutting into the ground in front of a wall, piling soil or parking cars behind it, and blocking its drains. This page explains how retaining walls work; it is not a design method.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Stand a hardcover book half open on a table, like an L: one cover upright, the other flat. Push the upright cover and the book slides or falls over at once. Now put a bag of sugar on the flat cover, behind the upright one, and push again. The book has not become any heavier, yet it holds, because the sugar presses it down. A cantilever retaining wall is that book. It is a thin L or upside-down T of concrete, and the soil it holds back stands on its own foot and keeps it in place. The soil is both the enemy and the ballast. But water spoils the game: it pushes much harder than soil, and it also seeps under the foot and lifts it.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The soil behind the wall pushes it forwards with the thrust $P$, one third of the way up.</li>
+    <li>The wall's own weight and the soil standing on its heel press the base down with the force $N$.</li>
+    <li>Sliding: friction under the base, at most $\mu N$, must be clearly larger than $P$.</li>
+    <li>Tipping: the weights must turn the wall back about its toe with clearly more moment than the thrust turns it over.</li>
+    <li>Bearing: the thrust tilts the pressure under the base towards the toe, and the ground there must carry it.</li>
+    <li>If the drain is blocked, water adds its own push and lifts the base: all three margins shrink at the same time.</li>
+  </ol>
+</div>
+<h2>From heavy walls to light ones</h2>
+<p>For most of history a retaining wall was simply heavy: a thick bank of stone whose weight alone stood up to the soil. That is a <b>gravity wall</b>, and stone-filled wire baskets (gabions) still work this way. Military engineers of the 17th and 18th centuries turned the sizing of such walls into a science, and Coulomb's wedge, printed in 1776, came out of it (see <a href="../../05-foundations-soils/earth-pressure/index.html">earth pressure</a>). Reinforced concrete changed the shape. Steel bars let a thin upright stem stand on a flat base like a cantilever, so the builder no longer has to supply all the weight: the soil on the <b>heel</b>, the part of the base behind the stem, does most of it. A third family ties the soil itself together with layers of steel strips or plastic grids. This is called reinforced or mechanically stabilised earth.</p>
+<h2>Three checks</h2>
+$$ FS_{slide} = \frac{\mu\,N}{P} $$
+<span class="fx"><b>In words:</b> how many times the friction under the base exceeds the push. The usual target is at least 1.5. Friction grows with everything that presses down, which is why soil on the heel is worth so much. The soil in front of the toe would help too, but designers often leave it out, because one day somebody may dig it away.<span class="sym">$FS$ — factor of safety (no unit); $\mu$ — coefficient of friction between concrete and ground, about 0.5 on sand, 0.3 on stiff clay; $N$ — total downward force on the base, less the uplift of any water, per metre of wall (kN/m); $P$ — total sideways thrust per metre of wall (kN/m)</span></span>
+$$ FS_{tip} = \frac{\sum W_i\,x_i}{P\,y + U\,\tfrac{2}{3}B} $$
+<span class="fx"><b>In words:</b> each weight times its distance from the toe, divided by everything that turns the wall over: the thrust times its height, plus the lift of the water under the base. Weight far back on the heel has a long lever and helps twice. Codes ask for 1.5 (the US building code) to 2. Many engineers check the landing point of the resultant instead: on soil it should stay in the <a href="../../01-forces-loads/toppling-sliding/index.html">middle third</a> of the base, which comes to about the same as a factor of 2.<span class="sym">$W_i$ — weights of stem, base and soil on the heel (kN/m); $x_i$ — their distances from the toe (m); $y$ — height at which the thrust acts, $H/3$ without water (m); $U$ — uplift from water under the base (kN/m), zero if the wall is drained; $B$ — width of the base (m)</span></span>
+$$ q_{toe} = \frac{N}{B}\left(1 + \frac{6e}{B}\right) \;\text{ for } e \le \frac{B}{6}, \qquad e = \frac{B}{2} - \frac{\sum W_i x_i - P\,y - U\,\tfrac23 B}{N} $$
+<span class="fx"><b>In words:</b> the thrust moves the landing point of the resultant towards the toe by $e$, and the pressure tilts with it, exactly as under a <a href="../../05-foundations-soils/shallow-foundations/index.html">footing with a moment</a>. The part of the base in front of the stem, the <b>toe</b>, exists for this reason: it adds no ballast, but it moves the tipping edge away and spreads the pressure. A common target is a margin of 3 against failure of the ground.<span class="sym">$q_{toe}$ — pressure under the edge of the toe (kPa); $e$ — eccentricity: distance of the resultant from the middle of the base (m)</span></span>
+<p>As a first guess, a cantilever wall gets a base 0.4 to 0.67 times as wide as the wall is high. There is a fourth check that no base can solve by itself: the whole hillside may slide on a deep curved surface and carry the wall along. That is the subject of <a href="../../05-foundations-soils/slope-stability/index.html">slope stability</a>.</p>
+<h2>Why the drain matters as much as the concrete</h2>
+<p>A study of 320 failed walls of reinforced earth found that 63 % of the failures were caused by water inside or outside the wall, and nearly all by faulty design or construction rather than by the material. Water does three things at once. It pushes with its full pressure, without any friction to hold it back. It buoys up the grains, so the soil on the heel presses less on the base. And it seeps under the base and lifts it. So a good wall has a layer of gravel behind it, a filter that keeps fine soil out of the gravel, a perforated pipe at the foot or weep holes through the stem, and a surface that leads rain away from the top.</p>
+<p>What a passer-by can notice: weep holes that are blocked or that suddenly run brown, wet patches, a wall that leans further out than last year, a bulge, a horizontal crack low in the stem, or a gap opening in the ground behind the top. Each is a reason to call an engineer.</p>
+<div class="callout"><b>Pitfalls</b>Making the wall thicker when it needs a longer heel. Forgetting loads that arrive later: a parked car, a pool, a new house behind the wall. Digging a trench along the toe, which takes away the ground that carries the highest pressure. And judging a wall by dry years: the drain is tested only by the wettest one.</div>
+<p><b>About the model.</b> A concrete cantilever wall (25 kN/m³), stem 0.3 m thick, base one tenth of the height thick. $H$ is measured from the underside of the base to the level ground behind. The soil is clean sand of 18 kN/m³, or 20 kN/m³ under water, pushing with Rankine's active pressure on a vertical plane through the end of the heel: the same 4 m wall and the same 48 kN as on the page about earth pressure. Blocked water stands level behind the wall and seeps under the base, so that its uplift falls evenly to zero at the toe. The ground under the base has rounded textbook values for friction and the cautious bearing values of the US model code; the lab takes three times these values as the pressure at which the ground fails. The sideways thrust makes the real capacity lower than that, so the bearing gauge is on the hopeful side. Soil in front of the wall, wall friction, frost, earthquakes and the strength of the concrete itself are left out. Real walls are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: 4 m high, base 2.5 m, drain working. The soil pushes with 48 kN, and 149 kN press the base down, of which 97 kN are soil on the heel. Sliding 1.55, tipping 3.5, bearing 3.4: all three targets are met.</li>
+  <li>Press ▶ to block the drain. The water rises, the thrust grows and the base gets lighter. When the water stands 2.2 m deep, a little over half-way up, the wall slides. With water to the top the sliding margin would be only 0.53.</li>
+  <li>Reset, then keep the base 2.5 m wide but turn it round: toe 1.5 m, heel 0.7 m. The same concrete, yet the sliding margin drops from 1.55 to 1.01, because 52 kN of soil no longer stand on the wall.</li>
+  <li>Reset and take the toe away (0 m). Sliding hardly changes (1.48), but the pressure at the toe jumps from 85 to 231 kPa and the bearing margin falls to 1.25. </li>
+  <li>Reset once more and put the wall on clay, which grips concrete less: the starting wall now slides, with a margin of 0.93.</li>
+</ul></div>
+<div class="refs">References: N. C. Samtani and E. A. Nowatzki, "Soils and Foundations Reference Manual", volume II, FHWA NHI-06-089 (Federal Highway Administration, 2006), chapter 10 on earth retaining structures (checks, table 10-1 on base friction after NAVFAC, figure 10-16 on typical dimensions after Teng); International Building Code, sections 1806.2 and 1807.2.3; R. M. Koerner and G. R. Koerner, "An extended data base and recommendations regarding 320 failed geosynthetic reinforced mechanically stabilized earth (MSE) walls", Geotextiles and Geomembranes 46 (2018); C.-A. de Coulomb, "Essai sur une application des règles de maximis et minimis à quelques problèmes de statique, relatifs à l'architecture" (Paris, 1773, printed 1776); B. M. Das, "Principles of Foundation Engineering" (Cengage), chapter on retaining walls.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a cantilever wall per metre of length: Rankine thrust on the plane through the heel, water behind and under it ----
+const GC = 25, GS = 18, GSAT = 20, GW = 9.81, TS = 0.3;
+const GROUND = { gravel: { name: "sandy gravel", mu: 0.55, qa: 144 }, sand: { name: "sand", mu: 0.5, qa: 96 }, clay: { name: "clay", mu: 0.3, qa: 72 }, rock: { name: "sound rock", mu: 0.7, qa: 575 } };
+const P = new L.Plot("#c", { height: 380, xlim: [-3, 7], ylim: [-1.7, 4.6], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 168, xlim: [0, 5], ylim: [0, 3], pad: { l: 74, r: 14, t: 20, b: 34 } });
+const m1 = (v) => v.toFixed(1) + " m";
+const ui = L.controls("#ctl", {
+  H: { label: "wall height H", min: 1.5, max: 6, step: 0.5, value: 4, fmt: m1 },
+  t: { label: "toe (base in front of the stem)", min: 0, max: 2, step: 0.1, value: 0.7, fmt: m1 },
+  h: { label: "heel (base under the soil)", min: 0.2, max: 4, step: 0.1, value: 1.5, fmt: m1 },
+  phi: { label: "friction angle of the soil φ", min: 25, max: 40, step: 1, value: 30, fmt: (v) => v + "°" },
+  w: { label: "water behind the wall", min: 0, max: 100, step: 5, value: 0, fmt: (v) => (v === 0 ? "drain works: none" : (v * ui.v.H / 100).toFixed(2) + " m deep") },
+  g: { type: "select", label: "ground under the base", options: { gravel: "sandy gravel", sand: "sand", clay: "clay", rock: "sound rock" }, value: "sand" },
+  btns: { type: "buttons", items: [{ label: "▶ Block the drain", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => { fail = null; draw(); });
+function solve(o = {}) {
+  const H = o.H ?? ui.v.H, t = o.t ?? ui.v.t, h = o.h ?? ui.v.h, phi = o.phi ?? ui.v.phi, hw = o.hw ?? ui.v.w / 100 * H, G = GROUND[o.g ?? ui.v.g];
+  const s = Math.sin(phi * Math.PI / 180), Ka = (1 - s) / (1 + s), tb = H / 10, B = t + TS + h, d = H - hw, gb = GSAT - GW;
+  const a = GS * d * d / 2, b = GS * d * hw, c = gb * hw * hw / 2;                               // areas of the vertical effective stress diagram
+  const Ps = Ka * (a + b + c), Ms = Ka * (a * (hw + d / 3) + b * hw / 2 + c * hw / 3), Pw = GW * hw * hw / 2, U = GW * hw * B / 2;
+  const ws = GC * TS * (H - tb), wb = GC * tb * B, sat = Math.max(0, hw - tb), we = h * (GS * (H - tb - sat) + GSAT * sat);
+  const Mr = ws * (t + TS / 2) + wb * B / 2 + we * (B - h / 2), Mo = Ms + Pw * hw / 3 + U * 2 * B / 3, N = ws + wb + we - U, T = Ps + Pw;
+  const e = N > 0 ? B / 2 - (Mr - Mo) / N : B, ae = Math.abs(e); let q0, q1, con = B;             // q1 at the edge the resultant leans to, q0 at the other
+  if (ae <= B / 6) { q1 = N / B * (1 + 6 * ae / B); q0 = N / B * (1 - 6 * ae / B); } else if (ae < B / 2) { con = 3 * (B / 2 - ae); q1 = 2 * N / con; q0 = 0; } else { con = 0; q1 = Infinity; q0 = 0; }
+  const FS = { slide: G.mu * N / T, tip: Mr / Mo, bear: 3 * G.qa / q1 }, goal = { slide: 1.5, tip: 2, bear: 3 };
+  const keys = ["slide", "tip", "bear"], gov = FS.tip < 1 ? "tip" : keys.reduce((m, k) => (FS[k] < FS[m] ? k : m)), tight = keys.reduce((m, k) => (FS[k] / goal[k] < FS[m] / goal[m] ? k : m));
+  return { H, t, h, phi, hw, G, Ka, tb, B, Ps, Pw, T, y: (Ms + Pw * hw / 3) / T, U, ws, wb, we, Mr, Mo, N, e, q0, q1, con, FS, goal, gov, tight, ok: keys.every((k) => FS[k] >= goal[k]) };
+}
+const NAME = { slide: "sliding", tip: "tipping", bear: "bearing" }, FAIL = { slide: "It slides forward", tip: "It tips over its toe", bear: "The ground gives way under the toe" };
+let fail = null, run = null;       // fail: { kind, u: 0..1 }
+function poly(pl, pts, col, a, stroke, lw) { const c = pl.ctx; c.save(); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(pl.X(x), pl.Y(y)) : c.moveTo(pl.X(x), pl.Y(y)))); c.closePath(); if (col) { c.globalAlpha = a; c.fillStyle = col; c.fill(); } c.lineJoin = "round"; if (stroke) { c.globalAlpha = 1; c.strokeStyle = stroke; c.lineWidth = lw || 1.5; c.stroke(); } c.restore(); }
+const R = L.Random(9), grains = L.range(700).map(() => [R.u() * 14, R.u() * 6]);
+function draw() {
+  const s = solve(), { H, t, h, B, tb } = s, u = Math.max(H, B * 0.8, 2.4), ink = L.col("ink"), ink2 = L.col("ink2"), f = fail ? fail.u : 0;
+  P.setLimits([-0.85 * u, Math.max(B + 0.95 * u, 1.9 * u)], [-0.5 * u, H + 0.16 * u]); P.clear();
+  const xr = P.ix(P.W), xl = P.ix(0), yb = P.iy(P.H), gf = Math.min(0.7, H * 0.25);
+  // movement of the wall when it fails
+  let ang = 0, dx = 0, piv = [0, 0]; if (fail) { if (fail.kind === "slide") dx = -0.35 * u * f; else if (fail.kind === "tip") ang = 0.5 * f; else { ang = 0.2 * f; piv = [B, 0]; } }
+  const mv = ([x, y]) => { const a = x - piv[0], b = y - piv[1], c = Math.cos(ang), n = Math.sin(ang); return [piv[0] + c * a - n * b + dx, piv[1] + n * a + c * b]; };
+  // ground, retained soil, water
+  P.rect(xl, yb, xr, 0, { color: ink2, alpha: 0.2 }); poly(P, [[xl, 0], [0, 0], [0, gf], [xl, gf]], ink2, 0.2);
+  const back = [mv([B, 0]), mv([B, tb]), mv([t + TS, tb]), mv([t + TS, H])], slump = f * 0.22 * u;
+  const xs = mv([t + TS, H - slump])[0], xq = B + 0.75 * H, top = (x) => (x >= xq ? H : H - slump * (xq - x) / (xq - xs));   // surface of the soil, sunken where it followed the wall
+  poly(P, [back[0], back[1], back[2], [xs, H - slump], [xq, H], [xr, H], [xr, 0], [B, 0]], L.col("s4"), 0.2);
+  if (!fail) poly(P, [[t + TS, tb], [B, tb], [B, H], [t + TS, H]], L.col("s3"), 0.24);
+  grains.forEach(([gx, gy]) => { const x = t + TS + 0.06 + gx; if (x < xr && gy < top(x) - 0.06 && (gy > tb + 0.05 || x > B + 0.05) && (!fail || x > B + 0.2)) P.dot(x, gy, { r: 1.5, color: ink2, alpha: 0.45, ring: false }); });
+  if (s.hw > 0) { const x0 = s.hw > tb ? t + TS : B; poly(P, s.hw > tb ? [[x0 + (fail ? dx : 0), tb], [B + dx, tb], [B + dx, 0], [xr, 0], [xr, s.hw], [x0 + (fail ? dx : 0), s.hw]] : [[B, 0], [xr, 0], [xr, s.hw], [B, s.hw]], L.col("s1"), 0.25);
+    P.line([Math.max(x0 + dx, xl), xr], [s.hw, s.hw], { color: L.col("s1"), width: 2 }); P.text("▽ water", xr, s.hw, { size: 11, align: "right", dx: -8, dy: -9, color: ink }); }
+  P.line([xs, xq, xr], [H - slump, H, H], { color: ink, width: 1.6 }); P.line([xl, 0], [gf, gf], { color: ink, width: 1.6 });
+  // the wall
+  const wall = [[0, 0], [B, 0], [B, tb], [t + TS, tb], [t + TS, H], [t, H], [t, tb], [0, tb]].map(mv);
+  poly(P, wall, L.col("surface"), 1); poly(P, wall, ink2, 0.75, ink, 1.4);
+  if (!fail) {
+    // thrust on the plane through the heel
+    const zs = L.linspace(0, H, 31), sv = (y) => GS * Math.min(H - y, H - s.hw) + (GSAT - GW) * Math.max(0, s.hw - y), uw = (y) => GW * Math.max(0, s.hw - y), pk = s.Ka * sv(0) + uw(0), sc = 0.62 * u / Math.max(60, pk), x0 = B + 0.05 * u;
+    P.line([B, B], [tb, H], { color: ink2, width: 1.2, dash: [4, 4] });
+    poly(P, [[x0, H], ...zs.slice().reverse().map((y) => [x0 + (s.Ka * sv(y) + uw(y)) * sc, y]), [x0, 0]], L.col("s2"), 0.32, L.col("s2"), 2);
+    if (s.hw > 0) poly(P, [[x0, s.hw], [x0 + uw(0) * sc, 0], [x0, 0]], L.col("s1"), 0.5, L.col("s1"), 1.4);
+    P.arrow(x0 + 0.5 * u, s.y, x0, s.y, { color: L.col("s8"), width: 4, head: 13 }); P.text("P = " + L.fmt(s.T, 0) + " kN", x0 + 0.52 * u, s.y, { size: 12.5, weight: 700, color: ink });
+    // weight of the soil on the heel
+    const xh = B - h / 2; P.arrow(xh, H * 0.86, xh, H * 0.52, { color: L.col("s3"), width: 3, head: 11 }); P.text(L.fmt(s.we, 0) + " kN", xh, H * 0.92, { size: 12, weight: 700, align: "center", color: ink });
+    // pressure under the base
+    if (isFinite(s.q1)) { const qs = 0.3 * u / Math.max(s.q1, 60), lean = s.e >= 0, xa = lean ? 0 : B - s.con, xb = lean ? s.con : B, qa = lean ? s.q1 : s.q0, qb = lean ? s.q0 : s.q1;
+      poly(P, [[xa, 0], [xb, 0], [xb, -qb * qs], [xa, -qa * qs]], L.col("s7"), 0.35, L.col("s7"), 2);
+      P.text(L.fmt(s.q1, 0) + " kPa", lean ? 0 : B, -s.q1 * qs, { size: 12, weight: 700, align: lean ? "right" : "left", dx: lean ? -6 : 6, dy: -6, color: ink }); }
+    if (s.U > 0) { for (let k = 1; k <= 4; k++) { const x = B * k / 4 - B / 8, l = 0.16 * u * (x / B); if (l > 0.05 * u) P.arrow(x, -l, x, -0.01, { color: L.col("s1"), width: 2.4, head: 7 }); } }
+    P.rect(B / 3, -0.018 * u, 2 * B / 3, 0.018 * u, { color: L.col("s4"), alpha: 1 });
+    const xn = B / 2 - s.e; if (xn > -0.4 * u) { P.arrow(xn, 0.42 * u, xn, 0.02 * u, { color: ink, width: 2.6, head: 10 }); }
+    P.text("base " + B.toFixed(1) + " m", B / 2, yb, { size: 11.5, align: "center", dy: -10, color: ink });
+  }
+  const verdict = fail ? FAIL[fail.kind] : s.FS[s.gov] < 1 ? "Fails by " + NAME[s.gov] : s.ok ? "Stands with all three margins" : "Stands, but " + NAME[s.tight] + " is below its target";
+  P.text(verdict, 12, 18, { px: true, size: 14, weight: 700, color: ink });
+  // three gauges
+  Q.clear(); Q.axes({ xlabel: "factor of safety", yticks: [], xticks: [0, 1, 2, 3, 4, 5], grid: true }); Q.rect(0, 0, 1, 3, { color: L.col("s8"), alpha: 0.14 });
+  ["slide", "tip", "bear"].forEach((k, i) => { const y = 2.5 - i, v = s.FS[k], c = v < 1 ? "s8" : v < s.goal[k] ? "s4" : "s3"; Q.rect(0, y - 0.27, Math.min(v, 5), y + 0.27, { color: L.col(c), alpha: 0.85 });
+    Q.line([s.goal[k], s.goal[k]], [y - 0.42, y + 0.42], { color: ink, width: 2.5 }); Q.text(NAME[k], 0, y, { size: 12.5, weight: 650, align: "right", dx: -8, color: ink });
+    const near = v > 4.4, gx = s.goal[k], x = near ? 4.4 : v < gx && v > gx - 0.42 ? gx : v; Q.text(v > 5 ? "> 5" : v.toFixed(2), x, y, { size: 12.5, weight: 700, dx: near ? 0 : 8, color: ink }); });
+  Q.vline(1, { color: L.col("s8"), width: 1.6 }); Q.text("fails", 0.5, 3, { size: 11, align: "center", dy: -8, color: ink }); Q.text("upright mark: usual target", 5, 3, { size: 11, align: "right", dy: -8, color: ink2 });
+  L.readout("#ro", { "thrust P": L.fmt(s.T, 0) + " kN per metre" + (s.hw > 0 ? " (" + L.fmt(s.Pw, 0) + " water)" : ""), "presses the base down": L.fmt(s.N, 0) + " kN per metre", "soil on the heel": L.fmt(s.we, 0) + " kN",
+    "uplift under the base": L.fmt(s.U, 0) + " kN", "resultant off centre": L.fmt(s.e, 2) + " m (middle third: " + L.fmt(B / 6, 2) + ")", "highest pressure on the ground": isFinite(s.q1) ? L.fmt(s.q1, 0) + " kPa" : "nothing to stand on" });
+}
+P.ondraw = draw; Q.ondraw = draw;
+// drag the end of the heel or the toe
+let grab = null;
+P.interact({ down(x, y) { const s = solve(); if (fail || y > s.H * 0.4 || y < -0.3 * s.H) return false; if (Math.abs(x - s.B) < 0.35) grab = "h"; else if (Math.abs(x) < 0.35) grab = "t"; else return false; return true; },
+  drag(x) { const s = solve(); if (grab === "h") ui.set("h", L.clamp(Math.round((x - s.t - TS) * 10) / 10, 0.2, 4), false); else if (grab === "t") ui.set("t", L.clamp(Math.round((s.t - x * 0.25) * 10) / 10, 0, 2), false); draw(); }, up() { grab = null; } });
+L.legend("#leg", [{ label: "push of soil and water", color: L.col("s2"), kind: "box" }, { label: "part from water", color: L.col("s1"), kind: "box" }, { label: "soil on the heel", color: L.col("s3"), kind: "box" }, { label: "pressure on the ground", color: L.col("s7"), kind: "box" }, { label: "middle third of the base", color: L.col("s4"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (!run) { fail = null; run = { w: 0 }; ui.set("w", 0, false); }
+  if (!fail) { run.w = Math.min(100, run.w + 16 * dt); ui.set("w", Math.floor(run.w / 5) * 5, false); const s = solve(); if (s.FS[s.gov] < 1) fail = { kind: s.gov, u: 0 }; else if (run.w >= 100) { run = null; draw(); return false; } }
+  else { fail.u = Math.min(1, fail.u + dt * 0.8); if (fail.u >= 1) { run = null; draw(); return false; } }
+  draw();
+});
+L.playButton(ui.els.play, loop, ["▶ Block the drain", "⏸ Pause"]);
+function init() { fail = null; run = null; }
+function reset() { Object.entries({ H: 4, t: 0.7, h: 1.5, phi: 30, w: 0, g: "sand" }).forEach(([a, b]) => ui.set(a, b, false)); init(); draw(); }
+
+// ---- mechanism flow: the 4 m wall of the lab, checked three times, then with water ----
+(() => {
+  const D = { H: 4, t: 0.7, h: 1.5, phi: 30, g: "sand" }, A = solve({ ...D, hw: 0 }), W = solve({ ...D, hw: 2.4 }), n0 = (v) => v.toFixed(0), n2 = (v) => v.toFixed(2);
+  const scene = (g, o = {}) => {                         // o.dx shift (m), o.ang tilt about the toe, o.heel highlight, o.water height
+    const s = Math.min((g.H - 92) / 4.2, g.W / 9.6), X0 = g.W * 0.36, y0 = g.H - 74, X = (m) => X0 + m * s, Y = (m) => y0 - m * s, { B, tb, t, H, h } = A, xr = (g.W - 8 - X0) / s, xl = (8 - X0) / s;
+    const mv = ([x, y]) => { const c = Math.cos(o.ang || 0), n = Math.sin(o.ang || 0); return [X(c * x - n * y + (o.dx || 0)), Y(n * x + c * y)]; };
+    g.line([[X(xl), Y(0)], [X(0), Y(0)], [X(0), Y(0.7)], [X(xl), Y(0.7)]], { close: true, fill: g.a("ink2", 0.18), color: "axis", lw: 1 });
+    g.line([mv([B, 0]), mv([B, tb]), mv([t + TS, tb]), mv([t + TS, H]), [X(xr), Y(H)], [X(xr), Y(0)]], { close: true, fill: g.a("s4", 0.2), color: "axis", lw: 1 });
+    if (o.heel) g.line([[t + TS, tb], [B, tb], [B, H], [t + TS, H]].map(mv), { close: true, fill: g.a("s3", 0.4 * o.heel), color: "s3", lw: 2, alpha: o.heel });
+    if (o.water) g.line([mv([t + TS, tb]), mv([B, tb]), mv([B, 0]), [X(xr), Y(0)], [X(xr), Y(o.water)], mv([t + TS, o.water])], { close: true, fill: g.a("s1", 0.3), color: "s1", lw: 1.5 });
+    g.line([[8, Y(0)], [g.W - 8, Y(0)]], { color: "ink2", lw: 1.5 });
+    g.line([[0, 0], [B, 0], [B, tb], [t + TS, tb], [t + TS, H], [t, H], [t, tb], [0, tb]].map(mv), { close: true, fill: "ink2", color: "ink", lw: 1.4 });
+    return { s, X, Y, mv };
+  };
+  const push = (g, S, v, y, a, tag) => { const x = S.X(A.B); g.arrow(x + 46 + v * 0.55, S.Y(y), x + 2, S.Y(y), { p: a, color: "s8", lw: 5, head: 13 }); g.chip(x + 52 + v * 0.55, S.Y(y), tag, { tone: "s8", align: "left", alpha: a }); };
+  const steps = [
+    { how: 0, title: "The soil pushes", dur: 3.5, text: "The wall is 4 m high from the underside of its base. The sand behind it (30°) pushes with " + n0(A.T) + " kN on every metre of wall, one third of the way up.",
+      draw(g, p) { const S = scene(g), a = g.seg(p, 0.1, 0.8), x = S.X(A.B) + 3, w = 24 * 2.6 * a; g.line([[x, S.Y(4)], [x + w, S.Y(0)], [x, S.Y(0)]], { close: true, fill: g.a("s2", 0.35), color: "s2", lw: 2 }); push(g, S, 60, 4 / 3, a, n0(A.T) + " kN"); } },
+    { how: 1, title: "The soil on the heel holds it down", dur: 4, text: "The concrete weighs only " + n0(A.ws + A.wb) + " kN. The sand standing on the heel adds " + n0(A.we) + " kN, so " + n0(A.N) + " kN press the base onto the ground.",
+      draw(g, p) { const a = g.seg(p, 0, 0.45), b = g.seg(p, 0.4, 0.9), S = scene(g, { heel: a }), xh = S.X(A.B - A.h / 2); g.arrow(xh, S.Y(3.5), xh, S.Y(1.6), { p: a, color: "s3", lw: 5, head: 13 }); g.chip(S.X(A.B) + 8, S.Y(2.9), "soil " + n0(A.we) + " kN", { tone: "s3", align: "left", alpha: a }); g.arrow(S.X(A.B / 2 - A.e), S.Y(0) + 6, S.X(A.B / 2 - A.e), S.Y(0) + 48, { p: b, color: "ink", lw: 4.5, head: 12 }); g.chip(S.X(A.B / 2 - A.e) + 12, S.Y(0) + 32, "N = " + n0(A.N) + " kN", { tone: "s7", align: "left", alpha: b }); } },
+    { how: 2, title: "Does it slide?", dur: 4, text: "On sand the base can hold about half of what presses it down: $0.5 \\times " + n0(A.N) + " = " + n0(0.5 * A.N) + "$ kN of friction against " + n0(A.T) + " kN of thrust. That is a margin of " + n2(A.FS.slide) + ", just above the usual 1.5.",
+      draw(g, p) { const S = scene(g, { heel: 0.5 }), a = g.seg(p, 0, 0.4), b = g.seg(p, 0.35, 0.8); push(g, S, 48, 4 / 3, a, n0(A.T) + " kN"); const y = S.Y(0) + 13; g.arrow(S.X(0), y, S.X(0) + 75 * 0.9 * 1.4, y, { p: b, color: "s3", lw: 5, head: 13 }); g.chip(S.X(0) - 8, y + 4, "friction up to " + n0(0.5 * A.N) + " kN", { tone: "s3", align: "right", alpha: b }); g.chip(g.W / 2, g.H - 22, "sliding margin " + n2(A.FS.slide), { tone: "accent", alpha: g.seg(p, 0.75, 1), size: 13 }); } },
+    { how: 3, title: "Does it tip?", dur: 4.5, text: "The thrust wants to turn the wall about its toe with " + n0(A.Mo) + " kN·m. The weights, far back on the heel, turn it the other way with " + n0(A.Mr) + " kN·m. Margin: " + n2(A.FS.tip) + ".",
+      draw(g, p) { const w = 0.07 * Math.sin(Math.PI * g.seg(p, 0.05, 0.5)), S = scene(g, { heel: 0.5, ang: w }), a = g.seg(p, 0, 0.3), b = g.seg(p, 0.5, 0.85); g.dot(S.X(0), S.Y(0), 7, { tone: "s8", stroke: "ink" }); g.text(S.X(0) - 12, S.Y(0) + 16, "turning point", { size: 12, bold: true, align: "right" }); push(g, S, 48, 4 / 3, a, "turns it over: " + n0(A.Mo)); const xh = S.X(A.B - A.h / 2); g.arrow(xh, S.Y(3.6), xh, S.Y(2.2), { p: b, color: "s3", lw: 5, head: 13 }); g.chip(S.X(A.B) + 8, S.Y(3.1), "turns it back: " + n0(A.Mr), { tone: "s3", align: "left", alpha: b }); g.chip(g.W / 2, g.H - 22, "tipping margin " + n2(A.FS.tip), { tone: "accent", alpha: g.seg(p, 0.8, 1), size: 13 }); } },
+    { how: 4, title: "Is the ground strong enough?", dur: 4.5, text: "The thrust moves the resultant " + n0(100 * A.e) + " cm towards the toe, so the pressure tilts: " + n0(A.q1) + " kPa under the toe, " + n0(A.q0) + " kPa under the heel. This sand would fail at about three times its allowed 96 kPa: margin " + n2(A.FS.bear) + ".",
+      draw(g, p) { const S = scene(g, { heel: 0.4 }), a = g.seg(p, 0, 0.6), m = A.N / A.B, qa = g.lerp(m, A.q1, a) * 0.42, qb = g.lerp(m, A.q0, a) * 0.42, y = S.Y(0) + 1; g.line([[S.X(0), y], [S.X(A.B), y], [S.X(A.B), y + qb], [S.X(0), y + qa]], { close: true, fill: g.a("s7", 0.4), color: "s7", lw: 2 }); push(g, S, 48, 4 / 3, 1, n0(A.T) + " kN"); g.text(S.X(0) - 8, y + 20, n0(g.lerp(m, A.q1, a)) + " kPa", { size: 13, bold: true, align: "right" }); g.text(S.X(A.B) + 8, y + 12, n0(g.lerp(m, A.q0, a)) + " kPa", { size: 13, bold: true, align: "left" }); g.chip(g.W / 2, g.H - 16, "bearing margin " + n2(A.FS.bear), { tone: "accent", alpha: g.seg(p, 0.7, 1), size: 13 }); } },
+    { how: 5, title: "The drain is blocked", dur: 5.5, text: "Rain collects 2.4 m deep. The thrust grows to " + n0(W.T) + " kN, and water under the base takes " + n0(W.U) + " kN off its grip. Friction can now hold only " + n0(0.5 * W.N) + " kN: the wall slides.",
+      draw(g, p) { const a = g.seg(p, 0, 0.5), b = g.seg(p, 0.6, 1), S = scene(g, { water: Math.max(0.45, 2.4 * a), dx: -0.8 * b }); for (let k = 1; k <= 3; k++) { const x = S.X(A.B * k / 3 - 0.35 - 0.8 * b); g.arrow(x, S.Y(0) + 8 + 11 * k, x, S.Y(0) + 3, { p: a, color: "s1", lw: 3, head: 8 }); } push(g, S, 48 + 24 * a, 1.2, 1, n0(g.lerp(A.T, W.T, a)) + " kN"); g.chip(g.W / 2, g.H - 16, "sliding margin " + n2(g.lerp(A.FS.slide, W.FS.slide, a)), { tone: a > 0.95 ? "s8" : "accent", size: 13 }); } },
+  ];
+  L.flow({ title: "Watch the wall pass three checks and fail one", steps, height: (w) => Math.max(320, Math.min(390, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

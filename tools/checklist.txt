@@ -68,17 +68,17 @@ Differential settlement & cracking | uneven settlement bends and twists a buildi
 Shallow foundations: pads, strips & rafts | a footing spreads load to a pressure the soil can take, and an off-centre load or moment tilts the pressure until the heel lifts | shallow-foundations
 Piles: end bearing & skin friction | piles carry load down to strong layers by friction along their sides and bearing at their tips, with capacity building up layer by layer | piles
 Lateral earth pressure | soil pushes sideways on walls, least when the wall leans away (active), more at rest and most when the wall is pushed into the soil (passive) | earth-pressure
-Retaining walls: sliding, overturning & bearing | a retaining wall must not slide, tip or overload the soil under its toe, and drainage behind it matters as much as its size
-Slope stability | a slope fails when the driving weight along a curved slip surface exceeds the soil's resistance, and rising groundwater lowers that resistance
+Retaining walls: sliding, overturning & bearing | a retaining wall must not slide, tip or overload the soil under its toe, and drainage behind it matters as much as its size | retaining-walls
+Slope stability | a slope fails when the driving weight along a curved slip surface exceeds the soil's resistance, and rising groundwater lowers that resistance | slope-stability
 
 ## Earthquakes & wind
 Vibration: mass, stiffness & natural period | a building sways back and forth at a natural period set by its mass and stiffness, about a tenth of a second per storey | natural-period
 Resonance & damping | shaking at a building's natural period makes the sway grow far beyond the static push, and damping limits that peak | resonance-damping
-Earthquakes: waves, magnitude & intensity | a fault rupture sends fast P waves and slower S waves, magnitude measures energy released while intensity measures shaking at a place
-Response spectrum | running one ground motion through buildings of every natural period and plotting the peak response gives the response spectrum, which codes use to set design forces
+Earthquakes: waves, magnitude & intensity | a fault rupture sends fast P waves and slower S waves, magnitude measures energy released while intensity measures shaking at a place | earthquake-waves
+Response spectrum | running one ground motion through buildings of every natural period and plotting the peak response gives the response spectrum, which codes use to set design forces | response-spectrum
 Modes & soft storeys | multi-storey buildings sway in several mode shapes, and a weak or flexible storey concentrates the drift and damage in that one level | soft-storey
 Lateral systems: braces, shear walls & moment frames | buildings resist sideways loads with diagonal bracing, solid shear walls or rigid frames, which differ greatly in stiffness, openness and cost | lateral-systems
-Diaphragms & torsion | floors act as horizontal diaphragms that deliver lateral load to walls, and when the stiff walls sit off-centre the building twists
+Diaphragms & torsion | floors act as horizontal diaphragms that deliver lateral load to walls, and when the stiff walls sit off-centre the building twists | diaphragms-torsion
 Ductility & capacity design | a ductile structure survives a big earthquake by yielding in chosen places, so engineers make columns stronger than beams so hinges form in the beams
 Base isolation | rubber or sliding bearings under a building lengthen its period so the ground moves under it while the building above barely accelerates
 Dampers & tuned mass dampers | a heavy mass on springs tuned to the building's period swings against the sway and drains its energy, cutting the resonant peak

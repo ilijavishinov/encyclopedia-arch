@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slope stability</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="slope-stability">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Landslides can kill, and some come without warning. Signs that a slope may be moving: new cracks or bulges in the ground or road, water or wet patches where there were none, leaning trees, poles or fences, doors and windows that start to stick, cracks in walls. Leave the area, warn the neighbours and call the local authorities. Never dig into the foot of a slope or a high bank yourself.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Heap up dry sand and it settles at an angle it chooses itself. Try to make it steeper and it runs down. Damp sand stands steeper, because the grains stick a little, but a high damp bank gives way all at once: a whole piece breaks out and turns downwards like a scoop, back edge sinking, foot pushed out. A hillside does the same, only slowly enough that we take it for solid. Inside it there is always a contest along every possible curved surface: the weight of the soil above pulls it down, and the grip along the surface holds it. The slope stands as long as the grip wins on all of them. Rain does not have to wash anything away to change the result. Water between the grains carries part of the weight, the grains press on each other less, and the grip fades.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Imagine a circular slip surface through the slope and cut the soil above it into upright slices.</li>
+    <li>Each slice's weight $W$ has a part along the surface, $W \sin\alpha$. High up it pulls the soil down; near the foot, where the surface rises again, it holds back.</li>
+    <li>Each slice also resists with cohesion and with friction, which grows with how hard the grains press on the surface.</li>
+    <li>Resistance divided by pull, summed over all slices, is the factor of safety $FS$ of that circle.</li>
+    <li>Many circles are tried. The one with the lowest $FS$ is the critical circle, and it counts for the slope.</li>
+    <li>Rising groundwater pushes the grains apart, so the resistance falls while the pull stays. At $FS = 1$ the slope slides.</li>
+  </ol>
+</div>
+<h2>A quay in Gothenburg, 1916</h2>
+<p>In 1916 the Swedish engineer K. E. Petterson studied the slide of the Stigberg Quay in the harbour of Gothenburg. The sliding soil had turned as one body, so he took the slip surface to be a circle and divided the mass into slices. Wolmar Fellenius made this "Swedish method" generally known, and in 1955 Alan Bishop published a better balance of the forces on each slice, whose repeated guessing suited the computers that arrived in those years. Bishop's simplified method is still among the most used, and it is what the lab computes.</p>
+$$ FS = \frac{\text{resistance}}{\text{pull}} = \frac{\sum \big[c'\,b + (W - u\,b)\tan\varphi'\big] / m_\alpha}{\sum W \sin\alpha}, \qquad m_\alpha = \cos\alpha + \frac{\sin\alpha\,\tan\varphi'}{FS} $$
+<span class="fx"><b>In words:</b> below the line stands the pull of the weight along the circle. Above it stands what the soil can hold: a cohesion part that depends only on the length of the surface, and a friction part that depends on the weight of the slice less the water pressure under it. The term $m_\alpha$ corrects for the slope of the slice's base. It contains $FS$ itself, so a computer guesses, calculates and repeats until the number stops changing.<span class="sym">$c'$ — cohesion (kPa); $\varphi'$ — friction angle (degrees); $b$ — width of a slice (m); $W$ — weight of a slice (kN per metre of slope); $u$ — water pressure at its base (kPa); $\alpha$ — angle of its base to the horizontal; $FS$ — factor of safety (no unit)</span></span>
+<p>The friction part contains $W - u\,b$: this is <a href="../../05-foundations-soils/effective-stress/index.html">effective stress</a> again, the share of the weight that the grains themselves carry. New slopes are usually given a factor of about 1.3, and about 1.5 where a building or a bridge depends on them. A natural hillside may have stood for centuries at only a little above 1, which is why a wet winter or a cut for a new road can be enough to set it off.</p>
+<h2>Clean sand: only the angle counts</h2>
+$$ FS = \frac{\tan\varphi'}{\tan\beta} \;\text{(dry)}, \qquad FS = \frac{\gamma'}{\gamma_{sat}}\,\frac{\tan\varphi'}{\tan\beta} \approx \frac12\,\frac{\tan\varphi'}{\tan\beta} \;\text{(water at the surface)} $$
+<span class="fx"><b>In words:</b> without cohesion the weakest surface is a thin sheet just under the skin of the slope, and its weight cancels out. Dry sand stands up to its friction angle, whether the slope is one metre high or a hundred. When water seeps down the slope right at the surface, half of the margin is gone. Clay is different: with cohesion a low bank can stand upright, but the higher the slope, the smaller its margin.<span class="sym">$\beta$ — slope angle (degrees); $\gamma'$ — buoyant unit weight, about 10 kN/m³; $\gamma_{sat}$ — unit weight of the saturated soil, about 20 kN/m³</span></span>
+<h2>What sets slopes off, and what holds them</h2>
+<p>On 22 March 2014 a hillside above the village of Oso in the US state of Washington gave way after weeks of unusually heavy rain. Wet, loosened soil ran across the whole valley and killed 43 people. Water is behind most slides, but people help: they cut into the foot of a slope, which removes the soil that holds the rest; they load the top with fill or a building; or they let a pipe leak. An earthquake can do it too, by <a href="../../05-foundations-soils/effective-stress/index.html">liquefying</a> loose, wet sand.</p>
+<p>The cures work on the same two sums. A flatter slope and a lighter top reduce the pull. A heavy bank of rock at the foot holds back. Drains, as gravel trenches or as thin pipes drilled gently upwards into the hill, lower the water, often the cheapest cure. Steel bars grouted into the soil and rows of <a href="../../05-foundations-soils/piles/index.html">piles</a> stitch the moving part to the ground below. A <a href="../../05-foundations-soils/retaining-walls/index.html">retaining wall</a> helps only if the slip surface does not simply pass underneath it.</p>
+<div class="callout"><b>Pitfalls</b>Judging a slope on a dry day. Trusting a fresh steep cut in clay: it can stand for days or years while its water pressure slowly adjusts, and then fail. Thinking that plants solve everything: roots hold the top metre or two, not a deep slip. And checking only one surface, when the slope will always choose the weakest.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Building on, above or below a slope, cutting into it, filling on top of it, or changing how water drains from it. This needs borings, measurements of the groundwater and a geotechnical engineer. This page explains the principle; it is not a design method.</div>
+<p><b>About the model.</b> One uniform soil, 18 kN/m³ above the water and 20 kN/m³ below, on level rock half a slope height under the foot. The groundwater line follows the shape of the slope, and its pressure is the depth below that line, with the usual small reduction where the water flows down the slope. The lab uses Bishop's simplified method with 24 slices, and tries about 1,200 circles to find the weakest. For a published test slope (10 m high, 1:2, 3 kPa, 19.6°, 20 kN/m³) this code gives 0.98; the reference answer is 1.00. Real slopes have layers, old slip surfaces and cracks, slips are not always circles, and very thin surface slips are left out. Real slopes are assessed by a licensed engineer.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: 8 m high, 30°, a little cohesion (4 kPa), friction 30°, no groundwater. The weakest circle has a factor of 1.47. Drag the three round handles and try to beat it: every other circle gives more.</li>
+  <li>Press ▶ to raise the water. At half height the factor is down to 1.32, and at 90 % the slope slides, although nobody has touched it. On the circle you started with, the wetter soil pulls 8 % harder, but the resistance has shrunk by 26 %.</li>
+  <li>Reset, then make the slope steeper: at 45° the factor drops to 1.00, right on the edge. Or make it higher: at 15 m and 30° it is 1.30, because cohesion does not grow with height.</li>
+  <li>Set the cohesion to 0 and the water to none: 1.01, the ratio of the two tangents, on a thin skin of soil. With water up to the surface it would be 0.51, half as much. Now, dry again, raise the cohesion to 20 kPa: the weakest circle goes deeper and the factor climbs to 2.48.</li>
+</ul></div>
+<div class="refs">References: K. E. Petterson, "The early history of circular sliding surfaces", Géotechnique 5 (1955), pp. 275–296; W. Fellenius, "Calculation of the stability of earth dams", Transactions of the 2nd Congress on Large Dams, vol. 4 (Washington, 1936); A. W. Bishop, "The use of the slip circle in the stability analysis of slopes", Géotechnique 5 (1955), pp. 7–17; J. Krahn, "The 2001 R. M. Hardy Lecture: The limits of limit equilibrium analyses", Canadian Geotechnical Journal (2003); GeoStudio, "Slope Stability Verification Manual" (2022), section 2.1, after P. S. K. Giam and I. B. Donald's ACADS study (1989); R. M. Iverson and others, "Landslide mobility and hazards: implications of the 2014 Oso disaster", Earth and Planetary Science Letters 412 (2015), pp. 197–208; US Geological Survey, Landslide Hazards Program, pages on Oso and on warning signs; West Virginia Division of Highways, guidance on slope stability analysis (minimum factors 1.3 and 1.5, after AASHTO); B. M. Das, "Principles of Geotechnical Engineering" (Cengage), chapter on slope stability.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- uniform slope on rock: Bishop's simplified method, with a search for the weakest circle ----
+const GW = 9.81, G1 = 18, G2 = 20, NSL = 24;
+const P = new L.Plot("#c", { height: 350, xlim: [-9, 28], ylim: [-5, 12], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas><div id="leg2"></div>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 200, xlim: [0, 1], ylim: [0, 1], pad: { l: 50, r: 12, t: 22, b: 34 } });
+const ui = L.controls("#ctl", {
+  H: { label: "height of the slope", min: 3, max: 15, step: 1, value: 8, fmt: (v) => v + " m" },
+  beta: { label: "slope angle β", min: 15, max: 60, step: 1, value: 30, fmt: (v) => v + "°" },
+  c: { label: "cohesion c′", min: 0, max: 30, step: 1, value: 4, fmt: (v) => v + " kPa" },
+  phi: { label: "friction angle φ′", min: 15, max: 40, step: 1, value: 30, fmt: (v) => v + "°" },
+  w: { label: "groundwater in the slope", min: -50, max: 100, step: 5, value: -50, fmt: (v) => (v === -50 ? "none (dry)" : v < 0 ? "below the foot" : v === 100 ? "up to the surface" : v + " % of the height") },
+  btns: { type: "buttons", items: [{ label: "▶ Raise the water", primary: true, id: "play" }, { label: "Weakest circle", onClick: () => { own = null; slide = 0; draw(); } }, { label: "Reset", onClick: () => reset() }] },
+}, () => { slide = 0; draw(); });
+// geometry: foot at (0, 0), ground rises to the right, crest at (a, H), rock at y = −H/2
+function mk(o) {
+  const { H, beta, c, phi, lvl } = o, a = H / Math.tan(beta * Math.PI / 180), gy = (x) => (x <= 0 ? 0 : x >= a ? H : x * H / a);
+  return { H, a, c, tp: Math.tan(phi * Math.PI / 180), gy, wy: (x) => (lvl <= 0 ? lvl * H : lvl * gy(x)), hu: (x) => (lvl > 0 && x > 0 && x < a ? 1 / (1 + (lvl * H / a) ** 2) : 1), g1: o.g1 ?? G1, g2: o.g2 ?? G2, D: o.D ?? H / 2, lvl };
+}
+// circle from the ground at x0 (foot side) to the ground at x1 (top side), s = depth of the arc below its chord
+function fos(M, C, n = NSL) {
+  const xa = C.x0, xb = C.x1, ya = M.gy(xa), yb = M.gy(xb), dx = xb - xa, dy = yb - ya, ch = Math.hypot(dx, dy), s = C.s;
+  if (dx <= 0 || dy <= 0 || s <= 0 || s > ch / 2) return null;
+  const Rr = (ch * ch / 4 + s * s) / (2 * s), h = Rr - s, cx = (xa + xb) / 2 - dy / ch * h, cy = (ya + yb) / 2 + dx / ch * h;
+  if (cy - Rr < -M.D - 1e-9 || yb > cy) return null;
+  const b = dx / n, S = []; let pull = 0, ord = 0;
+  for (let i = 0; i < n; i++) {
+    const x = xa + (i + 0.5) * b, sn = (x - cx) / Rr, cs = Math.sqrt(1 - sn * sn), y0 = cy - Rr * cs, yt = M.gy(x); if (yt < y0 - 1e-9) return null;
+    const hw = Math.max(0, Math.min(M.wy(x), yt) - y0), W = b * (M.g1 * (yt - y0 - hw) + M.g2 * hw), u = GW * hw * M.hu(x);
+    pull += W * sn; ord += M.c * b / cs + Math.max(0, W * cs - u * b / cs) * M.tp; S.push({ x, b, y0, yt, W, u, sn, cs, hw });
+  }
+  if (pull <= 1e-6) return null;
+  const res = (q, F) => (M.c * q.b + Math.max(0, q.W - q.u * q.b) * M.tp) / Math.max(0.2, q.cs + q.sn * M.tp / F);
+  let F = ord / pull; for (let k = 0; k < 40; k++) { let r = 0; for (const q of S) r += res(q, F); const Fn = r / pull; if (Math.abs(Fn - F) < 1e-5) { F = Fn; break; } F = Fn; }
+  S.forEach((q) => { q.T = q.W * q.sn; q.res = res(q, F); });
+  return { F, ord: ord / pull, cx, cy, R: Rr, S, pull, hold: F * pull, x0: xa, x1: xb, s, W: S.reduce((m, q) => m + q.W, 0) };
+}
+function search(M, log) {
+  const { H, a } = M; let best = null; const tr = (x0, x1, s) => { const f = fos(M, { x0, x1, s }); if (f) { if (log) log.push(f); if (!best || f.F < best.F) best = f; } };
+  for (let i = 0; i <= 12; i++) { const x0 = -1.2 * H + (i / 12) * (1.2 * H + 0.3 * a); for (let j = 0; j <= 12; j++) { const x1 = a * 0.75 + (j / 12) * (0.25 * a + 2 * H), ch = Math.hypot(x1 - x0, M.gy(x1) - M.gy(x0)); for (let k = 0; k < 12; k++) tr(x0, x1, ch * (0.04 + 0.42 * k / 11)); } }
+  if (!best) return null; const d = [0.1 * H, 0.1 * H, 0.04 * H];
+  for (let it = 0; it < 60 && d[0] > 0.002 * H; it++) { const p = best; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const k of [-1, 0, 1]) if (i || j || k) { const x0 = p.x0 + i * d[0], x1 = p.x1 + j * d[1]; tr(x0, x1, Math.max(p.s + k * d[2], 0.03 * (x1 - x0))); }
+    if (best.F >= p.F - 1e-7) for (let i = 0; i < 3; i++) d[i] /= 2; }
+  return best;
+}
+const cache = new Map();
+const par = (o = {}) => ({ H: ui.v.H, beta: ui.v.beta, c: ui.v.c, phi: ui.v.phi, lvl: ui.v.w / 100, ...o });
+function weakest(p) { const k = [p.H, p.beta, p.c, p.phi, p.lvl].join(); if (!cache.has(k)) { if (cache.size > 400) cache.clear(); cache.set(k, search(mk(p))); } return cache.get(k); }
+let own = null, slide = 0, run = null;     // own: the reader's circle { x0, x1, s }; slide: 0..1 movement after failure
+function now() { const p = par(), M = mk(p), W = weakest(p), O = own ? fos(M, own) : null; return { p, M, W, C: O || W, mine: !!O }; }
+const arc = (C, n = 48) => L.range(n + 1).map((i) => { const x = C.x0 + (C.x1 - C.x0) * i / n; return [x, C.cy - Math.sqrt(Math.max(0, C.R ** 2 - (x - C.cx) ** 2))]; });
+const mid = (C) => { const xm = (C.x0 + C.x1) / 2, ex = xm - C.cx, y0 = C.S[0].y0, l = Math.hypot(C.cx - xm, C.cy - (chordY(C))) || 1; return [C.cx + (xm - C.cx) / l * C.R, C.cy + (chordY(C) - C.cy) / l * C.R]; };
+const chordY = (C) => (C.ya + C.yb) / 2;
+function poly(pl, pts, col, a, stroke, lw) { const c = pl.ctx; c.save(); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(pl.X(x), pl.Y(y)) : c.moveTo(pl.X(x), pl.Y(y)))); c.closePath(); if (col) { c.globalAlpha = a; c.fillStyle = col; c.fill(); } if (stroke) { c.lineJoin = "round"; c.globalAlpha = 1; c.strokeStyle = stroke; c.lineWidth = lw || 1.5; c.stroke(); } c.restore(); }
+function draw() {
+  const { p, M, W, C, mine } = now(), { H, a } = M, ink = L.col("ink"), ink2 = L.col("ink2"); C.ya = M.gy(C.x0); C.yb = M.gy(C.x1); if (W) { W.ya = M.gy(W.x0); W.yb = M.gy(W.x1); }
+  P.setLimits([-1.25 * H, a + 2.1 * H], [-0.62 * H, 1.32 * H]); P.clear(); const xl = P.ix(0), xr = P.ix(P.W), yb = P.iy(P.H);
+  poly(P, [[xl, -M.D], [xr, -M.D], [xr, H], [a, H], [0, 0], [xl, 0]], L.col("s4"), 0.2); P.rect(xl, yb, xr, -M.D, { color: ink2, alpha: 0.4 }); P.text("rock", xr, (yb - M.D) / 2, { size: 11.5, align: "right", dx: -8, color: ink, baseline: "middle" });
+  if (p.lvl > -0.5) { const xs = [xl, 0, a, xr], top = xs.map((x) => [x, M.wy(x)]); poly(P, [...top, [xr, -M.D], [xl, -M.D]], L.col("s1"), 0.2); P.polyline(top, { color: L.col("s1"), width: 2.2 }); P.text("▽ groundwater", xr, M.wy(xr), { size: 11, align: "right", dx: -8, dy: 13, color: ink }); }
+  // sliding mass in slices, turned about the centre of the circle once it has failed
+  const A = arc(C), th = -slide * 0.2, turn = ([x, y]) => { const u = x - C.cx, v = y - C.cy, c = Math.cos(th), s = Math.sin(th); return [C.cx + c * u - s * v, C.cy + s * u + c * v]; };
+  const ground = [[C.x1, C.yb], ...(C.x1 > a ? [[a, H]] : []), ...(C.x0 < 0 ? [[0, 0]] : []), [C.x0, C.ya]];
+  if (slide > 0) poly(P, [...A, ...ground], L.col("surface"), 0.85);
+  C.S.forEach((q) => { const l = q.x - q.b / 2, r = q.x + q.b / 2, y = (x) => C.cy - Math.sqrt(Math.max(0, C.R ** 2 - (x - C.cx) ** 2)); poly(P, [[l, y(l)], [r, y(r)], [r, Math.max(y(r), M.gy(r))], [l, Math.max(y(l), M.gy(l))]].map(turn), L.col(q.sn >= 0 ? "s2" : "s3"), 0.34, L.col("surface"), 0.8); });
+  P.polyline([[xl, 0], [0, 0], [a, H], [xr, H]], { color: ink, width: 1.8, dash: slide > 0 ? [5, 4] : null });
+  if (slide > 0) P.polyline([...ground].map(turn), { color: ink, width: 2 });
+  P.polyline(A, { color: L.col(C.F < 1 ? "s8" : "s7"), width: 3 });
+  if (mine) P.polyline(arc(W), { color: L.col("s8"), width: 2, dash: [6, 4] });
+  if (slide === 0) [[C.x0, C.ya], mid(C), [C.x1, C.yb]].forEach(([x, y]) => P.dot(x, y, { r: 7, color: L.col("s7") }));
+  if (C.cy < P.iy(14)) { P.cross(C.cx, C.cy, { size: 5, color: ink2 }); P.text("centre of the circle", C.cx, C.cy, { size: 11, dx: 9, color: ink2 }); }
+  P.text((mine ? "Your circle: " : "Weakest circle: ") + "FS = " + C.F.toFixed(2) + (slide > 0 ? ", the slope slides" : C.F < 1 ? ", it cannot hold" : ""), 12, 18, { px: true, size: 14.5, weight: 700, color: ink });
+  if (mine) P.text("weakest one: " + W.F.toFixed(2), 12, 37, { px: true, size: 12.5, weight: 650, color: ink });
+  // slice by slice: pull and resistance
+  const mx = Math.max(...C.S.map((q) => Math.max(q.res, q.T))) * 1.12, mn = Math.min(0, ...C.S.map((q) => q.T)) * 1.15, k = C.S.length;
+  Q.setLimits([0, k], [mn, mx]); Q.clear().axes({ xticks: [], ylabel: "" }); Q.hline(0, { color: ink2, width: 1 });
+  C.S.forEach((q, i) => { Q.rect(i + 0.1, 0, i + 0.9, q.res, { color: L.col("s1"), alpha: 0.4 }); Q.rect(i + 0.26, 0, i + 0.74, q.T, { color: L.col(q.sn >= 0 ? "s2" : "s3"), alpha: 0.95 }); });
+  Q.text("kN per slice and metre of slope", 0, mx, { size: 11, dy: -10, color: ink2 }); Q.text("← foot", 0, mn, { size: 11.5, dy: 15, color: ink2 }); Q.text("top →", k, mn, { size: 11.5, dy: 15, align: "right", color: ink2 });
+  Q.text("pull " + L.fmt(C.pull, 0) + " kN, resistance " + L.fmt(C.hold, 0) + " kN", k, mx, { size: 12, dy: -10, align: "right", weight: 700, color: ink });
+  L.readout("#ro", { "weakest circle": "FS = " + W.F.toFixed(2), ["pull along " + (mine ? "your" : "this") + " circle"]: L.fmt(C.pull, 0) + " kN per metre", "the soil can hold": L.fmt(C.hold, 0) + " kN per metre", "soil that would slide": L.fmt(C.W / 9.81, 0) + " t per metre", "deepest point below the surface": L.fmt(Math.max(...C.S.map((q) => q.yt - q.y0)), 1) + " m", "older Swedish method": "FS = " + C.ord.toFixed(2) });
+}
+P.ondraw = draw; Q.ondraw = draw;
+let grab = null;
+P.interact({
+  down(x, y) { const { C } = now(); const M = mk(par()); C.ya = M.gy(C.x0); C.yb = M.gy(C.x1); const H3 = [[C.x0, C.ya], mid(C), [C.x1, C.yb]], i = P.nearest(H3, x, y, 26); if (i < 0) return false; grab = i; slide = 0; own = { x0: C.x0, x1: C.x1, s: C.s }; return true; },
+  drag(x, y) { if (grab === null || !own) return; const M = mk(par()), t = { ...own }, a = M.a; if (grab === 0) t.x0 = L.clamp(x, -1.25 * M.H, a * 0.9); else if (grab === 2) t.x1 = L.clamp(x, a * 0.1, a + 2 * M.H); else { const y0 = M.gy(t.x0), y1 = M.gy(t.x1), ch = Math.hypot(t.x1 - t.x0, y1 - y0); t.s = Math.max(0.02 * ch, ((x - t.x0) * (y1 - y0) - (y - y0) * (t.x1 - t.x0)) / ch); }
+    if (fos(M, t)) { own = t; draw(); } },
+  up() { grab = null; },
+});
+L.legend("#leg", [{ label: "pulls down", color: L.col("s2"), kind: "box" }, { label: "holds back by its weight", color: L.col("s3"), kind: "box" }, { label: "circle shown", color: L.col("s7"), kind: "line" }, { label: "weakest circle (red also when FS < 1)", color: L.col("s8"), kind: "dash" }, { label: "groundwater", color: L.col("s1"), kind: "box" }]);
+L.legend("#leg2", [{ label: "resistance of each slice", color: L.rgba(L.col("s1"), 0.45), kind: "box" }, { label: "pull of its weight", color: L.col("s2"), kind: "box" }, { label: "weight that holds back", color: L.col("s3"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (!run) { run = { w: -10 }; own = null; slide = 0; ui.set("w", -10, false); }
+  if (slide === 0) { run.w = Math.min(100, run.w + 14 * dt); const v = Math.floor(run.w / 5) * 5; if (v !== ui.v.w) { ui.set("w", v, false); draw(); } if (weakest(par()).F < 1) slide = 1e-6; else if (run.w >= 100) { run = null; return false; } }
+  else { slide = Math.min(1, slide + dt * 0.7); draw(); if (slide >= 1) { run = null; return false; } }
+});
+L.playButton(ui.els.play, loop, ["▶ Raise the water", "⏸ Pause"]);
+function init() { own = null; slide = 0; run = null; }
+function reset() { Object.entries({ H: 8, beta: 30, c: 4, phi: 30, w: -50 }).forEach(([a, b]) => ui.set(a, b, false)); init(); draw(); }
+
+// ---- mechanism flow: the start slope of the lab, 8 slices, one slice in detail, many circles, then water ----
+(() => {
+  const D = { H: 8, beta: 30, c: 4, phi: 30 }, M = mk({ ...D, lvl: -0.5 }), MW = mk({ ...D, lvl: 0.9 }), B = search(M), BW = search(MW), S8 = fos(M, B, 8), q = S8.S[5], a = Math.asin(q.sn), n0 = (v) => v.toFixed(0);
+  const wetSame = fos(MW, B), log = []; search(M, log); const Rn = L.Random(4), trials = L.range(80).map(() => log[Rn.int(log.length - 200)]).filter((t) => t.F < 6 && t.x1 < 21.5 && t.x0 > -8.5).sort((x, y) => y.F - x.F);
+  const scene = (g, o = {}) => {
+    const s = Math.min((g.H - 60) / (1.62 * 8), g.W / 38), X0 = g.W * 0.29, y0 = g.H - 22 - 4 * s, X = (m) => X0 + m * s, Y = (m) => y0 - m * s, xr = (g.W - 8 - X0) / s, xl = (8 - X0) / s;
+    g.line([[X(xl), Y(-4)], [X(xr), Y(-4)], [X(xr), Y(8)], [X(M.a), Y(8)], [X(0), Y(0)], [X(xl), Y(0)]], { close: true, fill: g.a("s4", 0.2), color: "axis", lw: 1 });
+    g.line([[X(xl), Y(-4)], [X(xr), Y(-4)], [X(xr), g.H - 6], [X(xl), g.H - 6]], { close: true, fill: g.a("ink2", 0.35), color: "axis", lw: 1 });
+    if (o.lvl > 0) g.line([[X(xl), Y(0)], [X(0), Y(0)], [X(M.a), Y(8 * o.lvl)], [X(xr), Y(8 * o.lvl)], [X(xr), Y(-4)], [X(xl), Y(-4)]], { close: true, fill: g.a("s1", 0.24), color: "s1", lw: 1.6 });
+    return { s, X, Y, xl, xr };
+  };
+  const mass = (g, S, C, o = {}) => {                     // slices of circle C, turned by o.th
+    const cy = (x) => C.cy - Math.sqrt(Math.max(0, C.R ** 2 - (x - C.cx) ** 2)), t = o.th || 0, m = ([x, y]) => { const u = x - C.cx, v = y - C.cy, c = Math.cos(t), s = Math.sin(t); return [S.X(C.cx + c * u - s * v), S.Y(C.cy + s * u + c * v)]; };
+    const k = o.n || 8, b = (C.x1 - C.x0) / k; for (let i = 0; i < k; i++) { const l = C.x0 + i * b, r = l + b, dim = o.only != null && o.only !== i, al = (o.p == null ? 1 : L.clamp(o.p * k - i, 0, 1)) * (dim ? 0.35 : 1); const pull = l + b / 2 >= C.cx;
+      g.line([[l, cy(l)], [l + b / 2, cy(l + b / 2)], [r, cy(r)], [r, Math.max(cy(r), M.gy(r))], [l, Math.max(cy(l), M.gy(l))]].map(m), { close: true, fill: g.a(o.tone || (pull ? "s2" : "s3"), 0.4), color: "surface", lw: 1.2, alpha: al }); }
+    g.line(arc(C).map(m), { color: o.col || "s7", lw: 3 });
+  };
+  const at = (S, f) => [S.X(f.x), S.Y(f.y0)];
+  const steps = [
+    { how: 0, title: "Cut the soil into slices", dur: 4, text: "The slope is 8 m high and 30° steep. We imagine that it slides on this circle of " + B.R.toFixed(0) + " m radius, and cut the " + n0(B.W / 9.81) + " tonnes of soil above it (for each metre of slope) into upright slices.",
+      draw(g, p) { const S = scene(g); mass(g, S, B, { p: g.seg(p, 0.1, 0.9), tone: "s4" }); } },
+    { how: 1, title: "The weight pulls along the surface", dur: 4.5, text: "Take one slice: " + n0(q.W) + " kN. Its base is inclined by " + n0(a * 57.3) + "°, so " + n0(q.T) + " kN of its weight pull it down along the surface.",
+      draw(g, p) { const S = scene(g); mass(g, S, B, { only: 5, tone: "s2" }); const [x, y] = at(S, q), l = 84, u = g.seg(p, 0.05, 0.45), v = g.seg(p, 0.5, 0.9); g.arrow(x, y - 10, x, y - 10 + l, { p: u, color: "ink", lw: 4.5, head: 12 }); g.chip(x + 12, y - 10 + l - 6, "weight " + n0(q.W) + " kN", { tone: "ink2", align: "left", alpha: u });
+        const d = l * q.sn * 1.6; g.arrow(x, y, x - d * q.cs, y + d * q.sn, { p: v, color: "s2", lw: 5, head: 13 }); g.chip(x - d * q.cs - 8, y + d * q.sn + 12, "pull " + n0(q.T) + " kN", { tone: "s2", align: "right", alpha: v }); } },
+    { how: 2, title: "Cohesion and friction hold it", dur: 4.5, text: "Along its base the slice can hold up to " + n0(q.res) + " kN: a little from cohesion, most from friction, because its weight presses the grains together.",
+      draw(g, p) { const S = scene(g); mass(g, S, B, { only: 5, tone: "s1" }); const [x, y] = at(S, q), v = g.seg(p, 0.1, 0.7), e = 1.35 * q.res, d = 1.35 * q.T, n = 9; g.arrow(x - 4, y + 3, x - 4 - d * q.cs, y + 3 + d * q.sn, { color: "s2", lw: 4, head: 11 }); g.chip(x - d * q.cs - 12, y + d * q.sn + 14, "pull " + n0(q.T) + " kN", { tone: "s2", align: "right" });
+        g.arrow(x + n * q.sn, y + n * q.cs, x + n * q.sn + e * q.cs, y + n * q.cs - e * q.sn, { p: v, color: "s1", lw: 5, head: 13 }); g.chip(x + 24 + e * q.cs, y + 14 - e * q.sn, "can hold " + n0(q.res) + " kN", { tone: "s1", align: "left", alpha: v }); } },
+    { how: 3, title: "Add up all slices", dur: 4.5, text: "Over the whole circle the weights pull with " + n0(B.pull) + " kN, and the soil could hold " + n0(B.hold) + " kN. The factor of safety is " + n0(B.hold) + " ÷ " + n0(B.pull) + " = " + B.F.toFixed(2) + ".",
+      draw(g, p) { const S = scene(g); mass(g, S, B, { tone: "s2" }); const w = g.W * 0.4, x = 20, k = w / B.hold, u = g.seg(p, 0, 0.4), v = g.seg(p, 0.35, 0.8); g.box(x, 14, B.pull * k * u + 1, 22, { fill: "s2", stroke: "s2", r: 3 }); g.text(x + 8, 25.5, "pull " + n0(B.pull) + " kN", { size: 12, bold: true, align: "left", color: g.on(g.c("s2")), alpha: u }); g.box(x, 42, B.hold * k * v + 1, 22, { fill: "s1", stroke: "s1", r: 3 }); g.text(x + 8, 53.5, "can hold " + n0(B.hold) + " kN", { size: 12, bold: true, align: "left", color: g.on(g.c("s1")), alpha: v }); g.chip(x, 82, "FS = " + B.F.toFixed(2), { tone: "accent", align: "left", size: 13, alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 4, title: "Try many circles", dur: 5.5, text: "Nobody knows beforehand where the slope would break. So the computer tries about 1,200 circles, a few of them drawn here, and keeps the weakest: " + B.F.toFixed(2) + ".",
+      draw(g, p) { const S = scene(g), n = g.seg(p, 0, 0.75) * trials.length; trials.forEach((t, i) => { if (i < n) g.line(arc(t, 24).map(([x, y]) => [S.X(x), S.Y(y)]), { color: "ink2", lw: i > n - 1.5 && p < 0.75 ? 2.6 : 1, alpha: i > n - 1.5 && p < 0.75 ? 1 : 0.4 }); }); if (n >= 1 && p < 0.75) g.chip(20, 26, "this circle: FS = " + trials[Math.min(trials.length - 1, Math.floor(n))].F.toFixed(2), { tone: "ink2", align: "left", size: 13 }); if (p >= 0.75) { g.line(arc(B).map(([x, y]) => [S.X(x), S.Y(y)]), { color: "s8", lw: 4 }); g.chip(20, 26, "weakest circle: FS = " + B.F.toFixed(2), { tone: "s8", align: "left", size: 13 }); } } },
+    { how: 5, title: "The water rises", dur: 6, text: "After weeks of rain the groundwater stands at 90 % of the height. It carries part of the weight, so the grains grip less. The weakest circle, now a deeper one, has a factor of " + BW.F.toFixed(2) + ": the slope slides.",
+      draw(g, p) { const u = g.seg(p, 0, 0.5), v = g.seg(p, 0.62, 1), S = scene(g, { lvl: Math.max(0.01, 0.9 * u) }); mass(g, S, BW, { th: -0.16 * v, col: u > 0.98 ? "s8" : "s7", tone: "s2" }); g.chip(20, 26, u > 0.98 ? "FS = " + BW.F.toFixed(2) + ": it slides" : "the water rises", { tone: u > 0.98 ? "s8" : "s1", align: "left", size: 13 }); } },
+  ];
+  L.flow({ title: "Watch a slope being checked, and failing", steps, height: (w) => Math.max(270, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

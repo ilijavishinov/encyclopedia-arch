@@ -500,7 +500,35 @@
   G("passive pressure|passive earth pressure|passive resistance", "The largest sideways resistance of soil, reached when a wall is pushed far into it and a wedge is driven up and out.", "earth-pressure");
   G("pressure at rest|at-rest pressure|at-rest earth pressure", "The sideways pressure of soil on a wall that does not move at all, such as a basement wall held by the floors.", "earth-pressure");
   G("earth pressure coefficient", "The ratio K of the sideways to the vertical effective stress in soil: about 1/3 (active), 1/2 (at rest) and 3 (passive) for sand with a 30° friction angle.", "earth-pressure");
-  G("retaining wall|retaining walls", "A wall that holds back soil where the ground level steps up.", "earth-pressure");
+  G("retaining wall|retaining walls", "A wall that holds back soil where the ground level steps up.", "retaining-walls");
+
+  G("cantilever retaining wall|cantilever wall", "A thin, L-shaped or upside-down T-shaped concrete wall that holds back soil with the help of the soil standing on its own base.", "retaining-walls");
+  G("gravity wall|gravity retaining wall", "A retaining wall that stands up to the soil by its own weight alone, such as a thick stone wall or a wall of gabions.", "retaining-walls");
+  G("gabion|gabions", "A wire basket filled with stones, stacked to build walls that let water through.", "retaining-walls");
+  G("weep hole|weep holes", "A small hole through a wall that lets water behind it drain out.", "retaining-walls");
+  G("reinforced earth|mechanically stabilised earth|mechanically stabilized earth", "Soil tied together by layers of steel strips or plastic grids so that it can stand as a steep wall.", "retaining-walls");
+  G("slip surface|slip circle|slip surfaces", "The surface inside the ground along which a mass of soil slides when it fails; in many calculations it is taken as part of a circle.", "slope-stability");
+  G("critical circle", "Of all slip circles tried through a slope, the one with the lowest factor of safety.", "slope-stability");
+  G("method of slices|Bishop's simplified method|Swedish method", "A way to check a slope: the soil above a trial slip surface is cut into upright slices, and pull and resistance are added up over all of them.", "slope-stability");
+  G("landslide|landslides", "Soil or rock that breaks loose and moves down a slope, often after water has raised the pressure in its pores.", "slope-stability");
+  G("P wave|P waves", "The first and fastest earthquake wave, about 6 km/s in the upper crust; it squeezes and stretches the rock in its direction of travel.", "earthquake-waves");
+  G("S wave|S waves", "The second earthquake wave, about 3.5 km/s in the upper crust; it shakes the ground across its direction of travel and does more damage than the P wave.", "earthquake-waves");
+  G("epicentre|epicenter", "The point on the ground straight above the place where an earthquake starts.", "earthquake-waves");
+  G("hypocentre|hypocenter", "The point inside the Earth where the slip of an earthquake begins.", "earthquake-waves");
+  G("moment magnitude|earthquake magnitude|Richter scale", "One number for the size of an earthquake at its source; each whole step means about 32 times more energy.", "earthquake-waves");
+  G("Modified Mercalli scale|seismic intensity|earthquake intensity", "A scale from I to XII for how strong the shaking was at one place, judged by what people felt and what was damaged.", "earthquake-waves");
+  G("seismometer|seismometers|seismogram|seismograms", "An instrument that records the shaking of the ground; its record is the seismogram.", "earthquake-waves");
+  G("response spectrum|response spectra", "A curve that shows the largest response of simple buildings of every natural period to one ground motion.", "response-spectrum");
+  G("spectral acceleration", "The largest acceleration (as a force per mass) that a given earthquake causes in a simple building of a given natural period and damping.", "response-spectrum");
+  G("peak ground acceleration|PGA", "The largest acceleration of the ground itself during an earthquake, often given as a fraction of gravity.", "response-spectrum");
+  G("design spectrum|elastic design spectrum", "The smooth response spectrum of a building code, which covers many possible earthquakes at a site.", "response-spectrum");
+  G("base isolation|seismic isolation", "Soft bearings between a building and its foundation that lengthen its natural period, so that the ground can move without dragging the building along.", "response-spectrum");
+  G("diaphragm|diaphragms", "A floor or roof that works as a flat, deep beam and carries sideways load to the walls, braces or frames.", "diaphragms-torsion");
+  G("centre of rigidity|center of rigidity|centre of stiffness", "The balance point of the sideways stiffness of all walls and frames in a plan; a push through it moves the floor without turning it.", "diaphragms-torsion");
+  G("centre of mass|center of mass", "The balance point of a floor's weight, where the push of an earthquake acts.", "diaphragms-torsion");
+  G("torsional irregularity|torsionally irregular", "A code term for a building whose one end sways clearly more than the average of both ends, because it twists.", "diaphragms-torsion");
+  G("collector beam|drag strut", "A beam in a floor that gathers sideways load and leads it into a wall shorter than the building.", "diaphragms-torsion");
+  G("torsional stiffness", "How strongly walls and frames resist the turning of a floor: each stiffness times its distance from the centre of rigidity squared, added up.", "diaphragms-torsion");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Response spectrum</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="response-spectrum">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Line up a row of rulers of different lengths, clamp them all to one board and shake the board. The short ones hardly bend and simply follow the board. The long ones sway lazily and lag behind. But somewhere in between a few of them whip back and forth, because the shaking happens to contain their own rhythm. Now forget the film and write down one number for each ruler: how far it bent at the worst moment. Put these numbers in a row, from the shortest ruler to the longest, and draw a line through them. That line is the response spectrum of your shaking. An engineer who knows the rhythm of a building needs only one glance at the curve to know how hard that earthquake would have pulled at it.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>An instrument records how the ground accelerates during an earthquake.</li>
+    <li>A computer shakes a simple building with it: one mass on a spring, with a natural period $T$ and a damping ratio $\zeta$.</li>
+    <li>It follows the sway from start to end and keeps only the largest value, the peak.</li>
+    <li>It repeats this for stiff and soft buildings, from the shortest period to the longest.</li>
+    <li>The peaks, plotted against the period, form the response spectrum.</li>
+    <li>To design a building, read the curve at its period and multiply by its mass: that is the largest sideways force.</li>
+  </ol>
+</div>
+<h2>Biot's idea (1932)</h2>
+<p>Maurice Biot described the method in his doctoral thesis at the California Institute of Technology in June 1932, as a student of Theodore von Kármán. An earthquake is a mess of jerks that never repeats, but he saw that a designer does not need the whole story, only the worst moment. The idea was ahead of its tools. Good records of strong shaking were just beginning to be made, and without computers every point of the curve was hard work; around 1940 Biot measured them with a weight twisting on a wire, driven by the record. George Housner, also at Caltech, went on to calculate spectra of recorded earthquakes. When computers became common around 1970, the curve became the heart of nearly every earthquake code.</p>
+$$ \ddot u + 2\zeta\omega\,\dot u + \omega^2 u = -\ddot u_g(t), \qquad \omega = \frac{2\pi}{T} $$
+<span class="fx"><b>In words:</b> this is the swaying mass from the page about <a href="../../06-earthquakes-wind/resonance-damping/index.html">resonance</a>, but now pushed by the ground itself. The mass wants to stay where it is while the ground moves away under it, and that is the same as pushing it the other way. Notice that the mass has dropped out: only the period and the damping matter, so one curve serves all buildings.<span class="sym">$u$ — sway of the mass relative to the ground (m), with $\dot u$ its speed and $\ddot u$ its acceleration; $\ddot u_g$ — acceleration of the ground (m/s²); $\omega$ — natural angular frequency (rad/s); $T$ — <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a> (s); $\zeta$ — damping ratio</span></span>
+$$ S_d(T) = \max_t |u(t)|, \qquad S_a(T) = \omega^2 S_d(T), \qquad F = m\,S_a = \frac{S_a}{g}\,W $$
+<span class="fx"><b>In words:</b> the peak sway is the spectral displacement. Multiplied by $\omega^2$ it becomes the spectral acceleration, which gives the force in the springs, the columns and walls, at the worst moment. If $S_a$ is 0.5 g, the building feels a sideways force of half its own weight.<span class="sym">$S_d$ — spectral displacement (m); $S_a$ — spectral (pseudo-)acceleration (m/s², often in g = 9.81 m/s²); $F$ — largest sideways force on the building (N); $m$ — its mass (kg); $W$ — its weight (N)</span></span>
+<h2>Reading the curve</h2>
+<p>At the left end a very stiff building moves together with the ground, so its acceleration is that of the ground, the peak ground acceleration. Then the curve climbs to a rough plateau, often two to three times higher, where the periods of the building and of the ground meet. For longer periods it falls: the building is too slow to follow. So a tall building feels a smaller share of its weight as force. The price is sway, which usually grows with the period.</p>
+<p>The peaks and valleys are the fingerprint of one earthquake. The next one has others, so nobody designs for the exact curve. Codes use a smooth one that covers many records, scaled to the hazard of the place. In Eurocode 8 it looks like this:</p>
+$$ S_e(T) = 2.5\,\eta\,S\,a_g \;\; (T_B \le T \le T_C), \qquad S_e(T) = 2.5\,\eta\,S\,a_g\,\frac{T_C}{T} \;\; (T_C \le T \le T_D), \qquad \eta = \sqrt{\frac{10}{5 + \xi}} \ge 0.55 $$
+<span class="fx"><b>In words:</b> a plateau of two and a half times the ground acceleration, then a fall in proportion to one over the period. Softer ground raises the plateau and stretches it to longer periods. More damping lowers the whole curve. Real codes then divide the force by a factor for how much the structure can yield without breaking, which is why the seismic coefficients on the page about <a href="../../01-forces-loads/lateral-loads-intro/index.html">lateral loads</a> are so much smaller.<span class="sym">$S_e$ — elastic design spectrum (m/s²); $a_g$ — design ground acceleration on rock (m/s²); $S$ — soil factor, 1.0 on rock to 1.4; $T_B, T_C, T_D$ — corner periods, 0.15, 0.5 and 2.0 s for dense sand or gravel or stiff clay (ground type B, spectrum type 1); $\eta$ — damping correction, 1 for 5 %; $\xi$ — damping ratio in per cent</span></span>
+<p>The curve also explains a tragedy. In Mexico City in 1985 the soft lake bed shook with a period of about two seconds, so the plateau sat where usually the curve has long since fallen: buildings of roughly 6 to 15 storeys were hit hardest. And it shows the trick of base isolation: rubber bearings under a building lengthen its period on purpose, so that it slides down the curve to where the forces are small.</p>
+<div class="callout"><b>Pitfalls</b>Reading the spectrum as a film: it has no time axis, and the peaks at different periods do not happen at the same moment. Using one record as if it were the next earthquake. Forgetting that a real building has several periods, one for each way of swaying, which engineers combine. And stiffening a soft building without checking: a shorter period can move it up the curve, into the plateau.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Earthquake design and any change to a building's walls, frames or braces in an earthquake zone. The right spectrum comes from the local code, its hazard maps and the soil of the site. This page explains the idea; it is not a design method.</div>
+<p><b>About the model.</b> The ground motion is synthetic: 80 waves with random phases, with most of their energy around the period you choose, scaled so that the largest ground acceleration is always 0.3 g, much like the motion on the page about the <a href="../../06-earthquakes-wind/soft-storey/index.html">soft storey</a>. The building is a single mass on an elastic spring, calculated step by step with an exact formula for each 0.01 s. Real buildings have several modes, and they crack and yield in a strong earthquake, which changes their period and adds damping. Real buildings are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: a building with a period of 0.5 s and 5 % damping. The ground's hardest jerk is 0.3 g, but the building feels 0.67 g, more than twice as much, and sways 42 mm. Press ▶ to see the curve appear, one building after another.</li>
+  <li>Move the building to 3 s, a tall tower. The force falls from 67 % of its weight to 5 %, while the sway grows from 42 to 110 mm.</li>
+  <li>Back at 0.5 s, change the damping: with 1 % the peak is 1.21 g, with 20 % only 0.31 g, hardly more than the ground itself.</li>
+  <li>Set the building to 2 s: 0.11 g. Now let the ground shake slowly too, with a main period of 2 s, like a deep soft lake bed. The same building feels 0.76 g and sways three quarters of a metre.</li>
+  <li>Reset, tick both boxes and press "Another earthquake" a few times. Every record has its own peaks, but their average at 0.5 s, 0.66 g, lies close to the 0.75 g of the smooth code curve.</li>
+</ul></div>
+<div class="refs">References: M. A. Biot, "Vibrations of buildings during earthquake", chapter II of the doctoral thesis "Transient Oscillations in Elastic Systems" (California Institute of Technology, 1932); M. A. Biot, "A mechanical analyzer for the prediction of earthquake stresses", Bulletin of the Seismological Society of America 31 (1941); M. D. Trifunac, "Early history of the response spectrum method", 14th World Conference on Earthquake Engineering (Beijing, 2008); EN 1998-1:2004, "Eurocode 8: Design of structures for earthquake resistance, Part 1", section 3.2.2.2 and table 3.2; N. C. Nigam and P. C. Jennings, "Calculation of response spectra from strong-motion earthquake records", Bulletin of the Seismological Society of America 59 (1969); J. Flores, O. Novaro and T. H. Seligman, "Possible resonance effect in the distribution of earthquake damage in Mexico City", Nature 326 (1987); A. K. Chopra, "Dynamics of Structures: Theory and Applications to Earthquake Engineering" (Pearson, 5th ed. 2017), chapter 6.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one synthetic ground motion through elastic one-mass buildings of every period ----
+const G0 = 9.81, PGA = 0.3, DT = 0.01, DUR = 24, NT = Math.round(DUR / DT) + 1, TMAX = 4;
+const P = new L.Plot("#c", { height: 300, xlim: [0, DUR], ylim: [-1.1, 3.3], pad: { l: 12, r: 12, t: 8, b: 34 } });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas><div id="leg2"></div>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 280, xlim: [0, TMAX], ylim: [0, 1.2], pad: { l: 50, r: 14, t: 14, b: 40 } });
+const ui = L.controls("#ctl", {
+  T: { label: "natural period of the building T", min: 0.05, max: 4, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) + " s" },
+  z: { label: "damping ratio ζ", min: 1, max: 20, step: 1, value: 5, fmt: (v) => v + " %" },
+  Tg: { label: "main period of the ground motion", min: 0.2, max: 2, step: 0.1, value: 0.4, fmt: (v) => v.toFixed(1) + " s" },
+  code: { type: "check", label: "smooth code curve (Eurocode 8, ground B)", value: false },
+  avg: { type: "check", label: "average of 20 earthquakes", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep the periods", primary: true, id: "play" }, { label: "Another earthquake", onClick: () => { seed = seed % 20 + 1; shown = TMAX; draw(); } }, { label: "Reset", onClick: () => reset() }] },
+}, () => { shown = TMAX; draw(); });
+let seed = 1, shown = TMAX;                              // shown: the spectrum is drawn up to this period
+const memo = new Map(), once = (k, f) => { if (!memo.has(k)) { if (memo.size > 900) memo.clear(); memo.set(k, f()); } return memo.get(k); };
+// ground acceleration in m/s2: random-phase waves around the period Tg, with an envelope, scaled to PGA
+const ground = (Tg, sd) => once("g" + Tg + "|" + sd, () => {
+  const R = L.Random(100 + sd * 7), fg = 1 / Tg, zg = 0.6, cs = []; for (let j = 0; j < 80; j++) { const f = 0.12 * Math.pow(12 / 0.12, j / 79), r = f / fg, h = (1 + 4 * zg * zg * r * r) / ((1 - r * r) ** 2 + 4 * zg * zg * r * r), c = 0.2 * fg; cs.push([2 * Math.PI * f * (1 + 0.03 * (R.u() - 0.5)), Math.sqrt(h * f) * f * f / (f * f + c * c), 2 * Math.PI * R.u()]); }
+  const a = new Float64Array(NT); let pk = 0; for (let i = 0; i < NT; i++) { const t = i * DT, e = t < 2 ? (t / 2) ** 2 : t < 11 ? 1 : Math.exp(-(t - 11) / 2.5); let s = 0; for (const [w, A, p] of cs) s += A * Math.sin(w * t + p); a[i] = e * s; pk = Math.max(pk, Math.abs(a[i])); }
+  for (let i = 0; i < NT; i++) a[i] *= PGA * G0 / pk; return a;
+});
+// sway of a mass with period T and damping z; exact for an acceleration that is linear inside each step (Nigam & Jennings)
+function response(ag, T, z, keep) {
+  const w = 2 * Math.PI / T, sq = Math.sqrt(1 - z * z), wd = w * sq, e = Math.exp(-z * w * DT), s = Math.sin(wd * DT), c = Math.cos(wd * DT), w2 = w * w, w3 = w2 * w;
+  const a11 = e * (z / sq * s + c), a12 = e * s / wd, a21 = -w / sq * e * s, a22 = e * (c - z / sq * s), q = (2 * z * z - 1) / (w2 * DT), r = 2 * z / (w3 * DT);
+  const b11 = e * ((q + z / w) * s / wd + (r + 1 / w2) * c) - r, b12 = -e * (q * s / wd + r * c) - 1 / w2 + r;
+  const b21 = e * ((q + z / w) * (c - z / sq * s) - (r + 1 / w2) * (wd * s + z * w * c)) + 1 / (w2 * DT), b22 = -e * (q * (c - z / sq * s) - r * (wd * s + z * w * c)) - 1 / (w2 * DT);
+  let u = 0, v = 0, pk = 0, ip = 0; const U = keep ? new Float64Array(NT) : null;
+  for (let i = 0; i < NT - 1; i++) { const g0 = ag[i], g1 = ag[i + 1], un = a11 * u + a12 * v + b11 * g0 + b12 * g1; v = a21 * u + a22 * v + b21 * g0 + b22 * g1; u = un; if (U) U[i + 1] = u; if (Math.abs(u) > pk) { pk = Math.abs(u); ip = i + 1; } }
+  return { Sd: pk, Sa: w2 * pk / G0, tp: ip * DT, U };       // Sa in g
+}
+const TS = L.range(80).map((i) => 0.05 * (i + 1));
+const spectrum = (Tg, sd, z) => once("s" + [Tg, sd, z], () => { const g = ground(Tg, sd); return TS.map((T) => response(g, T, z).Sa); });
+const mean20 = (Tg, z) => once("m" + [Tg, z], () => { const all = L.range(1, 21).map((s) => spectrum(Tg, s, z)); return TS.map((_, i) => L.mean(all.map((a) => a[i]))); });
+function ec8(T, z) { const n = Math.max(0.55, Math.sqrt(10 / (5 + 100 * z))), TB = 0.15, TC = 0.5, TD = 2; return PGA * (T <= TB ? 1 + T / TB * (2.5 * n - 1) : T <= TC ? 2.5 * n : T <= TD ? 2.5 * n * TC / T : 2.5 * n * TC * TD / (T * T)); }
+function draw() {
+  const T = ui.v.T, z = ui.v.z / 100, Tg = ui.v.Tg, ag = ground(Tg, seed), r = response(ag, T, z, true), sp = spectrum(Tg, seed, z), ink = L.col("ink"), ink2 = L.col("ink2"), step = 2;
+  // two traces, one above the other: the ground above, the building below
+  P.clear().axes({ xlabel: "time (seconds)", yticks: [], xticks: [0, 5, 10, 15, 20], grid: true });
+  const gx = [], gy = [], ux = [], uy = [], sc = 0.92 / Math.max(r.Sd, 1e-9); for (let i = 0; i < NT; i += step) { gx.push(i * DT); gy.push(2.35 + 0.72 * ag[i] / (PGA * G0)); ux.push(i * DT); uy.push(r.U[i] * sc); }
+  P.hline(2.35, { color: ink2, width: 0.8 }); P.hline(0, { color: ink2, width: 0.8 }); P.line(gx, gy, { color: L.col("s4"), width: 1.3 }); P.line(ux, uy, { color: L.col("s1"), width: 1.8 });
+  P.text("ground acceleration, peak 0.3 g", 0.2, 3.2, { size: 12.5, weight: 700, color: ink }); P.text("sway of the building, T = " + T.toFixed(2) + " s", 0.2, 1.22, { size: 12.5, weight: 700, color: ink });
+  const ip = Math.round(r.tp / DT), up = r.U[ip] * sc; P.line([r.tp, r.tp], [0, up], { color: L.col("s8"), width: 2 }); P.dot(r.tp, up, { r: 6, color: L.col("s8") }); const lf = r.tp > 15; P.text("peak " + L.fmt(1000 * r.Sd, r.Sd < 0.01 ? 1 : 0) + " mm", r.tp, up, { size: 12.5, weight: 700, dx: lf ? -10 : 10, align: lf ? "right" : "left", dy: up > 0 ? 2 : -2, color: ink });
+  // the spectrum
+  const m = mean20, top = Math.max(1.0, ...sp, ui.v.avg ? Math.max(...m(Tg, z)) : 0, ui.v.code ? 2.6 * PGA * Math.max(1, Math.sqrt(10 / (5 + 100 * z))) : 0) * 1.12;
+  Q.setLimits([0, TMAX], [0, top]); Q.clear().axes({ xlabel: "natural period T (seconds)", ylabel: "peak acceleration (g)", xticks: [0, 1, 2, 3, 4] });
+  Q.hline(PGA, { color: L.col("s4"), width: 1.4, dash: [3, 4] }); Q.text("peak of the ground, 0.3 g", TMAX, PGA, { size: 11, align: "right", dx: -4, dy: -8, color: ink });
+  const n = TS.filter((v) => v <= shown + 1e-9).length; Q.line([0, ...TS.slice(0, n)], [PGA, ...sp.slice(0, n)], { color: L.col("s1"), width: 2.6 }); Q.points(TS.slice(0, n).map((v, i) => [v, sp[i]]), { r: 2.4, color: L.col("s1"), ring: false });
+  if (ui.v.avg) Q.line([0, ...TS], [PGA, ...m(Tg, z)], { color: L.col("s3"), width: 2.6 }); if (ui.v.code) Q.fn((v) => ec8(v, z), { from: 0, to: TMAX, color: L.col("s7"), width: 2.6, dash: [7, 5] });
+  Q.vline(T, { color: ink2, width: 1.2, dash: [4, 4] }); Q.dot(T, r.Sa, { r: 7, color: L.col("s8") }); const rt = T > 2.9; Q.text(r.Sa.toFixed(2) + " g", T, r.Sa, { size: 13, weight: 700, dx: rt ? -11 : 11, dy: -9, align: rt ? "right" : "left", color: ink });
+  const imax = L.argmax(sp);
+  L.legend("#leg2", [{ label: "spectrum of this earthquake", color: L.col("s1"), kind: "line" }, { label: "your building", color: L.col("s8"), kind: "dot" }, ...(ui.v.avg ? [{ label: "average of 20", color: L.col("s3"), kind: "line" }] : []), ...(ui.v.code ? [{ label: "Eurocode 8, ground B", color: L.col("s7"), kind: "dash" }] : [])]);
+  L.readout("#ro", { "peak sway Sd": L.fmt(1000 * r.Sd, r.Sd < 0.01 ? 1 : 0) + " mm", "peak acceleration Sa": r.Sa.toFixed(2) + " g", "largest sideways force": L.fmt(100 * r.Sa, 0) + " % of the weight", "compared with the ground": "× " + (r.Sa / PGA).toFixed(1), "highest point of the curve": sp[imax].toFixed(2) + " g at " + TS[imax].toFixed(2) + " s", ...(ui.v.code ? { "code curve here": ec8(T, z).toFixed(2) + " g" } : {}) });
+}
+P.ondraw = draw; Q.ondraw = draw;
+const pick = (x) => { shown = TMAX; ui.set("T", L.clamp(Math.round(x * 20) / 20, 0.05, 4), false); draw(); };
+Q.interact({ down(x) { pick(x); return true; }, drag(x) { pick(x); } });
+L.legend("#leg", [{ label: "ground", color: L.col("s4"), kind: "line" }, { label: "building", color: L.col("s1"), kind: "line" }, { label: "the one value that is kept", color: L.col("s8"), kind: "dot" }]);
+let sw = 0;
+const loop = L.loop((dt) => { if (sw === 0) sw = 0.05; else sw = Math.min(TMAX, sw + dt * (0.18 + 0.32 * sw)); shown = Math.max(0.05, Math.round(sw * 20) / 20); ui.set("T", shown, false); draw(); if (sw >= TMAX) { sw = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Sweep the periods", "⏸ Pause"]);
+function init() { shown = TMAX; sw = 0; }
+function reset() { seed = 1; Object.entries({ T: 0.5, z: 5, Tg: 0.4, code: false, avg: false }).forEach(([a, b]) => ui.set(a, b, false)); init(); draw(); }
+
+// ---- mechanism flow: the lab's first earthquake, five buildings, five peaks, one curve ----
+(() => {
+  const ag = ground(0.4, 1), PT = [0.1, 0.3, 0.5, 1, 2], rs = PT.map((T) => response(ag, T, 0.05, true)), sp = spectrum(0.4, 1, 0.05), r5 = rs[2], T1 = 14, at = (U, t) => U[L.clamp(Math.round(t / DT), 0, NT - 1)], mm = (v) => (1000 * v).toFixed(1000 * v < 10 ? 1 : 0), top = Math.max(...sp) * 1.15;
+  const tr = (g, y, U, max, h, tone, p, x0 = 24, x1 = g.W - 24) => { const pts = [], n = 700; for (let i = 0; i <= n * p; i++) { const t = T1 * i / n; pts.push([x0 + (x1 - x0) * t / T1, y - h * at(U, t) / max]); } g.line([[x0, y], [x1, y]], { color: "axis", lw: 1 }); if (pts.length > 1) g.line(pts, { color: tone, lw: 1.6 }); };
+  const stick = (g, x, yb, h, u, tone, lab, r = 13) => { g.line(L.range(11).map((i) => { const s = i / 10; return [x + u * s * s * (3 - 2 * s), yb - h * s]; }), { color: "ink2", lw: 4 }); g.dot(x + u, yb - h, r, { tone, stroke: "ink" }); if (lab) g.text(x, yb + 16, lab, { size: 12, bold: true }); };
+  const ax = (g) => { const x0 = 54, x1 = g.W - 24, y0 = g.H - 40, y1 = 22, X = (T) => x0 + (x1 - x0) * T / 2.6, Y = (a) => y0 - (y0 - y1) * a / top; g.line([[x0, y1], [x0, y0], [x1, y0]], { color: "ink2", lw: 1.5 }); [0, 0.5, 1, 1.5, 2, 2.5].forEach((v) => g.text(X(v), y0 + 14, String(v), { size: 11.5, color: "ink2" })); g.text(x1, y0 + 29, "natural period (s)", { size: 11.5, color: "ink2", align: "right" }); [0, 0.3, 0.6, 0.9].filter((v) => v < top).forEach((v) => g.text(x0 - 8, Y(v), v + " g", { size: 11.5, color: "ink2", align: "right" })); return { X, Y, x0, y0 }; };
+  const curve = (g, A, upto) => { const pts = [[A.X(0), A.Y(PGA)], ...TS.map((T, i) => [T, sp[i]]).filter(([T]) => T <= Math.min(2.6, upto)).map(([T, v]) => [A.X(T), A.Y(v)])]; if (pts.length > 1) g.line(pts, { color: "s1", lw: 3 }); };
+  const steps = [
+    { how: 0, title: "Record the ground", dur: 4, text: "This is the start of a (synthetic) record: how the ground accelerates, second by second. The hardest jerk reaches 0.3 g, three tenths of the pull of gravity.",
+      draw(g, p) { tr(g, g.H * 0.5, ag, PGA * G0, g.H * 0.32, "s4", g.seg(p, 0, 0.9)); g.text(24, 20, "ground acceleration, 14 seconds", { size: 13, bold: true, align: "left" }); } },
+    { how: 1, title: "Shake one building with it", dur: 6, text: "The record moves the foot of a simple building with a natural period of 0.5 s and 5 % damping, about five storeys. It sways in its own rhythm, harder and softer as the ground happens to help or hinder.",
+      draw(g, p) { const t = T1 * p, x1 = g.W * 0.7; tr(g, g.H * 0.24, ag, PGA * G0, g.H * 0.15, "s4", p, 24, x1); tr(g, g.H * 0.68, r5.U, r5.Sd, g.H * 0.2, "s1", p, 24, x1); g.text(24, 14, "ground", { size: 12.5, bold: true, align: "left" }); g.text(24, g.H * 0.44, "sway of the building", { size: 12.5, bold: true, align: "left" }); const gx = 9 * at(ag, t) / (PGA * G0), xb = g.W * 0.85, yb = g.H * 0.86; g.box(xb - 42 + gx, yb, 84, 10, { fill: "s4", stroke: "ink2", r: 2 }); stick(g, xb + gx, yb, g.H * 0.55, 46 * at(r5.U, t) / r5.Sd, "s1", null, 17); } },
+    { how: 2, title: "Keep only the worst moment", dur: 4, text: "Out of the whole film only one number survives: the largest sway, " + mm(r5.Sd) + " mm after " + r5.tp.toFixed(1) + " s. In acceleration that is " + r5.Sa.toFixed(2) + " g, " + (r5.Sa / PGA).toFixed(1) + " times the peak of the ground.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.6), y = g.H * 0.52, h = g.H * 0.3, x = 24 + (g.W - 48) * r5.tp / T1, yy = y - h * at(r5.U, r5.tp) / r5.Sd; tr(g, y, r5.U, r5.Sd, h, "s1", 1); g.line([[x, y], [x, g.lerp(y, yy, a)]], { color: "s8", lw: 3 }); g.dot(x, yy, 9 * a, { tone: "s8", stroke: "ink", alpha: a }); g.chip(x + 16, yy + (yy < y ? -4 : 4), "peak " + mm(r5.Sd) + " mm", { tone: "s8", align: x > g.W * 0.7 ? "right" : "left", alpha: a, size: 13 }); } },
+    { how: 3, title: "Repeat for stiff and soft buildings", dur: 7, text: "The same shaking, five buildings. Their peaks: " + rs.map((r) => mm(r.Sd)).join(", ") + " mm. The softer the building, the further it sways, but force is another matter: that comes next.",
+      draw(g, p) { const t = T1 * p, gx = 6 * at(ag, t) / (PGA * G0), yb = g.H - 46; g.box(16 + gx, yb, g.W - 32, 9, { fill: "s4", stroke: "ink2", r: 2 }); const mx = Math.max(...rs.map((r) => r.Sd)); PT.forEach((T, i) => { const x = g.W * (0.12 + 0.19 * i), h = g.H * (0.2 + 0.125 * i); stick(g, x + gx, yb, h, 0.075 * g.W * at(rs[i].U, t) / mx, COL5[i], null, 14); g.text(x, yb + 22, "T = " + T + " s", { size: 12.5, bold: true }); if (p > 0.9) g.chip(x, yb - h - 27, mm(rs[i].Sd) + " mm", { tone: COL5[i], alpha: g.seg(p, 0.9, 1) }); }); } },
+    { how: 4, title: "Plot the peaks", dur: 5.5, text: "Turn each peak into an acceleration and plot it above the building's period: " + rs.map((r) => r.Sa.toFixed(2)).join(", ") + " g. Do it for every period, and the points join up into the response spectrum.",
+      draw(g, p) { const A = ax(g); curve(g, A, 2.6 * g.seg(p, 0.55, 1)); PT.forEach((T, i) => { const a = g.seg(p, 0.09 * i, 0.09 * i + 0.12); g.line([[A.X(T), A.y0], [A.X(T), g.lerp(A.y0, A.Y(rs[i].Sa), a)]], { color: COL5[i], lw: 2, dash: [4, 3], alpha: a }); g.dot(A.X(T), A.Y(rs[i].Sa), 8 * a, { tone: COL5[i], stroke: "ink", alpha: a }); }); } },
+    { how: 5, title: "Read the force for your building", dur: 5, text: "A ten-storey building has a period of about 1 s. The curve gives " + rs[3].Sa.toFixed(2) + " g, so this earthquake would pull at it with " + (100 * rs[3].Sa).toFixed(0) + " % of its weight. Codes use a smooth curve over many earthquakes (dashed) instead of this jagged one.",
+      draw(g, p) { const A = ax(g), a = g.seg(p, 0, 0.3), b = g.seg(p, 0.3, 0.55), c = g.seg(p, 0.6, 1); curve(g, A, 2.6); if (c > 0) g.line(L.linspace(0, 2.6 * c, 90).map((T) => [A.X(T), A.Y(ec8(T, 0.05))]), { color: "s7", lw: 2.6, dash: [8, 5] }); const y = A.Y(rs[3].Sa); g.arrow(A.X(1), A.y0, A.X(1), y + 9, { p: a, color: "s8", lw: 3, head: 10 }); g.arrow(A.X(1) - 8, y, A.x0 + 3, y, { p: b, color: "s8", lw: 3, head: 10 }); g.dot(A.X(1), y, 8, { tone: "s8", stroke: "ink", alpha: a }); g.chip(A.X(1) + 14, y - 16, "T = 1 s: " + rs[3].Sa.toFixed(2) + " g", { tone: "s8", align: "left", alpha: b, size: 13 }); } },
+  ];
+  const COL5 = ["s7", "s3", "s1", "s2", "s5"];
+  L.flow({ title: "Watch one earthquake become a curve", steps, height: (w) => Math.max(280, Math.min(350, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

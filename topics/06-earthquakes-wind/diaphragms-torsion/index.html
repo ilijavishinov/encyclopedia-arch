@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diaphragms and torsion</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="diaphragms-torsion">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Push a shopping trolley with one hand in the middle of the bar and it rolls straight ahead. Now hold back one corner and push again: it swings around that corner. A building in an earthquake does the same, seen from above. The push acts in the middle of the floor, where its weight is centred. The walls hold it back, and what counts is where the stiffness of the walls is centred. If both points coincide, the floor slides straight and all walls share the work. If all the stiff walls stand at one end, that end hardly moves and the rest of the building swings around it, so the far side is thrown about most. The floor itself has a part in this: it is the plate that ties the walls together and hands the push on to them.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Wind or an earthquake pushes every bit of the floor sideways.</li>
+    <li>The floor carries this push to the walls like a deep beam lying on its side: one edge is squeezed, the other stretched. A floor doing this job is a diaphragm.</li>
+    <li>A stiff floor cannot change its shape, so it moves as one plate, and the stiffer walls take the larger shares.</li>
+    <li>The push acts at the centre of mass, the walls answer at the centre of rigidity. The distance between them is the eccentricity $e$.</li>
+    <li>If $e$ is not zero, the pair of forces turns the floor with the moment $V e$: torsion.</li>
+    <li>The far side then sways most, and the walls that stand across the push must help to stop the turning.</li>
+  </ol>
+</div>
+<h2>A department store in Anchorage</h2>
+<p>The J. C. Penney store in Anchorage, Alaska, had five storeys and strong concrete walls, but almost all of them along two sides. The street side to the north, closed with precast panels, had no structural wall, and the east side only part of one. In the great earthquake of 27 March 1964 the building twisted. Part of it collapsed, and heavy panels fell into the street and killed two people, while buildings next to it stayed standing. Shops with a glass front, corner buildings, fire stations with wide doors and offices with the lift core at one end all share this pattern. The American handbook FEMA 454 calls torsion perhaps the most frequent cause of structural failure in earthquakes.</p>
+<h2>The floor as a beam lying flat</h2>
+$$ T_{chord} \approx \frac{M}{b} = \frac{V\,L}{8\,b} $$
+<span class="fx"><b>In words:</b> between two end walls the floor bends in its own plane like a beam under an even load. The squeeze and the stretch gather in its long edges, the <b>chords</b>, exactly like the flanges of a steel beam. The deeper the floor is in the direction of the push, the smaller they are. With 1000 kN on a floor of 24 × 16 m, the edge beam is pulled with 188 kN.<span class="sym">$T_{chord}$ — pull or push in the edge of the floor (kN); $M$ — largest bending moment in the plane of the floor (kN·m); $V$ — total sideways force on the floor (kN); $L$ — distance between the walls (m); $b$ — depth of the floor in the direction of the push (m)</span></span>
+<p>Where a wall is shorter than the building is deep, a beam called a <b>collector</b> gathers the force from the rest of the floor and drags it to the wall. Chords, collectors and the joints between floor and wall are small things that make a box out of loose plates. Without them the walls stand alone and the floor pulls away from them.</p>
+<h2>Who takes how much?</h2>
+<p>A thin floor of boards is <b>flexible</b>: it sags sideways between the walls, and each wall gets the load of the floor area next to it, as in a <a href="../../01-forces-loads/tributary-load-takedown/index.html">load takedown</a>. A concrete slab is nearly <b>rigid</b>: it keeps its shape and forces the walls to move with it, so they share by stiffness. The American standard ASCE 7 calls a floor flexible when its own sideways sag is more than twice the average sway of the storey.</p>
+$$ x_R = \frac{\sum k_i\,x_i}{\sum k_i}, \qquad F_i = V\,\frac{k_i}{\sum k} + V e\,\frac{k_i\,d_i}{J}, \qquad J = \sum k_i\,d_i^2 $$
+<span class="fx"><b>In words:</b> the centre of rigidity is the balance point of the stiffnesses, just as the centre of mass is the balance point of the weights. Each wall takes a share of the push according to its stiffness, plus or minus a share of the turning moment. That second part grows with the wall's distance from the centre of rigidity. The sum $J$ counts the walls of both directions, and distance counts twice: walls at the edge of the plan stop the twisting much better than a core in the middle.<span class="sym">$x_R$ — position of the centre of rigidity (m); $k_i$ — sideways stiffness of wall $i$ (kN/mm); $x_i$ — its position (m); $F_i$ — force in it (kN); $e$ — eccentricity, distance between the two centres (m); $d_i$ — distance of the wall from the centre of rigidity (m); $J$ — torsional stiffness (kN/mm · m²)</span></span>
+<p>Perfect symmetry does not exist: furniture, cracks and the ground motion itself see to that. So Eurocode 8 and the American code make the designer move the centre of mass by another 5 % of the building's width, to the worse side. ASCE 7 also compares the sway of the two ends: if the larger one is more than 1.2 times their average, the building counts as torsionally irregular, above 1.4 as extremely irregular, and stricter rules apply.</p>
+<div class="callout"><b>Pitfalls</b>Counting walls instead of looking where they stand. Forgetting stiff things nobody designed as structure, such as brick infill along one property line: they shift the centre of rigidity too. Cutting a stairwell or an atrium right beside the wall that the floor should hand its load to. And treating the plan alone: a building that changes over its height can also have a <a href="../../06-earthquakes-wind/soft-storey/index.html">soft storey</a>.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing or cutting a wall, opening a facade for a shop window or garage, or making a large hole in a floor. Each can shift the centre of rigidity or cut the path of the load, even if the wall seems to carry no weight. This page explains the principle; it is not a design method.</div>
+<p><b>About the model.</b> One rigid floor of 24 × 16 m with evenly spread weight, pushed with 1000 kN from the bottom of the drawing upwards through its centre of mass. Two walls stand in the direction of the push (A and B) and two across it (C and D); each resists only along its own length, like a spring. The start value of 200 kN/mm is about what one braced bay has on the page about <a href="../../06-earthquakes-wind/lateral-systems/index.html">lateral systems</a>; a full concrete wall is many times stiffer, but only the ratios decide how the floor turns. The load is held still, the walls stay elastic, and movements are drawn far too large. In a real earthquake the twist can be larger, because walls crack and lose stiffness one after the other. Real buildings are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start: two equal walls at the ends. Everything moves 2.5 mm, A and B hold 500 kN each, and C and D have nothing to do. Tick the 5 % rule: the right end now moves 2.7 mm, the left end 2.3.</li>
+  <li>Untick it and press "Stiff left end". The centre of rigidity jumps to 4.8 m from the left. The ends move 1.5 and 3.9 mm, a ratio of 1.44 to the average: extremely irregular by the American rule.</li>
+  <li>"Open right side" is the shop with a glass front. The right end moves 13.8 mm, five and a half times as much as the left, and only C and D, with 750 kN each, keep the floor from spinning. Take them away too (0) and nothing does.</li>
+  <li>"Lift core on the left": walls twice as stiff as at the start, yet the right end moves 21.5 mm, because they stand so close together. Now drag wall B to the right edge: the two ends move only 1.3 and 1.2 mm. The same walls, in a better place.</li>
+</ul></div>
+<div class="refs">References: FEMA 454, "Designing for Earthquakes: A Manual for Architects" (Federal Emergency Management Agency, 2006), sections 4.11, 5.3.2 and 5.5.3 and figure 5-18; Global Earthquake Model, GEM Building Taxonomy, "Torsion eccentricity"; US Geological Survey photo library, J. C. Penney building, Anchorage 1964; C. Arnold and R. Reitherman, "Building Configuration and Seismic Design" (Wiley, 1982); ASCE/SEI 7-16, sections 12.3.1.3 and 12.8.4 and table 12.3-1, the last as quoted in the NCSEA "ASCE 7-16 Irregularity Guide"; EN 1998-1:2004, "Eurocode 8: Design of structures for earthquake resistance, Part 1", section 4.3.2; A. K. Chopra, "Dynamics of Structures: Theory and Applications to Earthquake Engineering" (Pearson, 5th ed. 2017), chapter 9.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a rigid 24 x 16 m floor on four walls: two along the push (A, B), two across it (C, D) ----
+const LX = 24, LY = 16, V0 = 1000, WL = 5;               // m, m, kN, drawn length of a wall in m
+const P = new L.Plot("#c", { height: 380, xlim: [-6, 30], ylim: [-4.4, 20.4], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const kf = (v) => (v === 0 ? "no wall" : v + " kN/mm");
+const ui = L.controls("#ctl", {
+  A: { label: "stiffness of wall A", min: 0, max: 500, step: 50, value: 200, fmt: kf },
+  B: { label: "stiffness of wall B", min: 0, max: 500, step: 50, value: 200, fmt: kf },
+  C: { label: "stiffness of walls C and D (each)", min: 0, max: 500, step: 50, value: 200, fmt: kf },
+  acc: { type: "check", label: "shift the weight by 5 % (code rule)", value: false },
+  pre: { type: "buttons", items: [{ label: "Balanced", onClick: () => preset(200, 200, 0, LX) }, { label: "Stiff left end", onClick: () => preset(400, 100, 0, LX) }, { label: "Open right side", onClick: () => preset(400, 0, 0, LX) }, { label: "Lift core on the left", onClick: () => preset(400, 400, 1, 6, 5, 11) }] },
+  btns: { type: "buttons", items: [{ label: "▶ Shake it", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => { amp = 1; draw(); });
+const START = { A: [0, 8], B: [LX, 8], C: [12, 0], D: [12, LY] };
+let pos = JSON.parse(JSON.stringify(START)), amp = 1, ph = 0;     // amp: share of the full push now acting, -1..1
+const walls = () => ["A", "B", "C", "D"].map((n) => ({ n, x: pos[n][0], y: pos[n][1], up: n < "C", k: ui.v[n < "C" ? n : "C"] }));
+// floor displacement (ux, uy in mm, th in mm per m) from equilibrium of the three movements of a rigid plate
+function solve(W = walls(), V = V0, xl = LX / 2 + (ui.v.acc ? 0.05 * LX * Math.sign(LX / 2 - crOf(W) || 1) : 0)) {
+  const K = L.zeros(3, 3); let Ky = 0, Sx = 0; W.forEach((w) => { const g = w.up ? [0, 1, w.x] : [1, 0, -w.y]; if (w.up) { Ky += w.k; Sx += w.k * w.x; } for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) K[i][j] += w.k * g[i] * g[j]; });
+  const Kx = L.sum(W.filter((w) => !w.up).map((w) => w.k)), xr = Ky ? Sx / Ky : NaN, yr = Kx ? L.sum(W.filter((w) => !w.up).map((w) => w.k * w.y)) / Kx : LY / 2, J = L.sum(W.map((w) => w.k * (w.up ? w.x - xr : w.y - yr) ** 2));
+  if (!Ky || J < 1e-6) return { bad: Ky ? "Nothing stops the floor from turning" : "Nothing holds the floor against the push", xr, yr, xl, Ky };
+  if (!Kx) K[0][0] += 1;                                  // no walls across the push: no force that way either
+  const u = L.solve(K, [0, V, V * xl]), at = (x, y) => [u[0] - u[2] * y, u[1] + u[2] * x], F = {}; W.forEach((w) => { const d = at(w.x, w.y); F[w.n] = w.k * (w.up ? d[1] : d[0]); });
+  const s0 = at(0, 8)[1], s1 = at(LX, 8)[1], hi = Math.max(Math.abs(s0), Math.abs(s1)), av = Math.abs(s0 + s1) / 2;
+  return { u, at, F, xr, yr, xl, e: xl - xr, J, Ky, s0, s1, ratio: hi / av };
+}
+function crOf(W) { const Y = W.filter((w) => w.up), k = L.sum(Y.map((w) => w.k)); return k ? L.sum(Y.map((w) => w.k * w.x)) / k : LX / 2; }
+function poly(pl, pts, col, a, stroke, lw, dash) { const c = pl.ctx; c.save(); c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(pl.X(x), pl.Y(y)) : c.moveTo(pl.X(x), pl.Y(y)))); c.closePath(); if (col) { c.globalAlpha = a; c.fillStyle = col; c.fill(); } if (stroke) { c.globalAlpha = 1; c.strokeStyle = stroke; c.lineWidth = lw || 1.5; if (dash) c.setLineDash(dash); c.stroke(); } c.restore(); }
+const TAG = (r) => (r > 1.4 ? "extremely irregular (over 1.4)" : r > 1.2 ? "torsionally irregular (over 1.2)" : "regular (up to 1.2)");
+function draw() {
+  const W = walls(), s = solve(W), ink = L.col("ink"), ink2 = L.col("ink2"); P.clear();
+  const big = s.bad ? 1 : Math.max(...[[0, 0], [LX, 0], [LX, LY], [0, LY]].map(([x, y]) => Math.hypot(...s.at(x, y)))), EX = s.bad ? 0 : big > 9 ? 0.36 * 9 / big : 0.36;      // metres drawn per mm
+  const mv = ([x, y]) => { if (s.bad) return [x, y]; const d = s.at(x, y); return [x + d[0] * EX * amp, y + d[1] * EX * amp]; }, C4 = [[0, 0], [LX, 0], [LX, LY], [0, LY]];
+  poly(P, C4, null, 0, ink2, 1.4, [5, 5]); poly(P, C4.map(mv), L.col("s1"), 0.15, L.col("s1"), 2.4);
+  for (let i = 1; i < 6; i++) { P.polyline([mv([i * 4, 0]), mv([i * 4, LY])], { color: L.col("s1"), width: 0.7, alpha: 0.45 }); if (i < 4) P.polyline([mv([0, i * 4]), mv([LX, i * 4])], { color: L.col("s1"), width: 0.7, alpha: 0.45 }); }
+  // walls at their true place, thicker = stiffer
+  W.forEach((w) => { const t = 0.22 + 0.75 * w.k / 500, h = w.up ? [t / 2, WL / 2] : [WL / 2, t / 2], q = [[w.x - h[0], w.y - h[1]], [w.x + h[0], w.y - h[1]], [w.x + h[0], w.y + h[1]], [w.x - h[0], w.y + h[1]]]; if (w.k) poly(P, q, L.col(w.up ? "s2" : "s3"), 0.92, ink, 1); else poly(P, q, null, 0, ink2, 1.2, [3, 3]); });
+  // forces with which the walls hold the floor back
+  if (!s.bad) W.forEach((w) => { const f = -s.F[w.n] * amp, l = 4.6 * Math.sqrt(Math.abs(f) / 1000), col = L.col(w.up ? "s2" : "s3"); if (Math.abs(f) > 12) { if (w.up) { const x = w.x + (w.n === "A" ? -1.15 : 1.15); P.arrow(x, w.y - Math.sign(f) * l / 2, x, w.y + Math.sign(f) * l / 2, { color: col, width: 3.4, head: 11 }); } else { const y = w.y + (w.n === "C" ? -1.15 : 1.15); P.arrow(w.x - Math.sign(f) * l / 2, y, w.x + Math.sign(f) * l / 2, y, { color: col, width: 3.4, head: 11 }); } } });
+  W.forEach((w) => { const v = s.bad || !w.k ? "" : " " + L.fmt(Math.abs(s.F[w.n]), 0) + " kN"; if (w.up) { const lft = w.n === "A"; P.text(w.n + v, w.x + (lft ? -1.7 : 1.7), w.y - 1.9, { size: 13, weight: 700, align: lft ? "right" : "left", baseline: "middle", color: ink }); } else P.text(w.n + v, w.x, w.y + (w.n === "C" ? -1.9 : 1.9), { size: 13, weight: 700, align: "center", baseline: "middle", color: ink }); });
+  // the two centres and the push
+  const cm = mv([s.xl, 8]), cr = Number.isFinite(s.xr) ? mv([s.xr, s.yr]) : null;
+  if (cr && Math.abs(s.xl - s.xr) > 0.05) { P.polyline([cr, cm], { color: ink, width: 2 }); P.text("e = " + Math.abs(s.xl - s.xr).toFixed(1) + " m", (cr[0] + cm[0]) / 2, (cr[1] + cm[1]) / 2, { size: 12.5, weight: 700, align: "center", dy: -11, color: ink }); }
+  P.arrow(cm[0], cm[1] - 4.6 * amp, cm[0], cm[1] - 0.55 * Math.sign(amp || 1), { color: L.col("s8"), width: 5, head: 14 }); P.text("push 1000 kN", cm[0], cm[1] - 4.6 * amp, { size: 12.5, weight: 700, dx: 9, dy: amp > 0 ? 2 : -6, color: ink });
+  if (cr) { P.dot(cr[0], cr[1], { r: 8.5, color: L.col("s7") }); } P.dot(cm[0], cm[1], { r: 6, color: L.col("s8") });
+  P.text(s.bad || (s.ratio > 1.4 ? "The building twists badly" : s.ratio > 1.2 ? "The building twists" : s.ratio > 1.02 ? "A slight twist" : "The floor slides straight"), 12, 18, { px: true, size: 14.5, weight: 700, color: ink });
+  if (!s.bad) { P.text("left end " + Math.abs(s.s0).toFixed(1) + " mm", 0, -2.7, { size: 12.5, weight: 650, align: "center", color: ink }); P.text("right end " + Math.abs(s.s1).toFixed(1) + " mm", LX, -2.7, { size: 12.5, weight: 650, align: "center", color: ink }); }
+  const xa = pos.A[0], xb = pos.B[0], flex = !ui.v.A || !ui.v.B || Math.abs(xa - xb) < 0.5 ? "falls over" : L.fmt(V0 * (xb - s.xl) / (xb - xa), 0) + " / " + L.fmt(V0 * (s.xl - xa) / (xb - xa), 0) + " kN";
+  L.readout("#ro", s.bad ? { "result": s.bad } : { "centre of rigidity": s.xr.toFixed(1) + " m from the left (mass: " + s.xl.toFixed(1) + ")", "eccentricity e": Math.abs(s.e).toFixed(1) + " m", "sway, left / right end": L.fmt(s.s0, 1) + " / " + L.fmt(s.s1, 1) + " mm", "larger end ÷ average": s.ratio.toFixed(2) + ", " + TAG(s.ratio), "walls A / B": L.fmt(s.F.A, 0) + " / " + L.fmt(s.F.B, 0) + " kN", "walls C and D": L.fmt(Math.abs(s.F.C), 0) + " and " + L.fmt(Math.abs(s.F.D), 0) + " kN", "A / B under a flexible floor": flex });
+}
+P.ondraw = draw;
+let grab = null;
+P.interact({ down(x, y) { const W = walls(), i = L.argmin(W.map((w) => { const dx = Math.max(0, Math.abs(x - w.x) - (w.up ? 0.6 : WL / 2)), dy = Math.max(0, Math.abs(y - w.y) - (w.up ? WL / 2 : 0.6)); return Math.hypot(dx, dy); })), w = W[i]; if (Math.hypot(Math.max(0, Math.abs(x - w.x) - (w.up ? 0.6 : WL / 2)), Math.max(0, Math.abs(y - w.y) - (w.up ? WL / 2 : 0.6))) > 1.4) return false; grab = { n: w.n, up: w.up, dx: x - w.x, dy: y - w.y }; amp = 1; return true; },
+  drag(x, y) { if (!grab) return; const h = WL / 2, q = [x - grab.dx, y - grab.dy]; pos[grab.n] = grab.up ? [L.clamp(Math.round(q[0]), 0, LX), L.clamp(Math.round(q[1] * 2) / 2, h, LY - h)] : [L.clamp(Math.round(q[0] * 2) / 2, h, LX - h), L.clamp(Math.round(q[1]), 0, LY)]; draw(); }, up() { grab = null; } });
+L.legend("#leg", [{ label: "walls along the push", color: L.col("s2"), kind: "box" }, { label: "walls across it", color: L.col("s3"), kind: "box" }, { label: "centre of mass, where the push acts", color: L.col("s8"), kind: "dot" }, { label: "centre of rigidity", color: L.col("s7"), kind: "dot" }, { label: "floor, movement drawn far too large", color: L.col("s1"), kind: "line" }]);
+const loop = L.loop((dt) => { ph += dt; amp = Math.sin(2 * Math.PI * ph / 1.8 + Math.PI / 2); if (ph >= 7.2) { ph = 0; amp = 1; draw(); return false; } draw(); });
+L.playButton(ui.els.play, loop, ["▶ Shake it", "⏸ Pause"]);
+function preset(a, b, xa, xb, yc = 0, yd = LY) { pos = { A: [xa, 8], B: [xb, 8], C: [yc ? 3.5 : 12, yc], D: [yc ? 3.5 : 12, yd] }; ui.set("A", a, false); ui.set("B", b, false); ui.set("C", 200, false); amp = 1; draw(); }
+function init() { amp = 1; ph = 0; }
+function reset() { ui.set("acc", false, false); preset(200, 200, 0, LX); init(); draw(); }
+
+// ---- mechanism flow: balanced floor first, then the same push with a stiff left end ----
+(() => {
+  const mkW = (a, b) => [{ n: "A", x: 0, y: 8, up: true, k: a }, { n: "B", x: LX, y: 8, up: true, k: b }, { n: "C", x: 12, y: 0, up: false, k: 200 }, { n: "D", x: 12, y: LY, up: false, k: 200 }], S1 = solve(mkW(200, 200), V0, 12), W2 = mkW(400, 100), S2 = solve(W2, V0, 12), n0 = (v) => Math.abs(v).toFixed(0), n1 = (v) => Math.abs(v).toFixed(1), chord = V0 * LX / 8 / LY;
+  const scene = (g, W, o = {}) => {                      // o.S solution, o.a amplitude 0..1, o.bend sag of the floor in m
+    const s = Math.min((g.H - 84) / 19, (g.W - 190) / LX), x0 = (g.W - LX * s) / 2, y0 = g.H - 42, X = (m) => x0 + m * s, Y = (m) => y0 - m * s, a = o.a || 0, EX = 0.6, d = (x, y) => (o.S ? o.S.at(x, y).map((v) => v * EX * a) : [0, (o.bend || 0) * 4 * x * (LX - x) / (LX * LX)]), pt = (x, y) => { const [dx, dy] = d(x, y); return [X(x + dx), Y(y + dy)]; };
+    g.line([[0, 0], [LX, 0], [LX, LY], [0, LY]].map(([x, y]) => [X(x), Y(y)]), { close: true, color: "ink2", lw: 1.3, dash: [5, 5] });
+    const xs = L.linspace(0, LX, 17); g.line([...xs.map((x) => pt(x, 0)), ...xs.slice().reverse().map((x) => pt(x, LY))], { close: true, fill: g.a("s1", 0.16), color: "s1", lw: 2.4 });
+    W.forEach((w) => { const t = 5 + 15 * w.k / 500, l = WL * s; g.box(w.up ? X(w.x) - t / 2 : X(w.x) - l / 2, w.up ? Y(w.y) - l / 2 : Y(w.y) - t / 2, w.up ? t : l, w.up ? l : t, { fill: w.up ? "s2" : "s3", stroke: "ink", r: 1, lw: 1 }); });
+    return { s, X, Y, pt };
+  };
+  const hold = (g, S, w, f, a, tag) => { const l = 16 + 0.07 * Math.abs(f), x = S.X(w.x) + (w.n === "A" ? -24 : 24), y = S.Y(w.y); g.arrow(x, y - l / 2, x, y + l / 2, { p: a, color: "s2", lw: 4, head: 11 }); g.chip(x + (w.n === "A" ? -8 : 8), y + l / 2 + 16, tag, { tone: "s2", align: w.n === "A" ? "right" : "left", alpha: a }); };
+  const cent = (g, S, xr, a) => { const [mx, my] = S.pt(12, 8), [rx, ry] = S.pt(xr, 8); g.dot(rx, ry, 10 * a, { tone: "s7", stroke: "ink", alpha: a }); g.dot(mx, my, 8, { tone: "s8", stroke: "ink" }); return { mx, my, rx, ry }; };
+  const steps = [
+    { how: 0, title: "Every bit of the floor is pushed", dur: 4, text: "We look down on a floor of 24 × 16 m. An earthquake (or the wind) pushes it with 1000 kN, spread over its whole length: about 42 kN on every metre.",
+      draw(g, p) { const S = scene(g, mkW(200, 200)); for (let i = 0; i < 12; i++) { const x = S.X(1 + 2 * i); g.arrow(x, S.Y(5.2), x, S.Y(10.8), { p: g.seg(p, 0.03 * i, 0.03 * i + 0.5), color: "s8", lw: 3, head: 9 }); } g.chip(g.W / 2, 18, "seen from above", { tone: "ink2" }); } },
+    { how: 1, title: "The floor is a beam lying flat", dur: 4.5, text: "The end walls hold the floor, and it bends between them (drawn far too large). Its upper edge is stretched and its lower edge squeezed, each with " + n0(chord) + " kN at the middle. The edges need steel for that.",
+      draw(g, p) { const a = g.seg(p, 0.05, 0.6), S = scene(g, mkW(200, 200), { bend: 1.5 * a }), b = g.seg(p, 0.5, 0.9), t = S.pt(12, LY)[1] + 17, c = S.pt(12, 0)[1] - 17, xm = g.W / 2; g.arrow(xm - 62, t, xm - 108, t, { p: b, color: "s5", lw: 4, head: 11 }); g.arrow(xm + 62, t, xm + 108, t, { p: b, color: "s5", lw: 4, head: 11 }); g.chip(xm, t, "pull " + n0(chord) + " kN", { tone: "s5", alpha: b }); g.arrow(xm - 112, c, xm - 66, c, { p: b, color: "s7", lw: 4, head: 11 }); g.arrow(xm + 112, c, xm + 66, c, { p: b, color: "s7", lw: 4, head: 11 }); g.chip(xm, c, "push " + n0(chord) + " kN", { tone: "s7", alpha: b }); } },
+    { how: 2, title: "Equal walls, equal shares", dur: 4, text: "Real slabs hardly bend: they move as one plate. Walls A and B are equally stiff, 200 kN/mm each, so each holds " + n0(S1.F.A) + " kN and the whole floor moves " + n1(S1.s0) + " mm.",
+      draw(g, p) { const a = g.seg(p, 0, 0.6), W = mkW(200, 200), S = scene(g, W, { S: S1, a }), b = g.seg(p, 0.45, 0.85); hold(g, S, W[0], S1.F.A, b, "A " + n0(S1.F.A) + " kN"); hold(g, S, W[1], S1.F.B, b, "B " + n0(S1.F.B) + " kN"); const [x, y] = S.pt(12, 8); g.arrow(x, y + 66, x, y + 8, { color: "s8", lw: 5, head: 13 }); g.chip(x + 12, y + 50, "1000 kN", { tone: "s8", align: "left" }); } },
+    { how: 3, title: "Two centres that do not meet", dur: 4, text: "Now wall A is four times as stiff as B, 400 against 100 kN/mm. The push still acts at the centre of mass in the middle. But the stiffness is centred only " + n1(S2.xr) + " m from the left end: the eccentricity is " + n1(S2.e) + " m.",
+      draw(g, p) { const S = scene(g, W2), a = g.seg(p, 0.1, 0.5), b = g.seg(p, 0.5, 0.9), c = cent(g, S, S2.xr, a); g.text(c.mx + 14, c.my - 16, "centre of mass", { size: 12.5, bold: true, align: "left" }); g.text(c.rx, c.ry - 22, "centre of rigidity", { size: 12.5, bold: true, alpha: a }); if (b > 0) { g.line([[c.rx + 11, c.my + 24], [g.lerp(c.rx + 11, c.mx, b), c.my + 24]], { color: "ink", lw: 2.5 }); g.text((c.rx + c.mx) / 2 + 4, c.my + 39, "e = " + n1(S2.e) + " m", { size: 13.5, bold: true, alpha: b }); } } },
+    { how: 4, title: "The floor turns", dur: 4.5, text: "The push and the answer of the walls do not lie on one line. They form a pair that turns the floor with $1000 \\times " + n1(S2.e) + " = " + (V0 * S2.e).toFixed(0) + "$ kN·m, and the building swings around its stiff end.",
+      draw(g, p) { const a = g.seg(p, 0.1, 0.8), S = scene(g, W2, { S: S2, a }), c = cent(g, S, S2.xr, 1); g.arrow(c.mx, c.my + 66, c.mx, c.my + 9, { color: "s8", lw: 5, head: 13 }); g.chip(c.mx + 12, c.my + 52, "push", { tone: "s8", align: "left" }); g.arrow(c.rx, c.ry - 66, c.rx, c.ry - 11, { color: "s2", lw: 5, head: 13 }); g.chip(c.rx + 12, c.ry - 54, "answer of the walls", { tone: "s2", align: "left" }); } },
+    { how: 5, title: "The far side pays", dur: 5, text: "The left end moves " + n1(S2.s0) + " mm, the right end " + n1(S2.s1) + " mm, " + (S2.s1 / S2.s0).toFixed(1) + " times as much. And walls C and D, which do nothing in a balanced building, must hold " + n0(S2.F.C) + " kN each to stop the turning.",
+      draw(g, p) { const S = scene(g, W2, { S: S2, a: 1 }), a = g.seg(p, 0, 0.4), b = g.seg(p, 0.45, 0.85); hold(g, S, W2[0], S2.F.A, a, "A " + n0(S2.F.A) + " kN"); hold(g, S, W2[1], S2.F.B, a, "B " + n0(S2.F.B) + " kN"); const l = 46, x = S.X(12), yc = S.Y(0) + 19, yd = S.Y(LY) - 17, sg = Math.sign(-S2.F.C); g.arrow(x - 40 - sg * l / 2, yc, x - 40 + sg * l / 2, yc, { p: b, color: "s3", lw: 4, head: 11 }); g.chip(x + 6, yc, "C " + n0(S2.F.C) + " kN", { tone: "s3", align: "left", alpha: b }); g.arrow(x - 40 + sg * l / 2, yd, x - 40 - sg * l / 2, yd, { p: b, color: "s3", lw: 4, head: 11 }); g.chip(x + 6, yd, "D " + n0(S2.F.D) + " kN", { tone: "s3", align: "left", alpha: b }); g.text(S.pt(0, 3)[0] + 14, S.pt(0, 2)[1], n1(S2.s0) + " mm", { size: 13, bold: true, align: "left", alpha: a }); g.text(S.pt(LX, 2)[0] - 14, S.pt(LX, 2)[1], n1(S2.s1) + " mm", { size: 13, bold: true, align: "right", alpha: a }); } },
+  ];
+  L.flow({ title: "Watch a floor hand its load to the walls, and twist", steps, height: (w) => Math.max(310, Math.min(390, w * 0.57)) });
+})();
+init(); draw();
+</script>
+</body></html>

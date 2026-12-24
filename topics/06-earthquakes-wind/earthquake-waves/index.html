@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquakes: waves, magnitude and intensity</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="earthquake-waves">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>When the ground shakes: drop to your hands and knees, get under a sturdy table, and hold on until it stops. Where buildings are soundly built, most people are hurt by falling and flying objects, so do not run for the door while it shakes. Outdoors, move away from walls, windows and power lines.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>You see the lightning first and hear the thunder later, and the gap between them tells you how far away the storm is. An earthquake does the same with two kinds of waves. The first to arrive is a quick jolt, a push and pull through the rock like a bump running along a train. The second is slower and stronger, and it throws the ground from side to side. The longer the pause between them, the further away the earthquake. And as with a lamp, two different numbers describe it. The wattage belongs to the lamp and is the same for everybody: that is the magnitude. How bright it is on your page depends on where you sit: that is the intensity.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The two sides of a fault stick while the plates keep moving. The rock bends, until the fault slips in seconds. The slip starts at the hypocentre; the point straight above it is the epicentre.</li>
+    <li>P waves run ahead at about 6 km/s, squeezing and stretching the rock in the direction they travel.</li>
+    <li>S waves follow at about 3.5 km/s. They shake the ground across their path, and more strongly.</li>
+    <li>A seismometer notes both arrivals. Every second between them means about 8.4 km of distance.</li>
+    <li>One station gives only a distance, so a circle. Three circles meet at the epicentre.</li>
+    <li>The whole earthquake has one magnitude. The intensity of the shaking falls with distance and differs at every place.</li>
+  </ol>
+</div>
+<h2>Richter's scale (1935) and what replaced it</h2>
+<p>For a long time an earthquake was judged by the damage it did, so a small one under a town looked worse than a great one in the desert. Charles Richter, working with Beno Gutenberg at the California Institute of Technology, found a fair measure in 1935: the largest swing of a standard seismometer, corrected to a distance of 100 km. The swings differed so much in size that he used their logarithm. One step on the scale means ten times larger swings. His scale runs out of range for the greatest earthquakes, so since the 1970s seismologists have used the <b>moment magnitude</b>, which starts from what happens on the fault itself.</p>
+$$ M_0 = \mu\,A\,D, \qquad M_w = \tfrac23\left(\log_{10} M_0 - 9.1\right) $$
+<span class="fx"><b>In words:</b> the size of an earthquake is the stiffness of the rock times the area that broke times the distance it slipped. The logarithm turns that huge number into a handy one. Because of the factor two thirds, one step of magnitude means about 32 times more, and two steps a thousand times more. So a magnitude 7 is not a slightly larger 6.<span class="sym">$M_0$ — seismic moment (N·m); $\mu$ — shear stiffness of the rock, about 30 GPa in the crust; $A$ — area of fault that slipped (m²); $D$ — average slip (m); $M_w$ — moment magnitude (no unit)</span></span>
+<h2>The gap that gives the distance</h2>
+$$ \Delta t = \frac{R}{v_S} - \frac{R}{v_P} \quad\Rightarrow\quad R = \frac{\Delta t}{1/v_S - 1/v_P} \approx 8.4\ \text{km/s}\cdot\Delta t $$
+<span class="fx"><b>In words:</b> both waves start together, and the slower one falls behind by the same amount on every kilometre. So the gap measures the distance, and nobody needs to know when the earthquake began. A gap of 12 seconds means about 100 km.<span class="sym">$\Delta t$ — time between the first P and the first S wave (s); $R$ — distance to the hypocentre (km); $v_P, v_S$ — wave speeds, here 6.0 and 3.5 km/s, typical for the upper crust</span></span>
+<p>The same gap is used to warn people. Sensors near the epicentre feel the harmless P wave, and a radio message overtakes the S wave on its way to the cities. Japan has run such a system for the whole country since October 2007, and the US west coast has one too. The warning lasts from a few seconds to about a minute, enough to stop trains and lifts. Close to the epicentre it comes too late.</p>
+<h2>Intensity: what the ground does where you are</h2>
+<p>Intensity is written in Roman numerals, from I (not felt) to XII. The scale used in the USA was set up by Harry Wood and Frank Neumann in 1931. At V nearly everyone feels it and some windows break; at VI everyone does and damage is slight; at VII ordinary houses are damaged a little and badly built ones a lot; at VIII chimneys and walls fall and ordinary buildings partly collapse; at IX even good frames are pushed out of plumb. It depends on magnitude and distance, but also on the ground: soft soil shakes more than rock. In 1985 an earthquake of magnitude 8.0 more than 350 km away killed thousands of people in Mexico City, because the old lake bed under the city swung in step with it (see <a href="../../06-earthquakes-wind/resonance-damping/index.html">resonance</a>).</p>
+$$ I \approx 1.64 + 1.41\,M - 0.00526\,R - 2.63\,\log_{10} R $$
+<span class="fx"><b>In words:</b> one step of magnitude raises the intensity everywhere by about 1.4 degrees. Distance lowers it, quickly at first and then slowly: from 10 to 100 km it falls by about three degrees. This is a fit to observations in southern California, not a law of nature, and single places can lie a degree or two off.<span class="sym">$I$ — intensity on the Modified Mercalli scale (read as a Roman numeral); $M$ — moment magnitude, 5.6 to 7.1 in the data; $R$ — distance to the hypocentre (km)</span></span>
+<h2>What it means for a building</h2>
+<p>A building is made to carry weight, so an up-and-down jolt rarely troubles it. The sideways S waves, and the slower surface waves that follow them, are the test: the ground moves away and the heavy floors stay behind (see <a href="../../01-forces-loads/lateral-loads-intro/index.html">lateral loads</a>). Neither magnitude nor intensity is enough to design for this. Engineers need to know how strongly the ground shakes at each rhythm, because every building has its own <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a>. That is what the <a href="../../06-earthquakes-wind/response-spectrum/index.html">response spectrum</a> shows.</p>
+<div class="callout"><b>Pitfalls</b>"The earthquake was a 7 here": a place has an intensity, not a magnitude. Comparing magnitudes as if they were marks out of ten. Thinking that small earthquakes let off the pressure of a big one: it would take about a thousand of magnitude 5 to match one of magnitude 7. And nobody can predict the day of an earthquake; what can be given are chances over decades, and building codes rest on those.</div>
+<p><b>About the model.</b> Flat ground, one kind of rock, a source at one point 10 km deep. A real rupture of magnitude 7 runs along tens of kilometres of fault, and then the distance to the fault counts, not to the epicentre. Waves really speed up and bend with depth, which matters beyond the distances shown here. The seismograms are made-up wiggles with correct arrival times, each drawn to its own scale. The intensity is the southern Californian fit above, with no effect of soft soil; the lab goes slightly beyond its range. It is not a hazard map: real buildings are designed by a licensed engineer from the local code and its official maps.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶. The P wave reaches station A after 15.0 s and the S wave after 25.7 s. The gap of 10.7 s means 90 km. B, further away, has a gap of 16.1 s: 135 km. The three circles meet exactly at the epicentre.</li>
+  <li>Raise the magnitude from 6.5 to 7.5. Station A goes from intensity V to VII, and the energy grows 32-fold. The gaps and circles do not change at all: they know only the distance.</li>
+  <li>Give the readings an error of only ± 1 s. The circles no longer meet in one point, and the best guess is 18 km off. That is why real networks use dozens of stations.</li>
+  <li>With no error, drag the three stations into one straight line. Now the circles cross at two points, mirror images of each other, and nobody can say which one is right.</li>
+</ul></div>
+<div class="refs">References: C. F. Richter, "An instrumental earthquake magnitude scale", Bulletin of the Seismological Society of America 25 (1935), pp. 1–32; T. C. Hanks and H. Kanamori, "A moment magnitude scale", Journal of Geophysical Research 84 (1979); H. O. Wood and F. Neumann, "Modified Mercalli intensity scale of 1931", Bulletin of the Seismological Society of America 21 (1931), pp. 277–283; W. H. Bakun, "Estimating locations and magnitudes of earthquakes in southern California from modified Mercalli intensities", Bulletin of the Seismological Society of America 96 (2006), pp. 1278–1295; US Geological Survey, "The Severity of an Earthquake" and "Earthquake Magnitude, Energy Release, and Shaking Intensity"; S. Stein and M. Wysession, "An Introduction to Seismology, Earthquakes, and Earth Structure" (Blackwell, 2003).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- point source 10 km deep in uniform rock: P and S arrivals, circles from S-P times, intensity by Bakun (2006) ----
+const VP = 6.0, VS = 3.5, DEP = 10, KM = 1 / (1 / VS - 1 / VP), TMAX = 80;          // KM = 8.4 km per second of S-P time
+const XM = 320, YM = 172;
+const P = new L.Plot("#c", { height: 360, xlim: [0, XM], ylim: [0, YM], pad: { l: 4, r: 4, t: 4, b: 4 }, equal: true });
+const cv2 = document.createElement("div"); cv2.className = "viz"; cv2.innerHTML = '<canvas id="c2"></canvas>';
+document.querySelector("#c").closest(".viz").after(cv2);
+const Q = new L.Plot("#c2", { height: 230, xlim: [0, TMAX], ylim: [0, 3], pad: { l: 28, r: 12, t: 10, b: 36 } });
+const ui = L.controls("#ctl", {
+  M: { label: "magnitude", min: 5.5, max: 7.5, step: 0.1, value: 6.5, fmt: (v) => v.toFixed(1) },
+  err: { label: "error in reading the arrival times", min: 0, max: 3, step: 0.5, value: 0, fmt: (v) => (v === 0 ? "none" : "± " + v.toFixed(1) + " s") },
+  show: { type: "select", label: "show on the map", options: { both: "intensity and circles", int: "intensity only", circ: "circles only" }, value: "both" },
+  btns: { type: "buttons", items: [{ label: "▶ Break the fault", primary: true, id: "play" }, { label: "Reset", onClick: () => reset() }] },
+}, () => { draw(); });
+const START = { E: [130, 78], S: [[52, 34], [262, 52], [186, 146]] }, NAMES = ["A", "B", "C"], COLS = ["s1", "s3", "s7"], SGN = [1, -1, 1];
+let E = [...START.E], S = START.S.map((p) => [...p]), t = TMAX;
+const ROM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"], roman = (v) => ROM[L.clamp(Math.round(v), 1, 12)];
+const hyp = (d) => Math.hypot(d, DEP), mmi = (M, R) => 1.64 + 1.41 * M - 0.00526 * R - 2.63 * Math.log10(R);
+function station(i) { const d = Math.hypot(S[i][0] - E[0], S[i][1] - E[1]), R = hyp(d), tp = R / VP, ts = R / VS, gap = Math.max(0.1, ts - tp + SGN[i] * ui.v.err), Rm = gap * KM; return { d, R, tp, ts, gap, rad: Math.sqrt(Math.max(1, Rm * Rm - DEP * DEP)), I: mmi(ui.v.M, R) }; }
+// point that fits the three circles best (least squares, from a coarse grid downwards)
+function locate(st) { const cost = (x, y) => L.sum(st.map((s, i) => (Math.hypot(S[i][0] - x, S[i][1] - y) - s.rad) ** 2)); let b = [XM / 2, YM / 2], c = 1e9; for (let x = -40; x <= XM + 40; x += 8) for (let y = -60; y <= YM + 60; y += 8) { const v = cost(x, y); if (v < c) { c = v; b = [x, y]; } }
+  for (let h = 4; h > 0.02; h /= 2) for (let k = 0; k < 4; k++) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const v = cost(b[0] + i * h, b[1] + j * h); if (v < c) { c = v; b = [b[0] + i * h, b[1] + j * h]; } } return { p: b, rms: Math.sqrt(c / 3) }; }
+// made-up wiggles, the same for every station, with P and S packets at the right times
+const R0 = L.Random(12), wig = (f0, n) => { const c = L.range(n).map((k) => [2 * Math.PI * f0 * (0.6 + 0.8 * k / n + 0.1 * R0.u()), 2 * Math.PI * R0.u()]); return (x) => c.reduce((s, [w, p]) => s + Math.sin(w * x + p), 0) / Math.sqrt(n); }, wP = wig(1.3, 7), wS = wig(0.7, 7), wN = wig(1.1, 5);
+const env = (x, rise, len) => (x <= 0 ? 0 : (1 - Math.exp(-x / rise)) * Math.exp(-x / len));
+const trace = (s, x) => 0.02 * wN(x) + 0.17 * env(x - s.tp, 0.3, 9) * wP(x) + 0.62 * env(x - s.ts, 0.8, 5 + 1.6 * (ui.v.M - 5)) * wS(x);
+function ring(pl, x, y, r, col, w, dash) { if (!(r > 0)) return; const c = pl.ctx; c.save(); c.beginPath(); c.arc(pl.X(x), pl.Y(y), pl.sx(r), 0, 2 * Math.PI); c.strokeStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash); c.stroke(); c.restore(); }
+function draw() {
+  const st = L.range(3).map(station), M = ui.v.M, ink = L.col("ink"), ink2 = L.col("ink2"), fit = locate(st), off = Math.hypot(fit.p[0] - E[0], fit.p[1] - E[1]), full = t >= TMAX, seeI = ui.v.show !== "circ", seeC = ui.v.show !== "int", rs = Math.sqrt(Math.max(0, (VS * t) ** 2 - DEP ** 2)), rp = Math.sqrt(Math.max(0, (VP * t) ** 2 - DEP ** 2));
+  P.clear(); P.clip(true);
+  if (seeI) { const sf = L.hex2rgb(L.col("s8")); P.field((x, y) => { const d = Math.hypot(x - E[0], y - E[1]); return !full && d > rs ? [0, 0, 0, 0] : [...sf, 0.03 + 0.11 * L.clamp(Math.floor(mmi(M, hyp(d)) + 0.5) - 3, 0, 6)]; }, { res: 3 });
+    for (let k = 4; k <= 9; k++) { let r = 0; const lim = full ? 400 : rs; while (r < 400 && mmi(M, hyp(r)) > k - 0.5) r += 0.5; if (r > 4 && r < lim) { ring(P, ...E, r, L.rgba(L.col("s8"), 0.7), 1); const a = 2.62, x = E[0] + (r - 6) * Math.cos(a), y = E[1] + (r - 6) * Math.sin(a); if (r > 22 && x > 8 && y < YM - 6) P.text(ROM[k], x, y, { size: 11.5, weight: 700, align: "center", baseline: "middle", color: ink }); } } }
+  if (!full) { ring(P, ...E, rp, L.col("s4"), 3); ring(P, ...E, rs, L.col("s2"), 4); }
+  if (seeC) st.forEach((s, i) => { if (t >= s.ts) ring(P, ...S[i], s.rad, L.col(COLS[i]), 2.4, [7, 5]); });
+  P.clip(false);
+  if (seeC && ui.v.err > 0 && st.every((s) => t >= s.ts)) { P.cross(fit.p[0], fit.p[1], { size: 8, color: ink }); P.text("best guess, " + L.fmt(off, 0) + " km off", fit.p[0], fit.p[1], { size: 11.5, weight: 650, dx: 11, dy: 13, color: ink }); }
+  P.dot(...E, { r: 8, color: L.col("s8") }); P.text("epicentre", E[0], E[1], { size: 12, weight: 700, align: "center", dy: -15, color: ink });
+  st.forEach((s, i) => { const [x, y] = S[i], shake = !full && t > s.tp ? 3 * trace(s, t) * (t > s.ts ? 1.6 : 1) : 0, X = P.X(x) + shake * 2, Y = P.Y(y), c = P.ctx; c.save(); c.beginPath(); c.moveTo(X, Y - 10); c.lineTo(X + 10, Y + 8); c.lineTo(X - 10, Y + 8); c.closePath(); c.fillStyle = L.col(COLS[i]); c.fill(); c.lineWidth = 1.6; c.strokeStyle = L.col("surface"); c.stroke(); c.restore();
+    P.text(NAMES[i] + (full || t > s.ts ? ": intensity " + roman(s.I) : ""), x, y, { size: 12.5, weight: 700, align: x > XM - 50 ? "right" : "center", dy: 19, color: ink }); });
+  P.line([12, 62], [8, 8], { color: ink, width: 2.5 }); P.text("50 km", 37, 8, { size: 11.5, align: "center", dy: -8, color: ink });
+  if (!full) P.text(t.toFixed(0) + " s after the start", 12, 18, { px: true, size: 14, weight: 700, color: ink });
+  // seismograms
+  Q.clear().axes({ xlabel: "seconds after the earthquake began", yticks: [], xticks: [0, 20, 40, 60, 80] });
+  st.forEach((s, i) => { const y0 = 2.5 - i, n = 1300, pts = []; for (let k = 0; k <= n; k++) { const x = TMAX * k / n; if (x > t) break; pts.push([x, y0 + 0.42 * L.clamp(trace(s, x), -1.05, 1.05)]); }
+    Q.text(NAMES[i], 0, y0, { size: 14, weight: 700, align: "right", dx: -9, color: ink }); if (pts.length > 1) Q.polyline(pts, { color: L.col(COLS[i]), width: 1.1 });
+    if (t >= s.tp) { Q.line([s.tp, s.tp], [y0 - 0.4, y0 + 0.4], { color: L.col("s4"), width: 2.4 }); Q.text("P", s.tp, y0 + 0.4, { size: 11.5, weight: 700, align: "right", dx: -4, dy: 5, color: ink }); }
+    if (t >= s.ts) { Q.line([s.ts, s.ts], [y0 - 0.4, y0 + 0.4], { color: L.col("s2"), width: 2.4 }); Q.text("S", s.ts, y0 + 0.4, { size: 11.5, weight: 700, align: "right", dx: -4, dy: 5, color: ink }); const end = TMAX - 1; Q.text("gap " + s.gap.toFixed(1) + " s → " + L.fmt(s.gap * KM, 0) + " km", end, y0 + 0.36, { size: 12, weight: 650, align: "right", dy: 3, color: ink }); } });
+  L.readout("#ro", { "gaps A, B, C": st.map((s) => s.gap.toFixed(1)).join(", ") + " s", "distances to the source": st.map((s) => L.fmt(s.gap * KM, 0)).join(", ") + " km", "intensity at A, B, C": st.map((s) => roman(s.I) + " (" + s.I.toFixed(1) + ")").join(", "),
+    "magnitude (one for all)": M.toFixed(1), "energy compared with magnitude 5.5": "× " + (M <= 5.5 ? "1" : L.fmt(10 ** (1.5 * (M - 5.5)), M < 6.2 ? 1 : 0)), "epicentre found": ui.v.err === 0 ? "exactly" : L.fmt(off, 0) + " km off" });
+}
+P.ondraw = draw; Q.ondraw = draw;
+let grab = null;
+P.interact({ down(x, y) { const i = P.nearest([E, ...S], x, y, 26); if (i < 0) return false; grab = i; return true; }, drag(x, y) { if (grab === null) return; const q = [L.clamp(x, 6, XM - 6), L.clamp(y, 8, YM - 6)]; if (grab === 0) E = q; else S[grab - 1] = q; draw(); }, up() { grab = null; } });
+L.legend("#leg", [{ label: "P wave", color: L.col("s4"), kind: "line" }, { label: "S wave", color: L.col("s2"), kind: "line" }, { label: "distance circle of each station", color: L.col("s1"), kind: "dash" }, { label: "intensity (darker = stronger)", color: L.rgba(L.col("s8"), 0.5), kind: "box" }, { label: "epicentre (drag it, and the stations)", color: L.col("s8"), kind: "dot" }]);
+const loop = L.loop((dt) => { if (t >= TMAX) t = 0; t = Math.min(TMAX, t + 8 * dt); draw(); if (t >= TMAX) return false; });
+L.playButton(ui.els.play, loop, ["▶ Break the fault", "⏸ Pause"]);
+function init() { t = TMAX; }
+function reset() { E = [...START.E]; S = START.S.map((p) => [...p]); Object.entries({ M: 6.5, err: 0, show: "both" }).forEach(([a, b]) => ui.set(a, b, false)); init(); draw(); }
+
+// ---- mechanism flow: from the fault to a station 100 km away, then three stations and two numbers ----
+(() => {
+  const RS = 100, tp = RS / VP, ts = RS / VS, gap = ts - tp, n1 = (v) => v.toFixed(1);
+  const st0 = L.range(3).map((i) => { const d = Math.hypot(START.S[i][0] - START.E[0], START.S[i][1] - START.E[1]), R = hyp(d); return { d, R, I: mmi(6.5, R), gap: R / KM }; });
+  const mapT = (g) => { const s = Math.min((g.W - 24) / XM, (g.H - 20) / YM), x0 = (g.W - XM * s) / 2, y0 = g.H - 8; return { s, X: (x) => x0 + x * s, Y: (y) => y0 - y * s }; };
+  const clipBox = (g, T, f) => { const c = g.ctx; c.save(); c.beginPath(); c.rect(T.X(0), T.Y(YM), XM * T.s, YM * T.s); c.clip(); f(); c.restore(); };
+  const tri = (g, x, y, tone, lab) => { g.line([[x, y - 10], [x + 10, y + 8], [x - 10, y + 8]], { close: true, fill: tone, color: "surface", lw: 1.5 }); g.text(x, y + 19, lab, { size: 12.5, bold: true }); };
+  const row = (g, p, kind) => {                          // particles of the ground as a wave passes from left to right
+    const x0 = 40, x1 = g.W - 40, n = 34, m = 5, cy = g.H * 0.47, dy = 24, lam = (x1 - x0) / 2.6, ph = 2 * Math.PI * p * 2.2, front = x0 + (x1 - x0 + lam) * g.seg(p, 0, 0.6), A = kind === "P" ? 11 : 24, tone = kind === "P" ? "s4" : "s2";
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const x = x0 + (x1 - x0) * i / (n - 1), a = L.clamp((front - x) / lam, 0, 1), u = a * A * Math.sin(2 * Math.PI * (x - x0) / lam - ph); const mark = i === 17; g.dot(x + (kind === "P" ? u : 0), cy + (j - 2) * dy + (kind === "P" ? 0 : u), mark ? 6 : 3.6, { tone: mark ? "s8" : tone, stroke: mark ? "ink" : null }); }
+    const xm = x0 + (x1 - x0) * 17 / (n - 1), yb = cy + 3 * dy + 26; if (kind === "P") { g.arrow(xm, yb, xm - 34, yb, { color: "s8", lw: 3, head: 9 }); g.arrow(xm, yb, xm + 34, yb, { color: "s8", lw: 3, head: 9 }); } else { g.arrow(xm + 26, cy, xm + 26, cy - 46, { color: "s8", lw: 3, head: 9 }); g.arrow(xm + 26, cy, xm + 26, cy + 46, { color: "s8", lw: 3, head: 9 }); }
+    g.arrow(x0, 26, x0 + 110, 26, { color: "ink", lw: 2.5, head: 10 }); g.text(x0 + 120, 26, "the wave travels this way, " + (kind === "P" ? "6 km/s" : "3.5 km/s"), { size: 13, bold: true, align: "left" });
+  };
+  const steps = [
+    { how: 0, title: "The fault slips", dur: 4.5, text: "Seen from the side: two blocks of rock have been stuck together for a century or more while the plates kept pushing. Now the fault breaks, 10 km down, and within seconds the blocks jump past each other.",
+      draw(g, p) { const y0 = g.H * 0.24, yb = g.H - 10, xm = g.W * 0.5, sl = 26, a = g.seg(p, 0.45, 0.6), d = 20 * a, tilt = 70, b = g.seg(p, 0, 0.42) * (1 - a) * 9; const jig = p > 0.45 && p < 0.75 ? 2.5 * Math.sin(p * 150) : 0;
+        g.line([[10, y0 + d / 2 + jig], [xm - 60 - tilt, y0 + d / 2 + jig], [xm - tilt + sl, y0 + d / 2 - b + jig], [xm + tilt + sl, yb], [10, yb]], { close: true, fill: g.a("s4", 0.35), color: "ink2", lw: 1.6 });
+        g.line([[g.W - 10, y0 - d / 2 - jig], [xm + 60 - tilt, y0 - d / 2 - jig], [xm - tilt + sl - d * 0.35, y0 - d / 2 + b * 0.4 - jig], [xm + tilt + sl, yb], [g.W - 10, yb]], { close: true, fill: g.a("s1", 0.28), color: "ink2", lw: 1.6 });
+        g.line([[xm - tilt + sl, y0], [xm + tilt + sl, yb]], { color: "s8", lw: 2.5 + 3 * a }); const hx = xm + sl + tilt * 0.35, hy = y0 + (yb - y0) * 0.675; if (a > 0) for (let k = 1; k <= 3; k++) g.ring(hx, hy, 60 * k * g.seg(p, 0.5, 1) * 0.55, { tone: "s2", lw: 2.5, alpha: 1 - 0.55 * g.seg(p, 0.5, 1) });
+        g.dot(hx, hy, 7, { tone: "s8", stroke: "ink" }); g.chip(hx + 16, hy + 4, "hypocentre", { tone: "s8", align: "left" }); g.line([[hx, hy], [hx, y0 - 12]], { color: "ink", lw: 1.2, dash: [4, 4] }); g.chip(hx + 8, y0 - 28, "epicentre, straight above", { tone: "ink2", align: "left" }); g.text(24, yb - 16, a > 0.5 ? "slipped" : "stuck, bending", { size: 13, bold: true, align: "left" }); } },
+    { how: 1, title: "P waves: push and pull", dur: 5, text: "The first waves squeeze and stretch the rock. Follow the red grain: it moves forwards and backwards, in the direction of the wave. That is the quick jolt people feel first.",
+      draw(g, p) { row(g, p, "P"); } },
+    { how: 2, title: "S waves: from side to side", dur: 5, text: "The slower waves move each grain across the direction of travel. The motion is larger, and near the surface it is mostly sideways: the shaking that buildings must survive.",
+      draw(g, p) { row(g, p, "S"); } },
+    { how: 3, title: "The gap gives the distance", dur: 6, text: "A station 100 km from the source: P arrives after " + n1(tp) + " s, S after " + n1(ts) + " s. The gap is " + n1(gap) + " s, and $" + n1(gap) + " \\times 8.4 = 100$ km. The station needs no clock at the fault to know this.",
+      draw(g, p) { const x0 = 40, x1 = g.W - 24, yw = g.H * 0.27, yt = g.H * 0.68, T = 45, tt = T * g.seg(p, 0, 0.85), Xt = (v) => x0 + (x1 - x0) * v / T, Xd = (d) => x0 + (x1 - x0) * d / 120; g.line([[x0, yw], [x1, yw]], { color: "axis", lw: 2 }); g.dot(x0, yw, 8, { tone: "s8", stroke: "ink" }); g.text(x0, yw + 22, "source", { size: 12, bold: true }); tri(g, Xd(100), yw - 9, "s1", ""); g.text(Xd(100), yw + 22, "station, 100 km", { size: 12, bold: true });
+        [[VS, "S", "s2"], [VP, "P", "s4"]].forEach(([v, k, tone]) => { const d = v * tt, a = L.clamp((120 - d) / 6, 0, 1); g.dot(Xd(d), yw, 9, { tone, stroke: "surface", alpha: a }); g.text(Xd(d), yw - 19, k, { size: 14, bold: true, alpha: a }); });
+        const pts = []; for (let v = 0; v <= tt; v += 0.06) pts.push([Xt(v), yt - 34 * L.clamp(trace({ tp, ts }, v), -1.1, 1.1)]); if (pts.length > 1) g.line(pts, { color: "s1", lw: 1.4 }); g.line([[x0, yt + 46], [x1, yt + 46]], { color: "axis", lw: 1 }); [0, 10, 20, 30, 40].forEach((v) => g.text(Xt(v), yt + 58, v + " s", { size: 11.5, color: "ink2" }));
+        if (tt >= tp) { g.line([[Xt(tp), yt - 44], [Xt(tp), yt + 44]], { color: "s4", lw: 2.5 }); g.text(Xt(tp) - 9, yt - 38, "P", { size: 13, bold: true }); } if (tt >= ts) { g.text(Xt(ts) + 10, yt - 38, "S", { size: 13, bold: true }); g.line([[Xt(ts), yt - 44], [Xt(ts), yt + 44]], { color: "s2", lw: 2.5 }); g.arrow(Xt(tp) + 3, yt - 40, Xt(ts) - 3, yt - 40, { color: "ink", lw: 2, head: 8 }); g.chip((Xt(tp) + Xt(ts)) / 2, yt - 56, "gap " + n1(gap) + " s", { tone: "accent", size: 12.5 }); } } },
+    { how: 4, title: "Three circles meet", dur: 5, text: "Station A only knows that the earthquake was " + st0[0].R.toFixed(0) + " km away, in any direction: a circle. B's circle crosses it at two points. C's circle settles which of the two it was.",
+      draw(g, p) { const T = mapT(g); g.box(T.X(0), T.Y(YM), XM * T.s, YM * T.s, { fill: g.a("s4", 0.1), stroke: "axis", r: 2, lw: 1 }); clipBox(g, T, () => START.S.forEach(([x, y], i) => { const a = g.seg(p, i * 0.28, i * 0.28 + 0.26); g.ring(T.X(x), T.Y(y), st0[i].d * T.s * a, { tone: COLS[i], lw: 3 }); })); START.S.forEach(([x, y], i) => tri(g, T.X(x), T.Y(y), COLS[i], NAMES[i] + ", " + st0[i].R.toFixed(0) + " km")); const e = g.seg(p, 0.84, 1); g.dot(T.X(START.E[0]), T.Y(START.E[1]), 9 * e, { tone: "s8", stroke: "ink", alpha: e }); g.chip(T.X(START.E[0]), T.Y(START.E[1]) - 22, "epicentre", { tone: "s8", alpha: e }); } },
+    { how: 5, title: "One magnitude, many intensities", dur: 5, text: "The earthquake has one magnitude, 6.5. The shaking has a different strength everywhere: near the epicentre about " + roman(mmi(6.5, 10)) + ", at A and C " + roman(st0[0].I) + ", at B, the furthest, " + roman(st0[1].I) + ".",
+      draw(g, p) { const T = mapT(g), u = g.seg(p, 0, 0.7); clipBox(g, T, () => { for (let k = 4; k <= 9; k++) { let r = 0; while (r < 400 && mmi(6.5, hyp(r)) > k - 0.5) r += 1; if (r > 0) { const c = g.ctx; c.save(); c.globalAlpha = 0.14; c.fillStyle = g.c("s8"); c.beginPath(); c.arc(T.X(START.E[0]), T.Y(START.E[1]), Math.min(r, 400 * u) * T.s, 0, 2 * Math.PI); c.fill(); c.restore(); } } }); g.box(T.X(0), T.Y(YM), XM * T.s, YM * T.s, { fill: "rgba(0,0,0,0)", stroke: "axis", r: 2, lw: 1 });
+        START.S.forEach(([x, y], i) => { tri(g, T.X(x), T.Y(y), COLS[i], ""); g.chip(T.X(x), T.Y(y) + 21, NAMES[i] + ": intensity " + roman(st0[i].I), { tone: COLS[i], alpha: g.seg(p, 0.4 + 0.1 * i, 0.6 + 0.1 * i) }); }); g.dot(T.X(START.E[0]), T.Y(START.E[1]), 9, { tone: "s8", stroke: "ink" }); g.chip(T.X(START.E[0]), T.Y(START.E[1]) - 23, "magnitude 6.5", { tone: "s8", size: 13 }); } },
+  ];
+  L.flow({ title: "Watch an earthquake travel and be measured", steps, height: (w) => Math.max(280, Math.min(370, w * 0.54)) });
+})();
+init(); draw();
+</script>
+</body></html>
