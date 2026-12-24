@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal bridges</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="thermal-bridges">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Insulation works like a crowd barrier that slows everyone down equally. In a plain insulated wall heat crosses it evenly and slowly, so the inner surface stays close to room temperature. Now let one good conductor cut through the barrier: a concrete floor slab running out to a balcony, a steel stud, a window frame fixed across the insulation. Heat from a wide area crowds towards it and rushes out through the short cut, just as water in a leaky dam finds the crack. The flow is no longer straight through the wall but bends sideways, in two dimensions. Two things follow: the building loses more heat than the U-values of its walls say, and the inner surface next to the short cut becomes much colder than the rest of the wall. That cold strip is where moist room air condenses and mould grows, often the first visible sign of a thermal bridge.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>In a plain insulated wall heat flows straight through, the same everywhere, and the inner surface stays close to room temperature.</li>
+    <li>A conductive element (concrete slab, steel stud, metal fixing) crosses the insulation: it is a short cut with a conductivity tens to a thousand times that of the insulation.</li>
+    <li>Heat flows in two dimensions: the lines of heat flow bend towards the bridge, the isotherms bend inwards, and the inner surface near the bridge gets colder.</li>
+    <li>If the coldest inner surface falls too low (a temperature factor $f_{Rsi}$ below about 0.75 in dwellings), moist room air condenses there and mould can grow.</li>
+    <li>The extra heat loss per metre of the junction is its psi-value $\psi$; a thermal-break element or insulation wrapped around the bridge cuts both the loss and the cold spot.</li>
+  </ol>
+</div>
+<h2>From "cold bridges" to psi-values</h2>
+<p>As long as walls were poorly insulated everywhere, a concrete lintel or a slab edge hardly stood out. As insulation got thicker after the energy crises of the 1970s, the uninsulated junctions began to dominate: dark stripes of mould along ceilings over slab edges, damp corners behind wardrobes, frost lines on the outside of balconies. Building physics answered with two-dimensional and three-dimensional heat-flow calculations, now standardised in EN ISO 10211, and with a way to put the result into a building's heat-loss sum: each junction gets a linear thermal transmittance, the psi-value, in watts per metre of junction and kelvin. Regulations and energy-rating methods now count these junction losses, and products such as structural thermal-break elements for balconies were developed to cut them. The page on <a href="../../07-heat-air-moisture/u-values/index.html">U-values</a> covers the one-dimensional wall; this page is about what happens where the wall is not one-dimensional.</p>
+$$ \psi = \frac{\Phi_{2D}}{\theta_i - \theta_e} - \sum_j U_j\, l_j $$
+<span class="fx"><b>In words:</b> calculate the heat flow through a slice of the building that contains the junction, per metre of its length, with the real two-dimensional geometry. Then subtract what the plain elements would lose by themselves, each U-value times the length of that element in the slice. What is left over is the extra loss caused by the junction itself, per metre of junction and per kelvin of temperature difference. Multiply by the junction's length in the building (all the balcony edges, say) to get its share of the total heat loss.<span class="sym">$\psi$ — linear thermal transmittance, the psi-value (W/(m·K)); $\Phi_{2D}$ — heat flow through the slice per metre of junction (W/m); $\theta_i, \theta_e$ — inside and outside air temperature (°C); $U_j$ — U-value of plain element $j$ (W/(m²·K)); $l_j$ — its length in the slice (m)</span></span>
+<p>The lab uses a simpler version of the same idea: it calculates the same slice twice, once with the bridge and once with the insulation continuous, and divides the difference in heat flow by the temperature difference. Standards also fix how the slice is cut and whether lengths are measured inside or outside, so published psi-values for the same detail can differ by convention.</p>
+$$ f_{Rsi} = \frac{\theta_{si} - \theta_e}{\theta_i - \theta_e} $$
+<span class="fx"><b>In words:</b> the temperature factor says where the coldest inner surface lies between the outside temperature (0) and the room temperature (1). It does not depend on the weather, so one number describes the detail. The British guidance BRE IP 1/06, cited in the Building Regulations, asks for $f_{Rsi} \geq 0.75$ in dwellings to avoid surface condensation and mould; in offices and shops 0.50 is accepted, and in very humid rooms such as swimming pools about 0.90 is needed. With 20 °C inside and 0 °C outside, 0.75 means an inner surface of at least 15 °C.<span class="sym">$f_{Rsi}$ — temperature factor at the inner surface (no unit); $\theta_{si}$ — lowest inner surface temperature (°C); $\theta_i$ — inside air temperature (°C); $\theta_e$ — outside air temperature (°C)</span></span>
+<h2>Typical bridges and their cures</h2>
+<p>A concrete balcony cast as one piece with the floor slab is the classic: concrete conducts about 2.3 W/(m·K), sixty times more than insulation, and the slab carries room heat straight out into a cooling fin. The cure is a structural thermal break, an insulating block with stainless steel bars through it that carries the balcony's load across the insulation layer, or a balcony that stands on its own columns. Slab edges and lintels are cured by keeping the insulation continuous in front of them. Light steel studs are thin, but steel conducts about 50 W/(m·K), over a thousand times more than insulation, so studs filled with insulation lose much more heat than the insulation alone suggests; continuous insulation on the outside of the studs fixes it. Window frames should sit in the plane of the insulation, with the insulation lapped over the frame. Rooms where the coldest surfaces meet, such as external corners and the ceiling over a balcony slab, deserve the most care, because furniture placed against them makes them colder still (see <a href="../../07-heat-air-moisture/glaser-condensation/index.html">condensation inside walls</a> for the moisture side).</p>
+<div class="callout"><b>Pitfalls</b>A thermal bridge can make a well-insulated wall perform like a poor one, and no amount of extra insulation elsewhere fixes the cold spot itself. Mould on a cold surface is a health problem as well as a building defect: the cure is to fix the detail and to ventilate, not to paint over it. Steady-state calculations show the long-term average; real surfaces get colder still on clear, windy winter nights.</div>
+<p><b>About the model.</b> A two-dimensional steady-state finite-difference calculation on a grid of 25 mm cells (5 mm for the stud walls), solved by successive over-relaxation, with adiabatic cut edges. Conductivities: concrete 2.3, insulation 0.035, plasterboard 0.25, sheathing 0.13 W/(m·K). The 1.5 mm steel stud is represented as one 5 mm grid cell with 0.3 times the conductivity, a simplification that ignores its exact shape. Surface resistances: outside 0.04 m²K/W; inside 0.13 m²K/W for the heat flow and psi-value, and 0.25 m²K/W for the coldest surface temperature, a larger value used in condensation checks to allow for corners and furniture. 20 °C inside, 0 °C outside. The cut planes are closer to the junction than EN ISO 10211 asks for, and the psi-value is taken against the same slice with continuous insulation, so the numbers are illustrations, not certified values. Real junction details are calculated by a qualified energy assessor or engineer to the national method.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a concrete balcony slab running through 150 mm of insulation. The plain wall has a U-value of 0.221 W/(m²·K), close to the layer sum $1/(0.13 + 0.2/2.3 + 0.15/0.035 + 0.04) = 0.220$, a check on the grid. The balcony adds a psi-value of 0.98 W/(m·K): at 20 K that is 19.6 W for every metre of balcony, as much as 4.4 m² of the wall itself loses. The coldest inner surface, under the slab where it meets the wall, is 15.6 °C ($f_{Rsi}$ = 0.78, only just above 0.75).</li>
+  <li>Lower the bridge conductivity to 0.15 W/(m·K), roughly a thermal-break element: the psi-value falls to about 0.13 W/(m·K) and the coldest surface warms to 18.6 °C ($f_{Rsi}$ = 0.93). The isotherms straighten out. Choose "slab edge, insulation continuous": the psi-value is 0.000, the slab is now behind the insulation and the slice behaves like the plain wall.</li>
+  <li>Back on the concrete balcony, make the insulation 250 mm thick: the wall's U-value improves to 0.135, but the psi-value only falls to 0.82 W/(m·K) and the corner warms only to 16.4 °C. More insulation does not cure a bridge.</li>
+  <li>Choose the steel stud wall: the studs, 600 mm apart, more than double the wall's U-value, from 0.218 to 0.467 W/(m²·K), and the inner surface over each stud drops to 12.9 °C ($f_{Rsi}$ = 0.65, below 0.75: dark lines over the studs, called ghosting, are a known sign). Choose the studs with 40 mm of insulation outside them: the U-value falls to 0.260 and the surface over the stud rises to 16.5 °C.</li>
+</ul></div>
+<div class="refs">References: EN ISO 10211, "Thermal bridges in building construction: heat flows and surface temperatures, detailed calculations"; EN ISO 14683, "Thermal bridges in building construction: linear thermal transmittance, simplified methods and default values"; EN ISO 13788, "Hygrothermal performance of building components: internal surface temperature to avoid critical surface humidity"; EN ISO 6946, "Building components: thermal resistance and thermal transmittance"; T. Ward, "Assessing the effects of thermal bridging at junctions and around openings" (BRE Information Paper IP 1/06, 2006); BBA, "Preventing thermal bridging and mould growth" (industry guidance on the temperature factor); C. Hagentoft, "Introduction to Building Physics" (Studentlitteratur, 2001), chapter on two-dimensional heat flow.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- 2D steady conduction on a cell grid, SOR; surface resistances on air faces; psi from bridge minus continuous-insulation slice ----
+const TI = 20, TE = 0, RSE = 0.04, RSI_Q = 0.13, RSI_T = 0.25, LC = 2.3, LINS = 0.035, LBOARD = 0.25, LSH = 0.13, WALL = 0.2;
+const DET = { bal: "balcony slab through the wall", edge: "slab edge, insulation interrupted", edgec: "slab edge, insulation continuous", stud: "steel studs, insulation between", studx: "steel studs + 40 mm outside insulation" };
+function spec(det, lb, ti, ref) {   // returns grid size and a classifier: lambda > 0, -1 inside air, -2 outside air
+  if (det === "stud" || det === "studx") {
+    const h = 0.005, e = det === "studx" ? 0.04 : 0, xb = 0.015, xc = xb + ti, xs = xc + 0.01, xo = xs + e, le = 0.3 * lb;
+    const cls = (x, y) => { if (x < 0) return -1; if (x < xb) return LBOARD; if (x < xc) { if (!ref && (Math.abs(y) < h / 2 || ((x < xb + h || x > xc - h) && Math.abs(y) < 0.025))) return le; return LINS; } if (x < xs) return LSH; if (x < xo) return LINS; return -2; };
+    return { h, x0: -2 * h, x1: xo + 2 * h, y0: -0.3 - h / 2, y1: 0.3 + h / 2, cls, stud: true, xo, len: 0.6 + h };
+  }
+  const h = 0.025, xo = WALL + ti, bal = det === "bal", inSlab = (y) => Math.abs(y) < 0.1;
+  const cls = (x, y) => {
+    if (inSlab(y) && !ref) { if (x < WALL) return LC; if (x < xo) return det === "edgec" ? LINS : lb; if (bal && x < xo + 1.0) return LC; return -2; }
+    if (inSlab(y) && x < WALL) return LC;
+    if (x < 0) return -1; if (x < WALL) return LC; if (x < xo) return LINS; return -2; };
+  return { h, x0: -0.6, x1: xo + (bal ? 1.2 : 0.3), y0: -0.8, y1: 0.8, cls, stud: false, xo, len: 1.6 };
+}
+function solve(S, rsi, warm) {
+  const nx = Math.round((S.x1 - S.x0) / S.h), ny = Math.round((S.y1 - S.y0) / S.h), n = nx * ny, h = S.h;
+  const lam = new Float64Array(n);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) lam[j * nx + i] = S.cls(S.x0 + (i + 0.5) * h, S.y0 + (j + 0.5) * h);
+  const T = warm && warm.length === n ? Float64Array.from(warm) : new Float64Array(n).fill(10);
+  const nb = new Int32Array(n * 4).fill(-1), G = new Float64Array(n * 4), B = new Float64Array(n), D = new Float64Array(n), Gin = new Float64Array(n);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = j * nx + i; if (lam[k] <= 0) continue; const l1 = lam[k];
+    [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].forEach(([a, b], d) => {
+      if (a < 0 || a >= nx || b < 0 || b >= ny) return; const m = b * nx + a, l2 = lam[m];
+      if (l2 > 0) { nb[k * 4 + d] = m; G[k * 4 + d] = 1 / (1 / (2 * l1) + 1 / (2 * l2)); D[k] += G[k * 4 + d]; }
+      else { const g = 1 / (1 / (2 * l1) + (l2 === -1 ? rsi : RSE) / h); D[k] += g; B[k] += g * (l2 === -1 ? TI : TE); if (l2 === -1) Gin[k] += g; }
+    });
+  }
+  const w = 1.9;
+  for (let it = 0; it < 6000; it++) { let mx = 0;
+    for (let k = 0; k < n; k++) { if (lam[k] <= 0 || D[k] === 0) continue; let s = B[k];
+      for (let d = 0; d < 4; d++) { const m = nb[k * 4 + d]; if (m >= 0) s += G[k * 4 + d] * T[m]; }
+      const nv = T[k] + w * (s / D[k] - T[k]); mx = Math.max(mx, Math.abs(nv - T[k])); T[k] = nv; }
+    if (mx < 2e-5) break; }
+  let Q = 0, tmin = 99, kmin = -1;
+  for (let k = 0; k < n; k++) if (Gin[k] > 0) { const q = Gin[k] * (TI - T[k]); Q += q;
+    const qa = Gin[k] / (1 / (1 / (2 * lam[k]) + rsi / h)), ts = TI - (Gin[k] * (TI - T[k]) / qa) / h * rsi;   // per face: flux density x Rsi
+    if (ts < tmin) { tmin = ts; kmin = k; } }
+  return { nx, ny, n, h, lam, T, Q, tmin, kmin, S };
+}
+// coldest surface temperature per face (a cell may touch the air on two faces: use one face's flux)
+function coldest(R, rsi) {
+  const { nx, ny, lam, T, h } = R; let tmin = 99, at = null;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i; if (lam[k] <= 0) continue;
+    [[i - 1, j, -1, 0], [i + 1, j, 1, 0], [i, j - 1, 0, -1], [i, j + 1, 0, 1]].forEach(([a, b, dx, dy]) => { if (a < 0 || a >= nx || b < 0 || b >= ny) return; if (lam[b * nx + a] !== -1) return;
+      const g = 1 / (1 / (2 * lam[k]) + rsi / h), q = g * (TI - T[k]) / h, ts = TI - q * rsi;
+      if (ts < tmin) { tmin = ts; at = [R.S.x0 + (i + 0.5 + dx * 0.5) * h, R.S.y0 + (j + 0.5 + dy * 0.5) * h]; } }); }
+  return { tmin, at };
+}
+const cache = {};
+function compute(o) {
+  const key = [o.det, o.lb.toFixed(4), o.ti].join("|"); if (cache[key]) return cache[key];
+  const ti = o.ti / 1000, S = spec(o.det, o.lb, ti, false), Sr = spec(o.det, o.lb, ti, true);
+  const A = solve(S, RSI_Q), Ar = solve(Sr, RSI_Q), Bt = solve(S, RSI_T, A.T), C = coldest(Bt, RSI_T);
+  const res = { S, field: Bt, psi: (A.Q - Ar.Q) / (TI - TE), Q: A.Q, Qr: Ar.Q, tmin: C.tmin, at: C.at, f: (C.tmin - TE) / (TI - TE), len: S.len };
+  const keys = Object.keys(cache); if (keys.length > 40) delete cache[keys[0]];
+  return (cache[key] = res);
+}
+const P = new L.Plot("#c", { height: 330, xlim: [-0.6, 1.6], ylim: [-0.8, 0.8], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const lbOf = (v) => Math.pow(10, v);
+const ui = L.controls("#ctl", {
+  det: { type: "select", label: "detail", options: DET, value: "bal" },
+  lgb: { label: "conductivity of the bridging element", min: -1.5, max: 1.75, step: 0.01, value: Math.log10(2.3), fmt: (v) => { const l = lbOf(v); return (l < 1 ? l.toFixed(2) : l < 10 ? l.toFixed(1) : l.toFixed(0)) + " W/(m·K)"; } },
+  ti: { label: "insulation thickness (mm)", min: 50, max: 250, step: 25, value: 150, fmt: (v) => v + " mm" },
+  flow: { type: "check", label: "show heat-flow lines", value: true },
+}, (k) => { if (k === "det") ui.set("lgb", Math.log10(ui.v.det.startsWith("stud") ? 50 : 2.3), false); setTimeout(draw, 0); });
+function sampler(R) { const { nx, ny, h, lam, T, S } = R; return (x, y) => {
+  const fx = (x - S.x0) / h - 0.5, fy = (y - S.y0) / h - 0.5, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
+  const at = (a, b) => { a = L.clamp(a, 0, nx - 1); b = L.clamp(b, 0, ny - 1); const k = b * nx + a; return lam[k] > 0 ? T[k] : lam[k] === -1 ? TI : TE; };
+  return (1 - u) * (1 - v) * at(i, j) + u * (1 - v) * at(i + 1, j) + (1 - u) * v * at(i, j + 1) + u * v * at(i + 1, j + 1); }; }
+function streamlines(R) {
+  const f = sampler(R), S = R.S, h = R.h, out = [], starts = [];
+  if (S.stud) for (let y = -0.11; y <= 0.111; y += 0.02) starts.push([0.001, y]);
+  else { for (let y = -0.75; y <= 0.76; y += 0.1) if (Math.abs(y) > 0.12) starts.push([0.001, y]); for (let x = -0.5; x < 0; x += 0.1) { starts.push([x, 0.1001]); starts.push([x, -0.1001]); } }
+  const cellAt = (x, y) => { const i = Math.floor((x - S.x0) / h), j = Math.floor((y - S.y0) / h); if (i < 0 || j < 0 || i >= R.nx || j >= R.ny) return -3; return R.lam[j * R.nx + i]; };
+  starts.forEach(([x, y]) => { const pts = [[x, y]]; let px = x, py = y, d = h * 0.6;
+    for (let s = 0; s < 900; s++) { const gx = (f(px + d, py) - f(px - d, py)) / (2 * d), gy = (f(px, py + d) - f(px, py - d)) / (2 * d), g = Math.hypot(gx, gy); if (g < 1e-9) break;
+      px -= gx / g * h * 0.4; py -= gy / g * h * 0.4; const c = cellAt(px, py); pts.push([px, py]); if (c === -2 || c === -3 || c === -1) break; }
+    out.push(pts); });
+  return out;
+}
+function draw() {
+  const o = { det: ui.v.det, lb: lbOf(ui.v.lgb), ti: ui.v.ti }, R = compute(o), F = R.field, S = R.S, ink = L.col("ink"), ink2 = L.col("ink2");
+  const yr = S.stud ? [-0.12, 0.12] : [S.y0, S.y1];
+  P.setLimits([S.x0, S.x1], yr);
+  P.clear();
+  const c = P.ctx, h = F.h;
+  for (let j = 0; j < F.ny; j++) for (let i = 0; i < F.nx; i++) { const k = j * F.nx + i, l = F.lam[k]; if (l <= 0) continue;
+    const x = S.x0 + i * h, y = S.y0 + j * h, X0 = P.X(x), X1 = P.X(x + h), Y0 = P.Y(y + h), Y1 = P.Y(y);
+    c.fillStyle = L.rgbStr(L.div((F.T[k] - 10) / 10), 0.9); c.fillRect(X0, Y0, X1 - X0 + 0.6, Y1 - Y0 + 0.6); }
+  // material boundaries
+  c.save(); c.strokeStyle = L.rgba(ink, 0.55); c.lineWidth = 1; c.beginPath();
+  for (let j = 0; j < F.ny; j++) for (let i = 0; i < F.nx; i++) { const k = j * F.nx + i;
+    if (i + 1 < F.nx && F.lam[k] !== F.lam[k + 1]) { const x = S.x0 + (i + 1) * h; c.moveTo(P.X(x), P.Y(S.y0 + j * h)); c.lineTo(P.X(x), P.Y(S.y0 + (j + 1) * h)); }
+    if (j + 1 < F.ny && F.lam[k] !== F.lam[k + F.nx]) { const y = S.y0 + (j + 1) * h; c.moveTo(P.X(S.x0 + i * h), P.Y(y)); c.lineTo(P.X(S.x0 + (i + 1) * h), P.Y(y)); } }
+  c.stroke(); c.restore();
+  // isotherms by marching squares on solid cell centres
+  c.save(); c.strokeStyle = L.rgba(ink, 0.8); c.lineWidth = 1; c.beginPath();
+  for (let lv = 2; lv < 20; lv += 2) for (let j = 0; j < F.ny - 1; j++) for (let i = 0; i < F.nx - 1; i++) {
+    const k = j * F.nx + i, ks = [k, k + 1, k + F.nx + 1, k + F.nx]; if (ks.some((q) => F.lam[q] <= 0)) continue;
+    const v = ks.map((q) => F.T[q] - lv), px = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], pts = [];
+    for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a > 0) !== (b > 0)) { const t = a / (a - b), p0 = px[e], p1 = px[(e + 1) % 4]; pts.push([S.x0 + (p0[0] + 0.5 + (p1[0] - p0[0]) * t) * h, S.y0 + (p0[1] + 0.5 + (p1[1] - p0[1]) * t) * h]); } }
+    for (let q = 0; q + 1 < pts.length; q += 2) { c.moveTo(P.X(pts[q][0]), P.Y(pts[q][1])); c.lineTo(P.X(pts[q + 1][0]), P.Y(pts[q + 1][1])); } }
+  c.stroke(); c.restore();
+  if (ui.v.flow) { if (!R.lines) R.lines = streamlines(F); R.lines.forEach((pts) => P.polyline(pts, { color: L.col("s7"), width: 1.6, alpha: 0.9 })); }
+  if (R.at) { P.marker(R.at[0], R.at[1], { r: 8, color: L.col("s2") }); P.text(R.tmin.toFixed(1) + " °C", R.at[0] + (S.stud ? 0.012 : 0.05), R.at[1] + (S.stud ? 0.03 : 0.07), { size: 12, weight: 700, color: ink, align: "left" }); }
+  const lab = (s, x, y, al) => P.text(s, x, y, { size: 11.5, color: ink, align: al || "center", weight: 600 });
+  if (S.stud) { lab("inside 20 °C", S.x0 - 0.008, 0.09, "right"); lab("outside 0 °C", S.x1 + 0.008, 0.09, "left"); lab("← steel stud (web and flanges)", S.x1 + 0.008, 0.0, "left"); }
+  else { lab("inside 20 °C", -0.3, 0.6); lab("outside 0 °C", S.xo + 0.55, 0.6); lab("slab", -0.3, 0); if (o.det === "bal") lab("balcony", S.xo + 0.6, 0); lab("wall", WALL / 2, -0.72); lab("insulation", WALL + o.ti / 2000, 0.72); }
+  const wallU = R.Qr / (TI - TE) / R.len;
+  const ro = { "coldest inner surface": R.tmin.toFixed(1) + " °C", "temperature factor fRsi": R.f.toFixed(2) + (R.f >= 0.75 ? " (≥ 0.75)" : " (below 0.75)") };
+  if (S.stud) Object.assign(ro, { "extra loss per stud": R.psi.toFixed(3) + " W/(m·K)", "wall U, clear of studs": wallU.toFixed(3) + " W/(m²·K)", "wall U with studs": (R.Q / (TI - TE) / R.len).toFixed(3) + " W/(m²·K)" });
+  else Object.assign(ro, { "psi-value ψ": R.psi.toFixed(3) + " W/(m·K)", "extra loss at 20 K": (R.psi * 20).toFixed(1) + " W per metre", "plain wall U": wallU.toFixed(3) + " W/(m²·K)" });
+  L.readout("#ro", ro);
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "0 °C", color: L.rgbStr(L.div(-1)), kind: "box" }, { label: "10 °C", color: L.rgbStr(L.div(0)), kind: "box" }, { label: "20 °C", color: L.rgbStr(L.div(1)), kind: "box" },
+  { label: "isotherms every 2 °C", color: L.col("ink"), kind: "line" }, { label: "heat-flow lines", color: L.col("s7"), kind: "line" }, { label: "coldest inner surface", color: L.col("s2"), kind: "dot" }]);
+function init() {}
+
+// ---- mechanism flow: plain wall, concrete balcony, thermal break ----
+(() => {
+  const ref = compute({ det: "edgec", lb: 2.3, ti: 150 }), bal = compute({ det: "bal", lb: 2.3, ti: 150 }), brk = compute({ det: "bal", lb: 0.15, ti: 150 });
+  const box = (g) => { const w = g.W * 0.6, hh = g.H * 0.8, sc = Math.min(w / 2.0, hh / 1.6); return { x0: g.W * 0.04, y0: g.H * 0.1, sc }; };
+  const paint = (g, R, o = {}) => { const B = box(g), F = R.field, S = R.S, h = F.h, X = (x) => B.x0 + (x - (-0.6)) * B.sc, Y = (y) => B.y0 + (0.8 - y) * B.sc, ctx = g.ctx;
+    for (let j = 0; j < F.ny; j++) for (let i = 0; i < F.nx; i++) { const k = j * F.nx + i; if (F.lam[k] <= 0) continue; const x = S.x0 + i * h, y = S.y0 + j * h;
+      if (x > 1.4) continue; const l = F.lam[k]; ctx.fillStyle = o.mat ? (l > 1 ? g.a("ink2", 0.4) : g.a("s4", 0.45)) : L.rgbStr(L.div((F.T[k] - 10) / 10), 0.9); ctx.fillRect(X(x), Y(y + h), h * B.sc + 0.6, h * B.sc + 0.6); }
+    if (o.lines) { if (!R.lines) R.lines = streamlines(F); R.lines.forEach((pts) => { const n = Math.max(2, Math.round(pts.length * o.lines)); g.line(pts.slice(0, n).filter((p) => p[0] < 1.4).map(([x, y]) => [X(x), Y(y)]), { color: "s7", lw: 1.5 }); }); }
+    return { X, Y, B };
+  };
+  const tx = (g, s, y, tone) => g.chip(g.W * 0.83, g.H * y, s, { tone });
+  const steps = [
+    { how: 0, title: "A plain insulated wall", dur: 3.5, text: "With 150 mm of insulation outside a concrete wall and the slab kept behind it, heat flows straight through. The coldest inner surface is " + ref.tmin.toFixed(1) + " °C with 20 °C inside and 0 °C outside.",
+      draw(g, p) { const M = paint(g, ref, { lines: g.seg(p, 0.2, 1) }); tx(g, "coldest: " + ref.tmin.toFixed(1) + " °C", 0.25, "s3"); tx(g, "ψ ≈ " + ref.psi.toFixed(2) + " W/(m·K)", 0.4, "s3"); } },
+    { how: 1, title: "A slab cuts through", dur: 3.5, text: "Now the concrete floor slab runs through the insulation out to a balcony. Concrete conducts 2.3 W/(m·K), the insulation 0.035: the slab is a short cut about 66 times easier for heat.",
+      draw(g, p) { const M = paint(g, bal, { mat: true }); const u = g.seg(p, 0.2, 0.7), xo = WALL + 0.15; g.box(M.X(WALL), M.Y(0.1), 0.15 * M.B.sc, 0.2 * M.B.sc, { fill: g.a("s8", 0.7 * u), stroke: g.c("s8"), lw: 2 });
+        g.text(M.X(-0.3), M.Y(0.55), "concrete", { size: 11.5, color: "ink", bold: true }); g.text(M.X(xo + 0.05), M.Y(0.55), "insulation", { size: 11.5, color: "ink", bold: true, align: "left" }); tx(g, "λ = 2.3 vs 0.035", 0.25, "s8"); } },
+    { how: 2, title: "Heat crowds into the bridge", dur: 4.5, text: "The heat-flow lines bend towards the slab and leave through the balcony, which acts as a cooling fin. The isotherms bend into the wall around the slab.",
+      draw(g, p) { paint(g, bal, { lines: g.seg(p, 0, 0.9) }); tx(g, "two-dimensional flow", 0.25, "s7"); } },
+    { how: 3, title: "A cold corner", dur: 4, text: "The coldest inner surface, in the corner where the slab meets the wall, is " + bal.tmin.toFixed(1) + " °C: $f_{Rsi} = " + bal.f.toFixed(2) + "$, " + (bal.f >= 0.75 ? "only just above the 0.75 asked for in dwellings. A wardrobe against that wall, or an inner lining, would push it below, and moist room air could condense there." : "below the 0.75 asked for in dwellings: moist room air can condense there and mould can grow."),
+      draw(g, p) { const M = paint(g, bal); if (bal.at) g.ring(M.X(bal.at[0]), M.Y(bal.at[1]), 6 + 10 * (1 - g.seg(p, 0, 0.6)), { tone: "s2", lw: 3 }); tx(g, "corner: " + bal.tmin.toFixed(1) + " °C", 0.25, "s2"); tx(g, "fRsi = " + bal.f.toFixed(2), 0.4, "s8"); } },
+    { how: 4, title: "The psi-value counts the loss", dur: 4, text: "Through this slice the balcony adds $\\psi = " + bal.psi.toFixed(2) + "$ W/(m·K): at 20 K difference, " + (bal.psi * 20).toFixed(1) + " W for every metre of balcony, on top of what the wall loses.",
+      draw(g, p) { const x0 = g.W * 0.12, w = g.W * 0.55, y = g.H * 0.3, qmax = bal.Q; const u = g.seg(p, 0, 0.7);
+        g.box(x0, y, w * ref.Q / qmax * u + 2, 32, { tone: "s3" }); g.box(x0, y + 54, w * u + 2, 32, { tone: "s8" });
+        g.text(x0 + w * ref.Q / qmax * u + 10, y + 16, "plain wall " + ref.Q.toFixed(1) + " W/m", { size: 12, color: "ink", align: "left", base: "middle" }); g.text(x0, y + 104, "with the balcony " + bal.Q.toFixed(1) + " W/m", { size: 12, color: "ink", align: "left", alpha: u });
+        tx(g, "ψ = " + bal.psi.toFixed(2) + " W/(m·K)", 0.6, "s8"); } },
+    { how: 4, title: "A thermal break", dur: 4.5, text: "Replace the concrete in the insulation layer with a thermal-break element (equivalent conductivity about 0.15 W/(m·K)): ψ falls to " + brk.psi.toFixed(2) + " W/(m·K) and the corner warms to " + brk.tmin.toFixed(1) + " °C ($f_{Rsi} = " + brk.f.toFixed(2) + "$).",
+      draw(g, p) { const M = paint(g, brk, { lines: 1 }); if (brk.at) g.ring(M.X(brk.at[0]), M.Y(brk.at[1]), 8, { tone: "s2", lw: 2.5 }); tx(g, "ψ = " + brk.psi.toFixed(2), 0.25, "s3"); tx(g, "corner " + brk.tmin.toFixed(1) + " °C", 0.4, "s3"); } },
+  ];
+  L.flow({ title: "Watch heat find the short cut", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

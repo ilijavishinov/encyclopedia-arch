@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robustness &amp; progressive collapse</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="robustness">
+<div class="layout">
+<article class="lesson">
+<div class="callout pro"><b>Job for a licensed professional</b>Removing, cutting, notching or weakening any column, load-bearing wall, beam or tie, or changing a connection, can take away the alternative load paths this page describes. That work needs a structural engineer's design and, in most places, a building permit. This page explains how robust structures behave; it is not a guide to altering one.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Every building is designed for the loads it should meet, but now and then something unplanned happens: a gas explosion, a truck hitting a column, a fire, a mistake in construction. Robustness is the question of what happens next. If one column is knocked out, the floors it held up must find another way down to the ground. In a robust frame they do: the beams are continuous over the lost column and bridge the double span by bending, and steel ties running through the floors let the sagging floor hang like a rope between its neighbours. In a fragile frame, with simple pinned joints and no ties, the floors over the lost column just drop, and the falling debris hits the floor below with far more than its weight, which breaks that floor too, and so on to the ground. The local damage becomes a progressive collapse out of all proportion to its cause.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Normally each column carries the floors above it straight down to the foundations.</li>
+    <li>A column is lost (explosion, impact, fire, error); every floor above it suddenly has nothing underneath at that point.</li>
+    <li>First alternative path: beams that are continuous over the lost column bridge the doubled span by bending, hogging over the neighbouring columns.</li>
+    <li>Second alternative path: ties through the floors let the sagging floor hang as a catenary, pulling inwards on the neighbouring columns, which needs anchorage on both sides.</li>
+    <li>If the floors cannot bridge the gap, they fall; their debris hits the floor below with at least twice its weight, that floor fails, and the collapse runs down to the ground.</li>
+  </ol>
+</div>
+<h2>Ronan Point (1968) and the rules that followed</h2>
+<p>On 16 May 1968 a gas explosion in a flat on the 18th floor of Ronan Point, a new 22-storey block of flats in east London built from large precast concrete panels, blew out a load-bearing wall panel at a corner. The floors above lost their support and fell, and their impact took the whole corner of the building down to the ground; four people died. The inquiry found that the panels were held together mainly by gravity and friction, with no continuity to carry loads around a lost wall. The collapse was the motivation for the "disproportionate collapse" rules in the United Kingdom, which spread into codes worldwide; the bombing of the Murrah Federal Building in Oklahoma City (1995), where the loss of a few columns brought down a large part of the building and 168 people died, led to similar guidance for US federal buildings. The <a href="../../01-forces-loads/load-paths/index.html">load paths</a> page shows the normal path; this page is about the spare paths.</p>
+<h2>Three ways to be robust</h2>
+<p>The Eurocode on accidental actions, EN 1991-1-7, sorts buildings into consequence classes. Small buildings (class 1) need only normal good design; offices up to four storeys (class 2a) need effective horizontal ties; taller ones (class 2b, for example offices of 5 to 15 storeys) need one of three strategies: horizontal and vertical ties, or a check that removing any one column or wall leaves the damage limited (the floor area at risk in a storey must not exceed 15 % of that storey or 100 m², whichever is smaller, and the collapse must not spread beyond the adjacent storeys), or else the members whose loss cannot be bridged are designed as key elements for an accidental pressure (recommended value 34 kN/m²). The largest buildings (class 3) need a systematic risk assessment.</p>
+$$ T_i = 0.8\,(g_k + \psi q_k)\, s\, L \;\geq\; 75 \text{ kN} $$
+<span class="fx"><b>In words:</b> the internal ties of a framed building (EN 1991-1-7, Annex A, for class 2b) must be able to carry a force in proportion to the floor load they collect: the permanent load plus a reduced share of the imposed load, times the spacing and the span of the ties, with a floor of 75 kN. Perimeter ties need half the factor, 0.4. This is a design-code rule, a calibrated prescriptive amount of tying, not the result of a catenary calculation like the one in the lab.<span class="sym">$T_i$ — design tie force (kN); $g_k$ — characteristic permanent load (kN/m²); $q_k$ — characteristic imposed load (kN/m²); $\psi$ — combination factor for the accidental situation (from the national annex); $s$ — spacing of the ties (m); $L$ — span of the tie (m)</span></span>
+$$ w_{b} = \frac{4 M_p}{L^2}, \qquad T = \frac{w_r\,(2L)^2}{8\,\delta} $$
+<span class="fx"><b>In words:</b> the left formula is the load a beam, fixed at both far ends, can carry by bending over the doubled span $2L$ before it forms three plastic hinges: because the span is doubled, the beam can carry only a quarter of what it carried over one span. Whatever load is left over, $w_r$, must hang on the ties as a catenary; the tie force is the same as the pull in a sagging <a href="../../04-arches-cables-shells/funicular-shapes/index.html">cable</a>, larger the flatter it hangs. Both are simplified teaching formulas, used by the lab.<span class="sym">$w_b$ — load the beams can bridge by bending (kN/m); $M_p$ — plastic moment of the beam (kNm); $L$ — bay span (m); $T$ — tie force (kN); $w_r$ — remaining load per metre (kN/m); $\delta$ — sag at the lost column (m)</span></span>
+<h2>Why the debris matters</h2>
+<p>A load that arrives suddenly does more than a load placed gently. Even dropped from no height, a weight applied in an instant deflects an elastic floor twice as far as the same weight at rest, so the floor feels at least twice the force; debris falling a full storey hits much harder still. A floor designed for its own load plus a margin cannot catch the floors above it. That is why robustness is about stopping the first failure from spreading, rather than about the floor below catching the floors that fall.</p>
+<div class="callout"><b>Pitfalls</b>Edge and corner columns are the hardest to replace: a catenary needs anchors on both sides, so at the edge only cantilever bending of the beams is left. Ties only work if their connections and the columns they pull on can take the force. And a structure designed exactly for its normal loads, with pinned connections everywhere, can be perfectly safe in normal use and still have no spare path at all.</div>
+<p><b>About the model.</b> A two-dimensional teaching model of one frame: 4 bays and 6 storeys, the same floor on every level. Floor loads are 5 kN/m² permanent and 3 kN/m² imposed on 6 m wide strips; the normal design load is $(1.35 \times 5 + 1.5 \times 3) \times 6 = 67.5$ kN/m and the accidental load is $(5 + 0.5 \times 3) \times 6 = 39$ kN/m. Continuous beams are given a plastic moment of $w L^2/16$ at the normal design load (times the strength factor); pinned beams can bridge nothing. A lost interior column is bridged by bending ($4 M_p/L^2$) plus a catenary sagging 15 % of the doubled span; a lost edge column only by cantilever bending ($2 M_p/L^2$). Floors that cannot bridge fall onto the floor below as a load twice their weight, and a supported floor fails if that load exceeds its normal design load. Dynamic effects of the sudden loss, slab membrane action, three-dimensional load sharing, Vierendeel action of several storeys and connection failure are not modelled. Real structures are designed for robustness by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: continuous beams, ties of 150 kN, 6 m bays. The column under the third floor of the middle line is removed (click any column to remove that one instead, then ▶). The beams bridge 16.9 of the 39 kN/m by bending; the other 22.1 kN/m need 221 kN of tie force, more than the 150 kN available. The four floors above fall, and the debris takes the two floors below down with them: all 6 floors of both bays collapse.</li>
+  <li>Raise the ties to 230 kN: now the floors hang on, sagging into a catenary, and nothing collapses. A local failure stays local.</li>
+  <li>Switch the beams to pinned: bending contributes nothing, and the ties must now carry the whole 39 kN/m, which needs 390 kN.</li>
+  <li>Click an edge column instead: there is nothing on the far side to anchor a catenary, and continuous beams carry only 8.4 kN/m as cantilevers. Even beams 4 times stronger than needed (33.8 kN/m) are not enough; it takes a strength factor of 4.7. This is where codes ask for key-element design or other measures.</li>
+</ul></div>
+<div class="refs">References: H. Griffiths, A. Pugsley and O. Saunders, "Report of the Inquiry into the Collapse of Flats at Ronan Point, Canning Town" (HMSO, 1968); EN 1991-1-7, "Eurocode 1: Actions on structures, part 1-7: Accidental actions", Annex A (consequence classes, tie forces, notional removal, key elements); SteelConstruction.info, "Structural robustness"; Steel Construction Institute, "Structural Robustness of Steel Framed Buildings" (SCI P391, 2011); US Department of Defense, "Design of Buildings to Resist Progressive Collapse" (UFC 4-023-03); D. B. Moore, "The UK and European regulations for accidental actions" (BRE, 2002); J. Heyman, "Structural Analysis: A Historical Approach" (Cambridge University Press, 1998), on plastic collapse loads.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- 2D frame, one column removed: bending bridge (plastic hinges), catenary ties, debris cascade ----
+const NBAY = 4, NST = 6, HST = 3.5, GK = 5, QK = 3, PSI = 0.5, SPC = 6, SAGF = 0.15, IMPACT = 2;
+const WULS = (1.35 * GK + 1.5 * QK) * SPC, WACC = (GK + PSI * QK) * SPC;
+let rem = { c: 2, k: 3 }, tAnim = 99, RES = null;
+const SAG = 0.6;   // drawn sag of a hanging floor (m), for the picture only
+function analyse(o, r) {
+  const edge = r.c === 0 || r.c === NBAY, Mp = o.cont === "cont" ? o.ks * WULS * o.L * o.L / 16 : 0;
+  const wb = Math.min(WACC, edge ? 2 * Mp / (o.L * o.L) : 4 * Mp / (o.L * o.L)), wr = WACC - wb;
+  const tie = (w) => w * Math.pow(2 * o.L, 2) / (8 * SAGF * 2 * o.L);   // kN for a remaining load w
+  const Tneed = edge ? Infinity : tie(wr), holds = wr <= 1e-9 || (!edge && Tneed <= o.T);
+  const ev = [];   // {floor, t} failure times
+  if (!holds) {
+    for (let j = r.k; j <= NST; j++) ev.push({ f: j, t: 0.4 + (NST - j) * 0.12 });
+    let nf = NST - r.k + 1, t = 1.3;
+    for (let j = r.k - 1; j >= 1; j--) { const demand = (1 + IMPACT * nf) * WACC, cap = o.ks * WULS; if (demand <= cap) break; ev.push({ f: j, t }); nf++; t += 0.55; }
+  }
+  const bays = edge ? [r.c === 0 ? 0 : NBAY - 1] : [r.c - 1, r.c];
+  return { edge, Mp, wb, wr, Tneed, holds, ev, bays, Tuse: holds && !edge ? tie(wr) : 0 };
+}
+const P = new L.Plot("#c", { height: 330, xlim: [-1.5, 25.5], ylim: [-1, 23.5], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  cont: { type: "select", label: "beam-to-column joints", options: { cont: "continuous (moment joints)", pin: "pinned (simple beams)" }, value: "cont" },
+  ks: { label: "beam strength (× what normal design needs)", min: 1, max: 5, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + " ×" },
+  T: { label: "tie strength per floor (kN)", min: 0, max: 500, step: 10, value: 150, fmt: (v) => v + " kN" },
+  L: { label: "bay span L (m)", min: 4, max: 9, step: 0.5, value: 6, fmt: (v) => v.toFixed(1) + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Remove the column", primary: true, id: "play" }, { label: "Rebuild", onClick: () => { tAnim = -1; draw(); } }] },
+}, () => { tAnim = 99; draw(); });
+function draw() {
+  const o = ui.v, R = analyse(o, rem), ink = L.col("ink"), ink2 = L.col("ink2"), Lb = o.L, W = NBAY * Lb;
+  RES = R;
+  P.setLimits([-1.5, W + 1.5], [-1.2, NST * HST + 2.2]);
+  P.clear();
+  P.line([-1.2, W + 1.2], [0, 0], { color: ink2, width: 2 });
+  const gone = tAnim >= 0, fallT = (f) => { const e = R.ev.find((v) => v.f === f); return e && gone ? L.clamp((tAnim - e.t) / 0.6, 0, 1) : 0; };
+  const pileY = (f) => 0.25 + (R.ev.length - 1 - R.ev.findIndex((v) => v.f === f)) * 0.3;
+  // columns
+  for (let c = 0; c <= NBAY; c++) for (let k = 1; k <= NST; k++) {
+    const hang = gone && R.holds && R.wr > 0 && c === rem.c && k > rem.k ? SAG : 0;
+    const x = c * Lb, y0 = (k - 1) * HST - hang, y1 = k * HST - hang, isRem = gone && c === rem.c && k === rem.k;
+    if (isRem) { P.line([x, x], [y0, y1], { color: L.col("s8"), width: 1.5, dash: [3, 3] }); P.cross(x, (y0 + y1) / 2, { size: 10, color: L.col("s8") }); continue; }
+    if (gone && c === rem.c && fallT(k) > 0) continue;
+    P.line([x, x], [y0, y1], { color: ink2, width: 3 });
+  }
+  // floors (one beam per bay per level)
+  for (let k = 1; k <= NST; k++) for (let b = 0; b < NBAY; b++) {
+    const x0 = b * Lb, x1 = x0 + Lb, y = k * HST, aff = R.bays.includes(b), ft = aff ? fallT(k) : 0;
+    const over = gone && aff && k >= rem.k && R.holds && R.wr > 0;
+    if (ft > 0) { const yy = L.lerp(y, pileY(k), ft * ft), tilt = (b === rem.c - 1 || (R.edge && rem.c === NBAY) ? -1 : 1) * 0.6 * ft;
+      P.line([x0 + 0.2, x1 - 0.2], [yy + tilt, yy - tilt], { color: L.col("s8"), width: 4 }); continue; }
+    if (over) { const sag = SAG, near = rem.c * Lb, pts = L.linspace(x0, x1, 20).map((x) => [x, y - sag * (1 - Math.abs(x - near) / Lb)]);
+      P.polyline(pts, { color: L.col("s1"), width: 4 }); continue; }
+    P.line([x0, x1], [y, y], { color: L.col("ink"), width: 3.5 });
+  }
+  // tie force labels for hanging floors
+  if (gone && R.holds && R.wr > 0 && !R.edge) { const x = rem.c * Lb; P.text("ties " + R.Tuse.toFixed(0) + " kN", x, NST * HST + 0.9, { size: 11.5, weight: 700, color: L.col("s1") }); }
+  const nfail = R.ev.length * R.bays.length;
+  const msg = !gone ? "click a column to choose it, then ▶" : R.holds ? "the floors bridge the gap: damage stays local" : (tAnim < 1.3 ? "floors over the lost column fail…" : nfail + " floor bays collapse");
+  P.text(msg, W / 2, -0.6, { size: 12, weight: 700, color: !gone ? ink : R.holds ? L.col("s3") : L.col("s8"), baseline: "top" });
+  if (!gone) { const x = rem.c * Lb, y = (rem.k - 0.5) * HST; P.ctx.beginPath(); P.ctx.arc(P.X(x), P.Y(y), 11, 0, 2 * Math.PI); P.ctx.strokeStyle = L.col("s8"); P.ctx.lineWidth = 2; P.ctx.stroke(); }
+  L.readout("#ro", { "accidental floor load": WACC.toFixed(1) + " kN/m", "carried by bending": R.wb.toFixed(1) + " kN/m",
+    "tie force needed": R.edge ? (R.wr > 1e-9 ? "no anchor at an edge" : "0 kN") : R.Tneed.toFixed(0) + " kN", "result": R.holds ? "bridges" : "collapses: " + R.ev.length + " of " + NST + " floors" });
+}
+P.ondraw = draw;
+P.interact({ click(x, y) { const Lb = ui.v.L, c = Math.round(x / Lb), k = Math.floor(y / HST) + 1; if (c < 0 || c > NBAY || k < 1 || k > NST || Math.abs(x - c * Lb) > Lb * 0.35) return; rem = { c, k }; tAnim = -1; draw(); } });
+L.legend("#leg", [{ label: "intact frame", color: L.col("ink"), kind: "line" }, { label: "bridging the lost column", color: L.col("s1"), kind: "line" }, { label: "failed, falling", color: L.col("s8"), kind: "line" }, { label: "lost column", color: L.col("s8"), kind: "dash" }]);
+const loop = L.loop((dt) => { tAnim = Math.max(0, tAnim) + dt; draw(); if (tAnim > 1.3 + 0.55 * NST + 1) { tAnim = 99; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Remove the column", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (tAnim >= 99 || tAnim < 0) tAnim = 0; }, true);
+function init() { tAnim = 99; }
+
+// ---- mechanism flow: the default frame, middle column under floor 3 removed ----
+(() => {
+  const base = { cont: "cont", ks: 1, T: 150, L: 6 }, r = { c: 2, k: 3 }, A = analyse(base, r), B = analyse(Object.assign({}, base, { T: 230 }), r);
+  const frame = (g, o = {}) => {
+    const x0 = g.W * 0.1, w = g.W * 0.62, sc = w / 24, yb = g.H * 0.9, X = (x) => x0 + x * sc, Y = (y) => yb - y * sc * 0.6;
+    g.line([[x0 - 10, yb], [x0 + w + 10, yb]], { color: "ink2", lw: 2 });
+    for (let c = 0; c <= 4; c++) for (let k = 1; k <= 6; k++) { if (o.lost && c === 2 && k === 3) { g.line([[X(12), Y((k - 1) * HST)], [X(12), Y(k * HST)]], { color: "s8", lw: 1.5, dash: [3, 3] }); continue; }
+      if (o.fall && c === 2 && o.fall(k) > 0) continue; g.line([[X(c * 6), Y((k - 1) * HST)], [X(c * 6), Y(k * HST)]], { color: "ink2", lw: 2.5 }); }
+    for (let k = 1; k <= 6; k++) for (let b = 0; b < 4; b++) { const aff = b === 1 || b === 2, y = k * HST, f = o.fall && aff ? o.fall(k) : 0;
+      if (f > 0) { const yy = L.lerp(Y(y), yb - 4 - (6 - k) * 3, f * f), t = (b === 1 ? -1 : 1) * 10 * f; g.line([[X(b * 6) + 3, yy + t], [X(b * 6 + 6) - 3, yy - t]], { color: "s8", lw: 3.5 }); continue; }
+      if (o.sag && aff && k >= 3) { const pts = L.linspace(0, 6, 16).map((s) => { const x = b * 6 + s, d = 1 - Math.abs(x - 12) / 6; return [X(x), Y(y) + o.sag * d]; }); g.line(pts, { color: o.tone || "s1", lw: 3.5 }); continue; }
+      g.line([[X(b * 6), Y(y)], [X(b * 6 + 6), Y(y)]], { color: o.lost && aff && k >= 3 ? "s4" : "ink", lw: 3 }); }
+    return { X, Y, sc, x0, w, yb };
+  };
+  const side = (g, s, tone, y) => g.chip(g.W * 0.86, g.H * (y || 0.2), s, { tone });
+  const steps = [
+    { how: 0, title: "The normal path", dur: 3.5, text: "Each floor of this 6-storey frame carries 39 kN/m in the accidental situation (permanent load plus half the imposed load). The middle column takes its share of every floor above it down to the ground.",
+      draw(g, p) { const F = frame(g); for (let k = 0; k < 5; k++) { const u = (p * 1.2 + k / 5) % 1; g.dot(F.X(12), F.Y(6 * HST * (1 - u)), 4.5, { tone: "s7" }); } side(g, "39 kN/m per floor", "s7"); } },
+    { how: 1, title: "A column is lost", dur: 3.5, text: "The middle column under the third floor is knocked out. Floors 3 to 6 over that line (orange) now have no support where the column was: each must span 12 m instead of 6 m.",
+      draw(g, p) { const F = frame(g, { lost: g.seg(p, 0, 0.3) > 0.5 }); g.chip(F.X(12), F.Y(2.5 * HST), "lost", { tone: "s8", alpha: g.seg(p, 0.2, 0.5) }); side(g, "span 6 → 12 m", "s4", 0.2); } },
+    { how: 2, title: "Bending bridges a quarter", dur: 4.5, text: "The continuous beams bridge the double span by bending, hogging over the columns beside the gap. With a plastic moment of " + A.Mp.toFixed(0) + " kNm they carry $4 M_p / L^2 = " + A.wb.toFixed(1) + "$ kN/m, less than half of the 39 kN/m.",
+      draw(g, p) { const F = frame(g, { lost: true, sag: 6 * g.seg(p, 0, 0.6), tone: "s1" }); side(g, "bending: " + A.wb.toFixed(1) + " kN/m", "s1", 0.2); side(g, "left: " + A.wr.toFixed(1) + " kN/m", "s8", 0.32); } },
+    { how: 3, title: "The ties must hang the rest", dur: 4.5, text: "The remaining " + A.wr.toFixed(1) + " kN/m must hang on the floor ties as a catenary sagging 1.8 m over 12 m: $T = w_r (2L)^2/(8\\delta) = " + A.Tneed.toFixed(0) + "$ kN. The ties here can take only 150 kN.",
+      draw(g, p) { const F = frame(g, { lost: true, sag: 10, tone: "s1" }); const u = g.seg(p, 0.2, 0.7);
+        for (let k = 3; k <= 6; k++) { const y = F.Y(k * HST); g.arrow(F.X(12) - 6, y + 6, F.X(6) + 8, y, { p: u, color: "s3", lw: 2 }); g.arrow(F.X(12) + 6, y + 6, F.X(18) - 8, y, { p: u, color: "s3", lw: 2 }); }
+        side(g, "needs " + A.Tneed.toFixed(0) + " kN", "s8", 0.2); side(g, "ties: 150 kN", "s3", 0.32); } },
+    { how: 4, title: "Too weak: the collapse runs down", dur: 5, text: "The four floors over the gap fall onto floor 2. Hit by at least twice their weight, $(1 + 2 \\times 4) \\times 39 = 351$ kN/m against a design load of 67.5 kN/m, floor 2 fails, then floor 1: all " + A.ev.length + " floors of both bays come down.",
+      draw(g, p) { const tt = p * 4.2; frame(g, { lost: true, fall: (k) => { const e = A.ev.find((v) => v.f === k); return e ? L.clamp((tt - e.t) / 0.6, 0, 1) : 0; } });
+        side(g, A.ev.length + " floors collapse", "s8", 0.2); } },
+    { how: 3, title: "Strong ties: the damage stays local", dur: 4, text: "With 230 kN ties instead of 150 kN, the floors hang on: they sag into a catenary that needs " + B.Tuse.toFixed(0) + " kN, the neighbours carry the load, and the damage stays at one column.",
+      draw(g, p) { frame(g, { lost: true, sag: 10 * g.seg(p, 0, 0.5), tone: "s3" }); side(g, "ties 230 kN: holds", "s3", 0.2); } },
+  ];
+  L.flow({ title: "Watch a frame lose a column", steps, height: (w) => Math.max(300, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

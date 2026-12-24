@@ -173,6 +173,21 @@ window.TOPICS = [
   { slug: "timber", cat: "mat", year: 1921, title: "Timber: grain & moisture",
     who: "Robert L. Hankinson (1921)", paper: "Investigation of crushing strength of spruce at varying angles of grain (US Air Service, 1921)",
     blurb: "Wood is strong along the grain and weak across it, and it shrinks, swells and loses strength with moisture, so orientation and drying matter." },
+  { slug: "engineered-timber", cat: "mat", year: 1906, title: "Engineered timber: glulam, LVL & CLT",
+    who: "Otto Hetzer (glulam, 1906); Arthur Troutner (LVL, 1971); Gerhard Schickhofer (CLT, 1990s)", paper: "",
+    blurb: "Gluing many thin boards together averages out the knots, so glulam, LVL and CLT are stronger, more predictable and bigger than any sawn beam." },
+  { slug: "durability", cat: "mat", year: null, title: "Durability: carbonation, corrosion & decay",
+    who: "Kyösti Tuutti (service-life model, 1982)", paper: "K. Tuutti, Corrosion of Steel in Concrete (Swedish Cement and Concrete Research Institute, 1982)",
+    blurb: "Buildings wear out by known mechanisms: carbon dioxide creeps into concrete as the square root of time until it reaches the steel, and then the rust bursts the cover off." },
+  { slug: "truss-forms", cat: "elem", year: 1844, title: "Truss forms & depth",
+    who: "Thomas and Caleb Pratt (patent 1844)", paper: "",
+    blurb: "The chords of a truss carry the bending moment divided by the depth and the diagonals carry the shear, so depth and diagonal direction decide how much steel a truss needs." },
+  { slug: "robustness", cat: "elem", year: 1968, title: "Robustness & progressive collapse",
+    who: "Ronan Point inquiry (H. Griffiths, A. Pugsley, O. Saunders, 1968)", paper: "",
+    blurb: "A robust building survives the loss of one column by finding another load path through continuous beams and ties; a fragile one collapses floor after floor." },
+  { slug: "thermal-bridges", cat: "phys", year: null, title: "Thermal bridges",
+    who: "", paper: "",
+    blurb: "Where a concrete slab or a steel stud cuts through the insulation, heat takes the short cut: the inner surface gets cold, damp and mouldy, and the extra loss is counted with a psi-value." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

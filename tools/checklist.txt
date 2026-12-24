@@ -21,7 +21,7 @@ Stress–strain curves: ductile and brittle | materials stretch elastically, the
 Thermal movement & movement joints | materials grow when warm by alpha times length times temperature change, and when restrained that growth turns into large stress, which movement joints release | thermal-movement
 Creep & shrinkage | concrete and timber keep deforming under constant load for years and concrete shrinks as it dries, so long-term deflection can be two to three times the first sag
 Timber: grain & moisture | wood is strong along the grain and weak across it, and it shrinks, swells and loses strength with moisture, so orientation and drying matter | timber
-Engineered timber: glulam, LVL & CLT | gluing many thin layers averages out knots and defects, giving stronger, more predictable and larger members, and cross-laminated panels resist shrinkage and act as walls and slabs
+Engineered timber: glulam, LVL & CLT | gluing many thin layers averages out knots and defects, giving stronger, more predictable and larger members, and cross-laminated panels resist shrinkage and act as walls and slabs | engineered-timber
 Steel: iron, carbon & ductility | steel is iron with a little carbon, and the carbon content and cooling set the mix of soft ferrite and hard pearlite that trades strength against ductility and weldability | steel
 Concrete: cement, water & strength | cement reacts with water to make a stone-like paste, and extra water beyond what hydration needs leaves pores, so strength falls as the water–cement ratio rises and grows with curing | concrete
 Reinforced concrete | concrete cracks under small tension, so steel bars placed where the tension is carry it, turning a brittle material into a strong, ductile beam | reinforced-concrete
@@ -29,7 +29,7 @@ Prestressed concrete | squeezing a beam with tensioned tendons before it is load
 Masonry: units, mortar & bond | brick and block walls are strong in compression but weak in tension, and overlapping bond patterns spread loads and tie the wall together
 Glass: annealed, toughened & laminated | glass breaks at surface flaws, toughening puts the surface in compression to make it several times stronger, and laminating keeps broken pieces in place
 Fibre composites | strong fibres in a resin matrix give stiffness that depends on fibre fraction and direction, which is why composites are laid up in several orientations
-Durability: carbonation, corrosion & decay | materials degrade by known mechanisms, for example carbon dioxide carbonates concrete at a depth growing with the square root of time until it reaches the steel and corrosion starts
+Durability: carbonation, corrosion & decay | materials degrade by known mechanisms, for example carbon dioxide carbonates concrete at a depth growing with the square root of time until it reaches the steel and corrosion starts | durability
 
 ## Beams, columns & trusses
 Shear force & bending moment diagrams | cutting a beam at every point and balancing each piece gives the internal shear and bending moment, whose diagrams show where a beam works hardest | shear-moment-diagrams
@@ -40,12 +40,12 @@ Continuous beams & indeterminacy | a beam over several supports shares load betw
 Columns & buckling | a slender column fails by bowing sideways at Euler's critical load, which falls with the square of its effective length, while short stocky columns crush instead | column-buckling
 Triangulation & rigidity | a triangle cannot change shape without changing a side length, so triangulated frames are rigid, and counting bars against joints tells you if a frame is a mechanism
 Trusses: the method of joints | in a pin-jointed truss every member is only in tension or compression, and balancing forces joint by joint finds them all | truss-method-of-joints
-Truss forms & depth | top and bottom chords carry the bending moment divided by the depth and the diagonals carry the shear, so deeper trusses use less material and diagonal direction decides which members are struts
+Truss forms & depth | top and bottom chords carry the bending moment divided by the depth and the diagonals carry the shear, so deeper trusses use less material and diagonal direction decides which members are struts | truss-forms
 Portal frames & rigid joints | stiff beam-to-column joints let a frame resist sideways loads by bending, trading bracing for bigger members and moments at the corners
 One-way & two-way slabs | a slab supported on two sides spans one way, but on four sides it shares the load between both directions according to their stiffness, so square panels can be thinner
 Flat slabs & punching shear | a slab resting directly on columns can fail by the column punching through it along a cone of cracks, so slab depth, column size or shear reinforcement around the column must resist it
 Connections: bolts, welds & moment joints | joints transfer forces between members, and the way they are made decides whether a joint acts as a hinge or a rigid corner and how force shares between bolts
-Robustness & progressive collapse | a good structure survives losing one member by finding another load path, while a fragile one collapses in a chain reaction
+Robustness & progressive collapse | a good structure survives losing one member by finding another load path, while a fragile one collapses in a chain reaction | robustness
 
 ## Arches, cables, shells & domes
 Funicular shapes: hanging chains & inverted arches | a hanging chain takes the pure-tension shape for its loads, and turned upside down that shape is a pure-compression arch | funicular-shapes
@@ -89,7 +89,7 @@ Vortex shedding & across-wind sway | wind sheds alternating vortices from a buil
 ## Heat, air & moisture
 Heat transfer: conduction, convection & radiation | heat moves through solids by conduction, with moving air by convection and across space by radiation, and every building surface uses all three
 Insulation, R-values & U-values | thermal resistances of layers add up in series, and the U-value is one over the total, so the temperature drops mostly across the insulation | u-values
-Thermal bridges | where a conductive element bypasses the insulation, heat flows in two dimensions, the inner surface gets cold and the loss is counted with a psi-value
+Thermal bridges | where a conductive element bypasses the insulation, heat flows in two dimensions, the inner surface gets cold and the loss is counted with a psi-value | thermal-bridges
 Heat loss & heating demand | a building's heat loss is fabric (U times area) plus air leakage and ventilation, multiplied by degree days to get the yearly heating energy
 Solar gain through glass | windows let sunlight in according to their g-value and lose heat according to their U-value, so orientation and glass type decide whether a window is a net gain
 Thermal mass, time lag & decrement | heavy walls absorb and release heat slowly, delaying and flattening the daily temperature swing, and insulation position decides which side benefits

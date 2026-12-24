@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durability: carbonation, corrosion &amp; decay</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="durability">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Materials rarely fail suddenly from old age. They are attacked slowly by something from outside (carbon dioxide, salt, water, fungi), and the attack has to travel through the material before it reaches the part that matters. In reinforced concrete the steel is safe as long as the concrete around it stays strongly alkaline. Carbon dioxide from the air soaks in from the surface and neutralises the concrete, but it must first use up the alkaline material in each layer before it can move deeper, so the front slows down as it goes: it travels with the square root of time. Twice the cover therefore buys four times the years. Once the front reaches the bars they can rust, and because rust takes up much more room than steel, a few hundredths of a millimetre of corrosion are enough to crack the cover off.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Fresh concrete is strongly alkaline (pH about 12.5–13): the steel inside grows a thin passive film that stops it rusting.</li>
+    <li>Carbon dioxide from the air diffuses into the pores and reacts with the calcium hydroxide of the cement paste; behind this carbonation front the pH falls below about 9.</li>
+    <li>The front moves with the square root of time, $x = K\sqrt{t}$: fast at first, then slower; dense concrete with a low water–cement ratio has a small $K$.</li>
+    <li>When the front reaches the steel, after about $(c/K)^2$ years, the passive film is lost, and with water and oxygen present the bars start to rust.</li>
+    <li>Rust takes up several times the volume of the steel it came from: after a few tens of micrometres of corrosion the cover cracks, rust stains appear and pieces of concrete spall off.</li>
+  </ol>
+</div>
+<h2>Initiation and propagation: Tuutti's model (1982)</h2>
+<p>Concrete was long thought to be everlasting. The motorway bridges, car parks and balconies of the 1960s and 1970s showed otherwise: within decades many had rust-stained cracks and spalled corners, from carbonation where the cover was thin and from chlorides where de-icing salt or sea spray got in. In 1982 the Swedish engineer Kyösti Tuutti described the life of reinforced concrete in two phases that are still the basis of durability design: an <b>initiation</b> period, while carbon dioxide or chloride travels through the cover and nothing visible happens, and a <b>propagation</b> period, while the steel corrodes until the damage becomes unacceptable. Codes such as Eurocode 2 (EN 1992-1-1) and the concrete standard EN 206 turn this into rules on the minimum cover, the maximum water–cement ratio and the minimum strength for each exposure class.</p>
+$$ \mathrm{Ca(OH)_2 + CO_2 \rightarrow CaCO_3 + H_2O} $$
+<span class="fx"><b>In words:</b> carbon dioxide dissolved in the pore water turns the calcium hydroxide of the hardened cement paste into calcium carbonate (limestone). Calcium hydroxide is what keeps the pore water at a pH of about 12.5–13; once it is used up, the pH falls to about 9 or below, and the steel loses its protection. Carbonation does not weaken the concrete itself, it only removes the protection of the steel. A drop of the indicator phenolphthalein shows the front: it turns uncarbonated concrete pink and leaves carbonated concrete colourless.<span class="sym">$\mathrm{Ca(OH)_2}$ — calcium hydroxide (portlandite); $\mathrm{CaCO_3}$ — calcium carbonate</span></span>
+$$ x = K\sqrt{t}, \qquad t_i = \left(\frac{c}{K}\right)^2 $$
+<span class="fx"><b>In words:</b> the carbon dioxide has to diffuse through the layer that is already carbonated before it reaches fresh concrete, and that layer gets thicker all the time, so the speed of the front falls as it goes deeper. The result is a depth growing with the square root of time. Turned around, the time until the front reaches the steel grows with the square of the cover: double the cover and the steel is safe four times as long; double $K$ (a more porous concrete) and it is safe only a quarter as long.<span class="sym">$x$ — carbonation depth (mm); $K$ — carbonation coefficient (mm per square-root year), set by the concrete's density and the climate; $t$ — age (years); $t_i$ — initiation time (years); $c$ — concrete cover to the steel (mm)</span></span>
+<p>The coefficient $K$ depends on the concrete and on the moisture around it. Low water–cement ratios and well-cured concrete give small values (below about 5 mm per square-root year is usually counted as good concrete, above about 9 as poor). Moisture matters in two opposite ways: carbon dioxide moves easily through dry pores but needs some water to react, so carbonation is fastest at a relative humidity of roughly 50–70 % and almost stops in concrete that is always wet. Corrosion, on the other hand, needs water and oxygen at the steel: in a dry heated interior a carbonated cover may do no harm for a long time, while concrete wetted by rain and dried again corrodes fastest.</p>
+$$ P = 11.6\; i_{corr}\; t_p $$
+<span class="fx"><b>In words:</b> by Faraday's law, a corrosion current density of 1 µA/cm² dissolves iron at about 11.6 micrometres a year. The lost depth of steel grows steadily with time. Rust (iron oxides and hydroxides) takes up several times the volume of the steel it replaces, so it pushes on the concrete around it; laboratory tests found that a loss of roughly 15–50 µm of bar radius is enough for the first visible crack, a smaller loss when the cover is thin compared with the bar.<span class="sym">$P$ — corrosion penetration, loss of bar radius (µm); $i_{corr}$ — corrosion current density (µA/cm²); $t_p$ — time since corrosion started (years); 11.6 — Faraday's law for iron, $\frac{M}{n F \rho}$ with $M = 55.85$ g/mol, $n = 2$, $F = 96\,485$ C/mol, $\rho = 7.87$ g/cm³, converted to µm per year</span></span>
+<h2>Cover in the codes</h2>
+<p>Eurocode 2 (EN 1992-1-1, Table 4.4N) gives a minimum cover for durability for each exposure class. For structural class S4, the usual class for a 50-year design life, the recommended values are 15 mm for dry interiors (XC1), 25 mm for concrete that is wet or moderately humid (XC2, XC3), 30 mm for concrete exposed to cycles of wetting and drying (XC4), and 35 to 45 mm for chlorides (XD, XS classes). Designers add an allowance for execution tolerance (usually 10 mm) to get the nominal cover shown on drawings, and the national annex of each country may change the values. The lab below uses illustrative coefficients, not these code tables.</p>
+<h2>Other mechanisms: chlorides, frost and decay</h2>
+<p>Chlorides from de-icing salt or sea water also travel inward by diffusion and break down the passive film locally, which causes deep pits rather than general rust; they are why car-park decks and coastal structures need more cover and denser concrete. Frost cracks concrete whose pores are saturated, which is why exposed concrete gets entrained air. Steel rusts wherever water and oxygen meet it, which is why steelwork is galvanised or painted and kept dry. Timber decays when fungi can grow, which needs its <a href="../../02-materials/timber/index.html">moisture content</a> to stay high (above about 20 %) for long periods: dry timber does not rot, and the detailing that keeps rain out and lets wood dry (see <a href="../../09-envelope-roofs/control-layers/index.html">control layers</a>) is its best protection. The page on <a href="../../02-materials/reinforced-concrete/index.html">reinforced concrete</a> shows why the bars are there at all; <a href="../../02-materials/concrete/index.html">concrete</a> explains the water–cement ratio.</p>
+<div class="callout"><b>Pitfalls</b>Concrete that looks sound may already be carbonated to the steel: the damage shows only at the end of the propagation phase. Rust stains, cracks running along the line of the bars and hollow-sounding patches are warning signs, and loose spalled concrete over walkways can fall. Whether a damaged slab, balcony or beam is still safe is a question for a structural engineer, not something to judge from the surface.</div>
+<p><b>About the model.</b> A teaching model. The carbonation coefficient is set by the concrete (poor 9, average 6, good 4, very dense 2.5 mm per square-root year, for sheltered outdoor concrete) times an exposure factor (dry interior 1.4, sheltered outdoor 1.0, exposed to rain 0.6, always wet 0.1); these are illustrative round numbers within published ranges, not code values. After the front reaches the steel, the bars corrode at a constant rate set by the exposure (0.05, 0.3, 1.0 and 0.1 µA/cm²), and the cover cracks once the loss of radius reaches $10 + 8\,c/\phi$ µm for a 16 mm bar, a simple rule inside the measured range of 15–50 µm. Real carbonation depends on cement type, curing, cracks and the local climate; real durability design follows the code and the national annex, and assessing a damaged structure is a job for a structural engineer.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 25 mm cover, average concrete, sheltered outdoors ($K = 6$). The front reaches the steel after $(25/6)^2 = 17.4$ years, and the cover cracks about 6.5 years later, at 23.8 years. Press ▶ to watch 100 years go by: the pink (alkaline) zone shrinks, the bars rust and the cover cracks and spalls.</li>
+  <li>Double the cover to 50 mm: initiation moves from 17.4 to 69.4 years, four times as long, as the square in $t_i = (c/K)^2$ says.</li>
+  <li>Back at 25 mm, choose good concrete ($K = 4$): initiation 39.1 years. With 40 mm of good concrete it is 100.0 years, the life of a long-lived building.</li>
+  <li>Switch the exposure to a dry interior: carbonation is faster ($K = 8.4$, initiation 8.9 years) but in the dry the steel corrodes so slowly (0.6 µm a year) that the cover cracks only after 47.7 years, almost 39 years after the front arrived. Switch to always wet: the front hardly moves ($K = 0.6$), and it would take more than 1,700 years to reach the steel.</li>
+</ul></div>
+<div class="refs">References: K. Tuutti, "Corrosion of Steel in Concrete" (Swedish Cement and Concrete Research Institute, CBI report 4:82, 1982); EN 1992-1-1, "Eurocode 2: Design of concrete structures, part 1-1", section 4 (durability and cover to reinforcement), Table 4.4N; EN 206, "Concrete: specification, performance, production and conformity" (exposure classes); C. Alonso, C. Andrade, J. Rodríguez and J. M. Díez, "Factors controlling cracking of concrete affected by reinforcement corrosion", Materials and Structures 31 (1998) 435–441; A. M. Neville, "Properties of Concrete" (Pearson, 5th edition 2011), chapter on durability; fib, "Model Code for Service Life Design" (fib bulletin 34, 2006); Forest Products Laboratory, "Wood Handbook" (USDA, 2021), chapter on biodeterioration of wood.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- carbonation front x = K sqrt(t), initiation (c/K)^2, constant corrosion rate, cracking at a radius loss of 10 + 8 c/phi micrometres ----
+const QUAL = { poor: { K: 9, name: "poor (w/c about 0.65)" }, avg: { K: 6, name: "average (w/c about 0.55)" }, good: { K: 4, name: "good (w/c about 0.45)" }, hp: { K: 2.5, name: "very dense (w/c about 0.40)" } };
+const EXPO = { dry: { f: 1.4, i: 0.05, name: "dry interior" }, shel: { f: 1.0, i: 0.3, name: "sheltered outdoors" }, rain: { f: 0.6, i: 1.0, name: "exposed to rain" }, wet: { f: 0.1, i: 0.1, name: "always wet" } };
+const PHI = 16, TMAX = 100, UM_PER_UA = 11.6;
+let year = TMAX;
+function model(o) {
+  const K = QUAL[o.q].K * EXPO[o.e].f, c = o.c, ti = Math.pow(c / K, 2), rate = UM_PER_UA * EXPO[o.e].i;   // micrometres per year
+  const crit = 10 + 8 * c / PHI, tc = ti + crit / rate;
+  return { K, c, ti, rate, crit, tc, depth: (t) => K * Math.sqrt(Math.max(0, t)), pen: (t) => Math.max(0, t - ti) * rate };
+}
+const P = new L.Plot("#c", { height: 300, xlim: [0, 150], ylim: [-72, 8], equal: true, pad: { l: 50, b: 30, r: 10, t: 10 } });
+const P2 = new L.Plot("#c2", { height: 220, xlim: [0, TMAX], ylim: [0, 70], pad: { l: 50, b: 36, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  c: { label: "concrete cover c (mm)", min: 10, max: 60, step: 1, value: 25, fmt: (v) => v + " mm" },
+  q: { type: "select", label: "concrete quality", options: Object.fromEntries(Object.entries(QUAL).map(([k, s]) => [k, s.name])), value: "avg" },
+  e: { type: "select", label: "exposure", options: Object.fromEntries(Object.entries(EXPO).map(([k, s]) => [k, s.name])), value: "shel" },
+  t: { label: "age of the building (years)", min: 0, max: TMAX, step: 0.5, value: TMAX, fmt: (v) => v.toFixed(1) + " years" },
+  btns: { type: "buttons", items: [{ label: "▶ Run 100 years", primary: true, id: "play" }] },
+}, (k) => { if (k === "t") year = ui.v.t; draw(); });
+const fy = (t) => t > 999 ? "> 999" : t.toFixed(1);
+function draw() {
+  const M = model(ui.v), t = year, x = M.depth(t), pen = M.pen(t), cracked = t >= M.tc, spalled = pen >= 2 * M.crit, ink = L.col("ink"), ink2 = L.col("ink2");
+  // ---- section through the cover: surface at the top, depth downwards (y axis inverted by plotting -depth) ----
+  P.setLimits([0, 150], [-72, 8]);
+  P.clear().axes({ xlabel: "along the wall (mm)", ylabel: "depth below the surface (mm)", yfmt: (v) => (-v).toFixed(0) });
+  const yb = -(M.c + PHI / 2), bars = [30, 75, 120];
+  P.rect(0, -70, 150, 0, { fill: L.col("s5"), alpha: 0.32 });                       // alkaline: phenolphthalein pink
+  P.rect(0, -Math.min(70, x), 150, 0, { fill: L.col("neutral"), alpha: 1, stroke: null });   // carbonated: colourless
+  P.line([0, 150], [-Math.min(70, x), -Math.min(70, x)], { color: L.col("s7"), width: 2.5 });
+  if (x < 70) P.text("carbonation front " + x.toFixed(1) + " mm", 148, -Math.min(70, x) - 2.5, { size: 11.5, weight: 700, color: L.col("s7"), align: "right", baseline: "top" });
+  bars.forEach((bx) => {
+    const rr = pen > 0 ? Math.min(4, 1 + pen / M.crit * 1.5) : 0;
+    if (rr > 0) P.ctx.save(), P.ctx.beginPath(), P.ctx.arc(P.X(bx), P.Y(yb), P.sx(PHI / 2 + rr), 0, 2 * Math.PI), P.ctx.fillStyle = L.rgba(L.col("s2"), 0.75), P.ctx.fill(), P.ctx.restore();
+    P.ctx.beginPath(); P.ctx.arc(P.X(bx), P.Y(yb), P.sx(PHI / 2), 0, 2 * Math.PI); P.ctx.fillStyle = L.col("ink2"); P.ctx.fill();
+    if (cracked) { const w = Math.min(3.5, 1 + (pen - M.crit) / M.crit * 2); P.line([bx, bx - 4, bx + 2], [yb + PHI / 2, -M.c * 0.5, 0], { color: L.col("s8"), width: w });
+      P.rect(bx - 10, 0, bx + 10, 3 + Math.min(4, pen / M.crit), { fill: L.col("s2"), alpha: 0.6 }); }
+    if (spalled && bx === 75) P.line([bx - 20, bx - 12, bx + 10, bx + 22], [0, yb + 2, yb + 2, 0], { color: L.col("s8"), width: 2, dash: [4, 3] });
+  });
+  P.line([0, 150], [0, 0], { color: ink2, width: 1.5 });
+  P.text(cracked ? (spalled ? "cover spalling" : "cover cracked, rust stains") : pen > 0 ? "steel rusting (not visible yet)" : "steel protected", 3, -66, { size: 11.5, weight: 700, color: cracked ? L.col("s8") : ink, align: "left", baseline: "middle" });
+  P.text("bars Ø16, cover " + M.c + " mm (rust drawn enlarged)", 148, -66, { size: 11, color: ink, align: "right", baseline: "middle" });
+  // ---- depth against time ----
+  P2.clear().axes({ xlabel: "age (years)", ylabel: "depth (mm)" });
+  P2.fn((tt) => M.depth(tt), { from: 0, to: TMAX, n: 200, color: L.col("s7"), width: 2.5 });
+  P2.hline(M.c, { color: ink2, width: 1.5, dash: [5, 4] }); P2.text("cover " + M.c + " mm", 2, M.c + 1.5, { size: 11, color: ink, align: "left", baseline: "bottom" });
+  if (M.ti <= TMAX) { P2.vline(M.ti, { color: L.col("s4"), width: 1.8, dash: [4, 3] }); P2.text("initiation " + M.ti.toFixed(1) + " y", M.ti + 1, 66, { size: 11, color: ink, align: "left", baseline: "top" }); }
+  if (M.tc <= TMAX) { P2.vline(M.tc, { color: L.col("s8"), width: 1.8 }); P2.text("cracking " + M.tc.toFixed(1) + " y", M.tc + 1, 58, { size: 11, color: L.col("s8"), align: "left", baseline: "top" }); }
+  P2.dot(t, Math.min(70, x), { r: 5.5, color: L.col("s7") });
+  L.readout("#ro", { "K": M.K.toFixed(1) + " mm/√year", "carbonation depth now": x.toFixed(1) + " mm", "front reaches steel": fy(M.ti) + " years",
+    "corrosion rate": M.rate.toFixed(1) + " µm/year", "cover cracks": fy(M.tc) + " years" });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "alkaline (turns pink)", color: L.col("s5"), kind: "box" }, { label: "carbonated", color: L.col("neutral"), kind: "box" }, { label: "rust", color: L.col("s2"), kind: "box" }, { label: "crack", color: L.col("s8"), kind: "line" }]);
+L.legend("#leg2", [{ label: "carbonation depth K√t", color: L.col("s7"), kind: "line" }, { label: "cover", color: L.col("ink2"), kind: "dash" }, { label: "initiation", color: L.col("s4"), kind: "dash" }, { label: "cover cracks", color: L.col("s8"), kind: "line" }]);
+const loop = L.loop((dt) => { year = Math.min(TMAX, year + 12 * dt); ui.set("t", Math.round(year * 2) / 2, false); draw(); if (year >= TMAX) return false; });
+L.playButton(ui.els.play, loop, ["▶ Run 100 years", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (year >= TMAX) year = 0; }, true);
+function init() { year = ui.v.t; }
+
+// ---- mechanism flow: one bar under 25 mm of average concrete, sheltered outdoors ----
+(() => {
+  const M = model({ c: 25, q: "avg", e: "shel" }), t1 = 5, t2 = 12;
+  const sect = (g, xf, o = {}) => {   // xf = carbonated depth in mm, drawn over 0..60 mm
+    const x0 = g.W * 0.1, w = g.W * 0.5, y0 = g.H * 0.16, h = g.H * 0.68, mm = h / 60, by = y0 + (M.c + PHI / 2) * mm;
+    g.box(x0, y0, w, h, { fill: g.a("s5", 0.3), stroke: g.c("ink2") });
+    g.ctx.fillStyle = g.c("neutral"); g.ctx.fillRect(x0 + 1, y0 + 1, w - 2, Math.min(h - 2, xf * mm));
+    g.line([[x0, y0 + xf * mm], [x0 + w, y0 + xf * mm]], { color: "s7", lw: 2.5 });
+    if (o.rust) g.dot(x0 + w / 2, by, PHI / 2 * mm + o.rust, { tone: "s2" });
+    g.dot(x0 + w / 2, by, PHI / 2 * mm, { tone: "ink2" });
+    if (o.film) g.ring(x0 + w / 2, by, PHI / 2 * mm + 3, { tone: "s3", lw: 2.5 });
+    if (o.crack) g.line([[x0 + w / 2, by - PHI / 2 * mm], [x0 + w / 2 - 6, y0 + (M.c / 2) * mm], [x0 + w / 2 + 3, y0]], { color: "s8", lw: 3 * o.crack });
+    g.text(x0 - 6, y0, "surface", { size: 11, color: "ink2", align: "right", base: "middle" });
+    return { x0, w, y0, h, mm, by };
+  };
+  const steps = [
+    { how: 0, title: "Alkaline concrete protects the steel", dur: 3.5, text: "New concrete has a pore-water pH of about 12.5–13 (pink with phenolphthalein). The steel bar, 25 mm below the surface, is covered by a thin passive film (green ring).",
+      draw(g, p) { sect(g, 0, { film: g.seg(p, 0.2, 0.6) > 0 }); g.chip(g.W * 0.78, g.H * 0.3, "pH ≈ 13", { tone: "s5" }); g.chip(g.W * 0.78, g.H * 0.5, "passive film", { tone: "s3", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "Carbon dioxide soaks in", dur: 4, text: "Carbon dioxide from the air diffuses into the pores and turns calcium hydroxide into calcium carbonate. Behind the front the pH falls below about 9: the indicator stays colourless.",
+      draw(g, p) { const xf = M.depth(t1 * g.seg(p, 0, 0.8)), S = sect(g, xf, { film: true });
+        for (let k = 0; k < 8; k++) { const u = (p * 1.5 + k / 8) % 1, xx = S.x0 + 12 + k * (S.w - 24) / 7; g.dot(xx, S.y0 - 18 + u * (xf * S.mm + 18), 3.5, { tone: "s7", alpha: 0.85 }); }
+        g.chip(g.W * 0.78, g.H * 0.3, "CO₂ + Ca(OH)₂ → CaCO₃", { tone: "s7" }); g.chip(g.W * 0.78, g.H * 0.5, "after " + t1 + " years: " + M.depth(t1).toFixed(1) + " mm", { tone: "s7", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 2, title: "The front slows: x = K√t", dur: 4.5, text: "With $K = 6$ mm per square-root year the front is at " + M.depth(t1).toFixed(1) + " mm after 5 years and " + M.depth(t2).toFixed(1) + " mm after 12: it slows down because the carbon dioxide must cross a thicker carbonated layer every year.",
+      draw(g, p) { const tt = L.lerp(t1, t2, g.seg(p, 0, 0.8)), xf = M.depth(tt); sect(g, xf, { film: true }); g.chip(g.W * 0.78, g.H * 0.3, "year " + tt.toFixed(0) + ": " + xf.toFixed(1) + " mm", { tone: "s7" });
+        const gx = g.W * 0.66, gy = g.H * 0.82, gw = g.W * 0.28, gh = g.H * 0.36; g.line([[gx, gy - gh], [gx, gy], [gx + gw, gy]], { color: "axis", lw: 1 });
+        g.line(L.linspace(0, tt, 30).map((s) => [gx + s / 25 * gw, gy - M.depth(s) / 30 * gh]), { color: "s7", lw: 2.2 }); g.text(gx + gw, gy + 12, "years →", { size: 11, color: "ink2", align: "right" }); } },
+    { how: 3, title: "The front reaches the steel", dur: 4, text: "At $t_i = (25/6)^2 = " + M.ti.toFixed(1) + "$ years the front passes the bar. The passive film is gone, and with moisture and oxygen in the pores the steel starts to rust, at about " + M.rate.toFixed(1) + " µm a year.",
+      draw(g, p) { const xf = M.depth(L.lerp(t2, M.ti + 1, g.seg(p, 0, 0.5))); sect(g, xf, { film: g.seg(p, 0, 0.5) < 0.95, rust: 3 * g.seg(p, 0.55, 1) });
+        g.chip(g.W * 0.78, g.H * 0.3, "year " + M.ti.toFixed(1), { tone: "s4" }); g.chip(g.W * 0.78, g.H * 0.5, "rust starts", { tone: "s2", alpha: g.seg(p, 0.55, 0.9) }); } },
+    { how: 4, title: "Rust swells and cracks the cover", dur: 5, text: "Rust takes up several times the volume of the steel. After " + M.crit.toFixed(1) + " µm of lost radius, about " + (M.tc - M.ti).toFixed(1) + " years later (year " + M.tc.toFixed(1) + "), the cover cracks along the bar, rust stains the surface and pieces start to spall.",
+      draw(g, p) { const S = sect(g, M.depth(M.tc), { rust: 3 + 5 * g.seg(p, 0, 0.6), crack: g.seg(p, 0.4, 0.8) });
+        g.box(S.x0 + S.w / 2 - 16, S.y0 - 6, 32, 6, { fill: g.a("s2", 0.7 * g.seg(p, 0.7, 1)), stroke: g.a("s2", 0) });
+        g.chip(g.W * 0.78, g.H * 0.3, "year " + M.tc.toFixed(1), { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); g.chip(g.W * 0.78, g.H * 0.5, "crack + stain", { tone: "s8", alpha: g.seg(p, 0.7, 1) }); } },
+  ];
+  L.flow({ title: "Watch the cover being used up", steps, height: (w) => Math.max(280, Math.min(360, w * 0.55)) });
+})();
+init(); draw();
+</script>
+</body></html>

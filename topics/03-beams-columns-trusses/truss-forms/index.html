@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truss forms &amp; depth</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="truss-forms">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Seen from a distance, a truss is just a beam with most of its web cut away. The bending moment that a solid beam carries with stresses spread over its depth is carried here by two bars, the top and bottom chords, pushing and pulling at a distance from each other. Make that distance (the depth) twice as large and each chord needs only half the force to make the same moment, so the chords get lighter. But the web members, the diagonals and verticals that carry the shear between the chords, get longer, and the long ones that are squeezed are in danger of buckling. Somewhere in between there is a depth where the total material is smallest. Which diagonals are squeezed depends on which way they lean: lean them one way and they hang in tension, the other way and they push.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The loads arrive at the joints; the truss as a whole behaves like a beam, with support reactions, a shear force $V$ and a bending moment $M$ at every section.</li>
+    <li>The chords carry the moment as a couple: a push in the top chord and a pull in the bottom chord, each about $M/h$.</li>
+    <li>The web carries the shear: in each panel the vertical component of the diagonal's force equals the shear, $N \sin\theta = V$, and the verticals pass loads from one chord to the other.</li>
+    <li>The direction of the diagonals decides which web members are struts (squeezed, and must not buckle) and which are ties (pulled, and can be slender).</li>
+    <li>Depth trades chord material against web material: shallow trusses need heavy chords, deep ones long webs and long struts, so the total steel bottoms out at an efficient depth.</li>
+  </ol>
+</div>
+<h2>From the Pratts' patent (1844) to roof and bridge trusses</h2>
+<p>The great truss patterns were patented in a few years of the American railway boom: William Howe's truss in 1840, the truss of Thomas and Caleb Pratt in 1844 and the Warren truss of James Warren and Willoughby Monzani in 1848. Their difference is where the web members go. In the Howe truss the diagonals were heavy timbers in compression and the verticals iron rods in tension, which suited timber construction; the Pratts turned the diagonals around, so that the long diagonals hang in tension and only the short verticals are squeezed, which suits iron and steel, because a slender bar is fine in tension but buckles in compression. The Warren truss uses a simple zig-zag of equal diagonals, alternately pushed and pulled. The page on the <a href="../../03-beams-columns-trusses/truss-method-of-joints/index.html">method of joints</a> shows how each bar force is found; this page is about choosing the form and the depth.</p>
+$$ N_{chord} \approx \frac{M}{h} $$
+<span class="fx"><b>In words:</b> cut the truss at a section and look at one half. The load on it tries to turn it, and the only bars that can resist the turning are the chords, a lever arm $h$ apart: the top chord pushes and the bottom chord pulls with a force equal to the moment divided by the depth. At mid-span of a simply supported truss under a uniform load the moment is $wL^2/8$, so the chord force is $wL^2/(8h)$: halve the depth and the chords need twice the steel.<span class="sym">$N_{chord}$ — axial force in the chord (kN); $M$ — bending moment at the section (kNm), as on the page on <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">shear and moment diagrams</a>; $h$ — depth between the chord centre lines (m); $w$ — load per metre of span (kN/m); $L$ — span (m)</span></span>
+$$ N_{diag} = \frac{V}{\sin\theta} $$
+<span class="fx"><b>In words:</b> the chords are horizontal and cannot carry any vertical force, so the shear at a section has to go through the diagonal of that panel. Only its vertical component helps, so a flat diagonal needs a large force to carry a small shear. The shear is largest near the supports, which is why the end diagonals are the most heavily loaded web members. Steel guides recommend diagonals at 35° to 55° to the chords.<span class="sym">$N_{diag}$ — axial force in the diagonal (kN); $V$ — shear force in the panel (kN); $\theta$ — angle of the diagonal from the horizontal</span></span>
+$$ N_{cr} = \frac{\pi^2 E I}{\ell^2} $$
+<span class="fx"><b>In words:</b> a strut buckles sideways at Euler's critical load, which falls with the square of its length. Ties can be thin rods, struts must be stiff enough against buckling, so a long strut needs much more steel than a tie with the same force. That is the real reason why the direction of the diagonals matters and why very deep trusses get expensive: their long struts are sized by buckling, not by strength (see <a href="../../03-beams-columns-trusses/column-buckling/index.html">columns and buckling</a>).<span class="sym">$N_{cr}$ — Euler critical load (kN); $E$ — Young's modulus, 210 GPa for steel; $I$ — second moment of area of the member (mm⁴); $\ell$ — length between the joints that brace it (m)</span></span>
+<h2>How deep should a truss be?</h2>
+<p>A designer picks the depth from a span-to-depth ratio before calculating anything. The Steel Construction Institute's guidance for steel roof trusses recommends a span-to-depth ratio between 10 and 15, and diagonals at 35° to 55° to the chords. The lab shows where such a rule comes from: with a shallow truss the chord forces explode as $1/h$; with a deep truss the web members get long, the struts are sized by buckling, and the extra length costs more steel than the chords save. Between the two the curve is flat: in the lab's 30 m example the least steel is at a span-to-depth ratio of about 8.6, but anything from about 6 to 12 costs less than 10 % more. Real trusses are usually made somewhat shallower than the lab's optimum, because the lab counts only the steel in the members, while a deeper truss also costs more in joints, bracing, cladding of the roof void, transport and headroom. Bridges, on the other hand, are often deeper, because they must also limit deflection under moving loads.</p>
+<div class="callout"><b>Pitfalls</b>"Pratt is in tension" holds for gravity loads. Wind suction on a light roof can lift it and reverse every force: the bottom chord and the diagonals are then squeezed, and the long bottom chord needs bracing against buckling. The Warren truss has struts in every second diagonal whichever way it is loaded. And a truss that is efficient for its own steel is not always cheapest, because each joint costs fabrication and connection work.</div>
+<p><b>About the model.</b> The textbook ideal truss: pin-jointed, weightless members, a uniform load applied as equal forces at the inner bottom joints, a pin and a roller support, solved by equilibrium of all joints at once. Each member is then sized as a steel tube (diameter-to-thickness ratio 20) just big enough for its force at the yield strength of 355 MPa, and struts also for the Euler buckling load over their full length (at least 100 mm² each). This is a design-code-free sizing rule for teaching: it has no load factors, no material factors, no buckling curves with imperfections, no deflection limit, no self-weight and no joints. Real trusses are designed by a licensed engineer to the local code with safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: a 30 m Pratt truss, 2.5 m deep (span/depth 12), 10 panels, 20 kN/m. The top chord in the middle panels pushes with 900 kN, exactly $M/h = 2250/2.5$; the steel volume is 0.143 m³ (1.12 t). The curve below has its minimum at 3.5 m (0.130 m³), but it is flat: depths from 2.5 to 5 m all stay within 10 % of it.</li>
+  <li>Halve the depth to 1.25 m: the top chord force doubles to 1800 kN and the steel volume rises to 0.240 m³. Press ▶ to sweep the depth from 0.5 to 8 m and watch the volume fall, bottom out and rise again.</li>
+  <li>Back at 2.5 m, switch to Howe: the inner diagonals turn from ties (blue) into struts (red), and the steel rises to 0.169 m³, because struts are sized by buckling. The Warren truss, a zig-zag with no verticals, comes out close to the Pratt (0.144 m³).</li>
+  <li>Make the Pratt truss 6 m deep (span/depth 5): the chords are light, but the sloping end post is now 6.71 m long, its size is set by buckling, and the total steel climbs to 0.161 m³, more than at 2.5 m.</li>
+</ul></div>
+<div class="refs">References: SteelConstruction.info (Steel Construction Institute and BCSA), "Trusses" (span-to-depth ratio and diagonal angles for steel trusses); S. Whipple, "A Work on Bridge Building" (Utica, 1847); R. C. Hibbeler, "Structural Analysis" (Pearson), chapter on trusses; D. P. Billington, "The Tower and the Bridge" (Princeton University Press, 1983); W. Addis, "Building: 3000 Years of Design, Engineering and Construction" (Phaidon, 2007); Historic American Engineering Record surveys of the Howe (1840), Pratt (1844) and Warren (1848) truss patents.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- parallel-chord truss: geometry by type, joint equilibrium as one linear system, tube sizing for yield and Euler buckling ----
+const ES = 210000, FY = 355, AMIN = 100, RHO = 7850;   // MPa, MPa, mm2, kg/m3
+function geom(typ, N, Lm, h) {
+  const a = Lm / N, nodes = [], mem = [], B = [];
+  for (let i = 0; i <= N; i++) { B.push(nodes.length); nodes.push([i * a, 0]); }
+  const add = (p, q, kind) => mem.push({ p, q, kind });
+  for (let i = 0; i < N; i++) add(B[i], B[i + 1], "bottom");
+  if (typ === "warren") {
+    const T = []; for (let i = 0; i < N; i++) { T.push(nodes.length); nodes.push([(i + 0.5) * a, h]); }
+    for (let i = 0; i < N - 1; i++) add(T[i], T[i + 1], "top");
+    for (let i = 0; i < N; i++) { add(B[i], T[i], "diag"); add(T[i], B[i + 1], "diag"); }
+  } else {
+    const T = {}; for (let i = 1; i < N; i++) { T[i] = nodes.length; nodes.push([i * a, h]); }
+    for (let i = 1; i < N - 1; i++) add(T[i], T[i + 1], "top");
+    for (let i = 1; i < N; i++) add(B[i], T[i], "vert");
+    add(B[0], T[1], "end"); add(B[N], T[N - 1], "end");
+    for (let i = 1; i < N / 2; i++) typ === "pratt" ? add(T[i], B[i + 1], "diag") : add(B[i], T[i + 1], "diag");
+    for (let i = N / 2 + 1; i < N; i++) typ === "pratt" ? add(T[i], B[i - 1], "diag") : add(B[i], T[i - 1], "diag");
+  }
+  return { nodes, mem, B };
+}
+function analyse(typ, N, Lm, h, w) {
+  const G = geom(typ, N, Lm, h), j = G.nodes.length, m = G.mem.length, A = L.zeros(2 * j, m + 3), b = new Array(2 * j).fill(0);
+  G.mem.forEach((e, k) => { const [x1, y1] = G.nodes[e.p], [x2, y2] = G.nodes[e.q], l = Math.hypot(x2 - x1, y2 - y1), c = (x2 - x1) / l, s = (y2 - y1) / l;
+    e.len = l; A[2 * e.p][k] += c; A[2 * e.p + 1][k] += s; A[2 * e.q][k] -= c; A[2 * e.q + 1][k] -= s; });
+  A[2 * G.B[0]][m] = 1; A[2 * G.B[0] + 1][m + 1] = 1; A[2 * G.B[N] + 1][m + 2] = 1;
+  const P = w * Lm / N; for (let i = 1; i < N; i++) b[2 * G.B[i] + 1] = P;   // sum of member forces + reactions = load (downwards)
+  const x = L.solve(A, b);
+  let V = 0, worst = null;
+  G.mem.forEach((e, k) => { e.N = Math.abs(x[k]) < 1e-7 ? 0 : x[k]; const Nn = Math.abs(e.N) * 1000, lmm = e.len * 1000;
+    const Ay = Nn / FY, Ab = e.N < 0 ? lmm * Math.sqrt(Nn / (2.5 * Math.PI * ES)) : 0;
+    e.A = Math.max(AMIN, Ay, Ab); e.buck = Ab > Ay && e.N < 0; V += e.A * lmm;
+    if (e.N < -1e-6 && (!worst || e.len > worst.len + 1e-9 || (Math.abs(e.len - worst.len) < 1e-9 && e.N < worst.N))) worst = e; });
+  if (worst) { const I = 2.5 * worst.A * worst.A / Math.PI, Ncr = Math.PI * Math.PI * ES * I / Math.pow(worst.len * 1000, 2) / 1000; worst.Ncr = Ncr; }
+  return { G, V: V / 1e9, worst, P, R: [x[m + 1], x[m + 2]] };
+}
+const P = new L.Plot("#c", { height: 260, xlim: [-1, 31], ylim: [-2, 9], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const P2 = new L.Plot("#c2", { height: 210, xlim: [0, 8], ylim: [0, 1], pad: { l: 56, b: 36, r: 12, t: 12 } });
+const ui = L.controls("#ctl", {
+  typ: { type: "select", label: "truss type", options: { pratt: "Pratt (diagonals in tension)", howe: "Howe (diagonals in compression)", warren: "Warren (zig-zag)" }, value: "pratt" },
+  Lm: { label: "span L (m)", min: 12, max: 60, step: 1, value: 30, fmt: (v) => v + " m" },
+  h: { label: "depth h (m)", min: 0.5, max: 8, step: 0.05, value: 2.5, fmt: (v) => v.toFixed(2) + " m" },
+  N: { label: "panels", min: 4, max: 16, step: 2, value: 10 },
+  btns: { type: "buttons", items: [{ label: "▶ Sweep the depth", primary: true, id: "play" }] },
+}, () => { curve = null; draw(); });
+const W0 = 20;
+let curve = null, sweepH = 0.5;
+function volCurve(o) { const hs = L.linspace(0.5, 8, 61); return hs.map((h) => [h, analyse(o.typ, o.N, o.Lm, h, W0).V]); }
+function draw() {
+  const o = ui.v, S = analyse(o.typ, o.N, o.Lm, o.h, W0), ink = L.col("ink"), ink2 = L.col("ink2");
+  if (!curve) curve = volCurve(o);
+  const ymax = Math.max(8.5, o.h + 1.2);
+  P.setLimits([-1, o.Lm + 1], [-2.2, ymax]);
+  P.clear();
+  const Amax = Math.max(...S.G.mem.map((e) => e.A));
+  S.G.mem.forEach((e) => { const [x1, y1] = S.G.nodes[e.p], [x2, y2] = S.G.nodes[e.q], z = Math.abs(e.N) < 0.05;
+    const col = z ? ink2 : e.N > 0 ? L.col("s1") : L.col("s8"), wpx = z ? 1 : 1.2 + 6 * Math.sqrt(e.A / Amax);
+    if (S.worst === e) P.line([x1, x2], [y1, y2], { color: L.col("s4"), width: wpx + 7, alpha: 0.45 });
+    P.line([x1, x2], [y1, y2], { color: col, width: wpx, dash: z ? [4, 3] : null }); });
+  S.G.nodes.forEach(([x, y]) => P.dot(x, y, { r: 2.5, color: ink }));
+  for (let i = 1; i < o.N; i++) P.arrow(i * o.Lm / o.N, -0.15, i * o.Lm / o.N, -1.3, { color: L.col("s7"), width: 1.5, head: 6 });
+  const tri = (x) => P.polyline([[x, 0], [x - 0.45, -0.7], [x + 0.45, -0.7], [x, 0]], { color: ink2, width: 1.5 });
+  tri(0); tri(o.Lm);
+  const mid = S.G.mem.filter((e) => e.kind === "bottom").reduce((a, e) => e.N > a.N ? e : a), top = S.G.mem.filter((e) => e.kind === "top").reduce((a, e) => e.N < a.N ? e : a);
+  P.text("top chord " + top.N.toFixed(0) + " kN", o.Lm / 2, o.h + 0.35, { size: 11.5, weight: 700, color: L.col("s8"), baseline: "bottom" });
+  P.text("bottom chord +" + mid.N.toFixed(0) + " kN", o.Lm / 2, -1.9, { size: 11.5, weight: 700, color: L.col("s1"), baseline: "bottom", dy: 0 });
+  P.text(S.P.toFixed(0) + " kN at each joint", 0.2, -1.9, { size: 11, color: L.col("s7"), align: "left", baseline: "bottom" });
+  // ---- steel volume against depth ----
+  const vmax = Math.max(...curve.map((c) => c[1])), vtop = Math.min(vmax, curve.reduce((a, c) => Math.min(a, c[1]), 1e9) * 4);
+  P2.setLimits([0.5, 8], [0, vtop * 1.05]);
+  P2.clear().axes({ xlabel: "depth h (m)", ylabel: "steel volume (m³)", yfmt: (v) => v.toFixed(2) });
+  P2.clip(true); P2.polyline(curve, { color: L.col("s3"), width: 2.5 }); P2.clip(false);
+  const best = curve.reduce((a, c) => c[1] < a[1] ? c : a);
+  P2.vline(best[0], { color: L.col("s3"), width: 1.2, dash: [4, 3] });
+  P2.text("least steel at h ≈ " + best[0].toFixed(2) + " m (L/h ≈ " + (o.Lm / best[0]).toFixed(1) + ")", best[0] + 0.1, vtop * 0.98, { size: 11, color: ink, align: "left", baseline: "top" });
+  P2.dot(o.h, Math.min(S.V, vtop * 1.04), { r: 6, color: L.col("s2") });
+  const wst = S.worst;
+  L.readout("#ro", { "span / depth": (o.Lm / o.h).toFixed(1), "max chord force": Math.max(mid.N, -top.N).toFixed(0) + " kN",
+    "max web force": Math.max(...S.G.mem.filter((e) => e.kind !== "top" && e.kind !== "bottom").map((e) => Math.abs(e.N))).toFixed(0) + " kN",
+    "longest strut": wst ? wst.len.toFixed(2) + " m, " + (-wst.N).toFixed(0) + " kN" + (wst.buck ? " (buckling governs)" : "") : "–",
+    "steel volume": S.V.toFixed(3) + " m³", "steel mass": (S.V * RHO / 1000).toFixed(2) + " t" });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "tension (tie)", color: L.col("s1"), kind: "line" }, { label: "compression (strut)", color: L.col("s8"), kind: "line" }, { label: "zero force", color: L.col("ink2"), kind: "dash" }, { label: "longest strut", color: L.col("s4"), kind: "box" }]);
+L.legend("#leg2", [{ label: "steel volume for this span, panels and type", color: L.col("s3"), kind: "line" }, { label: "now", color: L.col("s2"), kind: "dot" }]);
+const loop = L.loop((dt) => { sweepH = Math.min(8, sweepH + 1.5 * dt); ui.set("h", Math.round(sweepH * 20) / 20, false); draw(); if (sweepH >= 8) { sweepH = 0.5; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Sweep the depth", "⏸ Pause"]);
+function init() { sweepH = 0.5; curve = null; }
+
+// ---- mechanism flow: a 30 m, 10-panel Pratt truss, 2.5 m deep, 20 kN/m ----
+(() => {
+  const Lm = 30, N = 10, h = 2.5, S = analyse("pratt", N, Lm, h, W0), H = analyse("howe", N, Lm, h, W0);
+  const Rr = S.P * (N - 1) / 2, a = Lm / N, Mmid = W0 * Lm * Lm / 8, cur = volCurve({ typ: "pratt", N, Lm });
+  const best = cur.reduce((p, c) => c[1] < p[1] ? c : p);
+  const endD = S.G.mem.find((e) => e.kind === "end"), d1 = S.G.mem.filter((e) => e.kind === "diag")[0];
+  const sinT = h / Math.hypot(a, h), V1 = Rr - S.P * 1;
+  const tr = (g, R, o = {}) => {   // truss drawing in a box
+    const x0 = g.W * 0.06, w = g.W * 0.88, sc = w / Lm, y0 = g.H * 0.62, X = (x) => x0 + x * sc, Y = (y) => y0 - y * sc;
+    R.G.mem.forEach((e) => { const [x1, y1] = R.G.nodes[e.p], [x2, y2] = R.G.nodes[e.q]; const on = o.hl ? o.hl(e) : false, z = Math.abs(e.N) < 0.05;
+      const tone = o.color ? (z ? "ink2" : e.N > 0 ? "s1" : "s8") : "ink2"; g.line([[X(x1), Y(y1)], [X(x2), Y(y2)]], { color: on ? "s4" : tone, lw: on ? 5 : o.color ? 2.5 : 1.6, dash: z && o.color ? [4, 3] : null }); });
+    return { X, Y, sc, x0, y0 };
+  };
+  const steps = [
+    { how: 0, title: "Loads at the joints", dur: 4, text: "A 30 m Pratt truss, 2.5 m deep, carries 20 kN/m as 9 joint loads of " + S.P.toFixed(0) + " kN (the last half-panel at each end goes straight into the support). Each support pushes up " + Rr.toFixed(0) + " kN on the truss, and the mid-span moment is $wL^2/8 = " + Mmid.toFixed(0) + "$ kNm.",
+      draw(g, p) { const T = tr(g, S); for (let i = 1; i < N; i++) { const u = g.seg(p, i * 0.06, i * 0.06 + 0.3); g.arrow(T.X(i * a), T.Y(0) + 5, T.X(i * a), T.Y(0) + 42, { p: u, color: "s7", lw: 2 }); }
+        g.arrow(T.X(0), T.Y(0) + 62, T.X(0), T.Y(0) + 6, { p: g.seg(p, 0.6, 0.9), color: "s3", lw: 2.5 }); g.arrow(T.X(Lm), T.Y(0) + 62, T.X(Lm), T.Y(0) + 6, { p: g.seg(p, 0.6, 0.9), color: "s3", lw: 2.5 });
+        g.chip(g.W / 2, g.H * 0.12, "M = " + Mmid.toFixed(0) + " kNm at mid-span", { tone: "s7", alpha: g.seg(p, 0.7, 1) }); } },
+    { how: 1, title: "The chords make a couple", dur: 4.5, text: "At mid-span the top chord pushes and the bottom chord pulls, 2.5 m apart: $N \\approx M/h = " + Mmid.toFixed(0) + "/2.5 = " + (Mmid / h).toFixed(0) + "$ kN each.",
+      draw(g, p) { const T = tr(g, S, { color: true, hl: (e) => (e.kind === "top" || e.kind === "bottom") && g.seg(p, 0, 0.3) > 0.5 });
+        const xm = T.X(Lm / 2), u = g.seg(p, 0.3, 0.8); g.arrow(xm - 70, T.Y(h) - 14, xm - 70 + 60 * u, T.Y(h) - 14, { color: "s8", lw: 3 }); g.arrow(xm + 70, T.Y(h) - 14, xm + 70 - 60 * u, T.Y(h) - 14, { color: "s8", lw: 3 });
+        g.chip(xm, T.Y(h) - 34, "push " + (Mmid / h).toFixed(0) + " kN", { tone: "s8", alpha: u }); g.chip(xm, T.Y(0) + 22, "pull " + (Mmid / h).toFixed(0) + " kN", { tone: "s1", alpha: u }); } },
+    { how: 2, title: "The diagonals carry the shear", dur: 4.5, text: "In the second panel the shear is " + Rr.toFixed(0) + " − " + S.P.toFixed(0) + " = " + V1.toFixed(0) + " kN. The diagonal there leans at " + (Math.asin(sinT) * 180 / Math.PI).toFixed(1) + "°, so it pulls with $V/\\sin\\theta = " + (V1 / sinT).toFixed(0) + "$ kN.",
+      draw(g, p) { const T = tr(g, S, { color: true, hl: (e) => e === d1 }); const [x1, y1] = S.G.nodes[d1.p], [x2, y2] = S.G.nodes[d1.q];
+        g.chip((T.X(x1) + T.X(x2)) / 2, T.Y(h) - 30, "N = +" + d1.N.toFixed(0) + " kN", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); g.chip(g.W / 2, g.H * 0.12, "V = " + V1.toFixed(0) + " kN in this panel", { tone: "s4", alpha: g.seg(p, 0, 0.4) }); } },
+    { how: 3, title: "Pratt: ties. Howe: struts", dur: 5, text: "Turn the diagonals around (Howe) and the same diagonal pushes with " + (-H.G.mem.filter((e) => e.kind === "diag")[0].N).toFixed(0) + " kN. Struts must be sized against buckling: at this depth the Howe truss needs " + H.V.toFixed(3) + " m³ of steel, the Pratt " + S.V.toFixed(3) + " m³.",
+      draw(g, p) { const R = p < 0.5 ? S : H; tr(g, R, { color: true }); g.chip(g.W / 2, g.H * 0.12, p < 0.5 ? "Pratt: diagonals in tension" : "Howe: diagonals in compression", { tone: p < 0.5 ? "s1" : "s8" }); } },
+    { how: 4, title: "Depth trades chords against web", dur: 5, text: "Sweeping the depth, this truss needs the least steel at about " + best[0].toFixed(2) + " m deep (span/depth " + (Lm / best[0]).toFixed(1) + "); at 1 m it needs " + cur.find((c) => Math.abs(c[0] - 1) < 1e-6)[1].toFixed(3) + " m³, at 6 m " + cur.find((c) => Math.abs(c[0] - 6) < 1e-6)[1].toFixed(3) + " m³.",
+      draw(g, p) { const x0 = g.W * 0.12, w = g.W * 0.8, y0 = g.H * 0.82, hh = g.H * 0.6, vtop = best[1] * 3.2, X = (hv) => x0 + (hv - 0.5) / 7.5 * w, Y = (v) => y0 - Math.min(1, v / vtop) * hh;
+        g.line([[x0, y0 - hh], [x0, y0], [x0 + w, y0]], { color: "axis", lw: 1 }); const k = Math.max(2, Math.round(cur.length * g.seg(p, 0, 0.8)));
+        g.line(cur.slice(0, k).map(([hv, v]) => [X(hv), Y(v)]), { color: "s3", lw: 2.5 }); g.text(x0 + w, y0 + 14, "depth 0.5 → 8 m", { size: 11, color: "ink2", align: "right" });
+        g.text(x0 - 6, y0 - hh, "steel", { size: 11, color: "ink2", align: "right" });
+        if (g.seg(p, 0.8, 1) > 0) { g.dot(X(best[0]), Y(best[1]), 6, { tone: "s2" }); g.chip(X(best[0]), Y(best[1]) - 22, "least steel: h ≈ " + best[0].toFixed(2) + " m", { tone: "s2" }); } } },
+  ];
+  L.flow({ title: "Watch a truss share out its load", steps, height: (w) => Math.max(260, Math.min(340, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>

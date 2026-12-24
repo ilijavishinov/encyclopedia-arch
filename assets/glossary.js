@@ -12,7 +12,7 @@
   G("dead load|permanent load|permanent action", "The weight that is always there: the structure itself, floor screeds, finishes, ceilings and fixed services, usually given in kN/m².", "dead-loads");
   G("live load|imposed load|variable load", "Load that comes and goes, such as people, furniture and stored goods; codes give it as a uniform pressure for each type of use.", "live-loads");
   G("footing|pad footing|spread footing", "The widened base of a column or wall that spreads its force over enough ground for the soil to carry it safely.", "load-paths");
-  G("progressive collapse", "A chain reaction in which the failure of one member overloads its neighbours, which fail in turn, so a local failure brings down a large part of a building.", "load-paths");
+  G("progressive collapse", "A chain reaction in which the failure of one member overloads its neighbours, which fail in turn, so a local failure brings down a large part of a building.", "robustness");
   G("support reaction|reaction force", "The force a support exerts back on a structure to hold it in place; it is found from the equilibrium of the structure.", "equilibrium");
   G("free-body diagram|free body diagram", "A sketch of one piece of a structure cut free from everything it touches, with all the forces acting on it drawn in, used to apply the equilibrium equations.", "equilibrium");
   G("static equilibrium", "The state of a body at rest: all forces on it add up to zero and all their turning effects (moments) about any point add up to zero.", "equilibrium");
@@ -68,16 +68,16 @@
   G("reinforcing bar|rebar|reinforcement bar", "A ribbed steel bar cast into concrete to carry tension; common grades yield at about 500 MPa.", "reinforced-concrete");
   G("cracking moment", "The bending moment at which the stretched face of a concrete member first cracks, when the tensile stress reaches the concrete's tensile strength.", "reinforced-concrete");
   G("under-reinforced|over-reinforced", "An under-reinforced concrete beam has little enough steel that the bars yield before the concrete crushes (ductile, with warning); an over-reinforced beam crushes first (brittle).", "reinforced-concrete");
-  G("concrete cover", "The thickness of concrete between a reinforcing bar and the nearest surface; it protects the steel from corrosion and fire.", "reinforced-concrete");
+  G("concrete cover", "The thickness of concrete between a reinforcing bar and the nearest surface; it protects the steel from corrosion and fire.", "durability");
   G("stirrup|shear link", "A closed loop of reinforcing bar wrapped around the main bars of a concrete beam or column to carry shear and hold the bars in place.", "reinforced-concrete");
-  G("carbonation", "The slow reaction of carbon dioxide from the air with concrete, which lowers its alkalinity and, once it reaches the bars, lets them rust.", "reinforced-concrete");
+  G("carbonation", "The slow reaction of carbon dioxide from the air with concrete, which lowers its alkalinity and, once it reaches the bars, lets them rust.", "durability");
 
   G("truss|pin-jointed truss", "A frame of straight members joined in triangles at their ends, so that each member is only pulled or pushed along its length.", "truss-method-of-joints");
   G("method of joints", "Finding the forces in a truss by balancing the forces at one joint after another, starting where only two member forces are unknown.", "truss-method-of-joints");
   G("two-force member", "A member loaded only at its two pinned ends, so the force in it must act along the line between them: pure tension or compression.", "truss-method-of-joints");
   G("zero-force member", "A truss member that carries no force under a particular load case; it still braces other members and carries load under other cases.", "truss-method-of-joints");
   G("top chord|bottom chord", "The top and bottom members that run along the length of a truss; under gravity load they carry the bending as a push and a pull.", "truss-method-of-joints");
-  G("Pratt truss|Howe truss|Warren truss", "Classic truss patterns of the 1840s: Pratt diagonals slope down to the middle and are in tension, Howe diagonals the other way and in compression, Warren is a zig-zag without verticals.", "truss-method-of-joints");
+  G("Pratt truss|Howe truss|Warren truss", "Classic truss patterns of the 1840s: Pratt diagonals slope down to the middle and are in tension, Howe diagonals the other way and in compression, Warren is a zig-zag without verticals.", "truss-forms");
   G("funicular|funicular shape", "The shape a hanging cable or chain takes under a given set of loads; it carries them in pure tension, and turned upside down in pure compression.", "funicular-shapes");
   G("catenary", "The curve of a chain or cable hanging under its own weight; inverted, the ideal shape of an arch carrying only its own weight.", "funicular-shapes");
   G("force polygon|force diagram", "A drawing in which forces are laid end to end as arrows to scale; if the polygon closes, the forces are in balance.", "graphic-statics");
@@ -129,7 +129,7 @@
   G("U-value|thermal transmittance", "The heat flow through one square metre of a building element for each degree of temperature difference between the air on its two sides, in W/(m²K); one over the total resistance.", "u-values");
   G("surface resistance", "The thermal resistance of the thin film of still air on a surface: 0.13 m²K/W inside and 0.04 outside a wall in ISO 6946.", "u-values");
   G("heating degree-days|degree-days", "The sum over a year of how many degrees each day's outdoor temperature lies below an indoor base temperature; a measure of how much heating a climate needs.", "u-values");
-  G("thermal bridge|cold bridge", "A spot where heat bypasses the insulation, such as a steel tie, a stud, a slab edge or a window reveal; it adds heat loss and creates cold, damp-prone spots.", "u-values");
+  G("thermal bridge|cold bridge", "A spot where heat bypasses the insulation, such as a steel tie, a stud, a slab edge or a window reveal; it adds heat loss and creates cold, damp-prone spots.", "thermal-bridges");
   G("vapour pressure|vapor pressure", "The part of the air pressure due to water vapour, in pascals (Pa); vapour diffuses from high to low vapour pressure.", "glaser-condensation");
   G("saturation vapour pressure|saturation pressure", "The highest vapour pressure air can hold at a given temperature before the vapour condenses; it roughly doubles for every 11 °C warmer.", "glaser-condensation");
   G("relative humidity", "The vapour pressure of the air as a percentage of the saturation vapour pressure at its temperature.", "glaser-condensation");
@@ -217,8 +217,8 @@
   G("environmental product declaration|EPD", "A manufacturer's verified statement of a product's environmental impacts, including its carbon factors by life-cycle module.", "embodied-carbon");
   G("operational carbon", "The greenhouse gases released by running a building: heating, cooling, lighting, appliances and water.", "embodied-carbon");
   G("GGBS|ground granulated blast-furnace slag", "A by-product of iron making, ground to a powder and used to replace part of the cement in concrete, lowering its carbon.", "embodied-carbon");
-  G("cross-laminated timber|CLT", "Large panels of timber boards glued in layers at right angles, used for floors and walls.", "embodied-carbon");
-  G("glulam|glued laminated timber", "Timber beams and columns made of many boards glued together along the grain.", "embodied-carbon");
+  G("cross-laminated timber|CLT", "Large panels of timber boards glued in layers at right angles, used for floors and walls.", "engineered-timber");
+  G("glulam|glued laminated timber", "Timber beams and columns made of many boards glued together along the grain.", "engineered-timber");
   G("golden section|golden ratio|golden mean", "The ratio φ ≈ 1.618 in which the whole is to the larger part as the larger part is to the smaller.", "proportion");
   G("extreme and mean ratio", "Euclid's name for the division of a line in the golden section.", "proportion");
   G("regulating lines|regulating line|tracés régulateurs", "Diagonals drawn over a façade or plan to check that its rectangles share shapes: parallel or perpendicular diagonals mean similar rectangles.", "proportion");
@@ -328,6 +328,37 @@
   G("service class", "The Eurocode 5 class of the moisture conditions a timber structure lives in, from heated interiors (1) to exposed outdoors (3); wetter classes get lower strength.", "timber");
   G("tangential shrinkage|radial shrinkage", "The shrinkage of wood around the growth rings (tangential, the largest, about 7 to 8 % from green to oven-dry) and across them (radial, about half that).", "timber");
   G("clear wood", "Small, straight-grained pieces of wood without knots or other defects, used to measure the basic properties of a species.", "timber");
+
+  G("laminated veneer lumber|LVL", "An engineered timber product glued from thin peeled veneers, a few millimetres thick, with the grain of all layers running the same way; used for beams, headers and columns.", "engineered-timber");
+  G("lamination|laminations", "One of the thin boards (or veneers) glued together to make an engineered timber member such as glulam or CLT.", "engineered-timber");
+  G("finger joint|finger-jointed", "A glued end-to-end joint of interlocking wedge-shaped fingers, used to join short boards into long laminations.", "engineered-timber");
+  G("strength class", "A label such as C24 or GL28h that a graded timber product is assigned to; its number is the characteristic bending strength in MPa.", "engineered-timber");
+
+  G("carbonation coefficient", "The constant K in the carbonation law x = K√t: how many millimetres the carbonation front advances in a year, then slower; small for dense concrete.", "durability");
+  G("initiation period|initiation time", "In durability design, the years an attack (carbon dioxide, chloride) needs to travel through the concrete cover before the steel starts to corrode.", "durability");
+  G("passive film|passivation|passive layer", "A very thin oxide layer that forms on steel in alkaline concrete and stops it from rusting; carbonation or chlorides destroy it.", "durability");
+  G("phenolphthalein", "An indicator sprayed on freshly broken concrete: it turns uncarbonated, alkaline concrete pink and leaves carbonated concrete colourless.", "durability");
+  G("exposure class", "A code category for the environment of a concrete member (such as XC1 dry, XC4 wet and dry, XD de-icing salt, XS sea water) that sets its minimum cover and concrete quality.", "durability");
+  G("spalling|spall", "Pieces of concrete breaking off the surface, for example when rusting bars push the cover off or in a fire.", "durability");
+  G("chloride ingress|chloride attack", "Salt from de-icing or sea water working its way into concrete; at the steel it breaks down the passive film and causes deep pitting corrosion.", "durability");
+  G("corrosion rate|corrosion current density", "How fast steel is lost by corrosion, often given as a current density in µA/cm²; 1 µA/cm² removes about 11.6 µm of iron a year.", "durability");
+
+  G("span-to-depth ratio|span/depth ratio", "The span of a beam or truss divided by its depth; designers use rules of thumb for it (for steel roof trusses about 10 to 15) to choose a depth before calculating.", "truss-forms");
+  G("web member|web members", "The diagonals and verticals of a truss, between the top and bottom chords; they carry the shear.", "truss-forms");
+  G("strut|struts", "A member that is squeezed (in compression); unlike a tie, it must be stiff enough not to buckle.", "truss-forms");
+
+  G("disproportionate collapse", "A collapse far larger than the event that caused it, such as a whole corner of a tower falling after one wall panel is lost; codes require buildings to be designed against it.", "robustness");
+  G("robustness|robust structure", "The ability of a structure to survive local damage, such as the loss of one column, without collapsing out of proportion to the cause.", "robustness");
+  G("alternative load path|alternate load path", "A second route by which load can reach the ground when a member is lost, for example through continuous beams, ties or a transfer structure.", "robustness");
+  G("catenary action", "A floor or beam that has lost a support carrying load by hanging in tension between its neighbours, like a cable, once it sags far enough; it needs strong ties and anchorage.", "robustness");
+  G("key element", "A member whose loss cannot be bridged, so it is designed to resist an accidental pressure (34 kN/m² recommended in EN 1991-1-7) instead.", "robustness");
+  G("consequence class", "A category in the Eurocodes (1, 2a, 2b, 3) for how serious a building's failure would be, based on its use, size and occupancy; it sets the robustness measures required.", "robustness");
+  G("horizontal ties|vertical ties|tie force", "Steel or reinforcement running continuously through floors (horizontal) or columns (vertical) that holds a building together so loads can be redistributed when a member is lost.", "robustness");
+  G("plastic hinge|plastic moment", "A section of a steel or reinforced beam that has yielded through its depth and rotates at a constant moment, the plastic moment; enough hinges turn the beam into a mechanism.", "robustness");
+
+  G("linear thermal transmittance|psi-value|psi value", "The extra heat loss of a junction (a balcony, a slab edge, a window reveal) per metre of its length and per kelvin, on top of the losses of the plain elements; in W/(m·K).", "thermal-bridges");
+  G("temperature factor|fRsi", "Where the coldest inner surface temperature lies between outside (0) and inside (1) air temperature; dwellings should reach at least 0.75 to avoid mould.", "thermal-bridges");
+  G("thermal break|thermal-break element", "An insulating piece placed where a structural element must cross the insulation, for example a block with stainless steel bars that carries a balcony across the insulation layer.", "thermal-bridges");
 
   window.GLOSSARY = out;
 })();

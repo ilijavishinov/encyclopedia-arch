@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineered timber: glulam, LVL &amp; CLT</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="engineered-timber">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A sawn beam is one piece of a tree, and it is only as strong as its worst knot. Two beams from the same stack can differ in strength by a factor of two, so a designer has to assume the weak one. Now cut the tree into thin boards and glue them back together. Each board still has knots, but they sit in different places, and a knot in one board is bridged by the sound wood of its neighbours. The beam's strength becomes an average over many boards, and an average varies much less than a single sample. That is the whole trick of engineered timber: the same wood, the same mean strength, but far fewer weak beams, so the strength you may rely on goes up. Gluing also lets you make members of any length, depth and curve.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A log is sawn into boards; knots and sloping grain make the strength of each board vary a lot, from about half to well above the average.</li>
+    <li>A sawn beam is a single piece: it breaks at its worst defect, so a few beams in every batch are weak, and design must assume one of those.</li>
+    <li>In glulam, many thin boards (laminations) are glued into one deep member; a knot in one lamination is bridged by the sound wood next to it.</li>
+    <li>The beam's strength is now an average over several laminations: the spread shrinks, and the 5th-percentile (characteristic) strength rises even though the mean stays the same.</li>
+    <li>Cross-laminated timber (CLT) glues layers at right angles: each layer restrains the swelling of its neighbours, and the panel works as a wall or a floor slab spanning in two directions.</li>
+  </ol>
+</div>
+<h2>From Hetzer's arches (1906) to timber towers</h2>
+<p>The carpenter Otto Hetzer of Weimar patented a straight beam glued from boards in 1901, and in 1906 the patent that made the method famous: curved members glued from bent laminations, which let him build wide arched halls with casein glue. By 1922 glued laminated timber (glulam) had been used in at least 14 countries. Plywood-like products followed: laminated veneer lumber (LVL), built up from veneers about 3 mm thick peeled off the log with the grain of all layers running the same way, was brought to market as "Micro=Lam" by Arthur Troutner's company in 1971. Cross-laminated timber (CLT) grew out of research by Gerhard Schickhofer in Graz, Austria, whose doctoral work was presented in 1994; the first approvals came in 1998, and the European product standard EN 16351 in 2015. Today glulam frames with CLT floors and walls carry buildings of ten storeys and more, and the same products appear in roofs of sports halls, bridges and schools. The page on <a href="../../12-sustainability/embodied-carbon/index.html">embodied carbon</a> compares such frames with steel and concrete.</p>
+<h2>Why the 5th percentile matters</h2>
+<p>Design does not use the average strength of a timber product, but its characteristic strength: the value that only 5 % of pieces fall below (see the page on <a href="../../01-forces-loads/load-combinations/index.html">load combinations</a> for how this value enters a design with safety factors). For sawn softwood that is the number in the strength class: C24 in the European standard EN 338 means a characteristic bending strength of 24 MPa (about 3,500 psi). Because the characteristic value sits well below the mean, a material with a wide spread wastes much of its average strength.</p>
+$$ f_k \approx f_{mean}\,(1 - 1.645\,V) $$
+<span class="fx"><b>In words:</b> for a bell-shaped spread, the value that only 1 piece in 20 falls below lies 1.645 standard deviations under the mean. Written with the coefficient of variation (the spread as a fraction of the mean), the characteristic strength is the mean scaled down by a factor that grows with the spread: with $V = 0.25$ you may count on only about 59 % of the mean, with $V = 0.11$ on about 82 %. Timber strengths are skewed, so codes fit a lognormal curve; the lab simply counts the weakest 5 % of its beams.<span class="sym">$f_k$ — characteristic strength, the 5th percentile (MPa); $f_{mean}$ — mean strength (MPa); $V$ — coefficient of variation, standard deviation divided by the mean (no unit)</span></span>
+<p>The spread is the point where engineered timber wins. The Probabilistic Model Code of the Joint Committee on Structural Safety (JCSS) gives a coefficient of variation of about 0.25 for the bending strength of European sawn softwood and about 0.15 for glulam. The beam does not have to be stronger on average to be stronger in design.</p>
+$$ V_{beam} \approx \frac{V_{lam}}{\sqrt{n_{eff}}}, \qquad n_{eff} = \frac{\left(\sum_i w_i\right)^2}{\sum_i w_i^2} $$
+<span class="fx"><b>In words:</b> averaging independent pieces divides the spread by the square root of how many you average. In a bent beam the laminations do not count equally: the outer ones, far from the <a href="../../03-beams-columns-trusses/bending-stress/index.html">neutral axis</a>, carry most of the bending, so the average is weighted and the effective number of laminations is smaller than the real number. Ten laminations behave like fewer than six independent ones.<span class="sym">$V_{beam}$ — coefficient of variation of the beam strength; $V_{lam}$ — that of a single lamination; $w_i$ — weight of lamination $i$, its share of the section's bending stiffness; $n_{eff}$ — effective number of laminations</span></span>
+<h2>Glulam, LVL and CLT</h2>
+<p><b>Glulam</b> is made of boards, typically a few centimetres thick, that are dried, strength-graded, finger-jointed end to end into long laminations and glued face to face with the grain all along the member. Because it is glued, a member can be as long as transport allows, deep enough for long spans, tapered or curved; the strongest laminations can be put in the outer zones where the bending stress is highest. <b>LVL</b> takes this further: with veneers only millimetres thick, every defect is spread very thin, and the product is stiffer and stronger than glulam, used for headers, beams, flanges of I-joists and columns. <b>CLT</b> glues an odd number of board layers (3, 5, 7) with the grain of each layer at right angles to the next. Wood swells and shrinks strongly across the grain but hardly along it (see <a href="../../02-materials/timber/index.html">timber</a>), so the cross layers lock each other: a CLT panel stays nearly flat and dimensionally stable, carries load in both directions and can be a wall, a floor or a roof plate.</p>
+<div class="callout"><b>Pitfalls</b>Engineered timber is still wood: kept wet, it swells, loses strength and can rot, and most structural glues and products are made for dry, protected use (service classes 1 and 2), not for exposed outdoor members without detailing and protection. Gluing narrows the spread of strength, it does not remove the weakness across the grain, which is why large curved or notched glulam members need checks for splitting. And fire: thick timber chars at a fairly steady rate and keeps a load-bearing core, but the connections and the glue lines need their own fire design.</div>
+<p><b>About the model.</b> A teaching toy, not a grading rule. Each lamination (or the single piece of a sawn beam) gets a clear-wood strength drawn from a lognormal spread (median 52 MPa, 12 % scatter) and a random number of knots in the 1 m long zone of highest bending moment (a Poisson count with the set mean); each knot takes away a random 5–40 % of the cross-section, and the largest knot reduces the strength by the factor $(1 - k_{max})^{1.4}$. A laminated beam's strength is the average of its laminations weighted by their share of the bending stiffness. With 2 knots per metre the sawn beams come out with a mean of about 36 MPa, a coefficient of variation of about 0.27 and a 5th percentile near 24.6 MPa, close to the C24 class (the parameters were chosen to land there). Grading, finger joints, glue lines, the size effect and the real failure process (the outermost tension lamination cracks first) are not modelled. Real timber members are designed by a licensed engineer to the local code with the product's declared strength class and safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 10 laminations, 2 knots per metre. The sawn beams (orange) average 36.0 MPa with a coefficient of variation (CoV) of 0.27; the glued beams (blue) average 35.9 MPa, almost the same, but with a CoV of 0.11. The 5th percentile rises from 24.6 to 29.4 MPa.</li>
+  <li>Set 1 lamination: the blue beams become a second batch of sawn beams (CoV 0.27, 5th percentile 23.6 MPa) and the effective number of laminations reads 1.0. At 4 laminations the CoV is already down to 0.17 and the 5th percentile up to 27.1 MPa. At 20 it reaches 31.1 MPa: each extra lamination helps less, as the square root in the formula says.</li>
+  <li>At 10 laminations the effective number reads 5.7, not 10: the inner laminations near the neutral axis hardly count in bending. Check the formula: $0.27 / \sqrt{5.7} = 0.113$, close to the CoV of 0.11 the lab measures.</li>
+  <li>Set 5 knots per metre: both means fall to about 30 MPa, because nearly every piece now has a large knot somewhere. Set 0 knots: only the 12 % clear-wood scatter is left (sawn CoV 0.12), and gluing narrows it to 0.05. Press ▶ to watch a batch of 400 beams being built and tested one by one.</li>
+</ul></div>
+<div class="refs">References: Joint Committee on Structural Safety, "JCSS Probabilistic Model Code", part 3, properties of timber (tables for European softwood and glued laminated timber); EN 338, "Structural timber: strength classes"; EN 14080, "Timber structures: glued laminated timber and glued solid timber"; EN 16351, "Timber structures: cross laminated timber" (2015); Forest Products Laboratory, "Wood Handbook: Wood as an Engineering Material" (USDA, 2021), chapters on structural composite lumber and glued structural members; Wood Solutions (Australia), "History of glued laminated timber"; Swedish Wood, "Glulam Handbook"; FPInnovations, "CLT Handbook" (2011 and later editions).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="viz"><canvas id="c2"></canvas></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- seeded batches of sawn and laminated beams: knots in the high-moment zone, weighted lamination average ----
+const NB = 400, F50 = 52, SC = 0.12, KLO = 0.05, KHI = 0.4, KEXP = 1.4, BIN = 2;
+let seed = 7, shown = NB, SAWN = [], LAM = [], last = null, WSTAT = { neff: 1 };
+function lamination(R, lam) {
+  const nk = lam > 0 ? R.poisson(lam) : 0, knots = [];
+  for (let k = 0; k < nk; k++) knots.push({ x: R.u(), r: KLO + (KHI - KLO) * R.u(), y: R.u() });
+  const kmax = knots.reduce((m, k) => Math.max(m, k.r), 0), fc = F50 * Math.exp(SC * R.n());
+  return { f: fc * Math.pow(1 - kmax, KEXP), knots };
+}
+function weights(n) {   // share of the bending stiffness of each lamination (depth 1, thickness 1/n)
+  const t = 1 / n, w = L.range(n).map((i) => { const y = -0.5 + t * (i + 0.5); return t * t * t / 12 + t * y * y; });
+  const s = L.sum(w); return w.map((v) => v / s);
+}
+function beam(R, n, lam, w) {
+  const ls = L.range(n).map(() => lamination(R, lam));
+  return { f: L.sum(ls.map((l, i) => w[i] * l.f)), ls };
+}
+const stats = (arr) => { const f = arr.map((b) => b.f), s = f.slice().sort((a, b) => a - b), m = L.mean(f), sd = L.std(f);
+  return { m, V: sd / m, k: L.quantile(s, 0.05), n: f.length }; };
+function init() {
+  const n = ui.v.n, lam = ui.v.lam, w = weights(n), R1 = L.Random(seed), R2 = L.Random(seed + 1000);
+  SAWN = L.range(NB).map(() => beam(R1, 1, lam, [1]));
+  LAM = L.range(NB).map(() => beam(R2, n, lam, w));
+  WSTAT = { neff: 1 / L.sum(w.map((v) => v * v)) };
+  shown = NB;
+}
+const P = new L.Plot("#c", { height: 290, xlim: [0, 72], ylim: [0, 1], pad: { l: 46, b: 36, r: 12, t: 14 } });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 4], ylim: [-0.2, 1.35], pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  n: { label: "laminations in the glued beam", min: 1, max: 20, step: 1, value: 10 },
+  lam: { label: "knots per metre (mean)", min: 0, max: 5, step: 0.5, value: 2, fmt: (v) => v.toFixed(1) },
+  btns: { type: "buttons", items: [{ label: "▶ Build and test 400 beams", primary: true, id: "play" },
+    { label: "New batch (new seed)", onClick: () => { seed += 1; init(); draw(); } }] },
+}, () => { init(); draw(); });
+function hist(arr, k) { const c = new Array(Math.ceil(72 / BIN)).fill(0); for (let i = 0; i < k; i++) c[Math.min(c.length - 1, Math.floor(arr[i].f / BIN))]++; return c; }
+function draw() {
+  const k = Math.max(1, Math.min(NB, Math.round(shown))), hs = hist(SAWN, k), hl = hist(LAM, k), ink = L.col("ink");
+  const xs = hs.map((_, i) => (i + 0.5) * BIN), ymax = Math.max(10, ...hs.map((v, i) => Math.max(v, hl[i]))) * 1.2;
+  P.setLimits([0, 72], [0, ymax]);
+  P.clear().axes({ xlabel: "bending strength of a beam (MPa)", ylabel: "beams per 2 MPa" });
+  P.bars(xs, hs, BIN * 0.9, { color: L.col("s2"), alpha: 0.45 });
+  P.bars(xs, hl, BIN * 0.9, { color: L.col("s1"), alpha: 0.45 });
+  const step = (c) => { const pts = [[0, 0]]; c.forEach((v, i) => { pts.push([i * BIN, v], [(i + 1) * BIN, v]); }); pts.push([c.length * BIN, 0]); return pts; };
+  P.polyline(step(hs), { color: L.col("s2"), width: 1.8 }); P.polyline(step(hl), { color: L.col("s1"), width: 1.8 });
+  const S = stats(SAWN.slice(0, k)), G = stats(LAM.slice(0, k));
+  if (k >= 40) {
+    P.vline(S.k, { color: L.col("s2"), width: 2, dash: [5, 4] }); P.vline(G.k, { color: L.col("s1"), width: 2, dash: [5, 4] });
+    P.text("5 %: " + S.k.toFixed(1), S.k - 0.6, ymax * 0.93, { size: 11.5, weight: 700, color: L.col("s2"), align: "right" });
+    P.text("5 %: " + G.k.toFixed(1), G.k + 0.6, ymax * 0.84, { size: 11.5, weight: 700, color: L.col("s1"), align: "left" });
+  }
+  P.text(k + " of " + NB + " beams tested", 71, ymax * 0.97, { size: 11, color: L.col("ink2"), align: "right", baseline: "top" });
+  // ---- the latest laminated beam in elevation: laminations shaded by strength, knots as ellipses ----
+  const b = LAM[k - 1], n = b.ls.length, h = 1 / n, fmin = 15, fmax = 65;
+  P2.clear();
+  P2.rect(1.5, -0.12, 2.5, 1.07, { color: L.col("s4"), alpha: 0.12, stroke: L.col("ink2"), width: 1, dash: [4, 3] });
+  P2.text("zone of highest moment (1 m)", 2, 1.12, { size: 11, color: L.col("ink2"), baseline: "bottom" });
+  b.ls.forEach((l, i) => {
+    const y0 = 1 - (i + 1) * h, t = L.clamp((l.f - fmin) / (fmax - fmin), 0, 1);
+    P2.rect(0.1, y0, 3.9, y0 + h, { fill: L.rgbStr(L.seq(t), 0.75), alpha: 1, stroke: L.col("surface"), width: n > 12 ? 0.6 : 1.2 });
+    l.knots.forEach((kn) => { const cx = 1.5 + kn.x, cy = y0 + h * 0.5, rx = kn.r * 0.18, ry = Math.min(h * 0.45, kn.r * 0.9 * h + 0.01);
+      const c = P2.ctx; c.beginPath(); c.ellipse(P2.X(cx), P2.Y(cy), P2.sx(rx), Math.abs(P2.sy(ry)), 0, 0, 2 * Math.PI); c.fillStyle = L.col("s6"); c.fill(); });
+    if (Math.abs(P2.sy(h)) >= 12.5) P2.text(l.f.toFixed(0) + " MPa", 0.2, y0 + h / 2, { size: 10.5, color: ink, align: "left", baseline: "middle" });
+  });
+  P2.text("beam " + k + ": " + b.f.toFixed(1) + " MPa (weighted average)", 3.85, -0.17, { size: 11.5, weight: 700, color: ink, align: "right", baseline: "bottom" });
+  L.readout("#ro", {
+    "sawn: mean · CoV": S.m.toFixed(1) + " MPa · " + S.V.toFixed(2), "sawn: 5th percentile": S.k.toFixed(1) + " MPa",
+    "glued: mean · CoV": G.m.toFixed(1) + " MPa · " + G.V.toFixed(2), "glued: 5th percentile": G.k.toFixed(1) + " MPa",
+    "effective laminations": WSTAT.neff.toFixed(1),
+  });
+}
+P.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "sawn beams (one piece)", color: L.col("s2"), kind: "box" }, { label: "glued laminated beams", color: L.col("s1"), kind: "box" },
+  { label: "5th percentile", color: L.col("ink2"), kind: "dash" }, { label: "knot", color: L.col("s6"), kind: "dot" }]);
+const loop = L.loop((dt) => { shown = Math.min(NB, shown + 90 * dt); draw(); if (shown >= NB) return false; });
+L.playButton(ui.els.play, loop, ["▶ Build and test 400 beams", "⏸ Pause"]);
+ui.els.play.addEventListener("click", () => { if (shown >= NB) shown = 1; }, true);
+
+// ---- mechanism flow: boards, a sawn beam, gluing, bridging, the narrowed spread, CLT ----
+(() => {
+  const R = L.Random(11), N = 6, w = weights(N), lams = L.range(N).map(() => lamination(R, 2));
+  lams[1].knots = [{ x: 0.45, r: 0.36, y: 0.5 }]; lams[1].f = F50 * Math.pow(1 - 0.36, KEXP);   // one bad knot for the story
+  const fb = L.sum(lams.map((l, i) => w[i] * l.f)), fsawn = lams[1].f;
+  const RS = L.Random(seed), RL = L.Random(seed + 1000), w10 = weights(10);
+  const S = stats(L.range(NB).map(() => beam(RS, 1, 2, [1]))), G = stats(L.range(NB).map(() => beam(RL, 10, 2, w10)));
+  const hS = [], hG = []; { const a = L.Random(seed), b = L.Random(seed + 1000); const s = L.range(NB).map(() => beam(a, 1, 2, [1]).f), g = L.range(NB).map(() => beam(b, 10, 2, w10).f);
+    for (let i = 0; i < 16; i++) { hS.push(s.filter((v) => v >= i * 4.5 && v < (i + 1) * 4.5).length); hG.push(g.filter((v) => v >= i * 4.5 && v < (i + 1) * 4.5).length); } }
+  const board = (g, x, y, w_, h, l, o = {}) => {
+    g.box(x, y, w_, h, { fill: g.a("s4", o.dim ? 0.1 : 0.28), stroke: g.c(o.hl ? "s8" : "s4") });
+    l.knots.forEach((k) => { g.ctx.beginPath(); g.ctx.ellipse(x + w_ * (0.15 + 0.7 * k.x), y + h / 2, w_ * k.r * 0.05 + 3, h * Math.min(0.45, k.r * 1.1), 0, 0, 2 * Math.PI); g.ctx.fillStyle = g.c("s6"); g.ctx.fill(); });
+    if (o.label) g.text(x + w_ + 8, y + h / 2, o.label, { size: 11.5, color: "ink", base: "middle", align: "left" });
+  };
+  const steps = [
+    { how: 0, title: "Boards from a log", dur: 4, text: "Six boards sawn from the same logs. Each has its own knots (dark green), so their strengths range from " + Math.min(...lams.map((l) => l.f)).toFixed(0) + " to " + Math.max(...lams.map((l) => l.f)).toFixed(0) + " MPa.",
+      draw(g, p) { const bw = g.W * 0.55, bh = Math.min(26, g.H * 0.08), x = g.W * 0.12; lams.forEach((l, i) => { const a = g.seg(p, i * 0.1, i * 0.1 + 0.4);
+        g.ctx.globalAlpha = a; board(g, x, g.H * 0.12 + i * (bh + 12), bw, bh, l, { label: l.f.toFixed(1) + " MPa" }); g.ctx.globalAlpha = 1; }); } },
+    { how: 1, title: "A sawn beam breaks at its worst knot", dur: 4.5, text: "A beam that is one piece of wood with a large knot in its high-moment zone fails at " + fsawn.toFixed(1) + " MPa. In a batch of 400 sawn beams the weakest 5 % fall below " + S.k.toFixed(1) + " MPa.",
+      draw(g, p) { const x = g.W * 0.12, y = g.H * 0.3, bw = g.W * 0.7, bh = g.H * 0.26; board(g, x, y, bw, bh, lams[1]);
+        g.arrow(x + bw * 0.5, y - 48, x + bw * 0.5, y - 4, { p: g.seg(p, 0, 0.4), color: "s8", lw: 3 });
+        g.line([[x + 4, y + bh + 10], [x - 6, y + bh + 26], [x + 14, y + bh + 26]], { color: "ink2", lw: 1.5, close: true }); g.line([[x + bw - 4, y + bh + 10], [x + bw - 14, y + bh + 26], [x + bw + 6, y + bh + 26]], { color: "ink2", lw: 1.5, close: true });
+        const u = g.seg(p, 0.45, 0.8); if (u > 0) g.line([[x + bw * 0.465, y + bh], [x + bw * 0.47, y + bh - bh * 0.5 * u], [x + bw * 0.455, y + bh - bh * 0.8 * u]], { color: "s8", lw: 3 });
+        g.chip(g.W * 0.5, g.H * 0.82, "fails at " + fsawn.toFixed(1) + " MPa", { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 2, title: "Glue the boards into one beam", dur: 4, text: "The same six boards are glued face to face. The bad board now sits second from the top, with sound wood above and below it.",
+      draw(g, p) { const bw = g.W * 0.6, x = g.W * 0.12, u = g.seg(p, 0, 0.8), bh = g.H * 0.09, gap = L.lerp(14, 0, u);
+        lams.forEach((l, i) => board(g, x, g.H * 0.16 + i * (bh + gap), bw, bh, l, { hl: i === 1, label: u > 0.9 ? l.f.toFixed(0) + " MPa" : "" }));
+        g.chip(x + bw / 2, g.H * 0.09, "glue lines", { tone: "s3", alpha: g.seg(p, 0.75, 1) }); } },
+    { how: 2, title: "Neighbours bridge the knot", dur: 4.5, text: "Bending loads the outer laminations most. Weighted by their share of the bending stiffness, the six boards give the beam " + fb.toFixed(1) + " MPa, well above the " + fsawn.toFixed(1) + " MPa of the bad board alone.",
+      draw(g, p) { const bw = g.W * 0.5, x = g.W * 0.1, bh = g.H * 0.09; lams.forEach((l, i) => { board(g, x, g.H * 0.14 + i * bh, bw, bh, l, { hl: i === 1 });
+        const ww = w[i] * g.W * 0.7 * g.seg(p, 0.1, 0.6); g.box(x + bw + 14, g.H * 0.14 + i * bh + 3, ww, bh - 6, { tone: "s1" }); });
+        g.text(x + bw + 14, g.H * 0.1, "share of the bending", { size: 11, color: "ink2", align: "left" });
+        g.chip(g.W * 0.5, g.H * 0.86, "beam: " + fb.toFixed(1) + " MPa", { tone: "s1", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "Averaging narrows the spread", dur: 5, text: "400 beams each way, 2 knots per metre: sawn beams have a CoV of " + S.V.toFixed(2) + " and a 5th percentile of " + S.k.toFixed(1) + " MPa; 10-lamination beams a CoV of " + G.V.toFixed(2) + " and " + G.k.toFixed(1) + " MPa, with almost the same mean.",
+      draw(g, p) { const x = g.W * 0.08, w_ = g.W * 0.84, h = g.H * 0.3; const u = g.seg(p, 0, 0.5), v = g.seg(p, 0.4, 0.9);
+        g.bars(x, g.H * 0.1, w_, h, hS.map((c) => c * u), { tone: "s2" }); g.text(x, g.H * 0.07, "sawn: 5 % below " + S.k.toFixed(1) + " MPa", { size: 11.5, color: "ink", align: "left" });
+        g.bars(x, g.H * 0.56, w_, h, hG.map((c) => c * v), { tone: "s1" }); g.text(x, g.H * 0.53, "glued, 10 laminations: 5 % below " + G.k.toFixed(1) + " MPa", { size: 11.5, color: "ink", align: "left" });
+        g.text(x + w_, g.H * 0.95, "0 → 72 MPa", { size: 11, color: "ink2", align: "right" }); } },
+    { how: 4, title: "CLT: layers at right angles", dur: 4.5, text: "In a cross-laminated panel the grain of each layer is turned 90°. Wood swells across its grain but hardly along it, so every layer is held by its neighbours, and the panel can span both ways as a floor or stand as a wall.",
+      draw(g, p) { const cx = g.W * 0.5, cy = g.H * 0.5, W = g.W * 0.5, H = g.H * 0.16, ctx = g.ctx;
+        [0, 1, 2].forEach((i) => { const y = cy - 1.5 * H + i * H, a = g.seg(p, i * 0.15, i * 0.15 + 0.4); ctx.globalAlpha = a; g.box(cx - W / 2, y, W, H - 4, { fill: g.a("s4", 0.25), stroke: g.c("s4") });
+          ctx.strokeStyle = g.c("s4"); ctx.lineWidth = 1; if (i % 2 === 0) for (let yy = y + 6; yy < y + H - 6; yy += 6) { ctx.beginPath(); ctx.moveTo(cx - W / 2 + 4, yy); ctx.lineTo(cx + W / 2 - 4, yy); ctx.stroke(); }
+          else for (let xx = cx - W / 2 + 8; xx < cx + W / 2 - 4; xx += 8) { ctx.beginPath(); ctx.moveTo(xx, y + 3); ctx.lineTo(xx, y + H - 7); ctx.stroke(); } ctx.globalAlpha = 1; });
+        const u = g.seg(p, 0.6, 1); g.arrow(cx - W / 2 - 46, cy, cx - W / 2 - 6, cy, { p: u, color: "s3", lw: 2.5 }); g.arrow(cx + W / 2 + 46, cy, cx + W / 2 + 6, cy, { p: u, color: "s3", lw: 2.5 });
+        g.chip(cx, g.H * 0.88, "cross layers restrain the swelling", { tone: "s3", alpha: u }); } },
+  ];
+  L.flow({ title: "Watch knots being averaged out", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>
