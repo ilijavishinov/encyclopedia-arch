@@ -9,17 +9,17 @@
   const G = (names, def, slug) => out.push({ names: names.split("|"), def, slug: slug || "" });
 
   G("load path", "The chain of members (slab, beam, column or wall, footing) that carries a load from where it lands down into the ground; every link must be present and strong enough.", "load-paths");
-  G("dead load|permanent load|permanent action", "The weight that is always there: the structure itself, floor screeds, finishes, ceilings and fixed services, usually given in kN/m².", "load-paths");
+  G("dead load|permanent load|permanent action", "The weight that is always there: the structure itself, floor screeds, finishes, ceilings and fixed services, usually given in kN/m².", "dead-loads");
   G("live load|imposed load|variable load", "Load that comes and goes, such as people, furniture and stored goods; codes give it as a uniform pressure for each type of use.", "load-paths");
   G("footing|pad footing|spread footing", "The widened base of a column or wall that spreads its force over enough ground for the soil to carry it safely.", "load-paths");
   G("progressive collapse", "A chain reaction in which the failure of one member overloads its neighbours, which fail in turn, so a local failure brings down a large part of a building.", "load-paths");
   G("support reaction|reaction force", "The force a support exerts back on a structure to hold it in place; it is found from the equilibrium of the structure.", "equilibrium");
   G("free-body diagram|free body diagram", "A sketch of one piece of a structure cut free from everything it touches, with all the forces acting on it drawn in, used to apply the equilibrium equations.", "equilibrium");
   G("static equilibrium", "The state of a body at rest: all forces on it add up to zero and all their turning effects (moments) about any point add up to zero.", "equilibrium");
-  G("lever arm|moment arm", "The perpendicular distance from a point to the line of a force; the force times the lever arm is the force's moment (turning effect) about that point.", "equilibrium");
-  G("pinned support|pin support", "A support that stops a structure from moving in any direction but lets it rotate, so it provides a vertical and a horizontal reaction.", "equilibrium");
-  G("roller support", "A support that stops movement only at right angles to its surface and lets the structure slide and rotate, so it provides a single reaction.", "equilibrium");
-  G("statically indeterminate|statically determinate", "A structure is statically determinate when equilibrium alone gives all its support and member forces; if it has more unknowns than equations it is indeterminate and the stiffness of its members also matters.", "equilibrium");
+  G("lever arm|moment arm", "The perpendicular distance from a point to the line of a force; the force times the lever arm is the force's moment (turning effect) about that point.", "forces-moments");
+  G("pinned support|pin support", "A support that stops a structure from moving in any direction but lets it rotate, so it provides a vertical and a horizontal reaction.", "supports-determinacy");
+  G("roller support", "A support that stops movement only at right angles to its surface and lets the structure slide and rotate, so it provides a single reaction.", "supports-determinacy");
+  G("statically indeterminate|statically determinate", "A structure is statically determinate when equilibrium alone gives all its support and member forces; if it has more unknowns than equations it is indeterminate and the stiffness of its members also matters.", "supports-determinacy");
   G("cantilever", "A beam or slab supported at one end only, like a balcony or a diving board; the support must resist both the load and its turning effect.", "equilibrium");
   G("tributary area", "The patch of floor nearest to a beam or column, reaching halfway to its neighbours, whose load that member collects.", "tributary-load-takedown");
   G("load takedown", "Adding up the loads on a column or wall floor by floor, from the roof down to the foundation, to find the force at every level.", "tributary-load-takedown");
@@ -80,7 +80,7 @@
   G("Pratt truss|Howe truss|Warren truss", "Classic truss patterns of the 1840s: Pratt diagonals slope down to the middle and are in tension, Howe diagonals the other way and in compression, Warren is a zig-zag without verticals.", "truss-method-of-joints");
   G("funicular|funicular shape", "The shape a hanging cable or chain takes under a given set of loads; it carries them in pure tension, and turned upside down in pure compression.", "funicular-shapes");
   G("catenary", "The curve of a chain or cable hanging under its own weight; inverted, the ideal shape of an arch carrying only its own weight.", "funicular-shapes");
-  G("force polygon|force diagram", "A drawing in which forces are laid end to end as arrows to scale; if the polygon closes, the forces are in balance.", "funicular-shapes");
+  G("force polygon|force diagram", "A drawing in which forces are laid end to end as arrows to scale; if the polygon closes, the forces are in balance.", "graphic-statics");
   G("horizontal thrust", "The outward horizontal push of an arch or vault on its supports (or the inward pull of a hanging cable), which abutments, buttresses or ties must resist.", "arches-thrust-line");
   G("line of thrust|thrust line", "The path of the resultant compressive force through a masonry arch, joint by joint; the arch can stand while one such line fits inside its thickness.", "arches-thrust-line");
   G("voussoir", "One of the wedge-shaped stones or bricks that make up an arch.", "arches-thrust-line");
@@ -237,7 +237,7 @@
   G("pointed arch|equilateral arch", "An arch made of two arcs meeting at a point at the crown; taller than a semicircle of the same span, so it pushes outwards less.", "gothic-structure");
   G("rib vault|ribbed vault", "A stone vault built on a frame of arched ribs that cross each bay, with thin panels (webs) filling the spaces between them.", "gothic-structure");
   G("nave", "The main, central space of a church, usually taller than the aisles on either side.", "gothic-structure");
-  G("middle third|kern", "The central third of a base or joint: if the resultant of the forces passes through it, the whole joint stays in compression and no crack opens.", "gothic-structure");
+  G("middle third|kern", "The central third of a base or joint: if the resultant of the forces passes through it, the whole joint stays in compression and no crack opens.", "toppling-sliding");
   G("floor area ratio|FAR|plot ratio|floor space index|FSI", "The total gross floor area of all storeys of the buildings on a plot divided by the area of the plot.", "density-far");
   G("ground space index|GSI|site coverage", "The share of a plot covered by buildings: their footprint divided by the plot area.", "density-far");
   G("open space ratio|OSR", "The unbuilt ground on a plot per square metre of floor area; the same floor area ratio can leave very different amounts.", "density-far");
@@ -271,6 +271,33 @@
   G("limit state|limit state design", "A condition beyond which a structure no longer does its job (collapse, or too much deflection or cracking); limit state design checks each one with partial factors.", "load-combinations");
   G("design point", "In reliability analysis, the most likely combination of load and resistance at which failure occurs.", "load-combinations");
   G("allowable stress design|working stress design", "The older design method that keeps stresses under working loads below the strength divided by one overall factor of safety.", "load-combinations");
+
+  G("resultant|resultant force", "The single force that has the same effect as several forces acting together: their arrows added head to tail.", "forces-moments");
+  G("triangle of forces|force triangle", "Three forces holding a point in balance, drawn head to tail to scale: they close a triangle, whose sides give the unknown sizes.", "forces-moments");
+  G("parallelogram of forces", "Two forces at a point act like one force along the diagonal of the parallelogram they span (Stevin, Newton, Varignon).", "forces-moments");
+  G("Varignon's theorem", "The moment of a resultant about any point equals the sum of the moments of the forces it replaces (Varignon, 1687).", "forces-moments");
+  G("force component|components of a force", "One of the two parts, usually horizontal and vertical, that a force is split into; together they have the same effect as the force.", "forces-moments");
+
+  G("fixed support|fixed end|encastré support", "A support that stops a member sliding in both directions and turning: it gives two reaction forces and a reaction moment, like a cantilever built into a wall.", "supports-determinacy");
+  G("degree of indeterminacy|redundant restraint|degree of static indeterminacy", "How many more unknown forces a structure has than equilibrium equations; each one is a spare restraint that can only be found with the members' stiffness.", "supports-determinacy");
+  G("internal hinge|internal pin", "A joint inside a structure that passes forces between two pieces but no moment, so each piece can turn relative to the other.", "supports-determinacy");
+  G("geometric instability|geometrically unstable", "A structure that can move although it has enough reactions by count, because they are badly arranged: all parallel, or all passing through one point.", "supports-determinacy");
+
+  G("eccentricity|eccentric load", "How far a force, or the resultant of several, acts from the centre of a base or cross-section; it adds a moment that tilts the pressure or stress.", "toppling-sliding");
+  G("coefficient of friction|friction coefficient", "The ratio of the largest sideways force two surfaces can transmit to the force pressing them together, often 0.5 to 0.7 for masonry or concrete on a rough base.", "toppling-sliding");
+  G("restoring moment|stabilising moment|stabilizing moment", "The moment of a body's own weight about the edge it could tip over, which resists overturning.", "toppling-sliding");
+
+  G("graphic statics", "Solving the forces in a structure by drawing them to scale (force polygons and funicular polygons) instead of by calculation; founded as a method by Karl Culmann in 1866.", "graphic-statics");
+  G("Bow's notation", "Lettering the spaces between the lines of action of the forces, so that each force is named by the two spaces it separates (ab, bc …) and appears as the line ab in the force diagram (R. H. Bow, 1873).", "graphic-statics");
+  G("pole point|pole distance", "In graphic statics, the freely chosen point from which rays are drawn to the load line; its horizontal distance from the load line is the horizontal force H in the funicular polygon.", "graphic-statics");
+  G("closing line|closing string", "The line joining the two ends of a funicular polygon; drawn through the pole it splits the load line into the two support reactions.", "graphic-statics");
+  G("load line", "In a force polygon, the loads drawn end to end to scale, in the order they act along the structure.", "graphic-statics");
+  G("reciprocal figures|reciprocal diagram", "A truss and its force diagram drawn so that every bar in one is parallel to a line in the other (Maxwell, 1864; Cremona, 1872).", "graphic-statics");
+
+  G("unit weight|specific weight", "Weight per cubic metre of a material (kN/m³): density times gravity, about 25 kN/m³ for reinforced concrete and 4.2 kN/m³ for C24 softwood.", "dead-loads");
+  G("self-weight|self weight", "The weight of a structural member itself, part of the dead load: unit weight times volume.", "dead-loads");
+  G("screed|floor screed", "A layer of cement or anhydrite mortar laid on a slab to give a level surface for the finish, typically 40 to 75 mm thick and about 20 to 22 kN/m³.", "dead-loads");
+  G("superimposed dead load|SDL", "The permanent load added on top of the structure itself: screeds, finishes, ceilings, fixed services and permanent partitions.", "dead-loads");
 
   window.GLOSSARY = out;
 })();

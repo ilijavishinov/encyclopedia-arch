@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead loads</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="dead-loads">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A floor has to carry itself before it carries anyone. Slice out one square metre of a typical concrete office floor and weigh it: the 200 mm slab alone is half a tonne, the screed on top another hundred kilograms, and the ceiling, ducts and pipes hanging below add more. That weight is there every day for the life of the building, so engineers call it the dead load, or permanent action. Working it out is simple bookkeeping. Each layer weighs its unit weight (its weight per cubic metre) times its thickness, and the layers add up. The surprise for most people is the result: in a concrete building the floor's own weight is usually more than twice the weight of everyone and everything that will ever stand on it.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each layer weighs its unit weight times its thickness: 25 kN/m³ × 0.2 m of reinforced concrete is 5.0 kN on every square metre.</li>
+    <li>Add the other layers the same way (screed, floor finish), plus allowances for the ceiling and the services hung below.</li>
+    <li>The total is the characteristic dead load $g_k$, acting on every square metre of floor all the time.</li>
+    <li>Compare it with the imposed (live) load for the use: for a concrete office floor the dead load is more than twice the live load.</li>
+    <li>For design, both are multiplied by their partial factors and added; the dead load gets the smaller factor because it is known better.</li>
+  </ol>
+</div>
+<h2>Weighing a building on paper</h2>
+<p>Dead loads are as old as building: a stone vault that is too heavy for its walls falls down whatever stands on it. Modern codes turn the weighing into tables. Eurocode 1, EN 1991-1-1 (2002), gives nominal densities in its Annex A: 24 kN/m³ for normal-weight concrete, plus 1 kN/m³ for ordinary amounts of reinforcement; 19 to 23 kN/m³ for cement mortar and screed; 77 to 78.5 kN/m³ for steel; 4.2 kN/m³ for C24 softwood. The US standard ASCE 7 gives a commentary table of minimum design dead loads for common build-ups, in pounds per square foot. Engineers add up the layers of every floor, roof and wall, and the totals travel down the <a href="../../01-forces-loads/load-paths/index.html">load path</a> through the <a href="../../01-forces-loads/tributary-load-takedown/index.html">tributary areas</a> of beams and columns to the foundations.</p>
+$$ g_k = \sum_i \gamma_i \, t_i \; + \text{allowances} $$
+<span class="fx"><b>In words:</b> for each layer, multiply its unit weight by its thickness in metres. A cubic metre of material spread one metre thick weighs its full unit weight on each square metre; spread 0.05 m thick, one twentieth of it. Add all the layers, then add allowances for things that are not continuous layers, such as ceiling grids, ducts and pipes.<span class="sym">$g_k$ — characteristic dead load (kN/m²; 1 kN/m² ≈ 20.9 psf); $\gamma_i$ — unit weight of layer $i$ (kN/m³, density in kg/m³ times 9.81 ÷ 1000: 2500 kg/m³ is about 24.5 kN/m³); $t_i$ — its thickness (m)</span></span>
+<h2>Why the dead load matters so much</h2>
+<p>The imposed load on a floor depends on its use. EN 1991-1-1 gives ranges of 1.5 to 2.0 kN/m² for homes, 2.0 to 3.0 for offices and 3.0 to 5.0 for museums and areas open to crowds moving around; ASCE 7 uses 50 psf (about 2.4 kN/m²) for offices. A 200 mm concrete slab alone weighs 5.0 kN/m². That is why concrete buildings are heavy at the foundations, why long spans favour lighter floors (hollow-core planks, voided slabs, steel decks), and why timber floors can be thin. A cross-laminated timber slab of the same 200 mm weighs only 0.84 kN/m². On a timber floor, though, a 50 mm screed added for sound insulation weighs more than the slab itself.</p>
+$$ q_d = 1.35\, g_k + 1.5\, q_k $$
+<span class="fx"><b>In words:</b> for the strength check, Eurocode's usual combination (EN 1990, expression 6.10, with its recommended partial factors) multiplies the dead load by 1.35 and the imposed load by 1.5 and adds them. The dead load's factor is smaller because self-weight can be calculated well, while use can change. These are design-code coefficients: other combinations and national annexes change them, and ASCE 7 uses 1.2 D + 1.6 L. When weight helps, for instance against uplift or <a href="../../01-forces-loads/toppling-sliding/index.html">overturning</a>, the factor drops below 1 (see <a href="../../01-forces-loads/load-combinations/index.html">load combinations</a>).<span class="sym">$q_d$ — design load (kN/m²); $g_k$ — characteristic dead load (kN/m²); $q_k$ — characteristic imposed load (kN/m²)</span></span>
+<div class="callout"><b>Pitfalls</b>Screeds end up thicker than drawn: levelling an uneven slab or laying falls can add 20 to 30 mm, about half a kN/m². Finishes change over a building's life: stone or tiles on a thick mortar bed, a green roof or a raised access floor can double the superimposed load. Movable partitions count as imposed load in Eurocode, with an allowance of 0.5 to 1.2 kN/m² depending on their weight per metre. And wet concrete is about 1 kN/m³ heavier than hardened concrete, which matters for formwork.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Adding weight to an existing floor or roof (heavy tiles, thick screeds, a green roof, water tanks, plant, solar arrays) can overload it. This page explains how dead loads are counted; whether a structure can take more is for a structural engineer to check.</div>
+<p><b>About the model.</b> Layer weights are unit weight times thickness with the nominal values of EN 1991-1-1 Annex A: 25 kN/m³ for reinforced concrete, 19 kN/m³ for lightweight-aggregate concrete of density class LC1.8 with reinforcement, 4.2 kN/m³ for cross-laminated timber of C24 softwood, and 22 kN/m³ for cement screed. Finishes, ceilings and services are typical allowances: vinyl 0.05 kN/m², 22 mm hardwood 0.19, ceramic tile on a 13 mm mortar bed 0.77 (16 psf in the ASCE 7 commentary table), plasterboard 0.10 and a suspended grid ceiling 0.15. Real products vary: check the manufacturer's weights. The slab is solid; ribbed, hollow-core and composite slabs weigh less for the same depth. Real floors are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (200 mm reinforced concrete, 50 mm screed, vinyl, suspended ceiling, 0.3 kN/m² services) the dead load is 6.60 kN/m², 2.2 times the 3.0 kN/m² office load, and it makes up two thirds (66 %) of the design load of 13.41 kN/m².</li>
+  <li>Switch the slab to cross-laminated timber: the slab drops from 5.00 to 0.84 kN/m² and the floor to 2.44 kN/m², less than the office load. Now the 50 mm screed (1.10 kN/m²) is the heaviest layer.</li>
+  <li>Back to concrete, make the slab 300 mm: the dead load grows by 2.5 kN/m² to 9.10 kN/m², three times the office load.</li>
+  <li>Change the finish from vinyl to ceramic tile on a mortar bed: plus 0.72 kN/m², about a quarter of the whole office live load, just for the tiles.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-1:2002, "Eurocode 1: Actions on structures, Part 1-1: Densities, self-weight, imposed loads for buildings" (CEN), Annex A and Table 6.2; EN 1990:2002, "Eurocode: Basis of structural design" (CEN), expression 6.10 and Table A1.2(B); ASCE/SEI 7, "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (American Society of Civil Engineers), Commentary Table C3.1-1a; A. Bond and others, "How to Design Concrete Structures using Eurocode 2" (The Concrete Centre, 2006).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one square metre of floor, layer by layer: section drawing and stacked bars ----
+const SLABS = { rc: { name: "reinforced concrete", g: 25, tone: "s1" }, lwc: { name: "lightweight concrete", g: 19, tone: "s7" }, clt: { name: "cross-laminated timber", g: 4.2, tone: "s3" } };
+const FIN = { none: ["no finish", 0], vinyl: ["vinyl or linoleum", 0.05], wood: ["hardwood boards 22 mm", 0.19], tile: ["ceramic tile on mortar bed", 0.77] };
+const CEIL = { none: ["no ceiling", 0], board: ["plasterboard", 0.10], grid: ["suspended grid ceiling", 0.15] };
+const USE = { home: ["home (EN range 1.5–2.0)", 2.0], office: ["office (EN range 2.0–3.0)", 3.0], crowd: ["museum or open access area (EN 3.0–5.0)", 5.0] };
+const GS = 22;   // cement screed, kN/m³
+const P = new L.Plot("#c", { height: 360, xlim: [0, 10], ylim: [0, 10], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const opt = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v[0] + (v[1] ? " (" + v[1].toFixed(2) + " kN/m²)" : "")]));
+const ui = L.controls("#ctl", {
+  slab: { type: "select", label: "slab material", options: Object.fromEntries(Object.entries(SLABS).map(([k, v]) => [k, v.name + " (" + v.g + " kN/m³)"])), value: "rc" },
+  t: { label: "slab thickness", min: 100, max: 400, step: 10, value: 200, fmt: (v) => v + " mm" },
+  scr: { label: "cement screed (22 kN/m³)", min: 0, max: 100, step: 5, value: 50, fmt: (v) => v + " mm" },
+  fin: { type: "select", label: "floor finish", options: opt(FIN), value: "vinyl" },
+  ceil: { type: "select", label: "ceiling", options: opt(CEIL), value: "grid" },
+  srv: { label: "services allowance (ducts, pipes, cables)", min: 0, max: 1, step: 0.05, value: 0.3, fmt: (v) => v.toFixed(2) + " kN/m²" },
+  use: { type: "select", label: "compare with the imposed load of", options: Object.fromEntries(Object.entries(USE).map(([k, v]) => [k, v[0] + ": " + v[1].toFixed(1) + " kN/m²"])), value: "office" },
+  btns: { type: "buttons", items: [{ label: "▶ Build the floor layer by layer", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { shown = 5; draw(); });
+function layers(o = ui.v) {
+  const S = SLABS[o.slab];
+  return [   // in build order, bottom-up structure first
+    { key: "slab", name: "slab", txt: "slab " + o.t + " mm × " + S.g, g: S.g * o.t / 1000, tone: S.tone, mm: o.t },
+    { key: "scr", name: "screed", txt: "screed " + o.scr + " mm × " + GS, g: GS * o.scr / 1000, tone: "s4", mm: o.scr },
+    { key: "fin", name: "finish", txt: "finish", g: FIN[o.fin][1], tone: "s2", mm: o.fin === "none" ? 0 : o.fin === "tile" ? 32 : o.fin === "wood" ? 22 : 3 },
+    { key: "srv", name: "services", txt: "services", g: o.srv, tone: "s6", mm: null },
+    { key: "ceil", name: "ceiling", txt: "ceiling", g: CEIL[o.ceil][1], tone: "s5", mm: null },
+  ];
+}
+function totals(o = ui.v) { const ls = layers(o), G = L.sum(ls.map((l) => l.g)), Q = USE[o.use][1], qd = 1.35 * G + 1.5 * Q; return { ls, G, Q, qd, share: 1.35 * G / qd }; }
+let shown = 5, build = 0;
+function draw() {
+  const T = totals(), ink = L.col("ink"), ink2 = L.col("ink2"), on = (i) => i < shown;
+  P.clear();
+  // ---- section (left): finish on top, then screed, slab, services zone, ceiling ----
+  const s = 0.014, x0 = 0.25, x1 = 2.25; let y = 9.5, ly = 10;
+  const order = [2, 1, 0, 3, 4];
+  order.forEach((i) => {
+    const l = T.ls[i]; let hgt;
+    if (l.key === "srv") hgt = 1.1; else if (l.key === "ceil") hgt = l.g > 0 ? 0.22 : 0; else hgt = l.mm > 0 ? Math.max(0.12, l.mm * s) : 0;
+    if (hgt > 0 && on(i)) {
+      if (l.key === "srv") {
+        P.rect(x0, y - hgt, x1, y, { color: L.col("neutral"), alpha: 0.0, stroke: ink2, width: 1 });
+        if (l.g > 0) { P.rect(x0 + 0.15, y - 0.55, x0 + 0.95, y - 0.15, { color: L.col(l.tone), alpha: 0.35, stroke: L.col(l.tone), width: 1.2 });
+          [1.35, 1.65, 1.95].forEach((xc) => P.dot(xc, y - 0.35, { r: 4.5, color: L.col("surface"), stroke: L.col(l.tone) })); }
+        P.text("services zone (not to scale)", (x0 + x1) / 2, y - hgt + 0.18, { size: 10, color: ink2, align: "center" });
+      } else {
+        P.rect(x0, y - hgt, x1, y, { color: L.col(l.tone), alpha: 0.45, stroke: L.col(l.tone), width: 1.2 });
+        if (hgt > 0.5) P.text(l.name, (x0 + x1) / 2, y - hgt / 2, { size: 12, weight: 650, color: ink, align: "center", baseline: "middle" });
+      }
+      ly = Math.min(y - hgt / 2, ly - 0.42);   // keep the labels apart
+      P.line([x1, x1 + 0.1], [y - hgt / 2, ly], { color: ink2, width: 1 });
+      P.text(l.txt + " = " + l.g.toFixed(2), x1 + 0.14, ly, { size: 11, color: ink, align: "left", baseline: "middle" });
+    }
+    y -= hgt;
+  });
+  P.text("one square metre of floor, in section (loads in kN/m², unit weights in kN/m³)", 0.25, 0.25, { size: 10.5, color: ink2, align: "left" });
+  // ---- bars (right): dead load stacked by layer, imposed load beside it ----
+  const top = Math.max(T.G, T.Q, 1) * 1.18, Ys = (v) => 0.8 + v / top * 8.6, bx = [6.4, 7.7], qx = [8.4, 9.7];
+  P.line([6.2, 9.9], [0.8, 0.8], { color: ink2, width: 1 });
+  const step = top > 12 ? 4 : top > 6 ? 2 : 1;
+  for (let v = 0; v <= top; v += step) { P.line([6.2, 9.9], [Ys(v), Ys(v)], { color: L.col("grid"), width: 1 }); P.text(v + "", 6.12, Ys(v), { size: 10, color: ink2, align: "right", baseline: "middle" }); }
+  P.text("kN/m²", 6.12, 9.75, { size: 10, color: ink2, align: "right" });
+  let acc = 0; T.ls.forEach((l, i) => { if (!on(i) || l.g <= 0) return; P.rect(bx[0], Ys(acc), bx[1], Ys(acc + l.g), { color: L.col(l.tone), alpha: 0.75, stroke: L.col("surface"), width: 1 }); acc += l.g; });
+  P.text("G = " + acc.toFixed(2), (bx[0] + bx[1]) / 2, Ys(acc), { size: 12, weight: 700, color: ink, align: "center", dy: -10 });
+  P.rect(qx[0], Ys(0), qx[1], Ys(T.Q), { color: L.col("s8"), alpha: 0.35, stroke: L.col("s8"), width: 1.5, });
+  P.text("Q = " + T.Q.toFixed(1), (qx[0] + qx[1]) / 2, Ys(T.Q), { size: 12, weight: 700, color: L.col("s8"), align: "center", dy: -10 });
+  P.text("dead", (bx[0] + bx[1]) / 2, 0.45, { size: 11, color: ink2, align: "center" }); P.text("imposed", (qx[0] + qx[1]) / 2, 0.45, { size: 11, color: ink2, align: "center" });
+  L.readout("#ro", {
+    "dead load g_k": T.G.toFixed(2) + " kN/m² (" + (T.G * 20.885).toFixed(0) + " psf)", "dead ÷ imposed": (T.G / T.Q).toFixed(2) + " ×",
+    "design load 1.35 g_k + 1.5 q_k": T.qd.toFixed(2) + " kN/m²", "dead load's share of it": (100 * T.share).toFixed(0) + " %",
+    "mass per m²": (T.G * 1000 / 9.81).toFixed(0) + " kg",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "slab", color: L.col("s1"), kind: "box" }, { label: "screed", color: L.col("s4"), kind: "box" }, { label: "finish", color: L.col("s2"), kind: "box" },
+  { label: "services", color: L.col("s6"), kind: "box" }, { label: "ceiling", color: L.col("s5"), kind: "box" }, { label: "imposed load", color: L.col("s8"), kind: "box" }]);
+const loop = L.loop((dt) => { build = Math.min(5, build + dt / 0.9); shown = Math.floor(build); draw(); if (build >= 5) { build = 0; shown = 5; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Build the floor layer by layer", "⏸ Pause"]);
+function init() { shown = 5; build = 0; ui.set("slab", "rc", false); ui.set("t", 200, false); ui.set("scr", 50, false); ui.set("fin", "vinyl", false); ui.set("ceil", "grid", false); ui.set("srv", 0.3, false); ui.set("use", "office", false); }
+
+// ---- mechanism flow: weighing the starting floor ----
+(() => {
+  const T = totals({ slab: "rc", t: 200, scr: 50, fin: "vinyl", ceil: "grid", srv: 0.3, use: "office" });
+  const vals = T.ls.map((l) => l.g), names = ["slab 5.00", "screed 1.10", "vinyl 0.05", "services 0.30", "ceiling 0.15"], tones = T.ls.map((l) => l.tone);
+  const sec = (g, k, hl) => {   // a slice of floor on the left, layers 0..k-1 present
+    const x0 = g.W * 0.07, w = g.W * 0.36, yTop = g.H * 0.25, sc = g.H * 0.0015;
+    const hs = [200 * sc, 50 * sc, 6, 0, 0]; let y = yTop;
+    [2, 1, 0].forEach((i) => { if (i < k) g.box(x0, y, w, hs[i], { tone: tones[i], glow: hl === i ? 1 : 0, text: i === 0 ? "200 mm concrete" : "", size: 11.5 }); y += hs[i]; });
+    if (k > 3) { g.box(x0 + 12, y + 8, w * 0.35, 18, { tone: "s6", glow: hl === 3 ? 1 : 0 }); [0.6, 0.72, 0.84].forEach((f) => g.dot(x0 + w * f, y + 17, 6, { tone: "s6" })); }
+    if (k > 4) g.box(x0, y + 40, w, 8, { tone: "s5", glow: hl === 4 ? 1 : 0 });
+  };
+  const bars = (g, k, showQ) => {
+    const bx = g.W * 0.6, bw = g.W * 0.12, y0 = g.H * 0.88, sc = g.H * 0.105; let acc = 0;
+    for (let i = 0; i < k; i++) { const h = vals[i] * sc; g.ctx.fillStyle = g.c(tones[i]); g.ctx.fillRect(bx, y0 - (acc + vals[i]) * sc, bw, Math.max(1.5, h)); acc += vals[i]; }
+    g.line([[bx - 14, y0], [g.W * 0.95, y0]], { color: "ink2", lw: 1 });
+    if (k) g.text(bx + bw / 2, y0 - acc * sc - 12, "G = " + acc.toFixed(2), { size: 12.5, bold: true, color: "ink" });
+    if (showQ) { const qx = bx + bw + g.W * 0.08; g.ctx.globalAlpha = showQ; g.ctx.fillStyle = g.a("s8", 0.5); g.ctx.fillRect(qx, y0 - 3 * sc, bw, 3 * sc); g.ctx.globalAlpha = 1;
+      g.text(qx + bw / 2, y0 - 3 * sc - 12, "Q = 3.0", { size: 12.5, bold: true, color: "s8", alpha: showQ }); g.text(qx + bw / 2, y0 + 13, "office", { size: 11, color: "ink2", alpha: showQ }); }
+    g.text(bx + bw / 2, y0 + 13, "dead", { size: 11, color: "ink2" });
+  };
+  const steps = [
+    { how: 0, title: "The slab: unit weight × thickness", dur: 4, text: "Reinforced concrete weighs 25 kN/m³. A 200 mm slab is 0.2 m thick, so each square metre carries $25 \\times 0.2 = 5.0$ kN, about 510 kg.",
+      draw(g, p) { sec(g, 1, 0); bars(g, p > 0.4 ? 1 : 0); g.chip(g.W * 0.25, g.H * 0.08, "25 × 0.20 = 5.00 kN/m²", { tone: "s1", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 1, title: "Screed, finish, services, ceiling", dur: 5, text: "Add the 50 mm screed ($22 \\times 0.05 = 1.10$ kN/m²), the vinyl finish (0.05), an allowance of 0.30 for ducts and pipes and 0.15 for the suspended ceiling.",
+      draw(g, p) { const k = 1 + Math.min(4, Math.floor(g.seg(p, 0, 0.9) * 4.999)); sec(g, k, k - 1); bars(g, k); g.chip(g.W * 0.25, g.H * 0.08, names[k - 1] + " kN/m²", { tone: tones[k - 1] }); } },
+    { how: 2, title: "The total dead load", dur: 4, text: "Together: $5.00 + 1.10 + 0.05 + 0.30 + 0.15 = 6.60$ kN/m², about 670 kg on every square metre, there every day for the life of the building.",
+      draw(g, p) { sec(g, 5); bars(g, 5); g.chip(g.W * 0.25, g.H * 0.08, "g_k = 6.60 kN/m²", { tone: "ink", alpha: g.seg(p, 0.2, 0.6) }); } },
+    { how: 3, title: "Compare with the people", dur: 4, text: "An office floor is designed for an imposed load of up to 3.0 kN/m² (Eurocode range 2.0 to 3.0). The floor's own weight is 2.2 times that.",
+      draw(g, p) { sec(g, 5); bars(g, 5, g.seg(p, 0, 0.5)); g.chip(g.W * 0.25, g.H * 0.08, "6.60 ÷ 3.0 = 2.2 ×", { tone: "s8", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "Factor and add for design", dur: 5, text: "With Eurocode's recommended partial factors (design-code values): $1.35 \\times 6.60 + 1.5 \\times 3.0 = 8.91 + 4.50 = 13.41$ kN/m². Two thirds of the design load is the floor itself.",
+      draw(g, p) { sec(g, 5); bars(g, 5, 1); const u = g.seg(p, 0.1, 0.6);
+        g.chip(g.W * 0.25, g.H * 0.08, "1.35 × 6.60 + 1.5 × 3.0", { tone: "ink", alpha: u }); g.chip(g.W * 0.25, g.H * 0.08 + 28, "= 13.41 kN/m², 66 % dead", { tone: "s1", alpha: g.seg(p, 0.5, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch one square metre of floor being weighed", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphic statics: force and funicular polygons</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="graphic-statics">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Before calculators, engineers solved structures with a ruler, a set square and a pencil. A force is an arrow, so loads can be drawn end to end to scale; and a string hanging between two points under those loads takes a shape whose every segment is parallel to a line in that drawing. Draw the two figures side by side and they explain each other: the force drawing (the force polygon) gives the sizes of the forces, the shape drawing (the funicular polygon) gives where they act. Where the string's closing line, copied into the force drawing, cuts the line of loads, it splits the total load into the two support reactions. As a bonus, the depth of the string below its closing line is a picture of the beam's bending moment. The Eiffel Tower, Victorian roof trusses and Robert Maillart's concrete bridges were all designed from drawings like this.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Name the spaces between the lines of action of the forces with letters (Bow's notation): each force is named by the two spaces on either side of it, so the first load is ab.</li>
+    <li>Draw the loads end to end to scale, in order along the beam: the load line a, b, c, d.</li>
+    <li>Pick any point, the pole O, and draw a ray from it to every point of the load line.</li>
+    <li>In the beam drawing, draw the funicular polygon: in each space, a segment parallel to that space's ray, from one load's line of action to the next.</li>
+    <li>Join the two ends of the funicular with the closing line; copied through O, it cuts the load line at e and splits the total load into the reactions ea and de.</li>
+    <li>The vertical depth of the funicular below its closing line, times the pole distance H, is the bending moment at that point.</li>
+  </ol>
+</div>
+<h2>Varignon, Culmann, Maxwell and Bow</h2>
+<p>Pierre Varignon described the force polygon and the funicular polygon in his <i>Nouvelle mécanique ou statique</i>, published in 1725 after his death. As a design method, graphic statics was founded by Karl Culmann, professor at the new polytechnic in Zurich. His <i>Die graphische Statik</i> (1866) showed how to solve beams, trusses, arches and retaining walls by drawing. James Clerk Maxwell's paper "On reciprocal figures and diagrams of forces" (1864) proved that a pin-jointed truss and its force diagram are reciprocal figures: each line in one is parallel to a line in the other. Luigi Cremona turned this into a routine for trusses (1872), and Robert Henry Bow's lettering of spaces (in <i>The Economics of Construction in Relation to Framed Structures</i>, 1873) made the correspondence easy to read. Until computers took over in the 1960s and 1970s, the drawing board was where roofs and bridges were sized. Today graphic statics is having a revival in teaching and in form finding for vaults, shells and bridges, because it shows the flow of forces and the shape together. The hanging chains on the <a href="../../04-arches-cables-shells/funicular-shapes/index.html">funicular shapes</a> page and the thrust lines on the <a href="../../04-arches-cables-shells/arches-thrust-line/index.html">arches</a> page are the same drawing.</p>
+$$ \tan\alpha_i = \frac{V_i}{H} $$
+<span class="fx"><b>In words:</b> each ray in the force polygon runs from the pole to a point of the load line. Its horizontal length is the pole distance $H$ and its vertical length is the vertical force $V_i$ carried in that space, so its slope is $V_i/H$. The funicular segment in the same space has exactly that slope: a string carrying a horizontal pull $H$ and a vertical force $V_i$ points that way. From one segment to the next, the vertical force drops by the load in between, and the string kinks.<span class="sym">$\alpha_i$ — slope of the ray and of the funicular segment in space $i$; $V_i$ — vertical force in that segment (kN); $H$ — pole distance, the horizontal force in every segment (kN)</span></span>
+$$ M(x) = H \cdot y(x) $$
+<span class="fx"><b>In words:</b> Culmann's theorem. Measure, at any point along the beam, the vertical distance between the closing line and the funicular polygon; multiply by the pole distance; the result is the bending moment in the simply supported beam at that point. The funicular polygon is the bending moment diagram, drawn to a scale set by $H$. Moving the pole changes the scale and tilts the drawing, but not the reactions or the moments.<span class="sym">$M(x)$ — bending moment at position $x$ (kNm); $y(x)$ — vertical depth of the funicular below the closing line at $x$ (m); $H$ — pole distance read off the force polygon (kN)</span></span>
+<p>Two choices are free: the pole O and the starting point of the funicular. Every choice gives a different-looking funicular polygon, and all of them are correct: they are the shapes of different strings, pulled with different horizontal forces, all carrying the same loads. Choose the pole level with e and the closing line comes out horizontal: that funicular, turned upside down, is the shape of a pure-compression arch springing from level supports, and the same shape hanging is a cable. A pole further from the load line means a larger $H$ and a flatter polygon, the same lesson as a taut cable pulling harder.</p>
+<div class="callout"><b>Pitfalls</b>Keep the order: loads go onto the load line in the order you meet them along the beam, and each funicular segment belongs to the space between two lines of action. Draw the funicular segment parallel to the ray of its own space, not of the next one. And the depth that gives the moment is measured vertically, from the closing line, not from the beam.</div>
+<p><b>About the model.</b> The lab is a simply supported beam, 10 m span, carrying three vertical point loads. The force polygon is drawn at 0.065 drawing units per kN, and the funicular starts at a fixed point below the left support. Everything is computed exactly from the drawing rules; the readouts compare the reactions and moments read from the drawing with the ones from the equations of equilibrium. It is a teaching model: real beams are sized by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (20, 30 and 10 kN at 2, 5 and 8 m) the closing line, copied through the pole, cuts the load line at e, splitting the 60 kN into 33 kN at the left support and 27 kN at the right.</li>
+  <li>Drag the pole anywhere, or press ▶ to send it round a circle: the funicular changes shape completely, but the reactions stay at 33 and 27 kN and the largest moment at 105 kNm.</li>
+  <li>Press "Level the closing line" and set the pole distance to 30 kN: the funicular hangs 3.5 m below the closing line under the 30 kN load, and $30 \times 3.5 = 105$ kNm. Drag the pole out to 60 kN: the depth halves to 1.75 m, and the moment is the same.</li>
+  <li>Drag the 30 kN load onto the left support: it goes straight into R_A, which grows to 48 kN while R_B drops to 12 kN, and the funicular has no kink there any more.</li>
+</ul></div>
+<div class="refs">References: K. Culmann, "Die graphische Statik" (Zurich: Meyer und Zeller, 1866); J. C. Maxwell, "On reciprocal figures and diagrams of forces", Philosophical Magazine 27 (1864); R. H. Bow, "The Economics of Construction in Relation to Framed Structures" (London, 1873); P. Varignon, "Nouvelle mécanique ou statique" (Paris, 1725); E. Allen and W. Zalewski, "Form and Forces: Designing Efficient, Expressive Structures" (Wiley, 2009); W. S. Wolfe, "Graphical Analysis: A Text Book on Graphic Statics" (McGraw-Hill, 1921).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- simply supported beam 0..10 m with three point loads; force polygon to the right, funicular below the beam ----
+const SPAN = 10, K = 0.065, XF = 12.2, YT = 2.5, Y0 = -0.9;   // drawing units per kN, load-line x, top of load line, funicular start
+const TONES = ["s1", "s3", "s5", "s7"], LET = ["a", "b", "c", "d", "e"];
+const P = new L.Plot("#c", { height: 360, xlim: [-0.8, 17.8], ylim: [-6.6, 3.0], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const st = { xs: [2, 5, 8], O: null };
+const ui = L.controls("#ctl", {
+  p1: { label: "load P1", min: 0, max: 40, step: 1, value: 20, fmt: (v) => v + " kN" },
+  p2: { label: "load P2", min: 0, max: 40, step: 1, value: 30, fmt: (v) => v + " kN" },
+  p3: { label: "load P3", min: 0, max: 40, step: 1, value: 10, fmt: (v) => v + " kN" },
+  H: { label: "pole distance H (or drag the pole)", min: 10, max: 80, step: 1, value: 30, fmt: (v) => v + " kN" },
+  mom: { type: "check", label: "shade the bending moment (Culmann)", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Move the pole around", primary: true, id: "play" }, { label: "Level the closing line", onClick: () => { level(); draw(); } }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, (k) => { if (k === "H") st.O[0] = XF + ui.v.H * K; draw(); });
+// the whole construction for given loads and pole
+function build(ps = [ui.v.p1, ui.v.p2, ui.v.p3], xs = st.xs, O = st.O) {
+  const ld = ps.map((p, i) => ({ p, x: xs[i], n: "P" + (i + 1) })).sort((a, b) => a.x - b.x);
+  const pts = [[XF, YT]]; ld.forEach((l) => pts.push([XF, pts[pts.length - 1][1] - l.p * K]));
+  const H = (O[0] - XF) / K, X = [0, ...ld.map((l) => l.x), SPAN], Y = [Y0];
+  const slope = pts.map((q) => (q[1] - O[1]) / (q[0] - O[0]));
+  for (let i = 0; i < 4; i++) Y.push(Y[i] + slope[i] * (X[i + 1] - X[i]));
+  const sc = (Y[4] - Y[0]) / SPAN, ey = O[1] + sc * (XF - O[0]);
+  const RA = (YT - ey) / K, RB = (ey - pts[3][1]) / K;
+  const close = (x) => Y[0] + sc * x, M = X.map((x, i) => H * (close(x) - Y[i]));
+  // the same by equilibrium, for comparison
+  const tot = L.sum(ld.map((l) => l.p)), RBe = L.sum(ld.map((l) => l.p * l.x)) / SPAN, RAe = tot - RBe;
+  const Me = X.map((x) => RAe * x - L.sum(ld.filter((l) => l.x < x).map((l) => l.p * (x - l.x))));
+  return { ld, pts, H, X, Y, slope, sc, ey, RA, RB, M, RAe, RBe, Me, tot, O };
+}
+function level() { const B = build(); st.O[1] = B.ey; const B2 = build(); st.O[1] = B2.ey; }
+function draw() {
+  const B = build(), ink = L.col("ink"), ink2 = L.col("ink2");
+  P.clear();
+  // reaction lines and beam
+  [0, SPAN].forEach((x) => P.line([x, x], [0.6, -6.5], { color: ink2, width: 1, dash: [3, 4] }));
+  P.rect(0, -0.1, SPAN, 0.1, { color: ink2, alpha: 0.25, stroke: ink });
+  [0, SPAN].forEach((x) => P.polyline([[x, -0.1], [x - 0.3, -0.5], [x + 0.3, -0.5], [x, -0.1]], { color: ink2, width: 1.2 }));
+  // loads with Bow's names
+  B.ld.forEach((l, i) => { if (l.p <= 0) return; const len = 0.4 + l.p * 0.04;
+    P.arrow(l.x, 0.15 + len, l.x, 0.15, { color: L.col("s2"), width: 3, head: 10 });
+    P.text(LET[i] + LET[i + 1] + " = " + l.p + " kN", l.x, 0.25 + len, { size: 11.5, weight: 650, color: L.col("s2"), align: "center", dy: -8 });
+    P.line([l.x, l.x], [-0.1, -6.5], { color: L.col("s2"), width: 1, dash: [2, 5], alpha: 0.6 }); });
+  // space letters (Bow's notation)
+  for (let i = 0; i < 4; i++) { const xm = (B.X[i] + B.X[i + 1]) / 2; if (B.X[i + 1] - B.X[i] > 0.5) P.text(LET[i], xm, 0.45, { size: 14, weight: 700, color: L.col(TONES[i]), align: "center" }); }
+  P.text("e", 6.5, -0.45, { size: 14, weight: 700, color: L.col("s8"), align: "center", dy: 4 });
+  // bending moment shading between the closing line and the funicular
+  if (ui.v.mom) { const ctx = P.ctx; ctx.save(); ctx.beginPath(); B.X.forEach((x, i) => (i ? ctx.lineTo(P.X(x), P.Y(B.Y[i])) : ctx.moveTo(P.X(x), P.Y(B.Y[i]))));
+    ctx.lineTo(P.X(SPAN), P.Y(B.Y[4])); ctx.lineTo(P.X(0), P.Y(B.Y[0])); ctx.closePath(); ctx.fillStyle = L.rgba(L.col("s4"), 0.25); ctx.fill(); ctx.restore();
+    B.X.slice(1, 4).forEach((x, i) => { if (B.ld[i].p <= 0 || x <= 0.01 || x >= SPAN - 0.01) return; const yc = B.Y[0] + B.sc * x; P.line([x, x], [yc, B.Y[i + 1]], { color: L.col("s4"), width: 2 });
+      P.text("M = " + B.M[i + 1].toFixed(0), x, B.Y[i + 1], { size: 11, weight: 650, color: L.col("s4"), align: "center", dy: 14 }); }); }
+  // funicular segments and closing line
+  P.clip(true);
+  for (let i = 0; i < 4; i++) P.line([B.X[i], B.X[i + 1]], [B.Y[i], B.Y[i + 1]], { color: L.col(TONES[i]), width: 3 });
+  P.line([0, SPAN], [B.Y[0], B.Y[4]], { color: L.col("s8"), width: 2, dash: [7, 4] });
+  P.clip(false);
+  // force polygon: load line, rays, closing ray
+  B.pts.forEach((q, i) => P.line([B.O[0], q[0]], [B.O[1], q[1]], { color: L.col(TONES[i]), width: 2 }));
+  P.line([B.O[0], XF], [B.O[1], B.ey], { color: L.col("s8"), width: 2, dash: [7, 4] });
+  B.ld.forEach((l, i) => { if (l.p > 0) P.line([XF, XF], [B.pts[i][1], B.pts[i + 1][1]], { color: L.col("s2"), width: 4 }); });
+  B.pts.forEach((q, i) => { P.dot(q[0], q[1], { r: 3, color: ink }); P.text(LET[i], q[0], q[1], { size: 13, weight: 700, color: L.col(TONES[i]), align: "right", dx: -7, baseline: "middle" }); });
+  P.dot(XF, B.ey, { r: 4, color: L.col("s8") }); P.text("e", XF, B.ey, { size: 13, weight: 700, color: L.col("s8"), align: "right", dx: -7, baseline: "middle" });
+  P.text("R_A " + B.RA.toFixed(1), XF, (YT + B.ey) / 2, { size: 11, weight: 650, color: L.col("s8"), align: "right", dx: -22, baseline: "middle" });
+  P.text("R_B " + B.RB.toFixed(1), XF, (B.ey + B.pts[3][1]) / 2, { size: 11, weight: 650, color: L.col("s8"), align: "right", dx: -22, baseline: "middle" });
+  P.dot(B.O[0], B.O[1], { r: 6, color: ink }); P.text("O", B.O[0], B.O[1], { size: 13, weight: 700, color: ink, align: "left", dx: 9, baseline: "middle" });
+  P.line([XF, B.O[0]], [B.O[1], B.O[1]], { color: ink2, width: 1, dash: [2, 3] });
+  P.text("H = " + B.H.toFixed(0) + " kN", (XF + B.O[0]) / 2, B.O[1], { size: 10.5, color: ink2, align: "center", dy: 13 });
+  P.text("force polygon", 13.6, 2.75, { size: 11, color: ink2, align: "center" });
+  P.text("funicular polygon (same colours = parallel)", 5, -6.35, { size: 11, color: ink2, align: "center" });
+  const Mmax = Math.max(...B.M), Mmaxe = Math.max(...B.Me);
+  L.readout("#ro", {
+    "R_A drawn / computed": B.RA.toFixed(1) + " / " + B.RAe.toFixed(1) + " kN", "R_B drawn / computed": B.RB.toFixed(1) + " / " + B.RBe.toFixed(1) + " kN",
+    "largest M = H × depth": Mmax.toFixed(1) + " kNm", "largest M by equilibrium": Mmaxe.toFixed(1) + " kNm",
+    "pole distance H": B.H.toFixed(0) + " kN", "closing line slope": (B.sc * 100).toFixed(1) + " %",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "loads", color: L.col("s2"), kind: "line" }, { label: "rays / segments a, b, c, d", color: L.col("s1"), kind: "line" },
+  { label: "closing line and ray Oe", color: L.col("s8"), kind: "dash" }, { label: "bending moment", color: L.col("s4"), kind: "box" }]);
+let drag = null;
+P.interact({
+  down(x, y) {
+    if (Math.hypot(P.X(x) - P.X(st.O[0]), P.Y(y) - P.Y(st.O[1])) < 22) { drag = { k: "O" }; return true; }
+    const ps = [ui.v.p1, ui.v.p2, ui.v.p3]; let best = -1, bd = 26;
+    st.xs.forEach((lx, i) => { const yy = 0.15 + (0.4 + ps[i] * 0.04) / 2, d = Math.hypot(P.X(x) - P.X(lx), P.Y(y) - P.Y(yy)); if (d < bd) { bd = d; best = i; } });
+    if (best < 0) return false; drag = { k: "L", i: best }; return true;
+  },
+  drag(x, y) {
+    if (drag.k === "O") { st.O = [L.clamp(x, XF + 10 * K, XF + 80 * K), L.clamp(y, -6.3, 2.9)]; ui.set("H", Math.round((st.O[0] - XF) / K), false); }
+    else st.xs[drag.i] = L.clamp(Math.round(x * 4) / 4, 0, SPAN);
+    draw();
+  },
+  up() { drag = null; },
+});
+let ang = 0, c0 = null;
+const loop = L.loop((dt) => {
+  if (!c0) c0 = st.O.slice();
+  ang = Math.min(2 * Math.PI, ang + dt * 2 * Math.PI / 6);
+  st.O = [c0[0] + 0.9 * Math.sin(ang), c0[1] + 1.2 * (Math.cos(ang) - 1)];
+  ui.set("H", Math.round((st.O[0] - XF) / K), false); draw();
+  if (ang >= 2 * Math.PI) { ang = 0; st.O = c0; c0 = null; draw(); return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Move the pole around", "⏸ Pause"]);
+function init() { ang = 0; c0 = null; st.xs = [2, 5, 8]; ["p1", "p2", "p3"].forEach((k, i) => ui.set(k, [20, 30, 10][i], false)); ui.set("H", 30, false);
+  st.O = [XF + 30 * K, 0]; level(); st.O[1] -= 0.25; }
+
+// ---- mechanism flow: the construction step by step for the starting loads ----
+(() => {
+  const keep = st.O; st.O = [XF + 30 * K, 0]; level(); const B = build([20, 30, 10], [2, 5, 8], st.O.slice()); st.O = keep;
+  const T = (g) => { const sc = Math.min(g.W / 19.5, (g.H - 40) / 8); const x0 = (g.W - 18.4 * sc) / 2 + 0.6 * sc, y0 = 18 + 3.0 * sc; return { X: (x) => x0 + x * sc, Y: (y) => y0 - y * sc, sc }; };
+  const P_ = (t, x, y) => [t.X(x), t.Y(y)];
+  const base = (g, t, o = {}) => {
+    g.line([P_(t, 0, 0), P_(t, SPAN, 0)], { color: "ink", lw: 5 });
+    [0, SPAN].forEach((x) => g.line([P_(t, x, 0.5), P_(t, x, -4.9)], { color: "ink2", lw: 1, dash: [3, 4] }));
+    B.ld.forEach((l, i) => { g.arrow(t.X(l.x), t.Y(0.55 + l.p * 0.04), t.X(l.x), t.Y(0.1), { color: "s2", lw: 3 }); g.line([P_(t, l.x, 0), P_(t, l.x, -4.9)], { color: "s2", lw: 1, dash: [2, 5], alpha: 0.5 });
+      g.text(t.X(l.x), t.Y(0.75 + l.p * 0.04), LET[i] + LET[i + 1] + " = " + l.p + " kN", { size: 11, bold: true, color: "s2" }); });
+    if (o.letters) { for (let i = 0; i < 4; i++) g.text(t.X((B.X[i] + B.X[i + 1]) / 2), t.Y(0.5), LET[i], { size: 15, bold: true, color: TONES[i], alpha: o.letters }); g.text(t.X(6.5), t.Y(-0.5), "e", { size: 15, bold: true, color: "s8", alpha: o.letters }); }
+  };
+  const loadline = (g, t, u = 1) => { B.ld.forEach((l, i) => { const a = g.seg(u, i / 3, (i + 1) / 3); if (a <= 0) return; g.line([P_(t, XF, B.pts[i][1]), P_(t, XF, B.pts[i][1] - (B.pts[i][1] - B.pts[i + 1][1]) * a)], { color: "s2", lw: 5 }); });
+    B.pts.forEach((q, i) => { if (u >= i / 3) g.text(t.X(XF) - 10, t.Y(q[1]), LET[i], { size: 13, bold: true, color: TONES[i], align: "right", base: "middle" }); }); };
+  const rays = (g, t, u = 1) => { B.pts.forEach((q, i) => { const a = g.seg(u, i * 0.2, i * 0.2 + 0.35); if (a > 0) g.line([P_(t, B.O[0], B.O[1]), P_(t, B.O[0] + (q[0] - B.O[0]) * a, B.O[1] + (q[1] - B.O[1]) * a)], { color: TONES[i], lw: 2 }); });
+    g.dot(t.X(B.O[0]), t.Y(B.O[1]), 5, { tone: "ink" }); g.text(t.X(B.O[0]) + 9, t.Y(B.O[1]), "O", { size: 13, bold: true, color: "ink", align: "left", base: "middle" }); };
+  const funic = (g, t, u = 1) => { for (let i = 0; i < 4; i++) { const a = g.seg(u, i * 0.22, i * 0.22 + 0.3); if (a <= 0) continue;
+    g.line([P_(t, B.X[i], B.Y[i]), P_(t, B.X[i] + (B.X[i + 1] - B.X[i]) * a, B.Y[i] + (B.Y[i + 1] - B.Y[i]) * a)], { color: TONES[i], lw: 3 }); } };
+  const closing = (g, t, u = 1) => { g.line([P_(t, 0, B.Y[0]), P_(t, SPAN * u, B.Y[0] + B.sc * SPAN * u)], { color: "s8", lw: 2, dash: [7, 4] }); };
+  const steps = [
+    { how: 0, title: "Name the spaces", dur: 4, text: "Letter the spaces between the lines of action: a, b, c and d above the beam, e below it. The 20 kN load sits between a and b, so it is called ab; the 30 kN load is bc, the 10 kN load cd, and the reactions are de and ea.",
+      draw(g, p) { const t = T(g); base(g, t, { letters: g.seg(p, 0.1, 0.7) }); } },
+    { how: 1, title: "Draw the load line", dur: 4, text: "In the force drawing, put the loads end to end to scale, in the order met along the beam: ab, then bc, then cd. The line runs from a to d and is 60 kN long.",
+      draw(g, p) { const t = T(g); base(g, t, { letters: 1 }); loadline(g, t, p); } },
+    { how: 2, title: "Pick a pole, draw the rays", dur: 4.5, text: "Choose a pole O, here 30 kN to the side of the load line. Draw rays Oa, Ob, Oc and Od. Each ray stands for the force in one segment of a string carrying these loads.",
+      draw(g, p) { const t = T(g); base(g, t, { letters: 1 }); loadline(g, t); rays(g, t, p); } },
+    { how: 3, title: "Draw the funicular", dur: 5, text: "Start below the left support. In space a draw a line parallel to Oa until it meets the line of ab; then parallel to Ob across space b, to Oc across c, and to Od across d, up to the right support line.",
+      draw(g, p) { const t = T(g); base(g, t, { letters: 1 }); loadline(g, t); rays(g, t); funic(g, t, p); } },
+    { how: 4, title: "Close it: the reactions", dur: 5, text: "Join the two ends: the closing line. A ray from O parallel to it cuts the load line at e. Then ea = 33 kN is the left reaction and de = 27 kN the right one, exactly what moments give: $R_B = (20 \\times 2 + 30 \\times 5 + 10 \\times 8)/10 = 27$ kN.",
+      draw(g, p) { const t = T(g); base(g, t, { letters: 1 }); loadline(g, t); rays(g, t); funic(g, t); closing(g, t, g.seg(p, 0, 0.4));
+        const a = g.seg(p, 0.4, 0.8); g.line([P_(t, B.O[0], B.O[1]), P_(t, B.O[0] + (XF - B.O[0]) * a, B.O[1] + (B.ey - B.O[1]) * a)], { color: "s8", lw: 2, dash: [7, 4] });
+        if (p > 0.75) { g.dot(t.X(XF), t.Y(B.ey), 5, { tone: "s8" }); g.chip(t.X(B.O[0]) + 62, t.Y((YT + B.ey) / 2), "ea = 33 kN", { tone: "s8" }); g.chip(t.X(B.O[0]) + 62, t.Y((B.ey + B.pts[3][1]) / 2), "de = 27 kN", { tone: "s8" }); } } },
+    { how: 5, title: "Read the bending moment", dur: 5, text: "Under the 30 kN load the funicular hangs 3.5 m below the closing line. Times the pole distance: $30 \\times 3.5 = 105$ kNm, the largest bending moment in the beam. Under the other loads: $30 \\times 2.2 = 66$ and $30 \\times 1.8 = 54$ kNm.",
+      draw(g, p) { const t = T(g); base(g, t); funic(g, t); closing(g, t);
+        const ctx = g.ctx; ctx.save(); ctx.globalAlpha = 0.25 * g.seg(p, 0, 0.4); ctx.fillStyle = g.c("s4"); ctx.beginPath(); B.X.forEach((x, i) => (i ? ctx.lineTo(t.X(x), t.Y(B.Y[i])) : ctx.moveTo(t.X(x), t.Y(B.Y[i])))); ctx.closePath(); ctx.fill(); ctx.restore();
+        [1, 2, 3].forEach((i, k) => { const a = g.seg(p, 0.3 + k * 0.2, 0.5 + k * 0.2); if (a <= 0) return; const x = B.X[i], yc = B.Y[0] + B.sc * x; g.line([P_(t, x, yc), P_(t, x, yc + (B.Y[i] - yc) * a)], { color: "s4", lw: 3 });
+          g.text(t.X(x), t.Y(B.Y[i]) + 14, "M = " + B.M[i].toFixed(0) + " kNm", { size: 11.5, bold: true, color: "s4", alpha: a }); });
+        g.text(t.X(XF + 1.3), t.Y(0), "H = 30 kN", { size: 12, bold: true, color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch the graphical construction", steps, height: (w) => Math.max(300, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

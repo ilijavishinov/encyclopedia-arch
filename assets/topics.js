@@ -143,6 +143,21 @@ window.TOPICS = [
   { slug: "load-combinations", cat: "loads", year: null, title: "Load combinations & safety factors",
     who: "C. Allin Cornell (1969); B. Ellingwood, T. V. Galambos, J. G. MacGregor and C. A. Cornell (1980)", paper: "C. A. Cornell, A Probability-Based Structural Code (1969)",
     blurb: "Designs multiply the loads up and divide the strengths down because both are uncertain; the gap between the two spreads sets the chance of failure." },
+  { slug: "forces-moments", cat: "loads", year: null, title: "Forces, vectors & moments",
+    who: "Simon Stevin (1586), Pierre Varignon (1687)", paper: "S. Stevin, De Beghinselen der Weeghconst (1586)",
+    blurb: "A force has a size and a direction, forces add head to tail, and a force at a distance turns things with a moment equal to force times lever arm." },
+  { slug: "supports-determinacy", cat: "loads", year: null, title: "Supports, determinacy & stability",
+    who: "August Möbius (1837), James Clerk Maxwell (1864)", paper: "J. C. Maxwell, On the calculation of the equilibrium and stiffness of frames (1864)",
+    blurb: "Rollers, pins and fixed supports each stop different movements, and counting the reactions against the equations tells you whether a structure is stable, statically determinate or indeterminate." },
+  { slug: "toppling-sliding", cat: "loads", year: null, title: "Toppling, sliding & the middle third",
+    who: "Guillaume Amontons (1699), Charles-Augustin de Coulomb (1781)", paper: "C.-A. de Coulomb, Théorie des machines simples (1781)",
+    blurb: "A wall or block stays up while the resultant of its weight and the side push passes through its base, and stays fully pressed onto the ground while it passes through the middle third." },
+  { slug: "graphic-statics", cat: "loads", year: 1866, title: "Graphic statics: force and funicular polygons",
+    who: "Karl Culmann (1866), Robert Henry Bow (1873)", paper: "K. Culmann, Die graphische Statik (1866)",
+    blurb: "Forces can be solved by drawing: a force polygon and its matching funicular polygon give the reactions of a beam and the shape of a cable or arch under the same loads." },
+  { slug: "dead-loads", cat: "loads", year: null, title: "Dead loads",
+    who: "", paper: "",
+    blurb: "The permanent weight of the structure, finishes and fixed services is unit weight times thickness, layer by layer, and in a concrete building it usually outweighs the people and furniture it carries." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

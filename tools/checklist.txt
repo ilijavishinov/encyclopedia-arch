@@ -3,12 +3,12 @@
 
 ## Forces, loads & load paths
 How a building stands up: load paths | every load travels from where it lands through slab, beam, column and wall down to the soil, and cutting that chain is what makes buildings fail | load-paths
-Forces, vectors & moments | a force has size and direction, forces add head to tail, and a force acting at a distance turns things with a moment equal to force times lever arm
+Forces, vectors & moments | a force has size and direction, forces add head to tail, and a force acting at a distance turns things with a moment equal to force times lever arm | forces-moments
 Equilibrium & free-body diagrams | a structure at rest has forces that sum to zero and moments that sum to zero, so cutting a piece free and balancing it gives every unknown reaction | equilibrium
-Supports, determinacy & stability | pins, rollers and fixed supports provide different reactions, and counting reactions against equations shows whether a structure is stable, statically determinate or indeterminate
-Toppling, sliding & the middle third | a block, wall or tower stays up while the resultant of its weight and side load passes through its base, and stays fully in compression while it passes through the middle third
-Graphic statics: force and funicular polygons | forces can be solved by drawing: a force polygon and its matching funicular polygon give the reactions and the shape of a cable or arch under the same loads
-Dead loads | the permanent self-weight of structure, finishes and fixed services is density times volume and usually dominates in heavy buildings
+Supports, determinacy & stability | pins, rollers and fixed supports provide different reactions, and counting reactions against equations shows whether a structure is stable, statically determinate or indeterminate | supports-determinacy
+Toppling, sliding & the middle third | a block, wall or tower stays up while the resultant of its weight and side load passes through its base, and stays fully in compression while it passes through the middle third | toppling-sliding
+Graphic statics: force and funicular polygons | forces can be solved by drawing: a force polygon and its matching funicular polygon give the reactions and the shape of a cable or arch under the same loads | graphic-statics
+Dead loads | the permanent self-weight of structure, finishes and fixed services is density times volume and usually dominates in heavy buildings | dead-loads
 Live loads | loads from people, furniture and storage vary with use, are set by codes as uniform pressures, and can be reduced for large areas because not every bay is full at once
 Tributary areas & load takedown | each beam and column carries the floor area nearest to it, and column loads accumulate storey by storey down to the foundation | tributary-load-takedown
 Snow loads & drifts | roof snow load is ground snow times shape and exposure factors, and wind piles drifts against steps and parapets where the load can be several times the average

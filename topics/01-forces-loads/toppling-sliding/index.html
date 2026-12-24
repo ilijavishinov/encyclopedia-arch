@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toppling, sliding &amp; the middle third</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="toppling-sliding">
+<div class="layout">
+<article class="lesson">
+<div class="callout safety"><b>Safety first</b>Freestanding walls, stacked blocks, pallets and newly built masonry with soft mortar can topple in strong wind or when someone leans or climbs on them, and a falling wall can kill. Keep clear of damaged or leaning walls, do not stack materials high and narrow, and have a leaning or cracked wall looked at by a structural engineer.</div>
+<div class="intuition"><b>The intuition</b>
+  <p>Push a book standing upright on a table: near the bottom it slides, near the top it tips over. Its weight presses it down through its middle; your push tries to swing it about its far bottom edge. The two together act like one slanting force, and the book stays put as long as that slanting force still lands on the book's own footprint. Lean on a tall, thin wall and the landing point runs out to the edge quickly; a low, thick wall keeps it near the middle. A rule of thumb from masonry building adds one more line: keep the landing point inside the middle third of the base, and every part of the base stays pressed onto the ground, so mortar joints and soil never have to pull.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The weight $W$ of the block acts straight down through its centre.</li>
+    <li>A side push $P$ at height $h$ tries to turn the block about its far bottom edge, the toe.</li>
+    <li>Together, $W$ and $P$ make one slanting resultant, which crosses the base a distance $e = Ph/W$ from the centre.</li>
+    <li>While the resultant stays inside the middle third, the whole base presses on the ground; beyond it, the heel lifts and the pressure piles up near the toe.</li>
+    <li>When the resultant reaches the toe, the block tips; separately, when $P$ is larger than the friction $\mu W$, the base slides.</li>
+  </ol>
+</div>
+<h2>Friction, toppling and the middle-third rule</h2>
+<p>Guillaume Amontons reported to the Paris Academy in 1699 that friction is roughly proportional to the force pressing two surfaces together and does not depend on the area in contact. Charles-Augustin de Coulomb confirmed and extended this in his prize essay <i>Théorie des machines simples</i> (1781). Coulomb had already treated the stability of masonry and retaining walls in 1773. Nineteenth-century engineers designing masonry walls, chimneys and gravity dams adopted the rule of the middle third: if the resultant stays within the middle third of every horizontal joint, no joint is in tension and no crack opens. In <i>The Stone Skeleton</i> Jacques Heyman pointed out that the rule is about cracking, not collapse. A dry block only falls when the resultant leaves the base altogether, which is why the cracked piers of a <a href="../../14-history-styles/gothic-structure/index.html">Gothic cathedral</a> can stand for centuries. The same checks are applied today to retaining walls, to footings under a moment (see <a href="../../05-foundations-soils/bearing-capacity/index.html">bearing capacity</a>) and to the overturning of tall buildings in wind.</p>
+$$ e = \frac{P\,h}{W} $$
+<span class="fx"><b>In words:</b> the landing point of the resultant moves away from the centre by the overturning moment of the push, $P h$, divided by the weight pressing down. A heavier block or a lower push keeps it near the middle; a taller wall or a harder push sends it outwards. Because the block's own weight grows with its width, doubling the width doubles $W$ and also doubles the distance to the toe: it then takes four times the push to tip the block over.<span class="sym">$e$ — eccentricity: distance from the centre of the base to where the resultant crosses it (m); $P$ — side push per metre length of wall (kN/m); $h$ — height at which it acts (m); $W$ — weight of the wall per metre length (kN/m)</span></span>
+$$ q_{\max,\min} = \frac{W}{b}\left(1 \pm \frac{6e}{b}\right) \;\text{ for } e \le \frac{b}{6}, \qquad q_{\max} = \frac{2W}{3\,(b/2 - e)} \;\text{ for } \frac{b}{6} &lt; e &lt; \frac{b}{2} $$
+<span class="fx"><b>In words:</b> with the resultant at the centre the ground pressure is even, $W/b$. As $e$ grows it tilts into a trapezoid, more at the toe and less at the heel. At exactly $e = b/6$ (the edge of the middle third) the pressure at the heel reaches zero and the diagram becomes a triangle. Beyond that, the ground cannot pull the heel down, so the heel lifts. Only a length $3(b/2 - e)$ stays in contact, and the peak pressure climbs steeply. At $e = b/2$ the contact shrinks to the toe and the block tips.<span class="sym">$q$ — pressure on the ground under the base (kPa = kN/m²); $b$ — width of the base (m); $\pm$ — plus at the toe, minus at the heel</span></span>
+$$ \text{tips if } P\,h > W\,\frac{b}{2}, \qquad \text{slides if } P > \mu\,W $$
+<span class="fx"><b>In words:</b> tipping is a contest of moments about the toe, the push's overturning moment against the weight's restoring moment. Sliding is a contest of forces, the push against the friction the weight can mobilise. Tall, thin blocks tip first; low, wide ones slide first. Engineers express both as factors of safety, restoring over disturbing, and codes ask for margins such as 1.5 against overturning or sliding. Those are design-code values that differ between codes.<span class="sym">$\mu$ — coefficient of friction between the base and what it stands on (about 0.5 to 0.7 for masonry or concrete on mortar, gravel or concrete; real values vary)</span></span>
+<p>The numbers are sobering. A garden wall one brick thick (0.215 m) and 2 m high weighs about 8.6 kN per metre. If its mortar gave it no help, a push of only 0.46 kN per metre at the top would tip it. A wind pressure of 0.46 kPa over the face would do the same, roughly the pressure of a 27 m/s (100 km/h) gust. Real freestanding walls rely on piers, thicker bases, footings and the modest tensile strength of mortar, and codes limit their height for each thickness.</p>
+<div class="callout"><b>Pitfalls</b>The middle third is a no-tension rule, not a stability limit: a block with its resultant outside the middle third is cracked or lifting at the heel but still standing. Forgetting that the weight is per metre of wall while a point push is not. Treating friction as fixed: wet clay, ice, a damp-proof membrane or a slip layer can cut $\mu$ sharply. And a wall on soft ground also sinks at the toe as the pressure there rises, which tilts it further.</div>
+<p><b>About the model.</b> The lab is a rigid, solid block of masonry (20 kN/m³) per metre length, standing on a rigid base with no mortar strength. It is pushed by a single horizontal force at its top, and it either rests, tips about its toe or slides, with a linear pressure distribution under the base. Real walls crack, the ground deforms, wind acts as a pressure over the whole face, and mortar, ties and footings change the picture. Real walls and foundations are designed by a licensed engineer to the local code with safety factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (2 m high, 0.6 m wide, so 24 kN/m, pushed with 1 kN/m) the resultant lands 0.083 m from the centre, inside the middle third. The pressure is a trapezoid from 73.3 kPa at the toe to 6.7 kPa at the heel.</li>
+  <li>Raise the push to 1.2 kN/m: $e$ = 0.1 m = $b/6$, the heel pressure reaches 0 and the diagram becomes a triangle peaking at 80 kPa. At 2.4 kN/m only half the base (0.3 m) still touches, and the peak doubles to 160 kPa.</li>
+  <li>Press ▶ to push harder and harder: this tall wall tips over at 3.6 kN/m, long before friction (14.4 kN/m) runs out. Now make the base 1.2 m wide: twice as heavy and twice as wide, it needs 14.4 kN/m, four times the push.</li>
+  <li>Make a low, wide block (0.5 m high, 1.5 m wide) and press ▶: it slides at 9.0 kN/m, because tipping would need 22.5 kN/m. Lower the friction to 0.3 and it slides at half the push.</li>
+</ul></div>
+<div class="refs">References: G. Amontons, "De la résistance causée dans les machines", Mémoires de l'Académie Royale des Sciences (Paris, 1699); C.-A. de Coulomb, "Théorie des machines simples" (Paris, 1781); J. Heyman, "The Stone Skeleton: Structural Engineering of Masonry Architecture" (Cambridge University Press, 1995); B. M. Das, "Principles of Foundation Engineering" (Cengage), chapters on shallow foundations and retaining walls; R. C. Hibbeler, "Engineering Mechanics: Statics" (Pearson), chapter on friction.</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a rigid block (wall per metre length) on a rigid base, pushed sideways at its top ----
+const GAM = 20;   // unit weight of the masonry, kN/m³
+const P = new L.Plot("#c", { height: 360, xlim: [-2.6, 4.6], ylim: [-1.7, 4.7], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const ui = L.controls("#ctl", {
+  h: { label: "height h", min: 0.5, max: 4, step: 0.1, value: 2, fmt: (v) => v.toFixed(1) + " m" },
+  b: { label: "base width b", min: 0.2, max: 2, step: 0.05, value: 0.6, fmt: (v) => v.toFixed(2) + " m" },
+  P: { label: "side push P at the top", min: 0, max: 30, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + " kN/m" },
+  mu: { label: "friction coefficient μ", min: 0.2, max: 0.9, step: 0.05, value: 0.6, fmt: (v) => v.toFixed(2) },
+  btns: { type: "buttons", items: [{ label: "▶ Push harder", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { fail = null; draw(); });
+function solve(h = ui.v.h, b = ui.v.b, Pk = ui.v.P, mu = ui.v.mu) {
+  const W = GAM * h * b, e = Pk * h / W, Ptip = W * b / (2 * h), Pslide = mu * W;
+  let qmax, qmin, contact, state;
+  if (e <= b / 6 + 1e-12) { qmax = W / b * (1 + 6 * e / b); qmin = W / b * (1 - 6 * e / b); contact = b; state = "whole base pressed"; }
+  else if (e < b / 2) { contact = 3 * (b / 2 - e); qmax = 2 * W / contact; qmin = 0; state = "heel lifts"; }
+  else { contact = 0; qmax = Infinity; qmin = 0; state = "tips over"; }
+  const slides = Pk > Pslide + 1e-9;
+  return { h, b, Pk, mu, W, e, Ptip, Pslide, qmax, qmin, contact, state, slides, FSo: Pk > 0 ? W * b / 2 / (Pk * h) : Infinity, FSs: Pk > 0 ? Pslide / Pk : Infinity };
+}
+let fail = null, ramp = null;   // fail = { kind: "tip" | "slide", u: 0..1 }
+function draw() {
+  const s = solve(), ink = L.col("ink"), ink2 = L.col("ink2"), b = s.b, h = s.h;
+  const u = Math.max(h, 1.6 * b, 1.2);   // zoom to the block
+  P.setLimits([-1.25 * u, 1.45 * u], [-0.62 * u, h + 0.22 * u]);
+  P.clear();
+  // ground
+  P.line([-3 * u, 3 * u], [0, 0], { color: ink2, width: 1.5 });
+  // the block, possibly tipping about the toe (b/2, 0) or sliding
+  let ang = 0, dx = 0;
+  if (fail) { if (fail.kind === "tip") ang = -fail.u * 0.45; else dx = fail.u * 1.2; }
+  const toe = [b / 2, 0], rot = (p) => { const x = p[0] - toe[0], y = p[1] - toe[1], c = Math.cos(ang), sn = Math.sin(ang); return [toe[0] + c * x - sn * y + dx, toe[1] + sn * x + c * y]; };
+  const corners = [[-b / 2, 0], [b / 2, 0], [b / 2, h], [-b / 2, h], [-b / 2, 0]].map(rot);
+  if (fail) P.polyline([[-b / 2, 0], [b / 2, 0], [b / 2, h], [-b / 2, h], [-b / 2, 0]], { color: ink2, width: 1, dash: [4, 4] });
+  const ctx = P.ctx; ctx.save(); ctx.beginPath(); corners.forEach((p, i) => (i ? ctx.lineTo(P.X(p[0]), P.Y(p[1])) : ctx.moveTo(P.X(p[0]), P.Y(p[1])))); ctx.closePath();
+  ctx.fillStyle = L.rgba(L.col("s4"), 0.28); ctx.fill(); ctx.strokeStyle = L.col("s4"); ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  // middle third of the base
+  if (!fail) { P.rect(-b / 6, -0.03 * u, b / 6, 0.0, { color: L.col("s3"), alpha: 0.9 }); }
+  // forces
+  const top = rot([-b / 2, h]), cg = rot([0, h / 2]);
+  if (s.Pk > 0) { const Lp = (0.15 + 0.35 * Math.min(1, s.Pk / Math.max(s.Ptip, s.Pslide, 1))) * u; P.arrow(top[0] - Lp - 0.05, top[1], top[0] - 0.03, top[1], { color: L.col("s2"), width: 3, head: 11 });
+    P.text("P = " + s.Pk.toFixed(1) + " kN/m", top[0] - Lp - 0.1, top[1], { size: 11.5, weight: 650, color: L.col("s2"), align: "right", baseline: "middle" }); }
+  P.arrow(cg[0], cg[1], cg[0], cg[1] - 0.25 * h, { color: L.col("s1"), width: 3, head: 11 });
+  P.text("W = " + s.W.toFixed(1) + " kN/m", cg[0] - b / 2, cg[1] - 0.12 * h, { size: 11.5, weight: 650, color: L.col("s1"), align: "right", dx: -8 });
+  if (!fail) {
+    // resultant line: through the meeting point of P's line and W's line, (0, h), with slope −W/P
+    const xe = s.e;
+    const xm = 1.4 * u;
+    if (xe < xm) P.arrow(0, h, xe, 0, { color: L.col("s7"), width: 3, head: 12 });
+    else P.line([0, xm], [h, h - xm * s.W / s.Pk], { color: L.col("s7"), width: 3 });
+    P.text("resultant", Math.min(xe, xm) * 0.3, h * 0.7, { size: 11, weight: 600, color: L.col("s7"), align: "left", dx: 8 });
+    if (xe < xm) P.dot(xe, 0, { r: 4.5, color: L.col("s7") });
+    // pressure diagram under the base, scaled so the peak is 1.2 m deep
+    if (s.contact > 0) {
+      const sc = 0.5 * u / s.qmax, x0 = b / 2 - s.contact, q0 = s.contact >= b - 1e-9 ? s.qmin : 0;
+      const pts = [[x0, 0], [b / 2, 0], [b / 2, -s.qmax * sc], [x0, -q0 * sc], [x0, 0]];
+      P.polyline(pts, { color: L.col("s8"), width: 2 });
+      const c2 = P.ctx; c2.save(); c2.beginPath(); pts.forEach((p, i) => (i ? c2.lineTo(P.X(p[0]), P.Y(p[1])) : c2.moveTo(P.X(p[0]), P.Y(p[1])))); c2.fillStyle = L.rgba(L.col("s8"), 0.18); c2.fill(); c2.restore();
+      P.text(s.qmax.toFixed(1) + " kPa", b / 2, -s.qmax * sc, { size: 11.5, weight: 650, color: L.col("s8"), align: "left", dx: 6, baseline: "middle" });
+      if (s.contact >= b - 1e-9) P.text(s.qmin.toFixed(1) + " kPa", -b / 2, -q0 * sc, { size: 11.5, weight: 650, color: L.col("s8"), align: "right", dx: -6, baseline: "middle" });
+      else P.text("heel lifts", -b / 2, 0, { size: 11, color: L.col("s8"), align: "right", dx: -6, dy: 12 });
+    }
+  }
+  const verdict = fail ? (fail.kind === "tip" ? "it tips over the toe" : "it slides") : s.state === "tips over" ? "it tips over the toe" : s.slides ? "it slides" : s.e <= b / 6 + 1e-9 ? "stands, whole base pressed" : "stands, heel lifting";
+  P.text(verdict, 10, 16, { px: true, size: 13, weight: 700, color: /tips|slides/.test(verdict) ? L.col("s8") : L.col("s3") });
+  L.readout("#ro", {
+    "weight W": s.W.toFixed(1) + " kN/m", ["eccentricity e (b/6 = " + (b / 6).toFixed(3) + " m)"]: s.e.toFixed(3) + " m",
+    "peak ground pressure": isFinite(s.qmax) ? s.qmax.toFixed(1) + " kPa" : "–", "base in contact": s.contact.toFixed(2) + " m of " + b.toFixed(2),
+    "tips at P =": s.Ptip.toFixed(1) + " kN/m", "slides at P =": s.Pslide.toFixed(1) + " kN/m",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "side push P", color: L.col("s2"), kind: "line" }, { label: "weight W", color: L.col("s1"), kind: "line" }, { label: "resultant", color: L.col("s7"), kind: "line" },
+  { label: "ground pressure", color: L.col("s8"), kind: "box" }, { label: "middle third", color: L.col("s3"), kind: "box" }]);
+const loop = L.loop((dt) => {
+  if (fail && fail.u >= 1) { fail = null; ramp = { P: 0 }; }   // pressed again after a failure: start over
+  if (!fail) {
+    const s = solve(), lim = Math.min(s.Ptip, s.Pslide);
+    if (!ramp) ramp = { P: Math.min(ui.v.P, lim) };
+    ramp.P = Math.min(lim, ramp.P + Math.max(0.5, lim / 3) * dt);
+    ui.set("P", Math.round(ramp.P * 10) / 10, false);
+    if (ramp.P >= lim - 1e-9) { ui.set("P", Math.round(lim * 10) / 10, false); fail = { kind: s.Ptip <= s.Pslide ? "tip" : "slide", u: 0 }; }
+    draw(); return;
+  }
+  fail.u = Math.min(1, fail.u + dt / 1.6); draw();
+  if (fail.u >= 1) { ramp = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Push harder", "⏸ Pause"]);
+function init() { fail = null; ramp = null; ui.set("h", 2, false); ui.set("b", 0.6, false); ui.set("P", 1, false); ui.set("mu", 0.6, false); }
+
+// ---- mechanism flow: the 2 m wall pushed with 2.4 kN/m ----
+(() => {
+  const s = solve(2, 0.6, 2.4, 0.6);
+  const T = (g) => { const sc = Math.min((g.H - 70) / 3.4, g.W / 6.5), x0 = g.W * 0.36, y0 = 30 + 2.1 * sc; return { X: (x) => x0 + x * sc, Y: (y) => y0 - y * sc, sc }; };
+  const wall = (g, t, a = 1) => { g.line([[t.X(-2.2), t.Y(0)], [t.X(3.5), t.Y(0)]], { color: "ink2", lw: 1.5 });
+    g.box(t.X(-0.3), t.Y(2), 0.6 * t.sc, 2 * t.sc, { tone: "s4", alpha: a }); };
+  const Wd = (g, t, p) => { g.arrow(t.X(0), t.Y(1), t.X(0), t.Y(1) + 50, { color: "s1", lw: 3, p }); g.text(t.X(-0.3) - 8, t.Y(1) + 30, "W = 24 kN/m", { size: 12, bold: true, color: "s1", align: "right", alpha: p }); };
+  const Pd = (g, t, p) => { g.arrow(t.X(-0.3) - 70, t.Y(2), t.X(-0.3) - 2, t.Y(2), { color: "s2", lw: 3, p }); g.text(t.X(-0.3) - 74, t.Y(2), "P = 2.4 kN/m", { size: 12, bold: true, color: "s2", align: "right", base: "middle", alpha: p }); };
+  const third = (g, t, a) => { g.line([[t.X(-0.1), t.Y(0) + 3], [t.X(0.1), t.Y(0) + 3]], { color: "s3", lw: 5, alpha: a }); };
+  const res = (g, t, p) => { g.arrow(t.X(0), t.Y(2), t.X(0) + (t.X(s.e) - t.X(0)) * 1, t.Y(0), { color: "s7", lw: 3, p }); };
+  const steps = [
+    { how: 0, title: "The weight acts down the middle", dur: 3.5, text: "A wall 2 m high and 0.6 m thick, of masonry at 20 kN/m³, weighs $20 \\times 2 \\times 0.6 = 24$ kN per metre. Its weight acts straight down through the centre of the base.",
+      draw(g, p) { const t = T(g); wall(g, t); Wd(g, t, p); } },
+    { how: 1, title: "The push tries to turn it", dur: 4.5, text: "A push of 2.4 kN/m at the top turns the wall about its toe with $2.4 \\times 2 = 4.8$ kNm/m. The weight turns it back with $24 \\times 0.3 = 7.2$ kNm/m: for now, the weight wins.",
+      draw(g, p) { const t = T(g); wall(g, t); Wd(g, t, 1); Pd(g, t, g.seg(p, 0, 0.4)); g.dot(t.X(0.3), t.Y(0), 6, { tone: "s8", alpha: g.seg(p, 0.3, 0.6) }); g.text(t.X(0.3) + 10, t.Y(0) + 14, "toe", { size: 12, color: "s8", align: "left", alpha: g.seg(p, 0.3, 0.6) });
+        g.chip(g.W * 0.8, g.H * 0.25, "4.8 < 7.2 kNm/m", { tone: "s8", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 2, title: "One slanting resultant", dur: 4.5, text: "Weight and push combine into one slanting force. It starts where their lines meet, at the top of the centre line, and lands on the base at $e = 4.8 / 24 = 0.20$ m from the centre: still inside the 0.3 m half-width.",
+      draw(g, p) { const t = T(g); wall(g, t, 0.6); Wd(g, t, 1); Pd(g, t, 1); res(g, t, g.seg(p, 0.1, 0.7)); g.chip(t.X(s.e) + 50, t.Y(0) + 18, "e = 0.20 m", { tone: "s7", alpha: g.seg(p, 0.6, 1) }); } },
+    { how: 3, title: "Outside the middle third: the heel lifts", dur: 5, text: "The middle third runs only 0.1 m either side of the centre, and 0.20 m is beyond it. The heel lifts off: only $3 \\times (0.3 - 0.2) = 0.3$ m of base still presses, with a triangle of pressure peaking at $2 \\times 24 / 0.3 = 160$ kPa.",
+      draw(g, p) { const t = T(g); wall(g, t, 0.6); res(g, t, 1); third(g, t, g.seg(p, 0, 0.3)); const u = g.seg(p, 0.35, 0.8), d = 1.2 * t.sc * 0.55 * u;
+        g.line([[t.X(0), t.Y(0)], [t.X(0.3), t.Y(0)], [t.X(0.3), t.Y(0) + d], [t.X(0), t.Y(0)]], { color: "s8", lw: 2, fill: g.a("s8", 0.2), close: true });
+        g.text(t.X(0.3) + 8, t.Y(0) + d, "160 kPa", { size: 12, bold: true, color: "s8", align: "left", alpha: u }); g.text(t.X(-0.3) - 6, t.Y(0) + 14, "heel lifts", { size: 12, color: "s8", align: "right", alpha: u }); } },
+    { how: 4, title: "Tip or slide?", dur: 5, text: "Tipping needs $P \\times 2 = 24 \\times 0.3$, so $P = 3.6$ kN/m. Sliding needs $P = \\mu W = 0.6 \\times 24 = 14.4$ kN/m. This tall wall tips first, about its toe.",
+      draw(g, p) { const t = T(g), a = -0.45 * g.seg(p, 0.3, 1), toe = [t.X(0.3), t.Y(0)];
+        g.line([[t.X(-2.2), t.Y(0)], [t.X(3.5), t.Y(0)]], { color: "ink2", lw: 1.5 });
+        const pts = [[-0.3, 0], [0.3, 0], [0.3, 2], [-0.3, 2]].map(([x, y]) => { const X = t.X(x) - toe[0], Y = t.Y(y) - toe[1], c = Math.cos(-a), sn = Math.sin(-a); return [toe[0] + c * X - sn * Y, toe[1] + sn * X + c * Y]; });
+        g.line(pts, { color: "s4", lw: 2, fill: g.a("s4", 0.3), close: true });
+        g.chip(g.W * 0.8, g.H * 0.2, "tips at 3.6 kN/m", { tone: "s8" }); g.chip(g.W * 0.8, g.H * 0.2 + 30, "slides at 14.4 kN/m", { tone: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch a wall being pushed over", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

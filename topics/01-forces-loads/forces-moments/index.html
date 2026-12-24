@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forces, vectors &amp; moments</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="forces-moments">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hang a shop sign over a street from two cables, one to each building. The sign only pulls straight down, yet each cable ends up pulling along its own slanting line, and the two pulls together must cancel the weight exactly. Because a force has a direction as well as a size, the cables do not simply share the weight half and half: they also pull against each other sideways. The flatter the cables, the harder they have to pull against each other to hold up the same sign. That is why a washing line strung tight snaps more easily than a slack one. Forces are arrows, and arrows add by placing them head to tail.</p>
+  <p>A force can also turn things. Push a door near its hinge and it barely moves; push at the handle and it swings. The turning effect, the <b>moment</b>, is the force times its <b>lever arm</b>: the shortest distance from the pivot to the force's line.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A force is an arrow: it has a size (in kilonewtons, kN) and a direction. The sign's weight $W$ points straight down.</li>
+    <li>Each cable can only pull along its own line, so the directions of the two cable forces are known, but not their sizes.</li>
+    <li>At the knot the three forces must cancel: drawn head to tail they close a triangle, the triangle of forces.</li>
+    <li>Splitting each force into a horizontal and a vertical part gives the sizes: the horizontal parts cancel, and the vertical parts add up to the weight.</li>
+    <li>A force acting at a distance from a point turns about it: its moment is the force times the lever arm, and in balance the turning effects cancel too.</li>
+  </ol>
+</div>
+<h2>From Stevin's triangle to Varignon's theorem</h2>
+<p>The Flemish engineer Simon Stevin showed in <i>De Beghinselen der Weeghconst</i> (The Elements of the Art of Weighing, Leiden, 1586) that three forces holding a point in balance can be drawn as the three sides of a triangle, with the arrows following each other round. In 1687 Isaac Newton in the <i>Principia</i> and Pierre Varignon in his <i>Projet d'une nouvelle mécanique</i> stated the rule in its general form, the parallelogram of forces: two forces acting at a point have the same effect as one force along the diagonal of the parallelogram they span. Varignon also proved the theorem that bears his name: the moment of that resultant about any point equals the sum of the moments of the two forces. Every hand calculation of a structure still rests on these two ideas, and so does every structural analysis program, which only does the same bookkeeping for thousands of joints at once (see <a href="../../01-forces-loads/equilibrium/index.html">equilibrium and free-body diagrams</a>).</p>
+$$ F_x = F\cos\theta, \qquad F_y = F\sin\theta, \qquad F = \sqrt{F_x^2 + F_y^2} $$
+<span class="fx"><b>In words:</b> any force can be replaced by two parts at right angles, one horizontal and one vertical, which together have the same effect. The steeper the force, the more of it is vertical. Adding forces then means adding their horizontal parts and their vertical parts separately, which is the same as drawing the arrows head to tail.<span class="sym">$F$ — size of the force (kN; 1 kN ≈ 225 lbf, roughly the weight of 102 kg); $\theta$ — angle of the force above the horizontal; $F_x, F_y$ — horizontal and vertical components (kN)</span></span>
+<h2>Why flat cables pull so hard</h2>
+<p>The two cables leave the knot at angles $\theta_1$ and $\theta_2$ above the horizontal. Their horizontal parts must cancel, because nothing else pushes sideways, and their vertical parts must add up to the weight. Two equations, two unknown tensions: solving them gives the formula below. It is the same balance as the method of joints for a <a href="../../03-beams-columns-trusses/truss-method-of-joints/index.html">truss</a>, at a single joint.</p>
+$$ T_1 = \frac{W\cos\theta_2}{\sin(\theta_1+\theta_2)}, \qquad T_2 = \frac{W\cos\theta_1}{\sin(\theta_1+\theta_2)}, \qquad \text{equal angles: } T = \frac{W}{2\sin\theta} $$
+<span class="fx"><b>In words:</b> as the cables flatten, $\sin\theta$ goes to zero and the tensions grow without limit: at 30° each cable carries the whole weight, at 10° almost three times the weight, and a perfectly straight cable could hold up nothing at all. With unequal angles the steeper cable carries more of the load. The same arithmetic explains why a tightrope or a flat roof cable needs huge anchors.<span class="sym">$T_1, T_2$ — tensions in the left and right cables (kN); $W$ — weight of the sign (kN); $\theta_1, \theta_2$ — angles of the cables above the horizontal at the knot</span></span>
+<h2>Moments: force times lever arm</h2>
+<p>A force also tries to turn a body about any point not on its line. The lever arm is measured at right angles to the force, not along the member, which is the most common slip in hand calculations. A balcony, a crane jib or a <a href="../../01-forces-loads/equilibrium/index.html">cantilever</a> is all about moments: the load far out at the tip turns the support with a moment that grows with every metre of reach. Moments are what make a beam bend (see <a href="../../03-beams-columns-trusses/shear-moment-diagrams/index.html">shear and bending moment diagrams</a>), and what topples a wall pushed at the top.</p>
+$$ M_O = F \, d $$
+<span class="fx"><b>In words:</b> the turning effect about a point $O$ is the force times the perpendicular distance from $O$ to the line of the force. Slide a force along its own line and its moment does not change; move it sideways and it does. In the lab, take moments about the left anchor A: the weight turns the cable system one way with $W$ times its horizontal distance from A, and the right cable turns it back with $T_2$ times its lever arm. The two are always equal.<span class="sym">$M_O$ — moment about point $O$ (kNm; 1 kNm ≈ 0.74 kip·ft); $F$ — force (kN); $d$ — lever arm, the perpendicular distance from $O$ to the force's line (m)</span></span>
+<div class="callout"><b>Pitfalls</b>Adding forces as plain numbers ("two cables, so each carries half the weight") only works when they are parallel. Measuring the lever arm along a slanting member instead of at right angles to the force. Forgetting that a cable can only pull: if the arithmetic asks a cable to push, the arrangement does not work. And a free-body diagram must show the forces <i>on</i> the body, not the forces the body exerts on others.</div>
+<p><b>About the model.</b> The lab is the textbook idealisation: weightless, inextensible cables, a point knot, anchors at the same height 8 m apart, and a sign hanging from a short hanger, so the only load is the sign's weight. Real cables stretch, sag under their own weight and need fittings, anchors and fixings into the walls whose strength matters as much as the cable's. Signs and anything hung over a street are designed by a qualified engineer to the local code, with safety factors and wind loads included.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>At the start (weight 1 kN, left cable at 40°, right cable at 25°) the left cable carries 1.00 kN and the right one 0.85 kN: together 1.85 kN, more than the 1 kN sign, because they also pull against each other sideways with 0.77 kN.</li>
+  <li>Set both angles to 30°: each cable carries exactly the weight, 1.00 kN. Now press ▶ and watch both angles flatten to 5°: each tension climbs to 5.74 kN, almost six times the sign, while the force triangle grows into a long flat sliver.</li>
+  <li>Set the left cable to 55° and the right one to 10°: the steep cable takes 1.09 kN and the flat one only 0.63 kN. The knot slides towards the steep side, here to 0.88 m from A.</li>
+  <li>Watch the two moment readouts while you move anything: the weight's moment about A, $W$ times its distance from A, always equals $T_2$ times its lever arm. At the start both are 2.86 kNm.</li>
+</ul></div>
+<div class="refs">References: S. Stevin, "De Beghinselen der Weeghconst" (Leiden, 1586); P. Varignon, "Projet d'une nouvelle mécanique" (Paris, 1687); R. C. Hibbeler, "Engineering Mechanics: Statics" (Pearson), chapters on force vectors and moments; J. L. Meriam and L. G. Kraige, "Engineering Mechanics: Statics" (Wiley); M. Salvadori, "Why Buildings Stand Up" (W. W. Norton, 1980).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- a sign hung from two cables between buildings 8 m apart; anchors A (x = 0) and B (x = 8) at y = 0 ----
+const S = 8, HANG = 0.45, SW = 1.5, SH = 0.75;
+const deg = Math.PI / 180;
+const P = new L.Plot("#c", { height: 360, xlim: [-0.8, 14.8], ylim: [-7.6, 1.4], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const ui = L.controls("#ctl", {
+  W: { label: "weight of the sign W", min: 0.2, max: 5, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + " kN" },
+  t1: { label: "angle of the left cable θ1", min: 5, max: 55, step: 1, value: 40, fmt: (v) => v + "°" },
+  t2: { label: "angle of the right cable θ2", min: 5, max: 55, step: 1, value: 25, fmt: (v) => v + "°" },
+  comp: { type: "check", label: "show horizontal and vertical parts", value: true },
+  mom: { type: "check", label: "show the moments about anchor A", value: true },
+  btns: { type: "buttons", items: [{ label: "▶ Flatten the cables", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+// statics of the knot: returns geometry, tensions and moments
+function solve(W = ui.v.W, a1 = ui.v.t1 * deg, a2 = ui.v.t2 * deg) {
+  const x = S * Math.tan(a2) / (Math.tan(a1) + Math.tan(a2)), d = x * Math.tan(a1);
+  const s12 = Math.sin(a1 + a2), T1 = W * Math.cos(a2) / s12, T2 = W * Math.cos(a1) / s12;
+  const H = T1 * Math.cos(a1), V1 = T1 * Math.sin(a1), V2 = T2 * Math.sin(a2);
+  const arm2 = S * Math.sin(a2);   // perpendicular distance from A to the line of cable 2
+  return { W, a1, a2, x, d, T1, T2, H, V1, V2, arm2, MW: W * x, M2: T2 * arm2 };
+}
+function wall(x0, x1) { P.rect(x0, -7.6, x1, 1.0, { color: L.col("ink2"), alpha: 0.18, stroke: L.col("ink2"), width: 1 }); }
+function draw() {
+  const s = solve(), ink = L.col("ink"), ink2 = L.col("ink2"), c1 = L.col("s1"), c2 = L.col("s3"), cw = L.col("s2"), cm = L.col("s7");
+  P.clear();
+  wall(-0.8, 0); wall(S, S + 0.8);
+  const K = [s.x, -s.d];
+  // cables, hanger and sign
+  P.line([0, K[0]], [0, K[1]], { color: c1, width: 3 });
+  P.line([S, K[0]], [0, K[1]], { color: c2, width: 3 });
+  P.line([K[0], K[0]], [K[1], K[1] - HANG], { color: ink2, width: 1.5 });
+  const sy = K[1] - HANG;
+  P.rect(K[0] - SW / 2, sy - SH, K[0] + SW / 2, sy, { color: cw, alpha: 0.35, stroke: cw, width: 1.5 });
+  P.text("SHOP", K[0], sy - SH / 2, { size: 12, weight: 700, align: "center", color: L.col("ink"), halo: false });
+  P.dot(0, 0, { r: 4, color: ink }); P.dot(S, 0, { r: 4, color: ink });
+  P.text("A", 0, 0, { size: 12, weight: 700, dx: 10, dy: -10, color: ink }); P.text("B", S, 0, { size: 12, weight: 700, dx: -18, dy: -10, color: ink });
+  // force arrows at the knot (length scaled so W ≈ 1.4 m on screen when it is the largest)
+  const big = Math.max(s.W, s.T1, s.T2), k = 2.2 / big;
+  P.arrow(K[0], K[1], K[0] - s.T1 * k * Math.cos(s.a1), K[1] + s.T1 * k * Math.sin(s.a1), { color: c1, width: 3.5, head: 11 });
+  P.arrow(K[0], K[1], K[0] + s.T2 * k * Math.cos(s.a2), K[1] + s.T2 * k * Math.sin(s.a2), { color: c2, width: 3.5, head: 11 });
+  P.arrow(K[0], sy - SH / 2, K[0], sy - SH / 2 - s.W * k, { color: cw, width: 3.5, head: 11 });
+  P.text("W = " + s.W.toFixed(2) + " kN", K[0] + SW / 2 + 0.1, sy - SH / 2 - s.W * k * 0.6, { size: 12, weight: 650, color: cw });
+  // angle marks: a short horizontal reference and the label inside the angle
+  P.line([0, 1.7], [0, 0], { color: ink2, width: 1, dash: [3, 3] }); P.line([S - 1.7, S], [0, 0], { color: ink2, width: 1, dash: [3, 3] });
+  P.text("θ1 = " + ui.v.t1 + "°", 1.25 * Math.cos(s.a1 / 2) + 0.1, -1.25 * Math.sin(s.a1 / 2), { size: 11.5, color: c1, align: "left" });
+  P.text("θ2 = " + ui.v.t2 + "°", S - 1.25 * Math.cos(s.a2 / 2) - 0.1, -1.25 * Math.sin(s.a2 / 2), { size: 11.5, color: c2, align: "right" });
+  if (ui.v.comp) {   // horizontal and vertical parts of each cable force at the knot
+    const h = s.H * k;
+    P.arrow(K[0], K[1], K[0] - h, K[1], { color: c1, width: 1.5, dash: [4, 3], head: 8 });
+    P.arrow(K[0], K[1], K[0], K[1] + s.V1 * k, { color: c1, width: 1.5, dash: [4, 3], head: 8 });
+    P.arrow(K[0], K[1], K[0] + h, K[1], { color: c2, width: 1.5, dash: [4, 3], head: 8 });
+    P.arrow(K[0] + 0.12, K[1], K[0] + 0.12, K[1] + s.V2 * k, { color: c2, width: 1.5, dash: [4, 3], head: 8 });
+  }
+  if (ui.v.mom) {   // lever arm of W about A (horizontal) and of T2 about A (perpendicular to cable 2)
+    P.line([0, K[0]], [0.55, 0.55], { color: cm, width: 1.5, dash: [5, 3] });
+    P.line([K[0], K[0]], [0.4, 0.7], { color: cm, width: 1.5 });
+    P.text("x = " + s.x.toFixed(2) + " m", K[0] / 2, 0.55, { size: 11, color: cm, align: "center", dy: -9 });
+    const c = Math.cos(s.a2), sn = Math.sin(s.a2), F = [S - S * c * c, -S * c * sn];   // foot of the perpendicular from A on cable 2
+    P.line([0, F[0]], [0, F[1]], { color: cm, width: 1.5, dash: [5, 3] });
+    P.dot(F[0], F[1], { r: 3, color: cm });
+    P.line([K[0], F[0]], [K[1], F[1]], { color: c2, width: 1, dash: [2, 4] });   // cable 2's line, extended to the foot
+    const ctx = P.ctx, ax = P.X(0), ay = P.Y(0), fx = P.X(F[0]), fy = P.Y(F[1]), ang = Math.atan2(fy - ay, fx - ax);
+    ctx.save(); ctx.translate((ax + fx) / 2, (ay + fy) / 2); ctx.rotate(ang); ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = cm; ctx.fillText("lever arm of T2 = " + s.arm2.toFixed(2) + " m", 0, 14); ctx.restore();
+  }
+  // the force triangle, head to tail: W down, then T2, then T1 back to the start
+  const ft = Math.min(7.6 / s.W, 4.3 / Math.max(s.H, 1e-9)), o = [10.0, 0.9];
+  const p1 = [o[0], o[1] - s.W * ft], p2 = [p1[0] + s.H * ft, p1[1] + s.V2 * ft];
+  P.text("triangle of forces (to scale)", 9.7, 1.25, { size: 11, color: ink2 });
+  P.arrow(o[0], o[1], p1[0], p1[1], { color: cw, width: 3, head: 10 });
+  P.arrow(p1[0], p1[1], p2[0], p2[1], { color: c2, width: 3, head: 10 });
+  P.arrow(p2[0], p2[1], o[0], o[1], { color: c1, width: 3, head: 10 });
+  P.text("W", o[0], (o[1] + p1[1]) / 2, { size: 12, weight: 700, color: cw, dx: -14 });
+  const lab = (a, b, txt, col) => { const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1, m = [(a[0] + b[0]) / 2 + 0.3 * dy / n, (a[1] + b[1]) / 2 - 0.3 * dx / n];
+    P.text(txt, m[0], m[1], { size: 11.5, weight: 650, color: col, align: "left", baseline: "middle" }); };
+  lab(p1, p2, "T2 = " + s.T2.toFixed(2), c2); lab(p2, o, "T1 = " + s.T1.toFixed(2), c1);
+  L.readout("#ro", {
+    "tension T1 (left)": s.T1.toFixed(2) + " kN", "tension T2 (right)": s.T2.toFixed(2) + " kN",
+    "largest tension ÷ W": (Math.max(s.T1, s.T2) / s.W).toFixed(2) + " ×", "sideways pull H": s.H.toFixed(2) + " kN",
+    "moment of W about A": s.MW.toFixed(2) + " kNm", "T2 × its lever arm": s.M2.toFixed(2) + " kNm",
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "left cable T1", color: L.col("s1"), kind: "line" }, { label: "right cable T2", color: L.col("s3"), kind: "line" },
+  { label: "weight W", color: L.col("s2"), kind: "line" }, { label: "parts of the cable forces", color: L.col("ink2"), kind: "dash" }, { label: "lever arms about A", color: L.col("s7"), kind: "dash" }]);
+let fl = null;
+const loop = L.loop((dt) => {
+  if (!fl) fl = { a: ui.v.t1, b: ui.v.t2, u: 0 };
+  fl.u = Math.min(1, fl.u + dt / 5);
+  ui.set("t1", Math.round(L.lerp(fl.a, 5, fl.u)), false); ui.set("t2", Math.round(L.lerp(fl.b, 5, fl.u)), false);
+  draw(); if (fl.u >= 1) { fl = null; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Flatten the cables", "⏸ Pause"]);
+function init() { fl = null; ui.set("W", 1, false); ui.set("t1", 40, false); ui.set("t2", 25, false); }
+
+// ---- mechanism flow: solving the starting sign by hand ----
+(() => {
+  const s = solve(1, 40 * deg, 25 * deg);
+  const lay = (g) => { const sc = Math.min(g.W * 0.56 / S, (g.H - 70) / 4.2), x0 = 24 + (g.W * 0.58 - 24 - S * sc) / 2, y0 = 36;
+    return { sc, X: (x) => x0 + x * sc, Y: (y) => y0 - y * sc }; };
+  const scene = (g, t, o = {}) => {
+    const K = [t.X(s.x), t.Y(-s.d)], A = [t.X(0), t.Y(0)], B = [t.X(S), t.Y(0)];
+    g.line([[A[0], A[1] - 14], [A[0], t.Y(-4)]], { color: "ink2", lw: 2 }); g.line([[B[0], B[1] - 14], [B[0], t.Y(-4)]], { color: "ink2", lw: 2 });
+    g.line([A, K], { color: "s1", lw: o.hl === 1 ? 4 : 2.5, alpha: o.cab ?? 1 }); g.line([B, K], { color: "s3", lw: o.hl === 1 ? 4 : 2.5, alpha: o.cab ?? 1 });
+    g.line([K, [K[0], K[1] + 14]], { color: "ink2", lw: 1.5 });
+    g.box(K[0] - 30, K[1] + 14, 60, 26, { tone: "s2", text: "SHOP", size: 11.5 });
+    g.text(A[0] - 10, A[1] - 6, "A", { size: 12, bold: true, color: "ink", align: "right" }); g.text(B[0] + 10, B[1] - 6, "B", { size: 12, bold: true, color: "ink", align: "left" });
+    return { K, A, B };
+  };
+  const tri = (g, p, show) => {   // triangle of forces in the right part
+    const ft = Math.min((g.H - 90) / s.W, g.W * 0.3 / s.H), o = [g.W * 0.7, 50], p1 = [o[0], o[1] + s.W * ft], p2 = [p1[0] + s.H * ft, p1[1] - s.V2 * ft];
+    g.arrow(o[0], o[1], p1[0], p1[1], { color: "s2", lw: 3, p: show[0] }); g.text(o[0] - 8, (o[1] + p1[1]) / 2, "W = 1 kN", { size: 11.5, bold: true, color: "s2", align: "right", alpha: show[0] });
+    if (show[1] > 0) { g.arrow(p1[0], p1[1], p2[0], p2[1], { color: "s3", lw: 3, p: show[1] }); g.text((p1[0] + p2[0]) / 2 + 8, (p1[1] + p2[1]) / 2 + 14, "T2 = " + s.T2.toFixed(2) + " kN", { size: 11.5, bold: true, color: "s3", align: "left", alpha: show[1] }); }
+    if (show[2] > 0) { g.arrow(p2[0], p2[1], o[0], o[1], { color: "s1", lw: 3, p: show[2] }); g.text((p2[0] + o[0]) / 2 + 10, (p2[1] + o[1]) / 2 - 8, "T1 = " + s.T1.toFixed(2) + " kN", { size: 11.5, bold: true, color: "s1", align: "left", alpha: show[2] }); }
+    return { o, p1, p2 };
+  };
+  const steps = [
+    { how: 0, title: "The weight is an arrow", dur: 3.5,
+      text: "The sign weighs 1 kN (about 102 kg). As a force it is an arrow: 1 kN long, pointing straight down, acting where the hanger meets the knot.",
+      draw(g, p) { const t = lay(g), q = scene(g, t, { cab: 0.35 }); g.arrow(q.K[0], q.K[1] + 44, q.K[0], q.K[1] + 44 + 60 * p, { color: "s2", lw: 3.5 }); g.chip(q.K[0] + 40, q.K[1] + 80, "W = 1 kN, straight down", { tone: "s2", align: "left", alpha: g.seg(p, 0.4, 0.8) }); } },
+    { how: 1, title: "Cables pull along their lines", dur: 4,
+      text: "The left cable leaves the knot at 40°, the right one at 25°. A cable can only pull along itself, so we know both directions; the sizes $T_1$ and $T_2$ are still unknown.",
+      draw(g, p) { const t = lay(g), q = scene(g, t, { hl: 1 });
+        const u = g.seg(p, 0.1, 0.7), L1 = 70 * u, a1 = 40 * deg, a2 = 25 * deg;
+        g.arrow(q.K[0], q.K[1], q.K[0] - L1 * Math.cos(a1), q.K[1] - L1 * Math.sin(a1), { color: "s1", lw: 3.5, dash: [5, 4] });
+        g.arrow(q.K[0], q.K[1], q.K[0] + L1 * Math.cos(a2), q.K[1] - L1 * Math.sin(a2), { color: "s3", lw: 3.5, dash: [5, 4] });
+        g.chip(q.K[0] - 80, q.K[1] + 6, "T1 = ?  (40°)", { tone: "s1", alpha: g.seg(p, 0.5, 0.9) }); g.chip(q.K[0] + 80, q.K[1] + 6, "T2 = ?  (25°)", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 2, title: "Close the triangle", dur: 5,
+      text: "In balance the three forces add up to nothing. Draw them head to tail: the 1 kN weight down, then a line in the direction of $T_2$, then one in the direction of $T_1$. Where those two meet, the triangle closes, and its sides are the tensions.",
+      draw(g, p) { const t = lay(g); scene(g, t, { cab: 0.5 }); tri(g, p, [g.seg(p, 0, 0.3), g.seg(p, 0.3, 0.6), g.seg(p, 0.6, 0.9)]); } },
+    { how: 3, title: "Horizontal and vertical parts", dur: 5,
+      text: "Sideways, the cables pull against each other with the same 0.77 kN. Upwards, the left cable gives $1.00 \\sin 40° = 0.64$ kN and the right one $0.85 \\sin 25° = 0.36$ kN: together exactly the 1 kN weight. Their sum, 1.85 kN, is more than the weight they carry.",
+      draw(g, p) { const t = lay(g), q = scene(g, t, { cab: 0.6 }); const T = tri(g, 1, [1, 1, 1]);
+        const u = g.seg(p, 0.1, 0.6);
+        g.line([T.p2, [T.o[0], T.p2[1]]], { color: "ink2", lw: 1.5, dash: [4, 3], alpha: u });
+        g.chip((T.o[0] + T.p2[0]) / 2, T.p2[1] + 14, "H = " + s.H.toFixed(2) + " kN", { tone: "ink2", alpha: u });
+        g.chip(q.K[0], t.Y(-4) + 4, "0.64 + 0.36 = 1.00 kN up", { tone: "s2", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 4, title: "Moments about anchor A", dur: 5,
+      text: "About A the weight turns the system with $1 \\times 2.86 = 2.86$ kNm (its lever arm is the 2.86 m from A to the knot). The right cable turns it back: $0.85$ kN times its lever arm of 3.38 m, the perpendicular from A to the cable, is also 2.86 kNm. The moments cancel.",
+      draw(g, p) { const t = lay(g), q = scene(g, t); const c = Math.cos(25 * deg), sn = Math.sin(25 * deg), F = [t.X(S - S * c * c), t.Y(-S * c * sn)];
+        g.line([[q.A[0], q.A[1] - 18], [q.K[0], q.A[1] - 18]], { color: "s7", lw: 2, dash: [5, 3], alpha: g.seg(p, 0, 0.3) });
+        g.text((q.A[0] + q.K[0]) / 2, q.A[1] - 26, "2.86 m", { size: 11.5, color: "s7", bold: true, alpha: g.seg(p, 0.1, 0.3) });
+        { const u = Math.max(0.001, g.seg(p, 0.35, 0.65)); g.line([q.A, [q.A[0] + (F[0] - q.A[0]) * u, q.A[1] + (F[1] - q.A[1]) * u]], { color: "s7", lw: 2, dash: [5, 3] }); }
+        g.line([q.K, F], { color: "s3", lw: 1, dash: [2, 4] }); g.dot(F[0], F[1], 4, { tone: "s7", alpha: g.seg(p, 0.6, 0.7) });
+        g.text((q.A[0] + F[0]) / 2 + 6, (q.A[1] + F[1]) / 2 + 14, "3.38 m", { size: 11.5, color: "s7", bold: true, align: "left", alpha: g.seg(p, 0.6, 0.8) });
+        g.chip(g.W * 0.78, g.H * 0.45, "1 × 2.86 = 0.85 × 3.38 = 2.86 kNm", { tone: "s7", alpha: g.seg(p, 0.7, 1) }); } },
+  ];
+  L.flow({ title: "Watch the forces on the sign being solved", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

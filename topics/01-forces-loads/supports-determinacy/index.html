@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supports, determinacy &amp; stability</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="supports-determinacy">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Lay a plank on the floor and it can do three things: slide along, slide sideways (in a flat drawing, that means up or down), and spin. To hold it still you must stop all three. Put it on a roller, a support that only pushes straight up, and it can still slide and tip. Pin one end, so that it can neither slide nor lift but can still turn, and it swings round the pin. Pin one end and roll the other, and nothing can move any more: three movements stopped by exactly three reactions. That balance between movements and reactions decides everything: too few and the structure moves, exactly enough and equilibrium alone gives every force, more than enough and the forces depend on how stiff the parts are.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A rigid piece in a flat drawing can move in three independent ways: slide sideways, slide up or down, and rotate. That gives three equilibrium equations for it.</li>
+    <li>Each support stops some of these movements and supplies one reaction for each movement it stops: a roller 1, a pin 2, a fixed support 3.</li>
+    <li>Fewer unknown reactions than equations: the structure can move. It is a mechanism, and it is unstable.</li>
+    <li>As many unknowns as equations, well arranged: statically determinate. Equilibrium alone gives every reaction.</li>
+    <li>More unknowns than equations: statically indeterminate. The extra reactions depend on how stiff the members are.</li>
+    <li>Check the arrangement as well as the count: reactions that are all parallel, or all pass through one point, leave a movement free however many there are.</li>
+  </ol>
+</div>
+<h2>Counting bars, reactions and equations</h2>
+<p>In 1837 the mathematician August Möbius, in his <i>Lehrbuch der Statik</i>, counted how many bars a pin-jointed framework needs to be rigid. In 1864 James Clerk Maxwell, in "On the calculation of the equilibrium and stiffness of frames", stated the same count for engineers and showed how to handle frames with more bars than that: for them, the forces depend on the stretch of the bars, and equilibrium must be combined with stiffness. That split still organises structural engineering. Determinate structures (a simply supported beam, a three-pinned arch, most roof trusses) can be solved by hand with the equations of <a href="../../01-forces-loads/equilibrium/index.html">equilibrium</a>. Indeterminate ones (continuous beams, rigid frames, fixed-end beams) need the stiffness of their members, which is what structural analysis software does.</p>
+$$ n = U - E, \qquad U = r + 2h + b, \qquad E = 3p $$
+<span class="fx"><b>In words:</b> count the unknown forces and the equations. Each support gives its reactions $r$; each internal hinge passes two unknown forces between the pieces it joins; each pin-ended brace one. Each rigid piece gives three equilibrium equations. If $n &lt; 0$ the structure is a mechanism. If $n = 0$ it is determinate, and if $n &gt; 0$ it is indeterminate to degree $n$ (it has $n$ redundant restraints). For a single straight beam this is simply $n = r - 3$.<span class="sym">$n$ — degree of indeterminacy (a negative value means a mechanism); $U$ — number of unknown forces; $E$ — number of independent equations; $r$ — support reactions (roller 1, pin 2, fixed 3); $h$ — internal hinges; $b$ — pin-ended braces between pieces or to the ground; $p$ — rigid pieces</span></span>
+<h2>The count is necessary, not sufficient</h2>
+<p>A beam on three rollers has three reactions for three equations, so the count says "determinate". Yet all three reactions are vertical, nothing stops it sliding sideways, and the first push sends it rolling away. In the other direction, a beam with a pin at one end and a roller whose surface points straight at the pin has three reactions that all pass through the pin: nothing stops it turning about the pin. The lab therefore does not rely on the count. It writes one equation for every movement each support or hinge prevents and checks whether any combination of movements is left free (this is the rank of the equilibrium matrix, the method structural programs use). If one is, it animates that free movement, the mechanism.</p>
+<p>Indeterminacy is not a flaw. A beam continuous over three supports, or a frame with fixed feet, has spare restraints: if one is lost, the load can often find another path, which makes the structure more robust against a local failure such as a damaged column. The price is that such structures are sensitive to things that do not bother a determinate one. When a support settles or a beam warms up and grows, the redundant restraints fight the movement and forces appear without any load. A simply supported beam just tilts or slides on its roller.</p>
+<div class="callout"><b>Pitfalls</b>A pin is not the same as a roller: a roller cannot take any sideways force, so a beam on two rollers is unstable sideways even though it carries vertical load happily. A real bearing is never a perfect pin or a perfect fixed support; engineers choose the idealisation that is on the safe side for each check. And "statically indeterminate" does not mean "cannot be calculated": it means the calculation also needs the stiffness of the members.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Removing or changing a support, a wall, a column or a brace in an existing building changes its load paths and can turn a stable structure into a mechanism. This page explains how supports work; any such change is designed by a structural engineer and needs a permit.</div>
+<p><b>About the model.</b> The lab treats every piece as perfectly rigid and every support as an ideal roller (one vertical reaction), pin (two) or fixed support (two forces and a moment), with small movements. It finds whether the structure can move from the rank of its equilibrium matrix, and for determinate structures it solves the reactions from equilibrium alone. For indeterminate structures it does not show reactions, because they depend on member stiffness, which the lab leaves out. Real structures are designed by a licensed engineer to the local code.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start with a pin on the left and a roller on the right, and a 20 kN load at 3 m: stable and determinate, with reactions of 14 kN and 6 kN. Change the pin to a roller: two reactions for three equations, and ▶ shows the beam sliding sideways.</li>
+  <li>Put rollers on all three supports: three unknowns for three equations, but ▶ still shows it sliding, because all three reactions are vertical.</li>
+  <li>Make the left support fixed and remove the others: a cantilever, determinate with a moment reaction of 60 kNm for the 20 kN at 3 m. Add a roller on the right: indeterminate to degree 1. Make the right end fixed too: degree 3.</li>
+  <li>Pick "beam with an internal hinge": with a pin on the left and rollers in the middle and on the right it is determinate again (6 unknowns, 6 equations). Move the load to 8 m: the left support now has to pull down with 3.43 kN.</li>
+  <li>Pick "portal frame, pinned corners" with pins at both feet: the frame sways over as a mechanism. Tick "add a diagonal brace": it becomes determinate, and the brace carries the 20 kN push down to the left foot as a pull (tension) of 22.4 kN.</li>
+</ul></div>
+<div class="refs">References: A. F. Möbius, "Lehrbuch der Statik" (Leipzig, 1837); J. C. Maxwell, "On the calculation of the equilibrium and stiffness of frames", Philosophical Magazine 27 (1864); R. C. Hibbeler, "Structural Analysis" (Pearson), chapter on classification of structures; T. H. G. Megson, "Structural and Stress Analysis" (Butterworth-Heinemann); S. Pellegrino and C. R. Calladine, "Matrix analysis of statically and kinematically indeterminate frameworks", International Journal of Solids and Structures 22 (1986).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- rigid pieces, supports, hinges and braces: kinematic (rank) analysis and statics of determinate cases ----
+const STRS = {
+  beam: { bodies: [[[0, 0], [10, 0]]], sup: { L: [0, [0, 0], -1], M: [0, [5, 0], 0], R: [0, [10, 0], 1] }, hinges: [] },
+  gerber: { bodies: [[[0, 0], [6.5, 0]], [[6.5, 0], [10, 0]]], sup: { L: [0, [0, 0], -1], M: [0, [5, 0], 0], R: [1, [10, 0], 1] }, hinges: [[0, 1, [6.5, 0]]] },
+  portal: { bodies: [[[0, 0], [0, 4], [8, 4], [8, 0]]], sup: { L: [0, [0, 0], 0], R: [0, [8, 0], 0] }, hinges: [], frame: true },
+  pinned: { bodies: [[[0, 0], [0, 4]], [[0, 4], [8, 4]], [[8, 4], [8, 0]]], sup: { L: [0, [0, 0], 0], R: [2, [8, 0], 0] }, hinges: [[0, 1, [0, 4]], [1, 2, [8, 4]]], frame: true },
+};
+const SUPS = { none: "none", roller: "roller (1 reaction)", pin: "pin (2 reactions)", fixed: "fixed (3 reactions)" };
+const NREAC = { none: 0, roller: 1, pin: 2, fixed: 3 };
+const P = new L.Plot("#c", { height: 330, xlim: [-1.6, 11.6], ylim: [-2.6, 3.4], pad: { l: 6, r: 6, t: 6, b: 6 }, equal: true });
+const ui = L.controls("#ctl", {
+  kind: { type: "select", label: "structure", options: { beam: "beam on up to three supports", gerber: "beam with an internal hinge at 6.5 m", portal: "portal frame, rigid corners", pinned: "portal frame, pinned corners" }, value: "beam" },
+  sL: { type: "select", label: "left support", options: SUPS, value: "pin" },
+  sM: { type: "select", label: "middle support at 5 m (beams only)", options: SUPS, value: "none" },
+  sR: { type: "select", label: "right support", options: SUPS, value: "roller" },
+  brace: { type: "check", label: "add a diagonal brace (frames only)", value: false },
+  Pk: { label: "load P (beams: down; frames: sideways at the top)", min: 0, max: 50, step: 1, value: 20, fmt: (v) => v + " kN" },
+  a: { label: "load position (beams)", min: 0, max: 10, step: 0.5, value: 3, fmt: (v) => v + " m" },
+  btns: { type: "buttons", items: [{ label: "▶ Push it: can it move?", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { t = 0; draw(); });
+// rows of the compatibility matrix C (one per prevented movement); C q = 0, q = (u, v, θ) of every piece about its first point
+function analyze(o) {
+  const S = STRS[o.kind], nb = S.bodies.length, nq = 3 * nb, rows = [], info = [];
+  const ref = (b) => S.bodies[b][0];
+  const pt = (b, p, d) => { const r = new Array(nq).fill(0), o0 = ref(b); r[3 * b] = d[0]; r[3 * b + 1] = d[1]; r[3 * b + 2] = -d[0] * (p[1] - o0[1]) + d[1] * (p[0] - o0[0]); return r; };
+  ["L", "M", "R"].forEach((k) => {
+    const s = S.sup[k], ty = o["s" + k]; if (!s || ty === "none") return; const [b, p] = s;
+    if (ty === "roller" || ty === "pin" || ty === "fixed") { rows.push(pt(b, p, [0, 1])); info.push({ k, c: "V", p }); }
+    if (ty === "pin" || ty === "fixed") { rows.push(pt(b, p, [1, 0])); info.push({ k, c: "H", p }); }
+    if (ty === "fixed") { const r = new Array(nq).fill(0); r[3 * b + 2] = 1; rows.push(r); info.push({ k, c: "M", p }); }
+  });
+  S.hinges.forEach(([a, b, p]) => [[1, 0], [0, 1]].forEach((d) => { const ra = pt(a, p, d), rb = pt(b, p, d); rows.push(ra.map((v, i) => v - rb[i])); info.push({ k: "hinge", c: d[0] ? "H" : "V", p }); }));
+  if (S.frame && o.brace) { const q = [0, 0], p = [8, 4], bb = S.bodies.length === 1 ? 0 : 1, len = Math.hypot(p[0] - q[0], p[1] - q[1]); rows.push(pt(bb, p, [(p[0] - q[0]) / len, (p[1] - q[1]) / len])); info.push({ k: "brace", c: "N", p }); }
+  // rank and a null-space vector by Gaussian elimination
+  const A = rows.map((r) => r.slice()), piv = []; let rk = 0;
+  for (let c = 0; c < nq && rk < A.length; c++) {
+    let best = rk; for (let i = rk + 1; i < A.length; i++) if (Math.abs(A[i][c]) > Math.abs(A[best][c])) best = i;
+    if (Math.abs(A[best][c]) < 1e-9) continue;
+    [A[rk], A[best]] = [A[best], A[rk]]; const pv = A[rk][c]; for (let j = 0; j < nq; j++) A[rk][j] /= pv;
+    for (let i = 0; i < A.length; i++) if (i !== rk && Math.abs(A[i][c]) > 1e-12) { const f = A[i][c]; for (let j = 0; j < nq; j++) A[i][j] -= f * A[rk][j]; }
+    piv.push(c); rk++;
+  }
+  const free = L.range(nq).filter((c) => !piv.includes(c)); let mode = null;
+  if (free.length) { const f = free[0]; mode = new Array(nq).fill(0); mode[f] = 1; piv.forEach((c, i) => { mode[c] = -A[i][f]; }); }
+  const U = rows.length, E = nq, mech = nq - rk, red = U - rk;
+  const r = L.sum(["L", "M", "R"].map((k) => (S.sup[k] ? NREAC[o["s" + k]] : 0)));
+  // statics when determinate: C^T λ = −f
+  let lam = null;
+  if (mech === 0 && red === 0) {
+    const f = new Array(nq).fill(0);
+    if (!S.frame) { const x = o.a, b = S.bodies.length > 1 && x > 6.5 ? 1 : 0, o0 = ref(b); f[3 * b + 1] = -o.Pk; f[3 * b + 2] = -o.Pk * (x - o0[0]); }
+    else { const o0 = ref(0); f[0] = o.Pk; f[2] = -o.Pk * (4 - o0[1]); }
+    lam = L.solve(L.T(rows), f.map((v) => -v));
+  }
+  return { S, rows, info, U, E, mech, red, rank: rk, mode, lam, r, h: S.hinges.length, b: S.frame && o.brace ? 1 : 0, p: nb };
+}
+const opts = () => ({ kind: ui.v.kind, sL: ui.v.sL, sM: ui.v.sM, sR: ui.v.sR, brace: ui.v.brace, Pk: ui.v.Pk, a: ui.v.a });
+function verdict(A) {
+  if (A.mech > 0 && A.red > 0) return "unstable: badly arranged supports (" + A.red + " restraint" + (A.red > 1 ? "s" : "") + " wasted)";
+  if (A.mech > 0) return "unstable: a mechanism";
+  if (A.red === 0) return "stable, statically determinate";
+  return "stable, indeterminate to degree " + A.red;
+}
+// small-movement displacement of a point of piece b
+const disp = (A, q, b, p) => { const o0 = A.S.bodies[b][0], u = q[3 * b], v = q[3 * b + 1], th = q[3 * b + 2]; return [u - th * (p[1] - o0[1]), v + th * (p[0] - o0[0])]; };
+function modeScale(A) {
+  if (!A.mode) return 0; let m = 0;
+  A.S.bodies.forEach((pts, b) => pts.forEach((p) => { const d = disp(A, A.mode, b, p); m = Math.max(m, Math.hypot(d[0], d[1])); }));
+  return m > 0 ? 0.9 / m : 0;
+}
+// support symbols in pixels (works for the lab plot and the flow)
+function supportIcon(ctx, x, y, ty, side, col, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.fillStyle = L.rgba(col, 0.18); ctx.lineWidth = 1.6;
+  const hatch = (x0, y0, w) => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); for (let i = 0; i <= w; i += 6) { ctx.moveTo(x0 + i, y0); ctx.lineTo(x0 + i - 5, y0 + 6); } ctx.stroke(); };
+  if (ty === "pin") { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 12, y + 17); ctx.lineTo(x + 12, y + 17); ctx.closePath(); ctx.fill(); ctx.stroke(); hatch(x - 16, y + 17, 32); }
+  else if (ty === "roller") { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10, y + 12); ctx.lineTo(x + 10, y + 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    [-5, 5].forEach((d) => { ctx.beginPath(); ctx.arc(x + d, y + 15.5, 3.2, 0, 7); ctx.stroke(); }); hatch(x - 16, y + 19, 32); }
+  else if (ty === "fixed") {
+    if (side) { const x0 = side < 0 ? x - 14 : x; ctx.fillRect(x0, y - 20, 14, 40); ctx.beginPath(); ctx.moveTo(x, y - 20); ctx.lineTo(x, y + 20); ctx.stroke();
+      for (let i = -20; i < 20; i += 6) { ctx.beginPath(); ctx.moveTo(x, y + i); ctx.lineTo(x + side * 7, y + i + 6); ctx.stroke(); } }
+    else { ctx.fillRect(x - 16, y, 32, 12); ctx.strokeRect(x - 16, y, 32, 12); hatch(x - 16, y + 12, 32); }
+  }
+  ctx.restore();
+}
+let t = 0, shaking = false;
+function draw() {
+  const o = opts(), A = analyze(o), S = A.S, ink = L.col("ink"), ink2 = L.col("ink2");
+  if (S.frame) P.setLimits([-2.2, 10.2], [-2.6, 5.6]); else P.setLimits([-1.6, 11.6], [-2.6, 3.4]);
+  P.clear();
+  const amp = shaking && A.mode ? modeScale(A) * Math.sin(t * 2.4) : 0, unstable = A.mech > 0;
+  const moved = (b, p) => { if (!amp) return p; const d = disp(A, A.mode, b, p); return [p[0] + amp * d[0], p[1] + amp * d[1]]; };
+  // ghost of the original position while shaking
+  if (amp) S.bodies.forEach((pts) => P.polyline(pts, { color: ink2, width: 5, alpha: 0.25 }));
+  // supports (drawn at their original place: they are fixed to the ground)
+  ["L", "M", "R"].forEach((k) => { const s = S.sup[k], ty = o["s" + k]; if (!s || ty === "none") return; const [, p, side] = s;
+    supportIcon(P.ctx, P.X(p[0]), P.Y(p[1]) + (S.frame ? 0 : 5), ty, ty === "fixed" ? side : 0, ink2); });
+  // brace
+  if (S.frame && o.brace) { const bb = S.bodies.length === 1 ? 0 : 1, q = moved(bb, [8, 4]); P.line([0, q[0]], [0, q[1]], { color: L.col("s3"), width: 3 }); }
+  // the pieces
+  S.bodies.forEach((pts, b) => P.polyline(pts.map((p) => moved(b, p)), { color: unstable ? L.col("s8") : ink, width: 6 }));
+  S.hinges.forEach(([a, , p]) => { const q = moved(a, p); P.dot(q[0], q[1], { r: 6, color: L.col("surface"), stroke: ink }); P.marker(q[0], q[1], { r: 6, color: ink, width: 2 }); });
+  // the load
+  const ld = S.frame ? { p: moved(0, [0, 4]), d: [1, 0] } : { p: moved(S.bodies.length > 1 && o.a > 6.5 ? 1 : 0, [o.a, 0]), d: [0, -1] };
+  if (o.Pk > 0) { const Lw = 0.6 + o.Pk * 0.035, q = ld.p, s0 = [q[0] - ld.d[0] * Lw, q[1] - ld.d[1] * Lw + (S.frame ? 0 : 0.15)];
+    P.arrow(s0[0], s0[1], q[0] - ld.d[0] * 0.15, q[1] + (S.frame ? 0 : 0.15), { color: L.col("s2"), width: 3, head: 11 });
+    P.text("P = " + o.Pk + " kN", s0[0], s0[1], { size: 12, weight: 650, color: L.col("s2"), align: S.frame ? "right" : "center", dx: S.frame ? -6 : 0, dy: S.frame ? 4 : -8 }); }
+  // reactions (determinate only)
+  const rtxt = {};
+  if (A.lam) {
+    A.info.forEach((inf, i) => {
+      const v = A.lam[i]; if (inf.k === "hinge") return;
+      if (inf.k === "brace") { const kind = v > 1e-9 ? "compression" : v < -1e-9 ? "tension" : ""; rtxt["force in the brace"] = Math.abs(v).toFixed(1) + " kN " + (kind ? "(" + kind + ")" : "");
+        P.text(Math.abs(v).toFixed(1) + " kN " + kind, 4, 2, { size: 11.5, weight: 650, color: L.col("s3"), align: "left", dx: 8, dy: 14 }); return; }
+      const nm = { L: "left", M: "middle", R: "right" }[inf.k];
+      if (inf.c === "M") { rtxt[nm + " moment"] = v.toFixed(1) + " kNm"; return; }
+      rtxt[nm + (inf.c === "V" ? " vertical" : " horizontal")] = v.toFixed(2) + " kN" + (inf.c === "V" && v < -1e-9 ? " (down)" : "");
+      if (Math.abs(v) < 1e-9) return;
+      const p = inf.p, len = Math.min(2.2, 0.5 + Math.abs(v) * 0.04), col = L.col("s1"), off = S.frame ? 0.9 : 1.0;
+      if (inf.c === "V") { const top = p[1] - off, bot = p[1] - off - len; if (v > 0) P.arrow(p[0], bot, p[0], top, { color: col, width: 2.5, head: 9 }); else P.arrow(p[0], top, p[0], bot, { color: col, width: 2.5, head: 9 });
+        P.text(Math.abs(v).toFixed(1) + " kN", p[0], p[1] - off - len, { size: 11.5, weight: 650, color: col, align: "center", dy: 12 }); }
+      else { const xs = v > 0 ? [p[0] - 0.6 - len, p[0] - 0.6] : [p[0] - 0.6, p[0] - 0.6 - len], yy = p[1] - (S.frame ? 0.35 : 0.5);
+        P.arrow(xs[0], yy, xs[1], yy, { color: L.col("s7"), width: 2.5, head: 9 }); P.text(Math.abs(v).toFixed(1) + " kN", p[0] - 0.6 - len, yy, { size: 11.5, weight: 650, color: L.col("s7"), align: "right", dx: -4 }); }
+    });
+  }
+  const msg = verdict(A);
+  P.text(msg, 10, 16, { px: true, size: 13, weight: 700, color: unstable ? L.col("s8") : A.red ? L.col("s7") : L.col("s3") });
+  if (!A.lam && !unstable) P.text("reactions need the members' stiffness: not found by statics alone", 10, 34, { px: true, size: 11.5, color: ink2 });
+  if (unstable && !shaking) P.text("press ▶ to see how it moves", 10, 34, { px: true, size: 11.5, color: ink2 });
+  L.readout("#ro", Object.assign({
+    "verdict": msg,
+    "unknowns U = r + 2h + b": A.U + " = " + A.r + " + " + 2 * A.h + " + " + A.b,
+    "equations E = 3 × pieces": A.E + "", "free movements": A.mech + "",
+  }, rtxt));
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "stable piece", color: L.col("ink"), kind: "line" }, { label: "unstable piece", color: L.col("s8"), kind: "line" }, { label: "load", color: L.col("s2"), kind: "line" },
+  { label: "vertical reactions", color: L.col("s1"), kind: "line" }, { label: "horizontal reactions", color: L.col("s7"), kind: "line" }, { label: "brace", color: L.col("s3"), kind: "line" }]);
+const loop = L.loop((dt) => { shaking = true; t += dt; draw(); if (t > 5.3) { shaking = false; t = 0; draw(); return false; } });
+L.playButton(ui.els.play, loop, ["▶ Push it: can it move?", "⏸ Pause"]);
+function init() { t = 0; shaking = false; ui.set("kind", "beam", false); ui.set("sL", "pin", false); ui.set("sM", "none", false); ui.set("sR", "roller", false); ui.set("brace", false, false); ui.set("Pk", 20, false); ui.set("a", 3, false); }
+
+// ---- mechanism flow: adding supports to a beam one by one ----
+(() => {
+  const cases = [
+    { sL: "none", sM: "none", sR: "none" }, { sL: "none", sM: "none", sR: "roller" }, { sL: "none", sM: "none", sR: "roller" },
+    { sL: "pin", sM: "none", sR: "roller" }, { sL: "pin", sM: "roller", sR: "roller" }, { sL: "roller", sM: "roller", sR: "roller" },
+  ].map((c) => analyze(Object.assign({ kind: "beam", brace: false, Pk: 20, a: 3 }, c)));
+  const T = (g) => { const x0 = g.W * 0.12, sc = g.W * 0.76 / 10, yb = g.H * 0.5; return { X: (x) => x0 + x * sc, Y: (y) => yb - y * sc, sc, yb }; };
+  const beam = (g, t, A, q, amp, tone = "ink") => {
+    const p0 = [0, 0], p1 = [10, 0], d0 = q ? disp(A, q, 0, p0) : [0, 0], d1 = q ? disp(A, q, 0, p1) : [0, 0];
+    if (amp) g.line([[t.X(0), t.Y(0)], [t.X(10), t.Y(0)]], { color: "ink2", lw: 6, alpha: 0.2 });
+    g.line([[t.X(p0[0] + amp * d0[0]), t.Y(p0[1] + amp * d0[1])], [t.X(p1[0] + amp * d1[0]), t.Y(p1[1] + amp * d1[1])]], { color: tone, lw: 7 });
+  };
+  const sups = (g, t, c) => [["sL", 0, -1], ["sM", 5, 0], ["sR", 10, 1]].forEach(([k, x]) => { if (c[k] !== "none") supportIcon(g.ctx, t.X(x), t.yb + 5, c[k], 0, g.c("ink2")); });
+  const osc = (p) => Math.sin(p * Math.PI * 4);
+  const count = (g, s, tone) => g.chip(g.W / 2, g.H * 0.18, s, { tone });
+  const steps = [
+    { how: 0, title: "Three ways to move", dur: 5, text: "A free beam can slide sideways, slide up or down, and rotate. Three independent movements, so three equilibrium equations: $\\sum F_x = 0$, $\\sum F_y = 0$, $\\sum M = 0$.",
+      draw(g, p) { const t = T(g), A = cases[0], u = g.seg(p, 0, 0.33), v = g.seg(p, 0.33, 0.66), w = g.seg(p, 0.66, 1);
+        const qs = [[1, 0, 0], [0, 1, 0], [0, 0, 0.12]], k = p < 0.33 ? 0 : p < 0.66 ? 1 : 2, a = Math.sin([u, v, w][k] * Math.PI) * 0.9;
+        const q = qs[k].slice(); if (k === 2) { q[0] = 0; q[1] = -5 * 0.12; }   // rotate about the middle
+        beam(g, t, A, q, a, "s8"); count(g, ["1. slide sideways", "2. slide up or down", "3. rotate"][k], "s8"); } },
+    { how: 1, title: "Supports supply reactions", dur: 5, text: "A roller stops one movement and gives one reaction (up). A pin stops two (two forces). A fixed support stops all three: two forces and a moment.",
+      draw(g, p) { const t = T(g); [["roller", 1.5, "roller: 1"], ["pin", 5, "pin: 2"], ["fixed", 8.5, "fixed: 3"]].forEach(([ty, x, s], i) => { const a = g.seg(p, i * 0.25, i * 0.25 + 0.3);
+        g.line([[t.X(x - 1.2), t.yb], [t.X(x + (ty === "fixed" ? 0 : 1.2)), t.yb]], { color: "ink", lw: 6, alpha: a }); supportIcon(g.ctx, t.X(x), t.yb + (ty === "fixed" ? 0 : 5), ty, ty === "fixed" ? 1 : 0, g.c("ink2"), a);
+        g.text(t.X(x), t.yb + 52, s, { size: 12.5, bold: true, color: "s1", alpha: a });
+        const arr = (x0, y0, x1, y1) => g.arrow(x0, y0, x1, y1, { color: "s1", lw: 2.5, p: a });
+        if (ty === "roller") arr(t.X(x), t.yb - 50, t.X(x), t.yb - 10);
+        if (ty === "pin") { arr(t.X(x), t.yb - 50, t.X(x), t.yb - 10); arr(t.X(x) - 50, t.yb - 14, t.X(x) - 8, t.yb - 14); }
+        if (ty === "fixed") { arr(t.X(x) - 10, t.yb - 50, t.X(x) - 10, t.yb - 10); arr(t.X(x) - 55, t.yb - 14, t.X(x) - 16, t.yb - 14); const c = g.ctx; c.save(); c.globalAlpha = a; c.strokeStyle = g.c("s1"); c.lineWidth = 2.5; c.beginPath(); c.arc(t.X(x) - 4, t.yb, 26, 0.55 * Math.PI, 1.45 * Math.PI); c.stroke();
+          const ex = t.X(x) - 4 + 26 * Math.cos(1.45 * Math.PI), ey = t.yb + 26 * Math.sin(1.45 * Math.PI); c.beginPath(); c.moveTo(ex + 7, ey - 3); c.lineTo(ex, ey); c.lineTo(ex + 4, ey + 7); c.stroke(); c.restore(); } }); } },
+    { how: 2, title: "Too few: a mechanism", dur: 4.5, text: "One roller gives one reaction for three equations. Two movements stay free: the beam can slide sideways and tip about the roller. It is unstable.",
+      draw(g, p) { const t = T(g), A = cases[2]; beam(g, t, A, A.mode, modeScale(A) * osc(p), "s8"); sups(g, t, { sL: "none", sM: "none", sR: "roller" }); count(g, "1 unknown < 3 equations: it moves", "s8"); } },
+    { how: 3, title: "Just enough: determinate", dur: 5, text: "A pin on the left and a roller on the right: three reactions for three equations. With 20 kN at 3 m, moments about the left end give $R_R = 20 \\times 3 / 10 = 6$ kN, the vertical forces give $R_L = 14$ kN, and the horizontal reaction is 0.",
+      draw(g, p) { const t = T(g), A = cases[3]; beam(g, t, A, null, 0); sups(g, t, { sL: "pin", sM: "none", sR: "roller" });
+        g.arrow(t.X(3), t.yb - 80, t.X(3), t.yb - 8, { color: "s2", lw: 3, p: g.seg(p, 0, 0.3) }); g.text(t.X(3), t.yb - 90, "20 kN", { size: 12, bold: true, color: "s2" });
+        [[0, A.lam[0]], [10, A.lam[2]]].forEach(([x, v], i) => { const a = g.seg(p, 0.35 + i * 0.25, 0.65 + i * 0.25); g.arrow(t.X(x), t.yb + 30 + v * 3.2, t.X(x), t.yb + 30, { color: "s1", lw: 3, p: a }); g.text(t.X(x) + 10, t.yb + 34 + v * 1.6, v.toFixed(0) + " kN", { size: 12, bold: true, color: "s1", align: "left", alpha: a }); });
+        count(g, "3 unknowns = 3 equations: solved", "s3"); } },
+    { how: 4, title: "One too many: indeterminate", dur: 4.5, text: "Add a roller in the middle: four reactions, three equations. The beam is stable, but how the load splits between the three supports depends on how stiff the beam is: indeterminate to degree 1.",
+      draw(g, p) { const t = T(g); beam(g, t, cases[4], null, 0); sups(g, t, { sL: "pin", sM: "roller", sR: "roller" });
+        g.arrow(t.X(3), t.yb - 80, t.X(3), t.yb - 8, { color: "s2", lw: 3 }); g.text(t.X(3), t.yb - 90, "20 kN", { size: 12, bold: true, color: "s2" });
+        [0, 5, 10].forEach((x, i) => g.chip(t.X(x), t.yb + 62, "R = ?", { tone: "s7", alpha: g.seg(p, 0.2 + i * 0.15, 0.5 + i * 0.15) })); count(g, "4 unknowns > 3 equations: degree 1", "s7"); } },
+    { how: 5, title: "Count right, still unstable", dur: 4.5, text: "Three rollers: three unknowns for three equations, so the count says determinate. But all three reactions are vertical, so nothing resists a sideways push: the beam rolls away.",
+      draw(g, p) { const t = T(g), A = cases[5]; beam(g, t, A, A.mode, modeScale(A) * osc(p), "s8"); sups(g, t, { sL: "roller", sM: "roller", sR: "roller" }); count(g, "3 = 3, but all parallel: it slides", "s8"); } },
+  ];
+  L.flow({ title: "Watch supports being added to a beam", steps, height: (w) => Math.max(280, Math.min(360, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>
