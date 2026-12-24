@@ -196,5 +196,41 @@
   G("activity-on-node|precedence diagram", "A project network in which each activity is a box and the arrows between boxes show which must finish before the next can start.", "critical-path");
   G("PERT", "Program Evaluation and Review Technique (US Navy, 1958): a scheduling method like the critical path that treats durations as uncertain, with optimistic, likely and pessimistic estimates.", "critical-path");
 
+  G("quantity take-off|take-off|quantity takeoff", "Measuring from the drawings how much of each element a building needs: square metres of wall, floor and roof, numbers of doors and so on.", "cost-estimation");
+  G("unit rate", "The price of one unit of an element, such as one square metre of wall, including its labour, materials and plant.", "cost-estimation");
+  G("elemental cost plan|cost plan", "A cost estimate split into the building's elements (substructure, frame, roof, external walls, services and so on), each with a quantity and a rate.", "cost-estimation");
+  G("wall-to-floor ratio|wall to floor ratio", "The area of outside wall divided by the floor area: low for compact plans, high for long thin or small ones, and a strong driver of cost.", "cost-estimation");
+  G("preliminaries", "The contractor's site costs that belong to no single element: site set-up, cranes, scaffolding, site management and welfare.", "cost-estimation");
+  G("contingency|risk allowance", "A sum added to an estimate for costs that are expected but not yet known, because the design or the site is not fully known.", "cost-estimation");
+  G("gross floor area|gross internal floor area|GIFA", "The total floor area of all storeys of a building, the usual base for comparing costs per square metre.", "cost-estimation");
+  G("solar declination|declination", "The sun's angle north or south of the Earth's equator, from about +23.4° in late June to −23.4° in late December.", "sun-path");
+  G("solar altitude|sun altitude", "The angle of the sun above the horizon.", "sun-path");
+  G("solar azimuth|sun azimuth", "The compass direction of the sun, measured clockwise from north.", "sun-path");
+  G("hour angle", "How far the Earth has turned since solar noon, 15° per hour: negative in the morning, positive in the afternoon.", "sun-path");
+  G("solar noon|solar time", "Solar noon is the moment the sun is highest in the sky; local solar time counts the hours from it, so the sun is highest at 12:00.", "sun-path");
+  G("sun-path diagram|sun path diagram", "A map of the sky flattened onto a disc, with the horizon as the outer ring and the zenith at the centre, showing the sun's track on chosen dates.", "sun-path");
+  G("equation of time", "The difference between solar time and evenly running clock time, up to about a quarter of an hour, caused by the Earth's tilted, elliptical orbit.", "sun-path");
+  G("embodied carbon", "The greenhouse gases released by making, transporting and building with a building's materials (and repairing and disposing of them), as opposed to those from running it.", "embodied-carbon");
+  G("life-cycle assessment|LCA", "Counting the environmental effects of a product or building over all the stages of its life, from raw materials to disposal.", "embodied-carbon");
+  G("carbon factor|embodied carbon factor", "The greenhouse gases caused by one kilogram (or one unit) of a material for a given life-cycle stage, in kg CO₂e per kg.", "embodied-carbon");
+  G("CO2e|CO₂e|carbon dioxide equivalent", "A quantity of greenhouse gases expressed as the amount of carbon dioxide that would cause the same warming.", "embodied-carbon");
+  G("environmental product declaration|EPD", "A manufacturer's verified statement of a product's environmental impacts, including its carbon factors by life-cycle module.", "embodied-carbon");
+  G("operational carbon", "The greenhouse gases released by running a building: heating, cooling, lighting, appliances and water.", "embodied-carbon");
+  G("GGBS|ground granulated blast-furnace slag", "A by-product of iron making, ground to a powder and used to replace part of the cement in concrete, lowering its carbon.", "embodied-carbon");
+  G("cross-laminated timber|CLT", "Large panels of timber boards glued in layers at right angles, used for floors and walls.", "embodied-carbon");
+  G("glulam|glued laminated timber", "Timber beams and columns made of many boards glued together along the grain.", "embodied-carbon");
+  G("golden section|golden ratio|golden mean", "The ratio φ ≈ 1.618 in which the whole is to the larger part as the larger part is to the smaller.", "proportion");
+  G("extreme and mean ratio", "Euclid's name for the division of a line in the golden section.", "proportion");
+  G("regulating lines|regulating line|tracés régulateurs", "Diagonals drawn over a façade or plan to check that its rectangles share shapes: parallel or perpendicular diagonals mean similar rectangles.", "proportion");
+  G("reciprocal rectangle", "The rectangle of the same shape as a given one, turned through 90°, cut off by a line from a corner at right angles to the diagonal.", "proportion");
+  G("proportioning system", "A set of ratios used to size the parts of a building in relation to each other and to the whole.", "proportion");
+  G("bubble diagram", "An early design sketch in which each space is a circle of its size and lines show which spaces should be near each other.", "programme-adjacency");
+  G("architectural programme", "The client's list of the spaces a building needs, with their sizes, uses and relationships.", "programme-adjacency");
+  G("adjacency matrix|relationship chart", "A table rating how close each pair of spaces should be, for example with the letters A, E, I, O, U and X.", "programme-adjacency");
+  G("force-directed layout|force-directed placement", "Arranging a diagram by treating links as springs and pushing unrelated items apart, until the system settles.", "programme-adjacency");
+  G("weighted travel distance", "The sum over pairs of spaces of their distance times how important it is that they are close.", "programme-adjacency");
+
+  G("design brief", "The client's list of the spaces a building needs, with their sizes, uses and relationships; also called the programme.", "programme-adjacency");
+
   window.GLOSSARY = out;
 })();

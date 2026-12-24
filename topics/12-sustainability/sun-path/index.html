@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun path &amp; solar geometry</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="sun-path">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Every day the sun draws an arc across the sky, rising somewhere in the east and setting somewhere in the west. The arc is not the same all year. The Earth's axis is tilted, so for half the year your half of the globe leans towards the sun: the arc is high and long, the days are long and noon shadows short. For the other half it leans away: the arc is low and short and even noon shadows are long. How high the arc goes also depends on how far you are from the equator. Architects need this path because it tells them where the sun will shine into a window, which façade gets hot in the afternoon, how deep an overhang must be and which neighbour will shade which garden.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The date fixes the sun's declination $\delta$, its angle north or south of the equator: about +23.4° in late June, 0° at the equinoxes and −23.4° in late December, because of the tilt of the Earth's axis.</li>
+    <li>Latitude and declination fix how high the sun climbs at solar noon: $\alpha_{\text{noon}} = 90^\circ - |\varphi - \delta|$.</li>
+    <li>The Earth turns 15° an hour; this hour angle $h$ carries the sun along its daily circle across the sky.</li>
+    <li>From latitude, declination and hour angle follow the sun's altitude and azimuth at any moment; sunrise and sunset are where the altitude crosses zero.</li>
+    <li>A vertical stick of height $H$ casts a shadow $H/\tan\alpha$ long, pointing away from the sun: the basis of shading and daylight design.</li>
+  </ol>
+</div>
+<h2>From sundials to sun-path diagrams</h2>
+<p>People have read the sun's path for thousands of years, with sundials, gnomons and buildings aligned to the solstice sunrise. In building design the path is usually drawn as a sun-path diagram: a map of the sky seen from below and flattened onto a disc, with the horizon as the outer ring, the zenith (straight overhead) at the centre and one curve for the sun's track on each chosen date. Laying the outline of a neighbouring building or an overhang over the diagram shows at once at which hours and months it blocks the sun. The equations below are spherical trigonometry; the lab computes the declination and the equation of time with the Fourier series that J. W. Spencer published in 1971 for building and air-conditioning work, in the form given by NOAA, the US weather and climate agency.</p>
+$$ \delta \approx 23.44^\circ \, \sin\!\left( 360^\circ \, \frac{N - 81}{365} \right) $$
+<span class="fx"><b>In words:</b> a rough version of the declination: a sine wave over the year that passes zero near 21 March (day 81) and peaks at the tilt of the Earth's axis, 23.44°, near 21 June. The lab uses NOAA's more precise series, which differs from this simple sine by up to about 1.4°.<span class="sym">$\delta$ — declination (degrees, positive when the sun is north of the equator); $N$ — day of the year (1 on 1 January)</span></span>
+$$ \sin\alpha = \sin\varphi \, \sin\delta + \cos\varphi \, \cos\delta \, \cos h, \qquad h = 15^\circ \times (t - 12) $$
+<span class="fx"><b>In words:</b> the sun's altitude above the horizon follows from where you are, the date and the time. At solar noon $h = 0$, $\cos h = 1$, and the formula reduces to $\alpha = 90^\circ - |\varphi - \delta|$: in London (51.5° N) that is 61.9° at the June solstice and 15.1° at the December solstice. The azimuth, the compass direction of the sun, comes from the same three angles; at solar noon it is due south north of the tropics and due north south of them.<span class="sym">$\alpha$ — solar altitude (degrees above the horizon); $\varphi$ — latitude (degrees, north positive); $h$ — hour angle (degrees, negative in the morning); $t$ — local solar time (hours)</span></span>
+$$ \cos h_0 = -\tan\varphi \, \tan\delta, \qquad \text{day length} = \frac{2 h_0}{15^\circ} \ \text{hours} $$
+<span class="fx"><b>In words:</b> setting $\alpha = 0$ gives the hour angle of sunrise and sunset. At the equator ($\varphi = 0$) or at the equinox ($\delta = 0$) $\cos h_0 = 0$, so $h_0 = 90^\circ$ and the day lasts 12 hours. When $\tan\varphi \tan\delta$ is larger than 1 there is no solution: the sun never sets (polar day) or never rises (polar night). The lab adds NOAA's 0.833° allowance for the bending of light by the air and the size of the sun's disc, which makes real days a few minutes longer.<span class="sym">$h_0$ — hour angle of sunset (degrees); sunrise is at $-h_0$</span></span>
+$$ s = \frac{H}{\tan\alpha} $$
+<span class="fx"><b>In words:</b> the length of the shadow of a vertical stick. With the sun at 45° the shadow is as long as the stick; at 15° almost four times as long, which is why low winter sun is so easily blocked by neighbouring buildings and trees, and why a south-facing window (north-facing in the southern hemisphere) gets deep winter sun but little summer sun.<span class="sym">$s$ — shadow length (m); $H$ — height of the stick or building (m)</span></span>
+<h2>Solar time and clock time</h2>
+<p>The lab uses local solar time, in which the sun is highest at exactly 12:00. Clock time differs for three reasons: your time zone is shared by places east and west of you (4 minutes of time per degree of longitude), daylight saving time shifts clocks by an hour in summer, and the equation of time, a wobble caused by the Earth's tilted, elliptical orbit, moves solar noon by up to about a quarter of an hour during the year. Design tools convert between the two; the shape of the sun path does not change.</p>
+<div class="callout"><b>Pitfalls</b>The sun does not rise due east and set due west, except at the equinoxes: in a mid-latitude summer it rises in the north-east and sets in the north-west, so north-facing rooms (in the northern hemisphere) get early-morning and late-evening sun in summer. Low east and west sun is hard to block with an overhang; this is the job of vertical fins or screens. The geometry says where the sun is, not how much heat or light arrives: clouds, the atmosphere and the angle at which the light strikes a window decide that (see <a href="../../08-light-sound/daylight-factor/index.html">the daylight factor</a> for overcast skies, and <a href="../../07-heat-air-moisture/u-values/index.html">U-values</a> for the heat that glazing loses).</div>
+<p><b>About the model.</b> The sun's position is computed from the date and local solar time with NOAA's general solar position equations (accuracy of the order of a few hundredths of a degree for building purposes); the year is taken as 365 days, the ground as flat and the horizon as unobstructed. Sunrise and sunset include NOAA's 0.833° allowance for refraction and the sun's disc; the solar altitude in the readout does not.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: London (51.5° N) on 21 June at 9:00 solar time. The sun is 45.7° high in the east-south-east (azimuth 112°), and a 1 m stick casts a 0.98 m shadow. At solar noon the sun stands 62.0° high in the south, and the day lasts 16 h 38 min (sunrise at 3:41 solar time, in the north-east).</li>
+  <li>Move the date to 21 December: the noon altitude drops to 15.1°, the day shrinks to about 7 h 50 min, and the sun rises in the south-east instead of the north-east. A 1 m stick's noon shadow is 3.7 m long.</li>
+  <li>Set the latitude to 0° (the equator): every day lasts about 12 h 7 min, and in June the noon sun stands in the north, 66.5° high.</li>
+  <li>Set the latitude to 70° N in June: the sun never sets (polar day), and the path is a full ring around the sky. In December it never rises.</li>
+</ul></div>
+<div class="refs">References: NOAA Global Monitoring Division, "General Solar Position Calculations" (2017); J. W. Spencer, "Fourier series representation of the position of the sun", Search 2(5), page 172 (1971).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- solar position from NOAA's general solar position equations (local solar time) ----
+const RAD = Math.PI / 180, TILT = 23.44;
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+function dateStr(n) { let d = n; for (let m = 0; m < 12; m++) { if (d <= MLEN[m]) return d + " " + MON[m]; d -= MLEN[m]; } return n + ""; }
+function gam(n) { return 2 * Math.PI / 365 * (n - 1); }
+function decl(n) { const g = gam(n); return 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g); }
+function eqTime(n) { const g = gam(n); return 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)); }
+function sunVec(lat, d, t) {   // local east, north, up components of the unit vector to the sun
+  const h = (t - 12) * 15 * RAD, f = lat * RAD;
+  return [-Math.cos(d) * Math.sin(h), Math.sin(d) * Math.cos(f) - Math.cos(d) * Math.cos(h) * Math.sin(f), Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(h)];
+}
+function altAz(lat, d, t) { const [e, nn, u] = sunVec(lat, d, t); let az = Math.atan2(e, nn) / RAD; if (az < 0) az += 360; return { alt: Math.asin(Math.max(-1, Math.min(1, u))) / RAD, az, e, n: nn, u }; }
+function riseSet(lat, d) {   // solar-time hours of sunrise and sunset with NOAA's 90.833° zenith
+  const f = lat * RAD, c = (Math.cos(90.833 * RAD) - Math.sin(f) * Math.sin(d)) / (Math.cos(f) * Math.cos(d));
+  if (c >= 1) return { polar: "night", len: 0 }; if (c <= -1) return { polar: "day", len: 24 };
+  const h0 = Math.acos(c) / RAD; return { rise: 12 - h0 / 15, set: 12 + h0 / 15, len: 2 * h0 / 15 };
+}
+const hm = (t) => { let m = Math.round(t * 60); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+const hlen = (t) => { const m = Math.round(t * 60); return Math.floor(m / 60) + " h " + (m % 60) + " min"; };
+const compass = (az) => ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(az / 22.5) % 16];
+const REFD = [{ n: 172, label: "21 Jun", col: "s4" }, { n: 80, label: "21 Mar / 23 Sep", col: "s3" }, { n: 355, label: "21 Dec", col: "s1" }];
+// stereographic sun-path diagram: zenith at the centre, horizon on the unit circle, north up, east right
+const stereo = (alt, az) => { const r = Math.tan((90 - alt) / 2 * RAD); return [r * Math.sin(az * RAD), r * Math.cos(az * RAD)]; };
+const PS = new L.Plot("#c", { height: 330, xlim: [-1.22, 1.22], ylim: [-1.18, 1.18], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PD = new L.Plot("#c2", { height: 250, xlim: [-1.35, 1.35], ylim: [-0.45, 1.12], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const ui = L.controls("#ctl", {
+  lat: { label: "latitude φ", min: -75, max: 75, step: 0.5, value: 51.5, fmt: (v) => Math.abs(v) + "° " + (v >= 0 ? "N" : "S") },
+  day: { label: "date", min: 1, max: 365, step: 1, value: 172, fmt: (v) => dateStr(v) },
+  t: { label: "local solar time", min: 0, max: 24, step: 0.25, value: 9, fmt: (v) => hm(v) },
+  btns: { type: "buttons", items: [{ label: "▶ Run the day", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+function dayPath(lat, d, step = 0.25) { const pts = []; for (let t = 0; t <= 24.001; t += step) pts.push(altAz(lat, d, t)); return pts; }
+function strokeStereo(pts, o) {   // draws only the parts above the horizon
+  let run = [];
+  const flush = () => { if (run.length > 1) PS.polyline(run, o); run = []; };
+  pts.forEach((p) => { if (p.alt >= 0) run.push(stereo(p.alt, p.az)); else flush(); }); flush();
+}
+function drawStereo(lat, d, t) {
+  PS.clear(); const ink2 = L.col("ink2");
+  for (const a of [0, 15, 30, 45, 60, 75]) { const r = Math.tan((90 - a) / 2 * RAD), pts = L.linspace(0, 2 * Math.PI, 97).map((q) => [r * Math.sin(q), r * Math.cos(q)]);
+    PS.polyline(pts, { color: a === 0 ? L.col("ink") : ink2, width: a === 0 ? 1.6 : 0.6, alpha: a === 0 ? 1 : 0.6 }); if (a > 0) PS.text(a + "°", 0.02, r, { size: 10.5, color: ink2, align: "left", dy: -6 }); }
+  for (let az = 0; az < 360; az += 30) { const [x, y] = stereo(0, az); PS.line([0, x], [0, y], { color: ink2, width: 0.5, alpha: 0.5 }); }
+  [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([s, az]) => { const [x, y] = stereo(-9, az); PS.text(s, x * 1.0, y * 1.0, { size: 13, weight: 700, color: L.col("ink") }); });
+  REFD.forEach((rd) => strokeStereo(dayPath(lat, decl(rd.n)), { color: L.col(rd.col), width: 1.6, dash: [5, 4] }));
+  const path = dayPath(lat, d); strokeStereo(path, { color: L.col("s2"), width: 3 });
+  for (let hr = 2; hr <= 22; hr += 2) { const p = altAz(lat, d, hr); if (p.alt < 0) continue; const [x, y] = stereo(p.alt, p.az); PS.dot(x, y, { r: 3, color: L.col("s2") }); PS.text(hr + "", x, y, { size: 10.5, color: L.col("ink"), dy: -10 }); }
+  const s = altAz(lat, d, t);
+  if (s.alt >= 0) { const [x, y] = stereo(s.alt, s.az); PS.dot(x, y, { r: 9, color: L.col("s4") }); PS.marker(x, y, { r: 12, color: L.col("s2") }); }
+  PS.text("stereographic sun-path diagram", -1.2, 1.12, { size: 10.5, color: ink2, align: "left" }); PS.text("north up, as seen from below", -1.2, 1.02, { size: 10.5, color: ink2, align: "left" });
+}
+const TIL = 16 * RAD, STICK = 0.24;
+const proj = (e, nn, u) => [e, u * Math.cos(TIL) + nn * Math.sin(TIL)];
+function drawDome(lat, d, t) {
+  PD.clear(); const ink2 = L.col("ink2");
+  const ground = L.linspace(0, 2 * Math.PI, 97).map((q) => proj(Math.sin(q), Math.cos(q), 0));
+  PD.polyline(ground, { color: L.col("s3"), width: 1.2 });
+  PD.polyline(L.linspace(0, Math.PI, 60).map((q) => [Math.cos(q), Math.sin(q)]), { color: ink2, width: 0.8, dash: [3, 4] });
+  PD.polyline(L.linspace(0, Math.PI, 60).map((q) => proj(0, Math.cos(q), Math.sin(q))), { color: ink2, width: 0.6, dash: [2, 4] });
+  PD.polyline(L.linspace(0, Math.PI, 60).map((q) => proj(Math.cos(q), 0, Math.sin(q))), { color: ink2, width: 0.6, dash: [2, 4] });
+  [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([s, az]) => { const [x, y] = proj(1.13 * Math.sin(az * RAD), 1.13 * Math.cos(az * RAD), 0); PD.text(s, x, y, { size: 12, weight: 700, color: L.col("ink") }); });
+  const path = dayPath(lat, d, 0.2); let run = [], below = [];
+  const fl = () => { if (run.length > 1) PD.polyline(run, { color: L.col("s2"), width: 2.6 }); run = []; };
+  path.forEach((p) => { const q = proj(p.e, p.n, p.u); if (p.u >= 0) run.push(q); else { fl(); below.push(q); } }); fl();
+  const s = altAz(lat, d, t);
+  PD.line([0, 0], [0, STICK * Math.cos(TIL)], { color: L.col("ink"), width: 3 });
+  if (s.alt > 0.5) {
+    const hor = Math.hypot(s.e, s.n) || 1e-9, len = Math.min(1.25, STICK / Math.tan(s.alt * RAD)), tip = proj(-s.e / hor * len, -s.n / hor * len, 0), sp = proj(s.e, s.n, s.u);
+    PD.line([0, tip[0]], [0, tip[1]], { color: L.col("ink2"), width: 5, alpha: 0.75 });
+    PD.line([sp[0], tip[0]], [sp[1], tip[1]], { color: L.col("s4"), width: 1, dash: [4, 4] });
+    const foot = proj(s.e, s.n, 0); PD.line([sp[0], foot[0]], [sp[1], foot[1]], { color: L.col("s4"), width: 1, alpha: 0.6 });
+    PD.dot(sp[0], sp[1], { r: 9, color: L.col("s4") });
+  } else PD.text("sun below the horizon", 0, 0.9, { size: 12, color: ink2 });
+  PD.text("sky dome seen from the south, low; the stick's shadow in grey", -1.32, -0.41, { size: 10.5, color: ink2, align: "left" });
+}
+function draw() {
+  const lat = ui.v.lat, n = ui.v.day, t = ui.v.t, d = decl(n), s = altAz(lat, d, t), rs = riseSet(lat, d), noon = altAz(lat, d, 12);
+  drawStereo(lat, d, t); drawDome(lat, d, t);
+  L.readout("#ro", {
+    "declination δ": (d / RAD).toFixed(1) + "°", "sun now": s.alt > 0 ? s.alt.toFixed(1) + "° high, azimuth " + s.az.toFixed(0) + "° (" + compass(s.az) + ")" : "below the horizon",
+    "noon altitude": noon.alt.toFixed(1) + "° (" + (noon.alt > 0 ? compass(noon.az) : "–") + ")",
+    "sunrise · sunset": rs.polar ? (rs.polar === "day" ? "polar day: no sunset" : "polar night: no sunrise") : hm(rs.rise) + " · " + hm(rs.set) + " solar time",
+    "day length": rs.polar ? (rs.polar === "day" ? "24 h" : "0 h") : hlen(rs.len), "shadow of a 1 m stick": s.alt > 0.5 ? (1 / Math.tan(s.alt * RAD)).toFixed(2) + " m" : "–",
+    "equation of time": eqTime(n).toFixed(1) + " min",
+  });
+}
+PS.ondraw = draw; PD.ondraw = draw;
+L.legend("#leg", [{ label: "this date", color: L.col("s2"), kind: "line" }, ...REFD.map((r) => ({ label: r.label, color: L.col(r.col), kind: "dash" })), { label: "sun now", color: L.col("s4"), kind: "dot" }]);
+let tRun = 0;
+const loop = L.loop((dt) => { tRun = Math.min(24, tRun + 3 * dt); ui.set("t", Math.round(tRun * 4) / 4, false); draw(); if (tRun >= 24) { tRun = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Run the day", "⏸ Pause"]);
+function init() { tRun = 0; ui.set("lat", 51.5, false); ui.set("day", 172, false); ui.set("t", 9, false); }
+
+// ---- mechanism flow: London on 21 June and 21 December ----
+(() => {
+  const lat = 51.5, dJ = decl(172), dD = decl(355), nJ = altAz(lat, dJ, 12).alt, nD = altAz(lat, dD, 12).alt, rJ = riseSet(lat, dJ), s9 = altAz(lat, dJ, 9);
+  const riseAz = altAz(lat, dJ, rJ.rise).az;
+  const sky = (g, opt) => {   // oblique dome drawn in the flow's own pixels
+    const cx = g.W / 2, cy = g.H * 0.74, R = Math.min(g.W * 0.36, g.H * 0.6), P = (e, nn, u) => [cx + R * e, cy - R * (u * Math.cos(TIL) + nn * Math.sin(TIL))];
+    g.line(L.linspace(0, 2 * Math.PI, 73).map((q) => P(Math.sin(q), Math.cos(q), 0)), { color: "s3", lw: 1.2 });
+    g.line(L.linspace(0, Math.PI, 49).map((q) => [cx + R * Math.cos(q), cy - R * Math.sin(q)]), { color: "ink2", lw: 0.8, dash: [3, 4] });
+    g.line(L.linspace(0, Math.PI, 49).map((q) => P(0, Math.cos(q), Math.sin(q))), { color: "ink2", lw: 0.6, dash: [2, 4] });
+    [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([s, az]) => { const [x, y] = P(1.12 * Math.sin(az * RAD), 1.12 * Math.cos(az * RAD), 0); g.text(x, y, s, { size: 12, bold: true, color: "ink" }); });
+    (opt.paths || []).forEach(([d, tone, upto]) => { const pts = []; for (let t = 0; t <= upto + 1e-9; t += 0.2) { const v = sunVec(lat, d, t); if (v[2] >= 0) pts.push(P(...v)); } if (pts.length > 1) g.line(pts, { color: tone, lw: 2.6 }); });
+    g.line([P(0, 0, 0), P(0, 0, STICK)], { color: "ink", lw: 3 });
+    return P;
+  };
+  const steps = [
+    { how: 0, title: "The date sets the declination", dur: 4.5, text: "The Earth's axis is tilted by 23.44°. On 21 June the sun stands " + (dJ / RAD).toFixed(1) + "° north of the equator, on 21 December " + (-dD / RAD).toFixed(1) + "° south of it.",
+      draw(g, p) { const cx = g.W / 2, cy = g.H / 2, R = Math.min(g.W, g.H) * 0.26, a = -TILT * RAD;
+        g.dot(cx, cy, R, { tone: "s1", alpha: 0.25 }); g.ring(cx, cy, R, { tone: "s1", lw: 1.5 });
+        g.line([[cx - R * 1.35, cy], [cx + R * 1.35, cy]], { color: "ink2", lw: 1, dash: [4, 4] }); g.text(cx - R * 1.4, cy, "equator plane", { size: 10.5, color: "ink2", align: "right" });
+        g.line([[cx - Math.sin(a) * R * 1.3, cy - Math.cos(a) * R * 1.3], [cx + Math.sin(a) * R * 1.3, cy + Math.cos(a) * R * 1.3]], { color: "ink", lw: 2 });
+        const dd = g.lerp(0, dJ, g.seg(p, 0, 0.6)), sx = cx + R * 2.2, sy = cy - Math.tan(dd) * R * 2.2;
+        g.arrow(sx, sy, cx + R * Math.cos(dd), cy - R * Math.sin(dd), { color: "s4", lw: 2.5 }); g.dot(Math.min(g.W - 16, sx + 8), sy, 10, { tone: "s4" });
+        g.chip(cx, g.H * 0.08, "δ = " + (dd / RAD).toFixed(1) + "° (21 June)", { tone: "s4", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 1, title: "Latitude sets the noon height", dur: 4.5, text: "In London (φ = 51.5° N) the noon sun stands 90° − |51.5° − 23.4°| = " + nJ.toFixed(1) + "° high in June, but only " + nD.toFixed(1) + "° in December.",
+      draw(g, p) { const x0 = g.W * 0.72, y0 = g.H * 0.82, R = Math.min(g.W * 0.55, g.H * 0.68);
+        g.line([[g.W * 0.06, y0], [g.W * 0.94, y0]], { color: "s3", lw: 2 }); g.text(g.W * 0.06, y0 + 14, "south", { size: 10.5, color: "ink2", align: "left" }); g.text(g.W * 0.94, y0 + 14, "north", { size: 10.5, color: "ink2", align: "right" });
+        [[nJ, "s4", "21 June", 0], [nD, "s1", "21 December", 0.45]].forEach(([al, tone, lab, st]) => { const a = g.seg(p, st, st + 0.45); if (a <= 0) return;
+          const sx = x0 - Math.cos(al * RAD) * R, sy = y0 - Math.sin(al * RAD) * R;
+          g.line([[x0, y0], [g.lerp(x0, sx, a), g.lerp(y0, sy, a)]], { color: tone, lw: 2.5 }); g.dot(g.lerp(x0, sx, a), g.lerp(y0, sy, a), 8, { tone });
+          g.text(g.lerp(x0, sx, a), g.lerp(y0, sy, a) - 18, lab + ": " + al.toFixed(1) + "°", { size: 11, bold: true, color: "ink" }); });
+        g.dot(x0, y0, 5, { tone: "ink" }); g.text(x0, y0 + 14, "you", { size: 10.5, color: "ink" }); } },
+    { how: 2, title: "The Earth turns 15° an hour", dur: 5, text: "From sunrise at " + hm(rJ.rise) + " solar time the hour angle grows by 15° every hour and carries the sun along its June arc, over the south at noon, to sunset at " + hm(rJ.set) + ".",
+      draw(g, p) { const t = g.lerp(rJ.rise, rJ.set, p), P = sky(g, { paths: [[dJ, "s2", t]] }), v = sunVec(lat, dJ, t); if (v[2] >= 0) g.dot(...P(...v), 9, { tone: "s4" });
+        g.chip(g.W / 2, g.H * 0.08, hm(t) + " · h = " + ((t - 12) * 15).toFixed(0) + "°", { tone: "s2" }); } },
+    { how: 3, title: "Altitude, azimuth, sunrise", dur: 5, text: "At 9:00 the sun is " + s9.alt.toFixed(0) + "° high at azimuth " + s9.az.toFixed(0) + "° (" + compass(s9.az) + "). The altitude crosses zero at sunrise in the " + compass(riseAz) + ": a June day in London lasts " + hlen(rJ.len) + ".",
+      draw(g, p) { const P = sky(g, { paths: [[dJ, "s2", 24]] }), v = sunVec(lat, dJ, 9), rv = sunVec(lat, dJ, rJ.rise), sp = P(...v), o = P(0, 0, 0), g0 = P(v[0] / Math.hypot(v[0], v[1]), v[1] / Math.hypot(v[0], v[1]), 0);
+        g.line([o, g0], { color: "ink2", lw: 1.2, dash: [4, 4] }); g.line([g0, sp], { color: "s4", lw: 1.5, dash: [4, 4], alpha: g.seg(p, 0.2, 0.5) }); g.dot(...sp, 9, { tone: "s4" });
+        g.chip(sp[0], sp[1] - 22, "α = " + s9.alt.toFixed(0) + "°, az " + s9.az.toFixed(0) + "°", { tone: "s4", alpha: g.seg(p, 0.3, 0.6) });
+        g.dot(...P(...rv), 7, { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); g.chip(P(...rv)[0], P(...rv)[1] + 20, "sunrise " + hm(rJ.rise), { tone: "s8", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 4, title: "The shadow of a stick", dur: 4.5, text: "A 1 m stick at 9:00 in June casts a shadow " + (1 / Math.tan(s9.alt * RAD)).toFixed(2) + " m long, pointing away from the sun to the " + compass((s9.az + 180) % 360) + ". At noon in December it would be " + (1 / Math.tan(nD * RAD)).toFixed(1) + " m long.",
+      draw(g, p) { const P = sky(g, { paths: [[dJ, "s2", 24]] }), v = sunVec(lat, dJ, 9), hor = Math.hypot(v[0], v[1]), len = STICK / Math.tan(s9.alt * RAD) * g.seg(p, 0, 0.6), sp = P(...v), tip = P(-v[0] / hor * len, -v[1] / hor * len, 0);
+        g.line([P(0, 0, 0), tip], { color: "ink2", lw: 6 }); g.line([sp, tip], { color: "s4", lw: 1.2, dash: [4, 4] }); g.dot(...sp, 9, { tone: "s4" }); g.line([P(0, 0, 0), P(0, 0, STICK)], { color: "ink", lw: 3 });
+        g.chip(tip[0], tip[1] + 18, "shadow " + (1 / Math.tan(s9.alt * RAD)).toFixed(2) + " × stick", { tone: "s7", alpha: g.seg(p, 0.5, 0.8) }); } },
+  ];
+  L.flow({ title: "Watch the sun's path being worked out", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proportion: ratios, the golden section &amp; regulating lines</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="proportion">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A façade looks calm when its parts seem to belong together: the windows echo the shape of the whole wall, the panels repeat a few sizes instead of many. Proportion is the way designers make that happen on purpose. They pick a ratio for the whole, a square, two by three, one to the square root of two or the golden section, and divide it by a rule that keeps producing the same few shapes. The check is surprisingly simple: two rectangles have the same shape exactly when their diagonals are parallel, or at right angles if one of them is turned on its side. Architects call these checking diagonals regulating lines.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Choose a ratio for the whole, such as 1:1, 2:3, 1:√2 or the golden section 1:1.618.</li>
+    <li>Divide the whole by a rule: cut off a square, halve it, or cut off a smaller rectangle of the same shape.</li>
+    <li>Repeat the rule inside the pieces, so that the parts echo the whole.</li>
+    <li>Check with regulating lines: diagonals of rectangles of the same shape are parallel, or at right angles when one of the rectangles is turned.</li>
+    <li>For the golden section the piece left after cutting off a square is golden again, so the rule never ends, and quarter circles in the squares trace a spiral.</li>
+  </ol>
+</div>
+<h2>From Euclid to Palladio and Le Corbusier</h2>
+<p>Around 300 BCE Euclid defined, in Book VI of his Elements, a line "cut in extreme and mean ratio": the whole is to the larger part as the larger part is to the smaller. He had already shown how to construct it in Book II, and used it to draw the regular pentagon. The names "golden section" and "golden ratio" came much later, in the nineteenth century. Renaissance architects mostly worked with simpler ratios: Andrea Palladio, in the first of his Four Books of Architecture (1570), named seven room shapes that "succeed best": the circle, the square, the rectangle whose length is the diagonal of the square (1:√2), and the ratios 3:4, 2:3, 3:5 and 1:2. In 1923 Le Corbusier gave a whole chapter of "Vers une architecture" (Towards a New Architecture) to "tracés régulateurs", regulating lines: diagonals drawn over historic façades and his own designs to show that their main rectangles shared shapes.</p>
+$$ \frac{a + b}{a} = \frac{a}{b} = \varphi \quad\Rightarrow\quad \varphi^2 = \varphi + 1, \qquad \varphi = \frac{1 + \sqrt{5}}{2} \approx 1.618 $$
+<span class="fx"><b>In words:</b> Euclid's extreme and mean ratio. Split a length into a larger part $a$ and a smaller part $b$ so that the whole is to $a$ as $a$ is to $b$; the ratio that works is the golden section $\varphi$. Cut a square $a \times a$ off a golden rectangle $(a+b) \times a$ and what is left, $a \times b$, has the same ratio again, turned on its side.<span class="sym">$a$, $b$ — the larger and smaller parts (any unit); $\varphi$ — the golden section, a pure number</span></span>
+$$ \frac{W}{H} = r, \qquad \text{halves: } \frac{H}{W/2} = \frac{2}{r}, \qquad \text{same shape when } r = \frac{2}{r} \;\Rightarrow\; r = \sqrt{2} $$
+<span class="fx"><b>In words:</b> halving a rectangle across its long side gives two pieces of the same shape only for the ratio $\sqrt{2} \approx 1.414$. This is why A-series paper uses it: fold an A4 sheet in half and you get A5, the same shape. Any other ratio gives halves of a different shape.<span class="sym">$W$, $H$ — width and height of the rectangle; $r$ — its ratio of long to short side</span></span>
+$$ w' = \frac{H^2}{W}, \qquad \text{slopes } \frac{H}{W} \text{ and } -\frac{W}{H}, \qquad \frac{H}{W} \times \left(-\frac{W}{H}\right) = -1 $$
+<span class="fx"><b>In words:</b> the reciprocal rectangle. Draw the diagonal of a rectangle, and from a corner drop a line at right angles to it: it cuts off a strip of width $w' = H^2/W$, which is a rectangle of the same shape as the whole, turned by 90°. Two lines are at right angles when the product of their slopes is −1, which is exactly the case here, whatever the ratio. This is the regulating-line check in its simplest form.<span class="sym">$w'$ — width of the reciprocal rectangle; the slope of a line is its rise over its run</span></span>
+<div class="callout"><b>Pitfalls</b>The golden section is often claimed for the Parthenon, the Great Pyramid or famous paintings, but many of these claims do not survive careful measurement: with enough freedom in where you draw a rectangle on a photograph, almost any ratio between 1.5 and 1.7 can be found, and the measurements of real buildings carry tolerances of their own. Proportion helps design, but it does not by itself make a building good, and buildings that people admire use many different systems, or none.</div>
+<p>Proportion is one tool among several for organising a design; it sits beside the human scale of stairs and doors, the structural grid and the brief, the list of rooms and what must be next to what (see <a href="../../13-design-concepts/programme-adjacency/index.html">programme and adjacency</a>).</p>
+<p><b>About the model.</b> Pure geometry: a rectangle of the chosen ratio is divided by one of three rules, repeated a chosen number of times. "Cut off squares" removes the largest square from the remaining piece each time, turning round the rectangle so that, for the golden section, the quarter circles join into a spiral; "reciprocal" cuts off the turned rectangle of the same shape; "halve" splits the remaining piece across its long side. The façade view simply puts a window into each piece.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: the golden section, cut off squares, 6 steps. Every remaining piece has the ratio 1.618, the spiral runs through all the squares, and the readout shows the diagonals of the whole and of the first remaining piece at 90.0°.</li>
+  <li>Switch to 2:3: one square is cut off, then two smaller ones, and nothing is left: a ratio of whole numbers always ends. The diagonals meet at 82.9°, so the pieces are not the shape of the whole. With 1:√2 and 7 steps the squares come in groups of 1, 2, 2, 2, and the pattern never ends: √2 is not a ratio of whole numbers.</li>
+  <li>Choose 1:√2 with the rule "halve": every half is again 1:√2 and the diagonals cross at 90.0°. With the golden section, halving gives pieces of ratio 1.236 and an angle of 82.7°.</li>
+  <li>Choose the rule "reciprocal" with any ratio, even a custom one: the diagonal of every new piece is at exactly 90.0° to the one before, because each piece is the whole turned and shrunk.</li>
+</ul></div>
+<div class="refs">References: Euclid, "Elements", Book II proposition 11, Book VI definition 3 and proposition 30 (about 300 BCE); A. Palladio, "I quattro libri dell'architettura" (Venice, 1570), Book I, chapter 21; Le Corbusier, "Vers une architecture" (1923), chapter "Les tracés régulateurs", English translation by F. Etchells, "Towards a New Architecture" (1927); G. Markowsky, "Misconceptions about the golden ratio", The College Mathematics Journal 23(1), pages 2–19 (1992).</div>
+</article>
+<aside class="lab">
+  <div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+  <div class="controls" id="ctl"></div>
+  <div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- proportioning a rectangle: squares, reciprocal rectangles, halving ----
+const PHI = (1 + Math.sqrt(5)) / 2;
+const RATIOS = { sq: 1, r32: 1.5, rt2: Math.SQRT2, gold: PHI, custom: null };
+const POS = ["left", "top", "right", "bottom"];
+const ratioOf = (c) => Math.max(c.w, c.h) / Math.min(c.w, c.h);
+function subdivide(r, rule, depth) {
+  const whole = { x: 0, y: 0, w: r, h: 1 }, cells = [], chain = [whole], sizes = [];
+  let cur = whole, k = 0;
+  for (let i = 0; i < depth; i++) {
+    if (Math.min(cur.w, cur.h) < 1e-9) break;
+    const land = cur.w >= cur.h;
+    if (rule === "squares") {
+      if (Math.abs(cur.w - cur.h) < 1e-9) { cells.push({ ...cur, kind: "square", pos: "left" }); sizes.push(cur.w); cur = { x: cur.x + cur.w, y: cur.y, w: 0, h: cur.h }; break; }
+      while ((land && (k % 4 === 1 || k % 4 === 3)) || (!land && (k % 4 === 0 || k % 4 === 2))) k++;
+      const pos = POS[k % 4], s = Math.min(cur.w, cur.h); k++; sizes.push(s);
+      let sq, rem;
+      if (pos === "left") { sq = { x: cur.x, y: cur.y, w: s, h: s }; rem = { x: cur.x + s, y: cur.y, w: cur.w - s, h: cur.h }; }
+      else if (pos === "top") { sq = { x: cur.x, y: cur.y + cur.h - s, w: s, h: s }; rem = { x: cur.x, y: cur.y, w: cur.w, h: cur.h - s }; }
+      else if (pos === "right") { sq = { x: cur.x + cur.w - s, y: cur.y, w: s, h: s }; rem = { x: cur.x, y: cur.y, w: cur.w - s, h: cur.h }; }
+      else { sq = { x: cur.x, y: cur.y, w: s, h: s }; rem = { x: cur.x, y: cur.y + s, w: cur.w, h: cur.h - s }; }
+      cells.push({ ...sq, kind: "square", pos }); cur = rem;
+    } else if (rule === "recip") {
+      let piece, rest;
+      if (land) { const rw = cur.h * cur.h / cur.w; piece = { x: cur.x + cur.w - rw, y: cur.y, w: rw, h: cur.h }; rest = { x: cur.x, y: cur.y, w: cur.w - rw, h: cur.h }; }
+      else { const rh = cur.w * cur.w / cur.h; piece = { x: cur.x, y: cur.y + cur.h - rh, w: cur.w, h: rh }; rest = { x: cur.x, y: cur.y, w: cur.w, h: cur.h - rh }; }
+      cells.push({ ...rest, kind: "piece" }); cur = piece;
+    } else {
+      let a, b;
+      if (land) { a = { x: cur.x, y: cur.y, w: cur.w / 2, h: cur.h }; b = { x: cur.x + cur.w / 2, y: cur.y, w: cur.w / 2, h: cur.h }; }
+      else { a = { x: cur.x, y: cur.y, w: cur.w, h: cur.h / 2 }; b = { x: cur.x, y: cur.y + cur.h / 2, w: cur.w, h: cur.h / 2 }; }
+      cells.push({ ...a, kind: "piece" }); cur = b;
+    }
+    if (Math.min(cur.w, cur.h) > 1e-9) chain.push(cur);
+  }
+  if (Math.min(cur.w, cur.h) > 1e-9) cells.push({ ...cur, kind: "rest" });
+  // continued-fraction terms: how many squares of each size in a row
+  const terms = []; sizes.forEach((s, i) => { if (i && Math.abs(s - sizes[i - 1]) < 1e-9) terms[terms.length - 1]++; else terms.push(1); });
+  // regulating diagonals along the chain: each one closest to perpendicular to the previous
+  const diags = []; let prev = [r, 1];
+  chain.forEach((c, i) => { const d1 = [c.w, c.h], d2 = [c.w, -c.h];
+    const pick = i === 0 ? d1 : (Math.abs(L.dot(d1, prev)) / L.norm(d1) <= Math.abs(L.dot(d2, prev)) / L.norm(d2) ? d1 : d2);
+    const seg = pick === d1 ? [[c.x, c.y], [c.x + c.w, c.y + c.h]] : [[c.x, c.y + c.h], [c.x + c.w, c.y]];
+    diags.push({ seg, dir: pick, rect: c }); prev = pick; });
+  const ang = (a, b) => Math.acos(Math.min(1, Math.abs(L.dot(a, b)) / (L.norm(a) * L.norm(b)))) * 180 / Math.PI;
+  const angle = diags.length > 1 ? ang(diags[0].dir, diags[1].dir) : null;
+  const same = chain.length > 1 ? Math.abs(ratioOf(chain[1]) - r) < 1e-6 : null;
+  return { whole, cells, chain, diags, angle, same, terms, firstRatio: chain.length > 1 ? ratioOf(chain[1]) : null };
+}
+const P = new L.Plot("#c", { height: 330, xlim: [-0.08, 1.7], ylim: [-0.08, 1.08], equal: true, pad: { l: 8, r: 8, t: 8, b: 8 } });
+const ui = L.controls("#ctl", {
+  ratio: { type: "select", label: "ratio of the whole (height : width)", options: { sq: "1 : 1 (square)", r32: "2 : 3", rt2: "1 : √2 (1.414)", gold: "golden section (1.618)", custom: "custom" }, value: "gold" },
+  custom: { label: "custom width ÷ height", min: 1, max: 2.5, step: 0.01, value: 1.8, fmt: (v) => v.toFixed(2) },
+  rule: { type: "select", label: "subdivision rule", options: { squares: "cut off squares", recip: "reciprocal (same shape, turned)", halve: "halve" }, value: "squares" },
+  depth: { label: "steps", min: 1, max: 10, step: 1, value: 6 },
+  diag: { type: "check", label: "regulating lines (diagonals)", value: true },
+  spiral: { type: "check", label: "spiral (cut off squares)", value: true },
+  fac: { type: "check", label: "draw as a façade with windows", value: false },
+  btns: { type: "buttons", items: [{ label: "▶ Subdivide step by step", primary: true, id: "play" }] },
+}, () => { shown = null; draw(); });
+let shown = null;
+const ratioNow = () => (ui.v.ratio === "custom" ? ui.v.custom : RATIOS[ui.v.ratio]);
+function arcOf(c) {   // quarter circle inside a removed square (centre, start and end angle)
+  const s = c.w;
+  if (c.pos === "left") return [c.x + s, c.y, Math.PI, Math.PI / 2];
+  if (c.pos === "top") return [c.x, c.y, Math.PI / 2, 0];
+  if (c.pos === "right") return [c.x, c.y + s, 0, -Math.PI / 2];
+  return [c.x + s, c.y + s, -Math.PI / 2, -Math.PI];
+}
+function draw() {
+  const r = ratioNow(), depth = shown == null ? ui.v.depth : shown, S = subdivide(r, ui.v.rule, depth);
+  P.setLimits([-0.06 * r, r * 1.06], [-0.08, 1.08]); P.clear();
+  const ink = L.col("ink"), ink2 = L.col("ink2");
+  S.cells.forEach((c, i) => {
+    const col = c.kind === "square" ? L.series(i % 4) : c.kind === "rest" ? L.col("neutral") : L.series((i + 1) % 4);
+    P.rect(c.x, c.y, c.x + c.w, c.y + c.h, { color: col, alpha: ui.v.fac ? 0.08 : 0.22, width: 0 });
+    P.line([c.x, c.x + c.w, c.x + c.w, c.x, c.x], [c.y, c.y, c.y + c.h, c.y + c.h, c.y], { color: ink2, width: 1 });
+    if (ui.v.fac) { const m = 0.22 * Math.min(c.w, c.h); if (Math.min(c.w, c.h) > 0.02) { P.rect(c.x + m, c.y + m, c.x + c.w - m, c.y + c.h - m, { color: L.col("s1"), alpha: 0.55, width: 0 }); P.line([c.x + c.w / 2, c.x + c.w / 2], [c.y + m, c.y + c.h - m], { color: L.col("surface"), width: 1.2 }); } }
+  });
+  P.line([0, r, r, 0, 0], [0, 0, 1, 1, 0], { color: ink, width: 2.2 });
+  if (ui.v.spiral && ui.v.rule === "squares") {
+    const c = P.ctx; c.save(); c.strokeStyle = L.col("s8"); c.lineWidth = 2.2; c.beginPath();
+    S.cells.filter((q) => q.kind === "square").forEach((q) => { const [cx, cy, a0, a1] = arcOf(q), n = 24;
+      for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n, x = P.X(cx + q.w * Math.cos(a)), y = P.Y(cy + q.w * Math.sin(a)); k === 0 ? c.moveTo(x, y) : c.lineTo(x, y); } });
+    c.stroke(); c.restore();
+  }
+  if (ui.v.diag) S.diags.forEach((d, i) => { const [[x0, y0], [x1, y1]] = d.seg; P.line([x0, x1], [y0, y1], { color: i === 0 ? L.col("s7") : L.col("s2"), width: i === 0 ? 2 : 1.4, dash: i === 0 ? null : [6, 4] }); });
+  if (ui.v.diag && S.diags.length > 1 && S.angle > 89.95) {   // right-angle mark where the first two diagonals cross
+    const [[ax, ay], [bx, by]] = S.diags[0].seg, [[cx, cy], [dx, dy]] = S.diags[1].seg, den = (bx - ax) * (dy - cy) - (by - ay) * (dx - cx);
+    if (Math.abs(den) > 1e-12) { const t = ((cx - ax) * (dy - cy) - (cy - ay) * (dx - cx)) / den, px = ax + t * (bx - ax), py = ay + t * (by - ay), s = 0.035 * r;
+      const u = L.norm(S.diags[0].dir), v = L.norm(S.diags[1].dir), e1 = [S.diags[0].dir[0] / u * s, S.diags[0].dir[1] / u * s], e2 = [S.diags[1].dir[0] / v * s, S.diags[1].dir[1] / v * s];
+      P.line([px - e1[0], px - e1[0] - e2[0], px - e2[0]], [py - e1[1], py - e1[1] - e2[1], py - e2[1]], { color: L.col("s3"), width: 2 }); }
+  }
+  L.readout("#ro", {
+    "whole": "1 : " + r.toFixed(3), "first piece": S.firstRatio ? "1 : " + S.firstRatio.toFixed(3) + (S.same ? " (same shape)" : " (different shape)") : "–",
+    "angle between diagonals": S.angle == null ? "–" : S.angle.toFixed(1) + "°", "squares of each size": ui.v.rule === "squares" && S.terms.length ? S.terms.join(", ") + (S.cells.some((c) => c.kind === "rest") ? ", …" : " (ends)") : "–",
+    "pieces": S.cells.length,
+  });
+}
+P.ondraw = draw;
+L.legend("#leg", [{ label: "whole rectangle", color: L.col("ink"), kind: "line" }, { label: "diagonal of the whole", color: L.col("s7"), kind: "line" }, { label: "diagonals of the remaining pieces", color: L.col("s2"), kind: "dash" }, { label: "spiral", color: L.col("s8"), kind: "line" }, { label: "right angle", color: L.col("s3"), kind: "line" }]);
+let acc = 0;
+const loop = L.loop((dt) => { acc += dt; if (acc < 0.7) return; acc = 0; shown = (shown == null ? 0 : shown) + 1; draw(); if (shown >= ui.v.depth) { shown = null; draw(); return false; } });
+ui.els.play.addEventListener("click", () => { if (shown == null) { shown = 0; acc = 0; draw(); } }, true);
+L.playButton(ui.els.play, loop, ["▶ Subdivide step by step", "⏸ Pause"]);
+function init() { shown = null; }
+
+// ---- mechanism flow: subdividing a golden rectangle, compared with 2 : 3 ----
+(() => {
+  const G = subdivide(PHI, "squares", 5), T = subdivide(1.5, "squares", 5);
+  const fit = (g, r, box) => { const s = Math.min(box[2] / r, box[3]); return { X: (x) => box[0] + (box[2] - r * s) / 2 + x * s, Y: (y) => box[1] + box[3] - (box[3] - s) / 2 - y * s, s }; };
+  const rects = (g, S, r, box, n, opt = {}) => { const F = fit(g, r, box);
+    S.cells.slice(0, n).forEach((c, i) => g.box(F.X(c.x), F.Y(c.y + c.h), c.w * F.s, c.h * F.s, { fill: g.a(i === n - 1 && opt.hl ? "s4" : "s1", i === n - 1 && opt.hl ? 0.45 : 0.18), stroke: "ink2", lw: 1, r: 0 }));
+    g.line([[F.X(0), F.Y(0)], [F.X(r), F.Y(0)], [F.X(r), F.Y(1)], [F.X(0), F.Y(1)], [F.X(0), F.Y(0)]], { color: "ink", lw: 2 }); return F; };
+  const big = (g) => [g.W * 0.12, g.H * 0.1, g.W * 0.76, g.H * 0.78];
+  const steps = [
+    { how: 0, title: "Choose the whole", dur: 3.5, text: "A façade 1 unit high and 1.618 units wide: the golden section, where the width is to the height as the height is to what is left after cutting off a square.",
+      draw(g, p) { const F = rects(g, G, PHI, big(g), 0); g.chip(F.X(PHI / 2), F.Y(0) + 16, "1 : 1.618", { tone: "s4", alpha: g.seg(p, 0.2, 0.6) }); } },
+    { how: 1, title: "Cut off a square", dur: 4, text: "Cutting off the 1 × 1 square leaves a strip 0.618 wide and 1 high: ratio 1 : 1.618 again, only turned upright.",
+      draw(g, p) { const F = rects(g, G, PHI, big(g), 1, { hl: true }); g.chip(F.X(1 + (PHI - 1) / 2), F.Y(0.5), "0.618 × 1", { tone: "s2", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "Repeat inside the pieces", dur: 5, text: "The same rule, applied again and again, gives squares of side 1, 0.618, 0.382, 0.236 and 0.146, each piece left over still golden. A 2 : 3 rectangle (right) runs out after three squares.",
+      draw(g, p) { const k = 1 + Math.min(4, Math.floor(p * 5)); rects(g, G, PHI, [g.W * 0.04, g.H * 0.14, g.W * 0.56, g.H * 0.66], k, { hl: true });
+        rects(g, T, 1.5, [g.W * 0.64, g.H * 0.3, g.W * 0.32, g.H * 0.4], Math.min(T.cells.length, k), { hl: true }); g.text(g.W * 0.8, g.H * 0.78, "2 : 3 ends", { size: 11, color: "ink2" }); } },
+    { how: 3, title: "Check with regulating lines", dur: 4.5, text: "The diagonal of the whole and the diagonal of the strip left over meet at exactly 90°: proof that the strip is the same shape as the whole, turned by a quarter turn.",
+      draw(g, p) { const F = rects(g, G, PHI, big(g), 1); const d = G.diags; [0, 1].forEach((i) => { const [[x0, y0], [x1, y1]] = d[i].seg, a = g.seg(p, i * 0.35, i * 0.35 + 0.4); if (a <= 0) return;
+          g.line([[F.X(x0), F.Y(y0)], [F.X(g.lerp(x0, x1, a)), F.Y(g.lerp(y0, y1, a))]], { color: i ? "s2" : "s7", lw: 2.5 }); });
+        g.chip(g.W / 2, g.H * 0.06, "angle " + G.angle.toFixed(1) + "°", { tone: "s3", alpha: g.seg(p, 0.75, 1) }); } },
+    { how: 4, title: "The spiral", dur: 4.5, text: "A quarter circle in each square, from corner to corner, joins the next one smoothly: the golden spiral, which closes in on one point but never reaches it.",
+      draw(g, p) { const F = rects(g, G, PHI, big(g), 5), sq = G.cells.filter((c) => c.kind === "square"), ctx = g.ctx, tot = sq.length * p; ctx.save(); ctx.strokeStyle = g.c("s8"); ctx.lineWidth = 2.5; ctx.beginPath(); let first = true;
+        sq.forEach((q, i) => { const f = Math.max(0, Math.min(1, tot - i)); if (f <= 0) return; const [cx, cy, a0, a1] = arcOf(q); for (let k = 0; k <= 20; k++) { const a = a0 + (a1 - a0) * f * k / 20, x = F.X(cx + q.w * Math.cos(a)), y = F.Y(cy + q.w * Math.sin(a)); if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y); } });
+        ctx.stroke(); ctx.restore(); } },
+  ];
+  L.flow({ title: "Watch a golden rectangle being divided", steps, height: (w) => Math.max(260, Math.min(340, w * 0.52)) });
+})();
+init(); draw();
+</script>
+</body></html>

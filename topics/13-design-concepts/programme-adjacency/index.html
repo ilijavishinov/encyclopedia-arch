@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programme &amp; adjacency: the bubble diagram</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="programme-adjacency">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Before an architect draws a single wall, there is a list: the brief, or programme. A family house needs a living room of about 25 m², a kitchen, two bedrooms, a bathroom, and so on, and some of these rooms belong together: the kitchen next to the dining area, the bathroom near the bedrooms, the noisy utility room away from where people sleep. The bubble diagram is the first sketch of that list: each room becomes a circle of the right size, and lines between circles say how strongly they belong together. Pushing the bubbles around until the strongly related ones touch and the incompatible ones are apart gives a rough plan arrangement, long before walls, doors and windows are decided.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Write the brief: the list of spaces and the floor area each one needs.</li>
+    <li>Rate how close each pair of spaces should be, with the letters A, E, I, O, U and X of a relationship chart, from absolutely necessary to undesirable.</li>
+    <li>Draw each space as a bubble whose area matches its floor area.</li>
+    <li>Pull related bubbles together, push bubbles that overlap and X pairs apart, and let the arrangement settle.</li>
+    <li>Read the result: strongly related spaces now touch, the weighted walking distance is low, and the diagram becomes the starting point for a plan.</li>
+  </ol>
+</div>
+<h2>From factory layout to the architect's brief</h2>
+<p>Architects have long sketched relationship diagrams, and the method was made systematic for factories and offices. The industrial engineer Richard Muther, in "Systematic Layout Planning" (1961), rated every pair of activities on a six-letter scale: A absolutely necessary, E especially important, I important, O ordinary closeness, U unimportant, X undesirable. He drew the ratings as lines between the activities, four lines for A down to one for O, none for U and a zigzag for X, and arranged the diagram so that the many-lined pairs sat close together. The same idea runs through architectural briefing today: a programme lists the spaces and their areas, an adjacency matrix records which must be near which, and a bubble diagram turns both into a first layout. Computers can help by treating the diagram as a physical system, the force-directed method of graph drawing that Fruchterman and Reingold described in 1991: related bubbles attract like springs, and everything else is pushed apart.</p>
+$$ D = \sum_{i < j} w_{ij} \, d_{ij} $$
+<span class="fx"><b>In words:</b> the weighted travel distance. For every pair of spaces, multiply the distance between their centres by how important it is that they are close, and add up. A layout with a low $D$ puts strongly related spaces close together; distances between unrelated spaces (weight 0) do not count. The numbers given to the letters are a convention, not a law: here A = 4, E = 3, I = 2, O = 1 and U = 0, a common choice.<span class="sym">$D$ — weighted travel distance (m); $w_{ij}$ — closeness weight of spaces $i$ and $j$ (A = 4 … U = 0); $d_{ij}$ — distance between their centres (m)</span></span>
+$$ r_i = \sqrt{\frac{A_i}{\pi}} $$
+<span class="fx"><b>In words:</b> each bubble is a circle with the same area as the space it stands for, so a 25 m² living room is a circle of radius 2.8 m and a 5 m² utility room one of radius 1.3 m. Two bubbles touch when the distance between their centres equals the sum of their radii.<span class="sym">$r_i$ — radius of bubble $i$ (m); $A_i$ — floor area of space $i$ (m²)</span></span>
+$$ \Delta\mathbf{p}_i \propto \sum_{j} k\, w_{ij}\,(d_{ij} - r_i - r_j)\,\hat{\mathbf{u}}_{ij} \;-\; \text{overlap and X pushes} \;-\; c\,\mathbf{p}_i $$
+<span class="fx"><b>In words:</b> the force-directed step. Every related pair pulls its two bubbles together like a spring, with a pull that grows with the closeness weight and with the gap between them; overlapping bubbles and X pairs push each other apart, and a weak pull towards the middle keeps the group together. Each step moves each bubble a little along its total force, by a step that shrinks as the layout cools, until nothing moves.<span class="sym">$\mathbf{p}_i$ — position of bubble $i$ (m); $\hat{\mathbf{u}}_{ij}$ — unit vector from $i$ towards $j$; $k$, $c$ — spring and centring strengths (chosen for the lab)</span></span>
+<div class="callout"><b>Pitfalls</b>A bubble diagram is not a plan: real rooms are rectangles that must fit together without gaps, with walls, corridors, stairs, a structural grid, daylight and orientation to the sun. The settled diagram is one good arrangement, not the best: force-directed layouts stop in the nearest comfortable position, so different starts give different results, and a designer usually tries several. Escape routes and accessibility rules (see <a href="../../10-services-fire/egress/index.html">means of escape</a>) are not part of the weights and must be checked separately. The weights carry judgements that belong in the brief and should be discussed with the client, not hidden in a computer.</div>
+<p>Once the arrangement is chosen, proportion (see <a href="../../13-design-concepts/proportion/index.html">proportion and regulating lines</a>) and the cost of the plan shape (see <a href="../../11-construction/cost-estimation/index.html">cost estimation</a>) start to shape the real plan.</p>
+<p><b>About the model.</b> A made-up brief for a one-storey family house of nine spaces with typical areas. Bubbles are circles in a flat plane, distances are measured centre to centre in metres, and the force-directed step is a simplified version of the Fruchterman–Reingold idea with a cooling step size. The weights A = 4 to U = 0 are a common convention; X pairs are pushed apart until they are at least 6 m apart edge to edge.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: the bubbles start scattered at random with a weighted travel distance of 327 m. Press ▶: they settle in a few seconds and the distance falls to 140 m. Kitchen and dining end up touching, the bathroom between the two bedrooms, and the utility room is kept 4.6 m from bedroom 1.</li>
+  <li>Click "New random start" and settle again, a few times: starts 2, 3 and 4 settle at 141, 144 and 136 m, because the layout stops in the nearest good arrangement, not always the best one.</li>
+  <li>After settling, drag the study to the bottom right corner of the plot: the distance rises to about 167 m. Press ▶ again and the study comes back beside the hall, at 140 m.</li>
+  <li>Change kitchen and dining from A to X (click their cell in the matrix five times, or use the pair controls) and press ▶: the two move 5.4 m apart, the dining room stays against the living room, and the distance falls to 124 m because the strongest pair no longer counts.</li>
+</ul></div>
+<div class="refs">References: R. Muther, "Systematic Layout Planning" (Industrial Education Institute, Boston, 1961); T. M. J. Fruchterman and E. M. Reingold, "Graph drawing by force-directed placement", Software: Practice and Experience 21(11), pages 1129–1164 (1991).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- force-directed bubble diagram of a small house brief ----
+const ROOMS = [
+  { id: "hall", name: "hall", a: 8 }, { id: "liv", name: "living", a: 25 }, { id: "kit", name: "kitchen", a: 14 }, { id: "din", name: "dining", a: 12 },
+  { id: "b1", name: "bedroom 1", a: 16 }, { id: "b2", name: "bedroom 2", a: 12 }, { id: "bath", name: "bathroom", a: 7 }, { id: "util", name: "utility", a: 5 }, { id: "study", name: "study", a: 9 },
+];
+const NR = ROOMS.length, RI = Object.fromEntries(ROOMS.map((r, i) => [r.id, i]));
+const WT = { A: 4, E: 3, I: 2, O: 1, U: 0, X: -1 }, LETTERS = ["A", "E", "I", "O", "U", "X"];
+const RCOL = { A: "s8", E: "s2", I: "s4", O: "s1", U: "neutral", X: "s7" };
+const DEFAULT_REL = { "hall-liv": "E", "hall-kit": "I", "hall-bath": "I", "hall-b1": "O", "hall-b2": "O", "hall-study": "I", "hall-util": "O", "kit-din": "A", "liv-din": "E", "kit-util": "E", "liv-kit": "I",
+  "b1-bath": "E", "b2-bath": "E", "b1-b2": "O", "util-b1": "X", "liv-study": "O" };
+let rel, areas, pos, temp, iter, seed;
+const key = (i, j) => (i < j ? i + "-" + j : j + "-" + i);
+function resetRel() { rel = {}; for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) rel[key(i, j)] = "U";
+  for (const k in DEFAULT_REL) { const [a, b] = k.split("-"); rel[key(RI[a], RI[b])] = DEFAULT_REL[k]; } }
+const rad = (i) => Math.sqrt(areas[i] / Math.PI);
+function scatter(s) { const R = L.Random(s); pos = ROOMS.map(() => [R.u() * 20 - 10, R.u() * 16 - 8]); temp = 1.0; iter = 0; }
+function travel() { let D = 0; for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) { const w = WT[rel[key(i, j)]]; if (w > 0) D += w * Math.hypot(pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]); } return D; }
+const KA = 0.05, KO = 0.5, KX = 0.08, KG = 0.01, XGAP = 6, MAXIT = 700;
+function relax() {
+  const disp = ROOMS.map(() => [0, 0]);
+  for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) {
+    const dx = pos[j][0] - pos[i][0], dy = pos[j][1] - pos[i][1], d = Math.max(0.01, Math.hypot(dx, dy)), ux = dx / d, uy = dy / d, gap = d - rad(i) - rad(j), r = rel[key(i, j)];
+    let f = 0;
+    if (WT[r] > 0 && gap > 0) f += KA * WT[r] * gap;
+    if (gap < 0.3) f -= KO * (0.3 - gap);
+    if (r === "X" && gap < XGAP) f -= KX * (XGAP - gap);
+    disp[i][0] += f * ux; disp[i][1] += f * uy; disp[j][0] -= f * ux; disp[j][1] -= f * uy;
+  }
+  for (let i = 0; i < NR; i++) { if (i === dragI) continue; disp[i][0] -= KG * pos[i][0]; disp[i][1] -= KG * pos[i][1];
+    const m = Math.hypot(disp[i][0], disp[i][1]), s = m > temp ? temp / m : 1; pos[i][0] += disp[i][0] * s; pos[i][1] += disp[i][1] * s; }
+  temp = Math.max(0.02, temp * 0.993); iter++;
+}
+const PB = new L.Plot("#c", { height: 340, xlim: [-13, 13], ylim: [-10, 10], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PM = new L.Plot("#c2", { height: 250, xlim: [-2.4, NR], ylim: [0, NR + 1.6], pad: { l: 6, r: 6, t: 6, b: 6 } });
+const roomOpts = Object.fromEntries(ROOMS.map((r) => [r.id, r.name]));
+let dragI = -1;
+const ui = L.controls("#ctl", {
+  room: { type: "select", label: "space", options: roomOpts, value: "liv" },
+  area: { label: "its floor area", min: 3, max: 40, step: 1, value: 25, fmt: (v) => v + " m²" },
+  pa: { type: "select", label: "pair: space", options: roomOpts, value: "kit" },
+  pb: { type: "select", label: "and space", options: roomOpts, value: "din" },
+  rate: { type: "select", label: "closeness (or click the matrix)", options: { A: "A absolutely necessary (4)", E: "E especially important (3)", I: "I important (2)", O: "O ordinary (1)", U: "U unimportant (0)", X: "X undesirable" }, value: "A" },
+  btns: { type: "buttons", items: [{ label: "▶ Let it settle", primary: true, id: "play" }, { label: "New random start", onClick: () => { seed++; scatter(seed); draw(); } }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, (k, v) => {
+  if (k === "room") ui.set("area", areas[RI[v]], false);
+  if (k === "area") areas[RI[ui.v.room]] = v;
+  if (k === "pa" || k === "pb") { if (ui.v.pa !== ui.v.pb) ui.set("rate", rel[key(RI[ui.v.pa], RI[ui.v.pb])], false); }
+  if (k === "rate" && ui.v.pa !== ui.v.pb) rel[key(RI[ui.v.pa], RI[ui.v.pb])] = v;
+  temp = Math.max(temp, 0.3); draw();
+});
+function drawBubbles() {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  pos.forEach((q, i) => { const r = rad(i); x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r); });
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = Math.max(7, (x1 - x0) / 2 + 1.2), hy = Math.max(5.25, (y1 - y0) / 2 + 1.2);
+  if (dragI < 0) PB.setLimits([cx - hx, cx + hx], [cy - hy, cy + hy]);
+  PB.clear(); const c = PB.ctx;
+  for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) { const r = rel[key(i, j)]; if (r === "U") continue;
+    const [x0, y0] = pos[i], [x1, y1] = pos[j];
+    if (r === "X") PB.line([x0, x1], [y0, y1], { color: L.col("s7"), width: 1.5, dash: [3, 4] });
+    else PB.line([x0, x1], [y0, y1], { color: L.col(RCOL[r]), width: 1 + 1.3 * WT[r], alpha: 0.75 }); }
+  ROOMS.forEach((rm, i) => { const [x, y] = pos[i], r = rad(i);
+    c.beginPath(); c.arc(PB.X(x), PB.Y(y), PB.sx(r), 0, 2 * Math.PI); c.fillStyle = L.rgba(L.series(i % 8), i === dragI ? 0.55 : 0.32); c.fill(); c.strokeStyle = L.series(i % 8); c.lineWidth = 1.5; c.stroke();
+    PB.text(rm.name, x, y, { size: 11, weight: 700, color: L.col("ink"), dy: -6 }); PB.text(areas[i] + " m²", x, y, { size: 10.5, color: L.col("ink2"), dy: 8 }); });
+}
+function drawMatrix() {
+  PM.clear(); const c = PM.ctx;
+  for (let i = 0; i < NR; i++) for (let j = 0; j < i; j++) { const r = rel[key(i, j)], y = NR - i;
+    PM.rect(j, y, j + 1, y + 1, { color: L.col(RCOL[r]), alpha: r === "U" ? 0.25 : 0.55, width: 0 });
+    PM.line([j, j + 1, j + 1, j, j], [y, y, y + 1, y + 1, y], { color: L.col("surface"), width: 1.5 });
+    PM.text(r, j + 0.5, y + 0.5, { size: 11, weight: 700, color: L.col("ink") }); }
+  ROOMS.forEach((rm, i) => { const y = NR - i + 0.5; c.font = "10.5px system-ui, sans-serif"; c.fillStyle = L.col("ink"); c.textAlign = "right"; c.textBaseline = "middle"; c.fillText(rm.name, PM.X(0) - 5, PM.Y(y));
+    c.save(); c.translate(PM.X(i + 0.5), PM.Y(NR - i + 0.1)); c.rotate(-Math.PI / 4); c.textAlign = "left"; c.fillText(rm.name, 4, 0); c.restore(); });
+  PM.text("relationship chart: click a cell to change it", -2.3, NR + 1.35, { size: 10.5, color: L.col("ink2"), align: "left" });
+}
+function stats() { let ok = 0, nA = 0, xMin = Infinity;
+  for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) { const r = rel[key(i, j)], gap = Math.hypot(pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]) - rad(i) - rad(j);
+    if (r === "A" || r === "E") { nA++; if (gap < 0.6) ok++; } if (r === "X") xMin = Math.min(xMin, gap); }
+  return { ok, nA, xMin }; }
+function draw() {
+  drawBubbles(); drawMatrix(); const s = stats();
+  L.readout("#ro", { "weighted travel distance D": travel().toFixed(0) + " m", "A and E pairs touching": s.ok + " of " + s.nA, "closest X pair, edge to edge": isFinite(s.xMin) ? s.xMin.toFixed(1) + " m" : "–",
+    "total floor area": L.sum(areas) + " m²", "iteration": iter + (iter >= MAXIT ? " (settled)" : "") });
+}
+PB.ondraw = draw; PM.ondraw = draw;
+PB.interact({ down(x, y) { const k = ROOMS.findIndex((_, i) => Math.hypot(x - pos[i][0], y - pos[i][1]) < rad(i)); if (k < 0) return false; dragI = k; return true; },
+  drag(x, y) { if (dragI >= 0) { pos[dragI] = [x, y]; draw(); } }, up() { dragI = -1; draw(); } });
+PM.interact({ click(x, y) { const j = Math.floor(x), i = NR - Math.floor(y); if (j < 0 || i < 0 || i >= NR || j >= i) return;
+  const k = key(i, j); rel[k] = LETTERS[(LETTERS.indexOf(rel[k]) + 1) % LETTERS.length]; ui.set("pa", ROOMS[j].id, false); ui.set("pb", ROOMS[i].id, false); ui.set("rate", rel[k], false); temp = Math.max(temp, 0.3); draw(); } });
+L.legend("#leg", [{ label: "A (4)", color: L.col("s8"), kind: "line" }, { label: "E (3)", color: L.col("s2"), kind: "line" }, { label: "I (2)", color: L.col("s4"), kind: "line" }, { label: "O (1)", color: L.col("s1"), kind: "line" }, { label: "X, pushed apart", color: L.col("s7"), kind: "dash" }]);
+const loop = L.loop(() => { if (iter >= MAXIT) { iter = 0; temp = Math.max(temp, 0.5); } for (let k = 0; k < 8; k++) relax(); draw(); if (iter >= MAXIT) return false; });
+L.playButton(ui.els.play, loop, ["▶ Let it settle", "⏸ Pause"]);
+function init() { resetRel(); areas = ROOMS.map((r) => r.a); seed = 1; scatter(seed); dragI = -1; ui.set("room", "liv", false); ui.set("area", 25, false); ui.set("pa", "kit", false); ui.set("pb", "din", false); ui.set("rate", "A", false); }
+
+// ---- mechanism flow: the brief, the chart, the bubbles, settling ----
+(() => {
+  let snaps = null;   // a light precomputation: 700 relaxation steps of 9 bubbles, about a millisecond
+  const rel0 = {}; for (let i = 0; i < NR; i++) for (let j = i + 1; j < NR; j++) rel0[key(i, j)] = "U";
+  for (const k in DEFAULT_REL) { const [a, b] = k.split("-"); rel0[key(RI[a], RI[b])] = DEFAULT_REL[k]; }
+  const getSnaps = () => { if (snaps) return snaps; const saveP = pos, saveT = temp, saveI = iter, saveR = rel, saveA = areas;
+    resetRel(); areas = ROOMS.map((r) => r.a); scatter(1); const out = [{ p: pos.map((q) => q.slice()), D: travel() }];
+    for (let k = 1; k <= MAXIT; k++) { relax(); if (k % 35 === 0) out.push({ p: pos.map((q) => q.slice()), D: travel() }); }
+    pos = saveP; temp = saveT; iter = saveI; rel = saveR; areas = saveA; snaps = out; return out; };
+  const scene = (g, P, opt = {}) => { const s = Math.min(g.W / 27, g.H / 21), X = (x) => g.W / 2 + x * s, Y = (y) => g.H / 2 - y * s;
+    if (opt.links) for (const k in DEFAULT_REL) { const [a, b] = k.split("-"), i = RI[a], j = RI[b], r = DEFAULT_REL[k];
+      g.line([[X(P[i][0]), Y(P[i][1])], [X(P[j][0]), Y(P[j][1])]], { color: RCOL[r], lw: r === "X" ? 1.5 : 1 + 1.2 * WT[r], dash: r === "X" ? [3, 4] : null }); }
+    ROOMS.forEach((rm, i) => { const r = Math.sqrt(rm.a / Math.PI) * s; g.dot(X(P[i][0]), Y(P[i][1]), r, { tone: "s" + (1 + i % 8), alpha: 0.3 }); g.ring(X(P[i][0]), Y(P[i][1]), r, { tone: "s" + (1 + i % 8), lw: 1.2 });
+      g.text(X(P[i][0]), Y(P[i][1]), rm.name, { size: 10.5, bold: true, color: "ink" }); }); };
+  const steps = [
+    { how: 0, title: "The brief", dur: 4, text: "Nine spaces for a one-storey family house, from a 5 m² utility room to a 25 m² living room: 108 m² in all.",
+      draw(g, p) { const x0 = g.W * 0.2, bw = g.W * 0.6, rh = Math.min(26, g.H * 0.85 / NR);
+        ROOMS.forEach((rm, i) => { const y = g.H * 0.06 + i * rh, a = g.seg(p, i / NR * 0.7, i / NR * 0.7 + 0.3); g.text(x0 - 8, y + rh / 2, rm.name, { size: 11, color: "ink", align: "right" });
+          g.box(x0, y + 3, bw * rm.a / 25 * a, rh - 6, { fill: g.a("s" + (1 + i % 8), 0.5), r: 2 }); g.text(x0 + bw * rm.a / 25 * a + 6, y + rh / 2, rm.a + " m²", { size: 10.5, color: "ink2", align: "left", alpha: a }); }); } },
+    { how: 1, title: "The relationship chart", dur: 4.5, text: "Kitchen and dining: A, absolutely necessary. Bathroom and bedrooms: E. Utility next to bedroom 1: X, undesirable because of the noise. Most pairs: U, it does not matter.",
+      draw(g, p) { const n = NR, cs = Math.min(g.W * 0.6 / n, g.H * 0.8 / n), x0 = g.W * 0.32, y0 = g.H * 0.08;
+        for (let i = 0; i < n; i++) { g.text(x0 - 6, y0 + i * cs + cs / 2, ROOMS[i].name, { size: 10.5, color: "ink", align: "right" });
+          for (let j = 0; j < i; j++) { const r = rel0[key(i, j)], hl = r === "A" || r === "X" || (r === "E" && (ROOMS[i].id === "bath" || ROOMS[j].id === "bath"));
+            g.box(x0 + j * cs + 1, y0 + i * cs + 1, cs - 2, cs - 2, { fill: g.a(RCOL[r], r === "U" ? 0.2 : (hl ? 0.4 + 0.4 * g.seg(p, 0.3, 0.8) : 0.4)), r: 2 }); g.text(x0 + j * cs + cs / 2, y0 + i * cs + cs / 2, r, { size: 10.5, bold: true, color: "ink" }); } } } },
+    { how: 2, title: "One bubble per space", dur: 4, text: "Each space becomes a circle of the same area, placed anywhere to start: the 25 m² living room has a radius of 2.8 m. The weighted travel distance of this start is " + "D0" + " m.",
+      draw(g, p) { const S = getSnaps(); scene(g, S[0].p, { links: g.seg(p, 0.4, 0.6) > 0 }); } },
+    { how: 3, title: "Springs pull, overlaps push", dur: 5.5, text: "Related bubbles pull together, overlapping ones and the X pair push apart, and every step moves a little less. The distance falls.",
+      draw(g, p) { const S = getSnaps(), k = Math.min(S.length - 1, Math.floor(p * (S.length - 1))); scene(g, S[k].p, { links: true }); g.chip(g.W * 0.5, g.H * 0.06, "D = " + S[k].D.toFixed(0) + " m", { tone: "s2" }); } },
+    { how: 4, title: "A first arrangement", dur: 4.5, text: "Settled: kitchen and dining touch, the bathroom sits between the bedrooms and the utility room is away from bedroom 1. D has fallen from " + "D0" + " to " + "D1" + " m.",
+      draw(g, p) { const S = getSnaps(); scene(g, S[S.length - 1].p, { links: true }); g.chip(g.W * 0.5, g.H * 0.06, "D = " + S[S.length - 1].D.toFixed(0) + " m", { tone: "s3" }); } },
+  ];
+  const S0 = getSnaps(); steps.forEach((st) => { st.text = st.text.replace("D0", S0[0].D.toFixed(0)).replace("D1", S0[S0.length - 1].D.toFixed(0)); });
+  L.flow({ title: "Watch a bubble diagram settle", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

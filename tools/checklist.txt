@@ -146,20 +146,20 @@ Tolerances & fit | every part is a little off size and position, and errors in a
 Gantt charts & the construction sequence | a building goes up in a dependent sequence, foundations, frame, envelope, services, finishes, which a Gantt chart lays out in time
 Critical path method | the longest chain of dependent tasks sets the project's length, and tasks off that path have float you can delay without delaying the finish | critical-path
 Schedule risk: PERT & Monte Carlo | uncertain task durations make the finish date a distribution, usually later than the sum of most-likely values because of merging paths
-Cost estimation: quantities & unit rates | an estimate measures quantities of each element and multiplies by unit rates, and compact plans cost less per square metre because they need less wall
+Cost estimation: quantities & unit rates | an estimate measures quantities of each element and multiplies by unit rates, and compact plans cost less per square metre because they need less wall | cost-estimation
 BIM & clash detection | a shared 3D model of every element lets the team find clashes, such as a duct running through a beam, before they are built
 Site safety: falls & the hierarchy of controls | falls from height are the biggest killer on sites, so work is first designed out, then guarded by edge protection, and only last by harnesses that need enough clearance
 
 ## Sustainability & climate design
 Climate & degree days | a site's climate sets how much heating and cooling a building needs, summarised by heating and cooling degree days above or below a balance temperature
-Sun path & solar geometry | the sun's height and direction follow from latitude, date and time, highest at noon in summer, and that path drives shading, daylight and solar gain
+Sun path & solar geometry | the sun's height and direction follow from latitude, date and time, highest at noon in summer, and that path drives shading, daylight and solar gain | sun-path
 Passive solar heating | glass facing the low winter sun, heavy mass to store the heat and good insulation can heat a building for free, if summer sun is kept out
 Shading design | overhangs block high summer sun on equator-facing windows while low winter sun passes under, and fins handle the low east and west sun
 Passive cooling: night flushing & evaporation | heavy buildings can dump the day's heat into cool night air, and evaporating water cools dry air, cutting or removing the need for air conditioning
 Courtyards & wind catchers | traditional hot-climate buildings use shaded courtyards and tall wind catchers that scoop wind or exhaust warm air to keep cool without power
 Passivhaus | very good insulation, airtightness, heat-recovery ventilation and good windows cut heating so far that it fits within 15 kWh per square metre per year
 Solar panels on buildings | the energy a roof-mounted panel produces depends on tilt and orientation relative to the sun's path, and the yearly total shows how close a building can get to net zero
-Embodied carbon & life-cycle assessment | making, transporting and building materials releases carbon before a building is used, counted stage by stage from cradle to grave
+Embodied carbon & life-cycle assessment | making, transporting and building materials releases carbon before a building is used, counted stage by stage from cradle to grave | embodied-carbon
 Whole-life carbon: embodied versus operational | over a building's life embodied and operational carbon trade off, and as grids decarbonise the carbon in materials and in rebuilding becomes the larger share
 Window-to-wall ratio: finding the balance | more glass brings daylight and winter sun but more heat loss and summer overheating, so total energy has an optimum window size that depends on orientation
 
@@ -167,12 +167,12 @@ Window-to-wall ratio: finding the balance | more glass brings daylight and winte
 Reading drawings: plan, section, elevation & projection | architects describe a 3D building with cut views and projections, a plan is a horizontal cut, a section a vertical cut and axonometrics and perspectives show it whole
 Defining space with planes | walls, floors, roofs and columns define space by how much they enclose, from a single plane to a fully closed room
 Spatial organisations | rooms can be organised centrally, linearly, radially, in clusters or on a grid, and each pattern changes how far people walk and how a building can grow
-Proportion: ratios, the golden section & regulating lines | proportioning systems relate the parts of a building to each other and the whole through ratios, from simple whole numbers to the golden section, checked with regulating lines
+Proportion: ratios, the golden section & regulating lines | proportioning systems relate the parts of a building to each other and the whole through ratios, from simple whole numbers to the golden section, checked with regulating lines | proportion
 Human scale: anthropometrics & stairs | buildings fit bodies, and the old rule that two risers plus one going make one stride gives comfortable stairs
 Scale & viewing distance | how big a building feels depends on its size relative to people and to its parts and on the angle it fills in the eye, which changes with distance
 Light as a design material | where light enters, from the side, high clerestories or the roof, shapes how a space feels as much as its walls
 Circulation: approach, entry & path | how people approach, enter and move through a building, by corridors, halls or rooms in a row, sets distances, privacy and how much area is spent on getting around
-Programme & adjacency: the bubble diagram | a brief lists spaces, sizes and which must be near each other, and the bubble diagram turns that list into a first plan arrangement
+Programme & adjacency: the bubble diagram | a brief lists spaces, sizes and which must be near each other, and the bubble diagram turns that list into a first plan arrangement | programme-adjacency
 Planning grids & structural bays | a column grid links structure, use and construction: the bay size sets beam depth and must fit desks, parking or rooms and standard panel modules
 Building types: courtyard, atrium, slab & tower | the same floor area can be built as a courtyard, atrium, slab, point tower or perimeter block, which changes daylight, envelope area and land use
 Accessibility & universal design | buildings should work for wheelchair users and others with limited mobility, which means gentle ramps with landings, level thresholds and room to turn

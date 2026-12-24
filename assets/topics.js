@@ -113,6 +113,21 @@ window.TOPICS = [
   { slug: "critical-path", cat: "build", year: 1957, title: "Critical path method",
     who: "James E. Kelley Jr. (Remington Rand) and Morgan R. Walker (DuPont), 1957", paper: "Critical-Path Planning and Scheduling (1959)",
     blurb: "The longest chain of dependent tasks sets a project's length; tasks off that chain have float, time they can slip without delaying the finish." },
+  { slug: "cost-estimation", cat: "build", year: null, title: "Cost estimation: quantities & unit rates",
+    who: "", paper: "",
+    blurb: "An estimate measures how much of each element a building needs and multiplies by a price per unit; compact plans need less wall per square metre of floor and cost less." },
+  { slug: "sun-path", cat: "sust", year: null, title: "Sun path & solar geometry",
+    who: "", paper: "",
+    blurb: "The sun's height and direction follow from latitude, date and time of day: high and long in summer, low and short in winter, and that path decides shading, daylight and solar gain." },
+  { slug: "embodied-carbon", cat: "sust", year: null, title: "Embodied carbon & life-cycle assessment",
+    who: "", paper: "",
+    blurb: "Making, transporting and building with materials releases greenhouse gases before a building is used; a life-cycle assessment adds them up stage by stage from cradle to grave." },
+  { slug: "proportion", cat: "design", year: -300, title: "Proportion: ratios, the golden section & regulating lines",
+    who: "Euclid (about 300 BCE); Andrea Palladio (1570); Le Corbusier (1923)", paper: "Euclid, Elements, Book VI, definition 3 (about 300 BCE)",
+    blurb: "Proportioning systems tie the parts of a building to each other and to the whole through ratios, from simple whole numbers to the golden section, and regulating lines check them." },
+  { slug: "programme-adjacency", cat: "design", year: 1961, title: "Programme & adjacency: the bubble diagram",
+    who: "Richard Muther, Systematic Layout Planning (1961)", paper: "",
+    blurb: "A brief lists the spaces, their sizes and which must be near each other; the bubble diagram turns that list into a first arrangement of the plan." },
 ];
 
 // The learning path follows the area order above; within an area, the order written here.

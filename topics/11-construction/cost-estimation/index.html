@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost estimation: quantities &amp; unit rates</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+<style>.qto{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}.qto th,.qto td{padding:3px 6px;border-bottom:1px solid var(--grid,#ddd);text-align:right}.qto th:first-child,.qto td:first-child{text-align:left}.qto tr.sum td{font-weight:700}</style>
+</head>
+<body data-topic="cost-estimation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Pricing a building is like pricing a kitchen renovation: you measure how many metres of worktop, how many square metres of tiles and how many cupboards you need, and multiply each by its price. A cost estimate does the same for a whole building, element by element: so many square metres of foundation, of floor, of roof, of outside wall, of windows, each times a typical price per square metre. Shape matters. Two buildings with the same floor area can need very different amounts of outside wall: a long, thin block has much more wall around each square metre of floor than a compact, nearly square one. Outside wall is among the dearer parts of a building, so the long, thin one costs more for every square metre you can use.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Measure the quantities from the drawings: floor area, footprint, roof, area of outside wall and windows, number of stair cores (the quantity take-off).</li>
+    <li>Give each element a unit rate: a typical price per square metre or per item, from past projects or price books.</li>
+    <li>Multiply each quantity by its rate and add up the elements: this is the cost of the building works.</li>
+    <li>Add the contractor's preliminaries (site set-up, cranes, management), overheads and profit, and a risk allowance (contingency).</li>
+    <li>Divide by the floor area to get a cost per square metre and compare designs: the one with less outside wall per square metre of floor is usually cheaper.</li>
+  </ol>
+</div>
+<h2>From the quantity surveyor's book to the cost plan</h2>
+<p>Estimating by measuring quantities is old: British quantity surveyors have measured buildings for tendering since the nineteenth century, so that every contractor prices the same list. Before any detailed drawings exist, a client needs to know roughly what a building will cost, and the estimate is refined as the design grows. In the UK the Royal Institution of Chartered Surveyors sets out how in its New Rules of Measurement, NRM 1 ("Order of cost estimating and cost planning for capital building works"): an early estimate from the floor area times a cost per square metre of similar buildings, then an elemental cost plan in which the building is split into elements (substructure, frame, upper floors, roof, stairs, external walls, windows and doors, internal walls, finishes, services and so on), each with its own quantity and rate. On top come the contractor's preliminaries, overheads and profit, fees, risk allowances and inflation. Other countries have their own versions; the idea is the same everywhere. The estimate also feeds the construction programme (see <a href="../../11-construction/critical-path/index.html">the critical path method</a>) and, with carbon factors instead of prices, an <a href="../../12-sustainability/embodied-carbon/index.html">embodied carbon</a> calculation.</p>
+$$ C_{\text{works}} = \sum_{e} Q_e \, r_e $$
+<span class="fx"><b>In words:</b> the building works cost is a sum over the elements: the quantity of each element times its unit rate. A rate already includes the labour, materials and plant to build one unit of that element, so a rate for outside wall per square metre includes the bricks, insulation, mortar, scaffolding time and the bricklayer.<span class="sym">$C_{\text{works}}$ — cost of the building works (EUR); $Q_e$ — quantity of element $e$ (m², m or number of items); $r_e$ — unit rate of element $e$ (EUR per m² or per item)</span></span>
+$$ A_{\text{wall}} = 2\,(L + W)\, n\, h, \qquad \frac{A_{\text{wall}}}{A_{\text{floor}}} = \frac{2\,(L+W)\,h}{L\,W} $$
+<span class="fx"><b>In words:</b> the outside wall of a rectangular block is its perimeter times its height; the floor area is length times width per storey. Their ratio, the wall-to-floor ratio, does not depend on the number of storeys but grows quickly as the plan gets long and thin, or small: the perimeter grows with the sides, the area with their product. For a fixed footprint area the square has the shortest perimeter of all rectangles.<span class="sym">$L$, $W$ — plan length and width (m); $n$ — number of storeys; $h$ — storey height (m); $A_{\text{wall}}$ — area of outside wall including windows (m²); $A_{\text{floor}} = n L W$ — gross floor area (m²)</span></span>
+$$ C_{\text{total}} = C_{\text{works}}\,(1 + p)\,(1 + o)\,(1 + c), \qquad \text{cost per m}^2 = \frac{C_{\text{total}}}{A_{\text{floor}}} $$
+<span class="fx"><b>In words:</b> the works cost is increased in turn by the contractor's preliminaries, then overheads and profit, then a risk allowance for what is not yet known. Dividing by the floor area gives the figure used to compare designs and to check against similar buildings.<span class="sym">$p$ — preliminaries as a fraction of the works (here 0.13); $o$ — overheads and profit (here 0.06); $c$ — contingency or risk allowance (set in the lab)</span></span>
+<h2>Why shape and height change the price</h2>
+<p>Elements fall into three groups. Some grow with the floor area: internal walls, finishes and the services (heating, ventilation, water, electrics), which together are often the largest part of the cost. Some grow with the footprint: foundations, ground slab and roof; stacking more storeys on the same footprint spreads them over more floor, so a one-storey building pays a lot of roof and foundation per square metre. And some grow with the perimeter: the outside walls and windows, which also carry most of the <a href="../../07-heat-air-moisture/u-values/index.html">heat loss</a> and need careful <a href="../../09-envelope-roofs/control-layers/index.html">control layers</a>. A long, thin plan is not wrong: narrow plans bring daylight deep into the rooms (see <a href="../../08-light-sound/daylight-factor/index.html">the daylight factor</a>) and may be needed for natural ventilation. The estimate simply shows what that choice costs.</p>
+<div class="callout"><b>Pitfalls</b>A cost per square metre from another building only fits if the building is similar in type, size, shape, specification and location, and from the same year (prices rise with inflation). Early estimates are uncertain by tens of percent; the risk allowance is there because the design is not finished, not as spare money. Very tall buildings cost more per square metre again: their frames, lifts and façades get heavier and slower to build, which this simple model leaves out.</div>
+<p><b>About the model.</b> A rectangular block with flat roof, storey height 3.3 m, windows on 30% of the façade (the curtain wall is glazing over the whole façade), one stair-and-lift core for every 40 m of the longest side (none for a single storey), and markups of 13% for preliminaries and 6% for overheads and profit. The unit rates are made-up, round illustrative figures in euros, of a realistic order for a mid-range building in Western Europe; real rates depend on country, year, market and specification and come from cost data, not from this page.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: 30 m × 15 m, 4 storeys, rendered walls, 7.5% contingency. The floor area is 1,800 m², the wall-to-floor ratio 0.66 and the estimate about 1,660 EUR per m² (2.98 million EUR in total). Services are the largest element.</li>
+  <li>Keep the footprint of 450 m² but make it long and thin: 90 m × 5 m (or press ▶ to stretch it). The wall-to-floor ratio jumps to 1.39, two more stair cores appear, and the cost rises to about 2,240 EUR per m², 35% more for the same floor area. About two thirds of the extra is outside wall and windows, the rest the extra cores; the two steps in the lower curve are where the plan passes 40 m and 80 m and needs another core.</li>
+  <li>Back at 30 m × 15 m, switch to a curtain wall: the cost rises to about 1,990 EUR per m², and the external walls overtake the services as the largest element.</li>
+  <li>Set 1 storey (450 m² of floor): foundations and roof now cost 480 EUR per m² of floor instead of 120, and the estimate rises to about 1,800 EUR per m² even without stairs. Raising the contingency from 7.5% to 15% adds 7% to every figure.</li>
+</ul></div>
+<div class="refs">References: RICS, "NRM 1: Order of cost estimating and cost planning for capital building works", 3rd edition (Royal Institution of Chartered Surveyors, 2021); R. Kirkham, "Ferry and Brandon's Cost Planning of Buildings", 9th edition (Wiley-Blackwell, 2014), chapter 10 (building shape, height and optimum envelope area).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+<div id="tbl"></div>
+</aside>
+</div>
+<script>
+// ---- elemental cost estimate of a rectangular block (illustrative unit rates, EUR) ----
+const STOREY_H = 3.3, WIN_SHARE = 0.3, PRELIM = 0.13, OHP = 0.06, CORE_EVERY = 40;
+const ENV = {
+  render: { name: "rendered, insulated blockwork", rate: 300, glazed: WIN_SHARE },
+  brick: { name: "brick-faced cavity wall", rate: 400, glazed: WIN_SHARE },
+  curtain: { name: "glazed curtain wall", rate: 800, glazed: 0 },
+};
+const RATES = { sub: 260, frame: 230, roof: 220, win: 650, core: 35000, intw: 110, fin: 120, serv: 420 };
+function est(Lb, Wb, n, env, cont) {
+  const E = ENV[env], foot = Lb * Wb, gifa = foot * n, perim = 2 * (Lb + Wb), facade = perim * n * STOREY_H;
+  const winA = facade * E.glazed, wallA = facade - winA, cores = Math.max(1, Math.ceil(Math.max(Lb, Wb) / CORE_EVERY));
+  const items = [
+    { key: "sub", s: "substructure", el: "substructure (foundations, ground slab)", q: foot, u: "m² footprint", r: RATES.sub, grp: "foot" },
+    { key: "frame", s: "frame, upper floors", el: "frame and upper floors", q: foot * (n - 1), u: "m² upper floor", r: RATES.frame, grp: "floor" },
+    { key: "roof", s: "roof", el: "roof", q: foot, u: "m² roof", r: RATES.roof, grp: "foot" },
+    { key: "wall", s: env === "curtain" ? "curtain wall" : "external walls", el: env === "curtain" ? "external walls (curtain wall)" : "external walls", q: wallA, u: "m² wall", r: E.rate, grp: "perim" },
+    { key: "win", s: "windows, ext. doors", el: "windows and external doors", q: winA, u: "m² window", r: RATES.win, grp: "perim" },
+    { key: "core", s: "stairs and lifts", el: "stairs and lifts", q: n > 1 ? cores * n : 0, u: "core × storey", r: RATES.core, grp: "core" },
+    { key: "intw", s: "internal walls, doors", el: "internal walls and doors", q: gifa, u: "m² floor", r: RATES.intw, grp: "floor" },
+    { key: "fin", s: "finishes", el: "finishes", q: gifa, u: "m² floor", r: RATES.fin, grp: "floor" },
+    { key: "serv", s: "services", el: "services (heating, ventilation, water, electrics)", q: gifa, u: "m² floor", r: RATES.serv, grp: "floor" },
+  ];
+  items.forEach((it) => (it.c = it.q * it.r));
+  const works = L.sum(items.map((it) => it.c)), prelim = works * PRELIM, ohp = (works + prelim) * OHP, risk = (works + prelim + ohp) * cont;
+  const total = works + prelim + ohp + risk;
+  return { items, works, prelim, ohp, risk, total, gifa, foot, perim, facade, cores, wf: facade / gifa, perM2: total / gifa, mult: total / works };
+}
+const eur = (v) => Math.round(v).toLocaleString("en-GB");
+const meur = (v) => (v / 1e6).toFixed(2) + " million EUR";
+const GRPCOL = { foot: "s4", floor: "s1", perim: "s8", core: "s7" };
+const PP = new L.Plot("#c", { height: 200, xlim: [-6, 106], ylim: [-9, 48], equal: true, pad: { l: 6, r: 6, t: 6, b: 6 } });
+const PB = new L.Plot("#c2", { height: 270, xlim: [0, 600], ylim: [0, 9], pad: { l: 132, b: 36, r: 46, t: 8 } });
+const PC = new L.Plot("#c3", { height: 220, xlim: [1, 20], ylim: [1000, 3000], pad: { l: 56, b: 38, r: 14, t: 10 } });
+const ui = L.controls("#ctl", {
+  Lb: { label: "plan length L", min: 10, max: 100, step: 1, value: 30, fmt: (v) => v + " m" },
+  Wb: { label: "plan width W", min: 5, max: 40, step: 1, value: 15, fmt: (v) => v + " m" },
+  n: { label: "storeys n", min: 1, max: 10, step: 1, value: 4 },
+  env: { type: "select", label: "outside wall", options: { render: "rendered, insulated blockwork", brick: "brick-faced cavity wall", curtain: "glazed curtain wall" }, value: "render" },
+  cont: { label: "contingency (risk allowance)", min: 0, max: 20, step: 0.5, value: 7.5, fmt: (v) => v + "%" },
+  btns: { type: "buttons", items: [{ label: "▶ Stretch the plan", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => draw());
+const cur = () => est(ui.v.Lb, ui.v.Wb, ui.v.n, ui.v.env, ui.v.cont / 100);
+function drawPlan(r) {
+  const Lb = ui.v.Lb, Wb = ui.v.Wb, x0 = 50 - Lb / 2, y0 = 20 - Wb / 2;
+  PP.clear();
+  PP.rect(x0, y0, x0 + Lb, y0 + Wb, { color: L.col("s1"), alpha: 0.14, width: 0 });
+  PP.line([x0, x0 + Lb, x0 + Lb, x0, x0], [y0, y0, y0 + Wb, y0 + Wb, y0], { color: L.col("s8"), width: 3.5 });
+  for (let k = 0; k < r.cores; k++) { const cx = x0 + Lb * (k + 0.5) / r.cores, s = Math.min(4, Wb * 0.6); PP.rect(cx - s / 2, 20 - s / 2, cx + s / 2, 20 + s / 2, { color: L.col("s7"), alpha: 0.5, width: 0 }); }
+  PP.text(Lb + " m", 50, y0 - 3.5, { size: 11, color: L.col("ink2") });
+  PP.text(Wb + " m", x0 + Lb + 1.5, 20, { size: 11, color: L.col("ink2"), align: "left" });
+  PP.text("plan, " + ui.v.n + " storey" + (ui.v.n > 1 ? "s" : "") + " · perimeter " + r.perim.toFixed(0) + " m · footprint " + eur(r.foot) + " m²", 50, 44, { size: 11, color: L.col("ink"), weight: 700 });
+}
+function drawBars(r) {
+  const its = r.items, per = its.map((it) => it.c / r.gifa), xm = Math.max(600, Math.ceil((Math.max(...per) + 60) / 100) * 100), n = its.length;
+  PB.setLimits([0, xm], [0, n]); PB.clear().axes({ xlabel: "cost per m² of floor (EUR, before markups)", yticks: [], grid: true });
+  const c = PB.ctx;
+  its.forEach((it, j) => { const y = n - j - 0.5;
+    PB.rect(0, y - 0.32, per[j], y + 0.32, { color: L.col(GRPCOL[it.grp]), alpha: 0.75, width: 0 });
+    c.font = "10.5px system-ui, sans-serif"; c.fillStyle = L.col("ink"); c.textAlign = "right"; c.textBaseline = "middle";
+    c.fillText(it.s, PB.X(0) - 6, PB.Y(y));
+    PB.text(Math.round(per[j]) + "", per[j], y, { size: 10.5, color: L.col("ink"), align: "left", dx: 4 }); });
+}
+function curve(foot, n, env, cont) {   // cost per m² against plan ratio L/W at fixed footprint
+  const xs = L.linspace(1, 20, 96);
+  return { xs, ys: xs.map((q) => est(Math.sqrt(foot * q), Math.sqrt(foot / q), n, env, cont).perM2) };
+}
+function drawCurve(r) {
+  const foot = r.foot, n = ui.v.n, cont = ui.v.cont / 100, q = Math.max(ui.v.Lb / ui.v.Wb, ui.v.Wb / ui.v.Lb);
+  const cv = curve(foot, n, ui.v.env, cont), ymax = Math.max(...cv.ys, r.perM2), ymin = Math.min(...cv.ys, r.perM2);
+  PC.setLimits([1, 20], [Math.floor(ymin / 250) * 250 - 100, Math.ceil(ymax / 250) * 250 + 100]);
+  PC.clear().axes({ xlabel: "plan length ÷ width (same footprint " + eur(foot) + " m²)", ylabel: "EUR per m²", grid: true });
+  PC.line(cv.xs, cv.ys, { color: L.col("s1"), width: 2.2 });
+  PC.dot(Math.min(20, q), r.perM2, { r: 6, color: L.col("s2") });
+}
+function drawTable(r) {
+  const rows = r.items.map((it) => "<tr><td>" + it.el + "</td><td>" + eur(it.q) + " " + it.u + "</td><td>" + eur(it.r) + "</td><td>" + eur(it.c) + "</td></tr>").join("");
+  const add = (lab, v) => "<tr><td>" + lab + "</td><td></td><td></td><td>" + eur(v) + "</td></tr>";
+  document.getElementById("tbl").innerHTML = "<table class='qto'><thead><tr><th>element (quantity take-off)</th><th>quantity</th><th>rate (EUR)</th><th>cost (EUR)</th></tr></thead><tbody>" + rows +
+    "<tr class='sum'><td>building works</td><td></td><td></td><td>" + eur(r.works) + "</td></tr>" + add("preliminaries 13%", r.prelim) + add("overheads and profit 6%", r.ohp) + add("contingency " + ui.v.cont + "%", r.risk) +
+    "<tr class='sum'><td>total estimate</td><td>" + eur(r.gifa) + " m²</td><td>" + eur(r.perM2) + " /m²</td><td>" + eur(r.total) + "</td></tr></tbody></table>";
+}
+function draw() {
+  const r = cur();
+  drawPlan(r); drawBars(r); drawCurve(r); drawTable(r);
+  L.readout("#ro", { "gross floor area": eur(r.gifa) + " m²", "wall-to-floor ratio": r.wf.toFixed(2), "cost per m²": eur(r.perM2) + " EUR", "total estimate": meur(r.total), "stair-and-lift cores": r.cores });
+}
+PP.ondraw = draw; PB.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "grows with footprint", color: L.col("s4"), kind: "box" }, { label: "grows with floor area", color: L.col("s1"), kind: "box" }, { label: "grows with perimeter (outside wall)", color: L.col("s8"), kind: "box" }, { label: "cores", color: L.col("s7"), kind: "box" }]);
+L.legend("#leg3", [{ label: "cost per m² at this footprint", color: L.col("s1"), kind: "line" }, { label: "this design", color: L.col("s2"), kind: "dot" }]);
+let stretch = 0, foot0 = 450;
+const loop = L.loop((dt) => {
+  stretch = Math.min(1, stretch + dt / 6); const q = 1 + 17 * stretch;
+  const Lb = Math.min(100, Math.round(Math.sqrt(foot0 * q))), Wb = Math.max(5, Math.round(foot0 / Lb));
+  ui.set("Lb", Lb, false); ui.set("Wb", Wb, false); draw();
+  if (stretch >= 1) { stretch = 0; return false; }
+});
+ui.els.play.addEventListener("click", () => { if (stretch === 0) foot0 = ui.v.Lb * ui.v.Wb; }, true);
+L.playButton(ui.els.play, loop, ["▶ Stretch the plan", "⏸ Pause"]);
+function init() { stretch = 0; ui.set("Lb", 30, false); ui.set("Wb", 15, false); ui.set("n", 4, false); ui.set("env", "render", false); ui.set("cont", 7.5, false); }
+
+// ---- mechanism flow: pricing the 30 m × 15 m, 4-storey block, then the long thin one ----
+(() => {
+  const r = est(30, 15, 4, "render", 0.075), r2 = est(90, 5, 4, "render", 0.075);
+  const short = ["substructure", "frame, upper floors", "roof", "external walls", "windows, doors", "stairs, lifts", "internal walls", "finishes", "services"];
+  const table = (g, R, opt) => {
+    const x0 = g.W * 0.04, w = g.W * 0.92, top = 34, rh = Math.min(28, (g.H - top - 40) / 9), cols = [0, 0.34, 0.6, 0.78];
+    g.text(x0, top - 10, "element", { size: 10.5, bold: true, color: "ink2", align: "left" }); g.text(x0 + w * cols[1], top - 10, "quantity", { size: 10.5, bold: true, color: "ink2", align: "left" });
+    g.text(x0 + w * cols[2], top - 10, "× rate (EUR)", { size: 10.5, bold: true, color: "ink2", align: "left" }); g.text(x0 + w, top - 10, "= cost (EUR)", { size: 10.5, bold: true, color: "ink2", align: "right" });
+    R.items.forEach((it, j) => { const y = top + j * rh, on = opt.hl === j, tone = GRPCOL[it.grp];
+      g.box(x0 - 4, y, w + 8, rh - 3, { fill: g.a(tone, on ? 0.28 : 0.08), stroke: on ? tone : null, lw: on ? 2 : 0, r: 3 });
+      g.text(x0 + 2, y + (rh - 3) / 2, short[j], { size: 10.5, color: "ink", max: w * 0.33, align: "left" });
+      if (opt.q) g.text(x0 + w * cols[1], y + (rh - 3) / 2, eur(it.q) + (it.key === "core" ? " core-storeys" : " m²"), { size: 10.5, color: "ink", alpha: opt.q, align: "left" });
+      if (opt.rate) g.text(x0 + w * cols[2], y + (rh - 3) / 2, eur(it.r), { size: 10.5, color: "ink2", alpha: opt.rate, align: "left" });
+      if (opt.cost) g.text(x0 + w, y + (rh - 3) / 2, eur(it.c), { size: 10.5, bold: true, color: "ink", align: "right", alpha: opt.cost }); });
+    return top + 9 * rh;
+  };
+  const steps = [
+    { how: 0, title: "Measure the quantities", dur: 4.5, text: "From the drawings of a 30 m × 15 m block with 4 storeys: 1,800 m² of floor, 450 m² of footprint and roof, a 90 m perimeter giving 1,188 m² of façade, of which 30% (356 m²) is windows.",
+      draw(g, p) { table(g, r, { q: 1, hl: Math.min(8, Math.floor(p * 9)) }); } },
+    { how: 1, title: "Give each element a rate", dur: 4, text: "Each element gets a unit rate per square metre or per item: 300 EUR per m² of rendered wall, 650 per m² of window, 420 per m² of floor for the services. These are illustrative figures.",
+      draw(g, p) { table(g, r, { q: 1, rate: g.seg(p, 0, 0.6), hl: Math.min(8, Math.floor(p * 9)) }); } },
+    { how: 2, title: "Multiply and add up", dur: 4.5, text: "Quantity times rate for each row, then the sum: the building works cost " + eur(r.works) + " EUR. The services are the biggest item, then the frame and upper floors.",
+      draw(g, p) { const yb = table(g, r, { q: 1, rate: 1, cost: g.seg(p, 0, 0.7), hl: Math.min(8, Math.floor(p * 9)) }); g.chip(g.W * 0.96, yb + 18, "works: " + eur(r.works) + " EUR", { tone: "s1", align: "right", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 3, title: "Add the markups", dur: 4.5, text: "Preliminaries (13%), overheads and profit (6%) and a 7.5% contingency turn " + eur(r.works) + " EUR into a total of " + eur(r.total) + " EUR.",
+      draw(g, p) { const bars = [r.works, r.prelim, r.ohp, r.risk], labs = ["building works", "+ preliminaries 13%", "+ overheads and profit 6%", "+ contingency 7.5%"], tones = ["s1", "s4", "s3", "s7"], x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.18, h = 40;
+        let acc = 0; bars.forEach((b, k) => { const a = g.seg(p, k * 0.2, k * 0.2 + 0.25); if (a <= 0) return; g.box(x0 + w * acc / r.total, y, w * b / r.total * a, h, { fill: g.a(tones[k], 0.6), r: 2 });
+          const ly = y + h + 26 + k * 22; g.box(x0, ly - 7, 14, 14, { fill: g.a(tones[k], 0.6), r: 2, alpha: a });
+          g.text(x0 + 22, ly, labs[k], { size: 11, color: "ink", align: "left", alpha: a }); g.text(x0 + w * 0.62, ly, eur(b) + " EUR", { size: 11, bold: true, color: "ink", align: "right", alpha: a }); acc += b; });
+        g.text(x0 + 22, y + h + 26 + 4 * 22 + 6, "total estimate", { size: 12, bold: true, color: "ink", align: "left", alpha: g.seg(p, 0.8, 1) });
+        g.text(x0 + w * 0.62, y + h + 26 + 4 * 22 + 6, eur(r.total) + " EUR", { size: 12, bold: true, color: "s2", align: "right", alpha: g.seg(p, 0.8, 1) }); } },
+    { how: 4, title: "Per m², and the shape", dur: 5, text: "Divided by 1,800 m²: " + eur(r.perM2) + " EUR per m². The same 450 m² footprint as 90 m × 5 m needs " + eur(r2.facade) + " m² of façade instead of " + eur(r.facade) + " and three cores instead of one: " + eur(r2.perM2) + " EUR per m².",
+      draw(g, p) { const s = Math.min(g.W * 0.8 / 90, g.H * 0.22 / 15), cx = g.W / 2;
+        const plan = (Lb, Wb, y, lab, R, a) => { const w = Lb * s, h = Wb * s; g.box(cx - w / 2, y, w, h, { fill: g.a("s1", 0.15), stroke: "s8", lw: 3, r: 0, alpha: a });
+          g.text(cx, y + h + 16, lab + ": wall/floor " + R.wf.toFixed(2) + ", " + eur(R.perM2) + " EUR/m²", { size: 11, bold: true, color: "ink", align: "center", alpha: a }); };
+        plan(30, 15, g.H * 0.12, "30 m × 15 m", r, 1); plan(90, 5, g.H * 0.62, "90 m × 5 m", r2, g.seg(p, 0.3, 0.6)); } },
+  ];
+  L.flow({ title: "Watch an estimate being built", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodied carbon &amp; life-cycle assessment</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="embodied-carbon">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A new building has a carbon footprint on the day it opens, before anyone has switched on a light. Cement kilns, steel furnaces and sawmills burned fuel to make its materials, lorries brought them to site, cranes and generators ran during construction, and some material was wasted. That is its embodied carbon. Counting it is like reading the ingredients list on a food packet: list each material, multiply its amount by how much carbon one kilogram of it caused, and add up. A life-cycle assessment does this stage by stage, from the quarry (the cradle) to the factory gate, the building site, the years of use and finally demolition and disposal (the grave), so that different designs can be compared honestly.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Take the quantity of each material from the design, in kilograms (here per square metre of floor).</li>
+    <li>Multiply each by its product-stage carbon factor (modules A1–A3): the emissions of extracting, transporting and manufacturing it up to the factory gate.</li>
+    <li>Add the transport to site (A4): mass times distance times an emission factor per kilogram and kilometre.</li>
+    <li>Add the construction stage (A5): the material wasted on site, which had to be made, moved and disposed of too, and the site's own energy use.</li>
+    <li>Add the end of life (C1–C4: demolition, transport, processing, disposal); the carbon stored in timber is reported separately, because it goes back to the air if the wood is burned or rots.</li>
+  </ol>
+</div>
+<h2>Stage by stage: the European modules</h2>
+<p>The European standards EN 15978 (2011, for whole buildings) and EN 15804 (for products) split a building's life into modules that are now used worldwide: A1–A3 the product stage (raw materials, transport to the factory, manufacturing), A4 transport to site, A5 construction and installation, B1–B7 the use stage (including maintenance, replacement and, in B6 and B7, the operational energy and water), C1–C4 the end of life, and D the benefits and loads beyond the building, such as steel recycled into new products, reported separately. Carbon factors for materials come from databases such as the Inventory of Carbon and Energy (ICE) of the University of Bath and Circular Ecology, or, better, from a manufacturer's environmental product declaration (EPD). "Carbon" here is shorthand for carbon dioxide equivalent (CO₂e): all greenhouse gases counted by their warming effect.</p>
+$$ EC = \sum_{m} Q_m \times F_m $$
+<span class="fx"><b>In words:</b> for each life-cycle module, the embodied carbon is the quantity of each material times its carbon factor for that module, summed over the materials. The factors carry all the hard work: a factor for concrete depends on how much cement is in the mix and how much of it is replaced by slag or fly ash; a factor for steel depends on how much scrap went into it and how the steel was made.<span class="sym">$EC$ — embodied carbon (kg CO₂e); $Q_m$ — quantity of material $m$ (kg); $F_m$ — carbon factor of material $m$ for the module (kg CO₂e per kg)</span></span>
+$$ F_{A4} = d \times TEF $$
+<span class="fx"><b>In words:</b> the transport factor is the distance times an emission factor for the means of transport. A heavy goods lorry emits about 0.107 g CO₂e for each kilogram carried one kilometre (UK government factor of 2020), a container ship about 0.016 g, a freight train about 0.026 g. Fifty kilometres by lorry adds 0.005 kg CO₂e per kg; for concrete that is about 5% of its product-stage carbon.<span class="sym">$d$ — distance (km); $TEF$ — transport emission factor (kg CO₂e per kg per km)</span></span>
+$$ F_{A5w} = WF \times (F_{A1\text{–}3} + F_{A4} + F_{C2} + F_{C3\text{–}4}), \qquad WF = \frac{WR}{1 - WR} $$
+<span class="fx"><b>In words:</b> wasted material counts in full: it was made, brought to site, taken away and disposed of. The waste factor scales this to the material that stays in the building: if 5% of what arrives is wasted, you must order 1/0.95 of what you need, so the waste adds 0.053 times the material's carbon.<span class="sym">$WR$ — waste rate (fraction of the material brought to site that is wasted); $WF$ — waste factor; $F_{C2}$, $F_{C3\text{–}4}$ — end-of-life transport and processing or disposal factors (kg CO₂e per kg)</span></span>
+<h2>What dominates, and what to do about it</h2>
+<p>For most structures the product stage A1–A3 is by far the largest part, and transport typically under a tenth. The biggest levers are therefore using less material (an efficient structure, shorter spans, no over-design, reusing existing buildings and elements) and choosing lower-carbon versions of it: concrete with part of its cement replaced, steel with a high recycled content, timber from certified forests. Embodied carbon is counted with the same quantities as a <a href="../../11-construction/cost-estimation/index.html">cost estimate</a>, multiplied by carbon factors instead of prices. It matters more as buildings use less energy in operation (see <a href="../../07-heat-air-moisture/u-values/index.html">U-values</a> and <a href="../../10-services-fire/ventilation-co2/index.html">ventilation</a>): in a very efficient new building the carbon spent before opening can be comparable to decades of operation.</p>
+<div class="callout"><b>Pitfalls</b>Factors vary enormously by source: UK-made reinforcing bar with high scrap content is about 0.68 kg CO₂e per kg, while bar made from iron ore with no recycled content can be closer to 2.1. Use the factors of the products actually bought where possible. Compare designs at the same scope (the same modules, the same building parts, per m² of the same floor area). Timber's stored carbon is real but temporary: counting it as a permanent saving while ignoring what happens to the wood at the end of life overstates the benefit, which is why it is reported separately from modules A1–A5.</div>
+<p><b>About the model.</b> One square metre of floor of a mid-rise frame (columns, beams and floor slabs only), with illustrative quantities chosen for this page, not from a real design: a 0.30 m³ concrete flat slab and columns with 30 kg of reinforcement; a steel frame of 45 kg with a 240 kg concrete topping on 11 kg of steel decking; cross-laminated timber floors (94 kg) on a glulam frame (14 kg); and a hybrid of steel beams and columns with timber floors. Carbon factors (product stage A1–A3, transport, waste and end-of-life defaults) are the typical UK and world-average values tabulated by Orr, Gibbons and Arnold (2020) from ICE V3 and manufacturers' EPDs; they are labelled examples, not values for a specific product. Site energy (A5a), the use stage B and module D are left out.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values: concrete frame, UK-average C30/37 concrete, world-average steel, 100 km by road. The product stage is 134 kg CO₂e per m², transport only 8 kg, and A1–A5 totals 150 kg CO₂e per m².</li>
+  <li>Switch the concrete to C40/50 with an average UK cement: A1–A5 rises to 207. With 50% slag (GGBS) replacement it falls to 139.</li>
+  <li>Compare the structures in the lower chart: with the same settings the steel frame comes to 139, the hybrid to 98 and the timber frame to 55 kg CO₂e per m² (A1–A5), against 150 for the concrete frame. Select the timber structure and turn on its stored carbon: 177 kg CO₂e per m², shown as a separate negative bar. The end-of-life bar shows why it is kept separate: burning or landfilling the wood releases 192 kg again, so from cradle to grave (A to C) the timber frame comes to 69.</li>
+  <li>Set the steel source to the UK EPDs: the concrete frame's A1–A5 falls to 109, because UK reinforcement is made from scrap in electric furnaces, but the steel frame rises to 174, because those UK sections are made from iron ore.</li>
+</ul></div>
+<div class="refs">References: J. Orr, O. Gibbons and W. Arnold, "A brief guide to calculating embodied carbon", The Structural Engineer 98(7), pages 22–27 (2020); C. Jones and G. Hammond, "Inventory of Carbon and Energy (ICE) database, version 3.0" (University of Bath and Circular Ecology, 2019).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- embodied carbon per m² of floor, modules A1–A5 and C2–C4 (typical factors, labelled examples) ----
+const CONC = { uk: { name: "C30/37, UK average (35% cement replaced)", f: 0.103 }, hi: { name: "C40/50, average UK cement", f: 0.178 }, ggbs: { name: "C32/40, 50% GGBS", f: 0.089 } };
+const STEEL = { world: { name: "world average (ICE V3)", rebar: 1.99, sect: 1.55 }, uk: { name: "UK EPDs", rebar: 0.684, sect: 2.45 } };
+const TEF_ROAD = 0.10650e-3, C2F = 0.005, C34 = 0.013, C34_TIMBER = 1.77, SEQ = -1.64;
+const MATS = {   // per m² of floor (kg), waste rate, kind
+  conc: { name: "concrete", col: "s1", wr: 0.05 }, rebar: { name: "reinforcement", col: "s8", wr: 0.05 }, sect: { name: "steel sections", col: "s7", wr: 0.01 },
+  deck: { name: "steel decking", col: "s5", wr: 0.01 }, clt: { name: "CLT", col: "s3", wr: 0.01, timber: 0.437 }, glulam: { name: "glulam", col: "s6", wr: 0.01, timber: 0.512 },
+};
+const STRUCTS = {
+  concrete: { name: "concrete frame", q: { conc: 720, rebar: 30 } },
+  steel: { name: "steel frame, composite slab", q: { sect: 45, deck: 11, conc: 240, rebar: 4 } },
+  timber: { name: "timber (CLT and glulam)", q: { clt: 94, glulam: 14, sect: 3 } },
+  hybrid: { name: "hybrid (steel frame, CLT floors)", q: { sect: 35, clt: 94 } },
+};
+const STAGES = ["A1–A3 product", "A4 transport", "A5w waste", "C2–C4 end of life", "stored in timber"];
+function a13(m, o) { const M = MATS[m]; if (M.timber) return M.timber; if (m === "conc") return CONC[o.conc].f; if (m === "rebar") return STEEL[o.steel].rebar; if (m === "deck") return 2.74; return STEEL[o.steel].sect; }
+function carbon(sk, o) {   // returns per material per stage kgCO2e per m² of floor
+  const S = STRUCTS[sk], rows = [];
+  for (const m in S.q) {
+    const M = MATS[m], q = S.q[m] * o.qf, f13 = a13(m, o), f4 = TEF_ROAD * o.km, c34 = M.timber ? C34_TIMBER : C34, seq = M.timber ? SEQ : 0, wf = M.wr / (1 - M.wr);
+    const f5 = wf * (f13 + seq + f4 + C2F + c34);
+    rows.push({ m, q, st: [q * f13, q * f4, q * f5, q * (C2F + c34), q * seq] });
+  }
+  const tot = STAGES.map((_, k) => L.sum(rows.map((r) => r.st[k])));
+  return { rows, tot, a15: tot[0] + tot[1] + tot[2], ac: tot[0] + tot[1] + tot[2] + tot[3] + tot[4], mass: L.sum(rows.map((r) => r.q)) };
+}
+const PS = new L.Plot("#c", { height: 290, xlim: [-0.5, 4.5], ylim: [-200, 200], pad: { l: 60, b: 46, r: 12, t: 12 } });
+const PC = new L.Plot("#c2", { height: 200, xlim: [-200, 250], ylim: [0, 4], pad: { l: 150, b: 38, r: 16, t: 8 } });
+const ui = L.controls("#ctl", {
+  st: { type: "select", label: "structure", options: Object.fromEntries(Object.entries(STRUCTS).map(([k, v]) => [k, v.name])), value: "concrete" },
+  qf: { label: "material quantities", min: 50, max: 150, step: 5, value: 100, fmt: (v) => v + "% of the example" },
+  km: { label: "transport distance by road", min: 0, max: 2000, step: 10, value: 100, fmt: (v) => v + " km" },
+  conc: { type: "select", label: "concrete mix (A1–A3 factor)", options: Object.fromEntries(Object.entries(CONC).map(([k, v]) => [k, v.name + " · " + v.f])), value: "uk" },
+  steel: { type: "select", label: "steel source", options: { world: "world average: rebar 1.99, sections 1.55", uk: "UK EPDs: rebar 0.684, sections 2.45" }, value: "world" },
+  seq: { type: "check", label: "show carbon stored in timber (reported separately)", value: false },
+}, () => draw());
+const opts = () => ({ conc: ui.v.conc, steel: ui.v.steel, km: ui.v.km, qf: ui.v.qf / 100 });
+function drawStages(r) {
+  const shown = ui.v.seq ? 5 : 4, pos = r.tot.slice(0, 4), lo = ui.v.seq ? Math.min(0, r.tot[4]) : 0, hi = Math.max(...pos);
+  PS.setLimits([-0.5, shown - 0.5], [Math.floor(lo / 50) * 50 - (lo < 0 ? 20 : 0), Math.ceil(hi * 1.15 / 50) * 50]);
+  PS.clear().axes({ ylabel: "kg CO₂e per m² of floor", xticks: [], grid: true });
+  for (let k = 0; k < shown; k++) {
+    let base = 0;
+    r.rows.forEach((row) => { const v = row.st[k]; if (Math.abs(v) < 1e-9) return; PS.rect(k - 0.32, base, k + 0.32, base + v, { color: L.col(MATS[row.m].col), alpha: 0.8, width: 0 }); base += v; });
+    PS.text(STAGES[k], k, PS.ylim[0], { size: 10.5, color: L.col("ink"), dy: 14 });
+    PS.text(r.tot[k].toFixed(r.tot[k] !== 0 && Math.abs(r.tot[k]) < 10 ? 1 : 0), k, r.tot[k], { size: 11, weight: 700, color: L.col("ink"), dy: r.tot[k] < 0 ? 12 : -10 });
+  }
+  PS.hline(0, { color: L.col("ink2"), width: 1 });
+}
+function drawCompare(o) {
+  const keys = Object.keys(STRUCTS), res = keys.map((k) => carbon(k, o)), xmin = ui.v.seq ? Math.min(-50, ...res.map((r) => r.tot[4])) * 1.1 : 0, xmax = Math.max(...res.map((r) => r.a15)) * 1.25;
+  PC.setLimits([Math.floor(xmin / 50) * 50, Math.ceil(xmax / 50) * 50], [0, keys.length]);
+  PC.clear().axes({ xlabel: "A1–A5 per m² of floor (kg CO₂e)", yticks: [], grid: true });
+  const c = PC.ctx;
+  keys.forEach((k, j) => { const y = keys.length - j - 0.5, r = res[j], sel = k === ui.v.st;
+    PC.rect(0, y - 0.3, r.a15, y + 0.3, { color: L.col(sel ? "s2" : "s1"), alpha: sel ? 0.85 : 0.5, width: 0 });
+    if (ui.v.seq && r.tot[4] < 0) PC.rect(r.tot[4], y - 0.18, 0, y + 0.18, { color: L.col("s3"), alpha: 0.6, width: 0 });
+    c.font = (sel ? "700 " : "") + "10.5px system-ui, sans-serif"; c.fillStyle = L.col("ink"); c.textAlign = "right"; c.textBaseline = "middle"; c.fillText(STRUCTS[k].name.split(" (")[0].split(",")[0], PC.X(PC.xlim[0]) - 6, PC.Y(y));
+    PC.text(r.a15.toFixed(0), r.a15, y, { size: 10.5, weight: 700, color: L.col("ink"), align: "left", dx: 4 }); });
+  PC.vline(0, { color: L.col("ink2"), width: 1 });
+}
+function draw() {
+  const o = opts(), r = carbon(ui.v.st, o);
+  drawStages(r); drawCompare(o);
+  L.legend("#leg", r.rows.map((row) => ({ label: MATS[row.m].name, color: L.col(MATS[row.m].col), kind: "box" })));
+  L.readout("#ro", { "material per m²": r.mass.toFixed(0) + " kg", "A1–A3 product stage": r.tot[0].toFixed(0) + " kg CO₂e/m²", "A4 transport": r.tot[1].toFixed(1) + " kg CO₂e/m²", "A1–A5 (cradle to practical completion)": r.a15.toFixed(0) + " kg CO₂e/m²",
+    "stored in timber (separate)": r.tot[4] ? r.tot[4].toFixed(0) + " kg CO₂e/m²" : "–", "A to C incl. stored carbon": r.ac.toFixed(0) + " kg CO₂e/m²" });
+}
+PS.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg2", [{ label: "chosen structure", color: L.col("s2"), kind: "box" }, { label: "other structures, same settings", color: L.col("s1"), kind: "box" }, { label: "stored in timber", color: L.col("s3"), kind: "box" }]);
+function init() { ui.set("st", "concrete", false); ui.set("qf", 100, false); ui.set("km", 100, false); ui.set("conc", "uk", false); ui.set("steel", "world", false); ui.set("seq", false, false); }
+
+// ---- mechanism flow: one m² of the concrete frame, module by module ----
+(() => {
+  const o = { conc: "uk", steel: "world", km: 100, qf: 1 }, r = carbon("concrete", o), rc = r.rows[0], rr = r.rows[1];
+  const stack = (g, upto, hl) => {   // horizontal running total
+    const x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.62, h = 34, tot = r.tot[0] + r.tot[1] + r.tot[2] + r.tot[3], tones = ["s1", "s4", "s7", "s8"]; let acc = 0;
+    for (let k = 0; k <= upto; k++) { const v = r.tot[k], bw = w * v / tot; g.box(x0 + w * acc / tot, y, Math.max(2, bw), h, { fill: g.a(tones[k], k === hl ? 0.8 : 0.4), stroke: k === hl ? tones[k] : null, lw: 2, r: 2 }); acc += v; }
+    g.text(x0, y + h + 16, "running total: " + acc.toFixed(0) + " kg CO₂e per m²", { size: 11.5, bold: true, color: "ink", align: "left" });
+  };
+  const mats = (g, k, a) => { const y = g.H * 0.12;
+    [[rc, "concrete", "s1", 0.103], [rr, "reinforcement", "s8", 1.99]].forEach(([row, nm, tone, f], i) => { const x = g.W * (0.08 + i * 0.46);
+      g.box(x, y, g.W * 0.4, 66, { fill: g.a(tone, 0.12), stroke: tone, lw: 1.5, r: 4 });
+      g.text(x + 10, y + 16, nm + ": " + row.q.toFixed(0) + " kg", { size: 12, bold: true, color: "ink", align: "left" });
+      if (k >= 0) g.text(x + 10, y + 38, k === 0 ? "× " + f + " = " + row.st[0].toFixed(1) : k === 1 ? "× 100 km × 0.000107 = " + row.st[1].toFixed(1) : k === 2 ? "waste: " + row.st[2].toFixed(1) : "C2–C4: " + row.st[3].toFixed(1), { size: 11.5, color: "ink", align: "left", alpha: a });
+      if (k >= 0) g.text(x + 10, y + 56, "kg CO₂e", { size: 10.5, color: "ink2", align: "left", alpha: a }); }); };
+  const steps = [
+    { how: 0, title: "The bill of materials", dur: 3.5, text: "One square metre of the concrete frame: about 720 kg of concrete (0.30 m³) and 30 kg of reinforcing steel.",
+      draw(g, p) { mats(g, -1, 0); const x0 = g.W * 0.08, w = g.W * 0.84 * g.seg(p, 0, 0.7), y = g.H * 0.62, tot = rc.q + rr.q;
+        g.box(x0, y, w * rc.q / tot, 34, { fill: g.a("s1", 0.5), r: 2 }); g.box(x0 + w * rc.q / tot, y, Math.max(2, w * rr.q / tot), 34, { fill: g.a("s8", 0.8), r: 2 });
+        g.text(x0, y + 50, "mass: 750 kg per m², 96% concrete, 4% steel", { size: 11.5, bold: true, color: "ink", align: "left", alpha: g.seg(p, 0.5, 0.9) }); } },
+    { how: 1, title: "Product stage A1–A3", dur: 4.5, text: "Concrete at 0.103 and steel at 1.99 kg CO₂e per kg give " + rc.st[0].toFixed(0) + " + " + rr.st[0].toFixed(0) + " = " + r.tot[0].toFixed(0) + " kg CO₂e: the steel is 4% of the mass but almost half the carbon.",
+      draw(g, p) { mats(g, 0, g.seg(p, 0, 0.4)); if (p > 0.3) stack(g, 0, 0); } },
+    { how: 2, title: "Transport A4", dur: 4, text: "100 km by lorry at 0.107 g per kg and km: " + r.tot[1].toFixed(1) + " kg CO₂e, about " + (100 * r.tot[1] / r.a15).toFixed(0) + "% of the A1–A5 total.",
+      draw(g, p) { mats(g, 1, g.seg(p, 0, 0.4)); stack(g, 1, 1); const x = g.W * 0.08 + g.W * 0.84 * g.seg(p, 0.2, 1); g.dot(Math.min(g.W * 0.92, x), g.H * 0.55, 6, { tone: "s4" }); } },
+    { how: 3, title: "Waste on site A5w", dur: 4, text: "5% of the concrete and steel delivered is wasted; it was made, moved and disposed of for nothing: " + r.tot[2].toFixed(1) + " kg CO₂e. Site energy (A5a) is left out here.",
+      draw(g, p) { mats(g, 2, g.seg(p, 0, 0.4)); stack(g, 2, 2); } },
+    { how: 4, title: "End of life C2–C4", dur: 4.5, text: "Taking the material away and processing it adds " + r.tot[3].toFixed(1) + " kg CO₂e. From cradle to practical completion (A1–A5): " + r.a15.toFixed(0) + " kg CO₂e per m² of floor.",
+      draw(g, p) { mats(g, 3, g.seg(p, 0, 0.4)); stack(g, 3, 3); } },
+  ];
+  L.flow({ title: "Watch the carbon of one square metre add up", steps, height: (w) => Math.max(260, Math.min(320, w * 0.5)) });
+})();
+init(); draw();
+</script>
+</body></html>
