@@ -97,7 +97,8 @@ function draw3d() {
   cells.sort((a, b) => b.d - a.d).forEach(({ c }) => { const x = P1.ctx; x.save(); x.beginPath(); c.forEach((k, i) => (i ? x.lineTo(P1.X(Q[k][0]), P1.Y(Q[k][1])) : x.moveTo(P1.X(Q[k][0]), P1.Y(Q[k][1])))); x.closePath(); x.fillStyle = L.rgba(L.col("s1"), 0.09); x.fill(); x.restore(); });
   br.filter((s) => !s.edge).forEach((s) => P1.line([Q[s.a][0], Q[s.b][0]], [Q[s.a][1], Q[s.b][1]], { color: heatOf(s.F), width: 2.2 }));
   br.filter((s) => s.edge).forEach((s) => P1.line([Q[s.a][0], Q[s.b][0]], [Q[s.a][1], Q[s.b][1]], { color: L.col("s2"), width: 4 }));
-  anchors().forEach((p, k) => { const [x, y] = proj(...p); P1.dot(x, y, { r: 5, color: L.col("ink") }); P1.text("ABCD"[k] + ": " + L.fmt(Net.pull[k], 0) + " kN", x, y, { size: 12, weight: 700, align: "center", dy: k % 2 ? 15 : -13 }); });
+  const midY = L.mean(anchors().map((p) => P1.Y(proj(...p)[1])));   // labels go to the outer side of the net
+  anchors().forEach((p, k) => { const [x, y] = proj(...p); P1.dot(x, y, { r: 5, color: L.col("ink") }); P1.text("ABCD"[k] + ": " + L.fmt(Net.pull[k], 0) + " kN", x, y, { size: 12, weight: 700, align: "center", dy: P1.Y(y) > midY ? 15 : -13 }); });
   P1.text("drag to turn", P1.W - 8, P1.H - 10, { px: true, size: 11, color: ink2, align: "right" });
 }
 function drawPlan() {
