@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ductility &amp; capacity design</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="capacity-design">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A paperclip bent once too far does not snap: it stays bent. Steel and well-reinforced concrete behave the same way. Past a certain moment a beam end stops getting stronger and simply turns, like a rusty hinge, while still holding that moment. A building that can do this, bend a lot without breaking, is called ductile, and it can ride out an earthquake far stronger than the forces it was designed for. But which parts are allowed to turn matters a great deal. If the beams turn at every floor, the whole frame leans evenly and each hinge turns a little. If instead the columns of one storey give way at top and bottom, all the leaning happens in that one storey, its hinges must turn several times as far, and those columns carry the weight of everything above. Capacity design is the engineer's decision about where the hinges go: think of a chain with one ductile link chosen on purpose, and every other link made stronger than that link can ever pull.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>The earthquake's inertia acts like sideways forces on the floors; the frame bends, and the bending moments are largest at the ends of the beams and columns.</li>
+    <li>When the moment at one member end reaches its plastic moment $M_p$, a plastic hinge forms there: it keeps carrying $M_p$ but turns freely, and the frame becomes softer.</li>
+    <li>The extra load moves to the parts that are still elastic, and further hinges form one after another, until there are enough to turn the frame into a mechanism that sways without taking more load.</li>
+    <li>Which mechanism forms depends on the relative strength of columns and beams: hinges in all the beams (beam sway) spread the movement over the whole height; hinges at the top and bottom of one storey's columns (storey mechanism) concentrate it there.</li>
+    <li>Capacity design picks the beam-sway mechanism: the beam ends are the fuses, the columns are made stronger than the beams ($\sum M_c \ge 1.2$ to $1.3 \sum M_b$), and shear, joints and foundations are designed for the most the yielding fuses can deliver.</li>
+  </ol>
+</div>
+<h2>Why a frame is allowed to yield</h2>
+<p>A strong earthquake would need enormous strength if a building had to stay elastic through it. Codes do not ask for that. In the United States, ASCE 7 lets a special moment frame, a frame of beams and columns detailed for ductility, be designed with a response modification coefficient $R = 8$, that is, for a base shear of one-eighth of what elastic response to the design earthquake would demand. The rest of the energy must be absorbed by the frame yielding and swinging back and forth through many cycles without losing its strength (for <a href="../../01-forces-loads/lateral-loads-intro/index.html">equivalent lateral forces</a>, the reduction is built into the <a href="../../06-earthquakes-wind/response-spectrum/index.html">design spectrum</a>). This only works if the yielding happens in members that can take it, by bending rather than by shear, and in places spread over the building.</p>
+<p>The idea of choosing those places came from New Zealand. John Hollings started the work there in the 1960s, and Robert Park and Thomas Paulay at the University of Canterbury developed and extended it; their 1975 book <i>Reinforced Concrete Structures</i> became the standard text on capacity design, and Paulay liked to explain it with the chain whose deformation happens only at one chosen ductile link. The "strong column, weak beam" rule that grew out of it is now in the major codes: ACI 318 asks that at every joint of a special moment frame the columns' moment strengths add up to at least 6/5 (1.2 times) the beams', and Eurocode 8 asks for 1.3 times.</p>
+$$ M_p = f_y\, Z $$
+<span class="fx"><b>In words:</b> a steel section is fully plastic when all of it, top and bottom, has yielded; the moment it then carries is the yield stress times the plastic section modulus. Once the moment at a section reaches $M_p$ it cannot rise any further: the section turns at constant moment, which is what a plastic hinge is. A reinforced concrete section behaves similarly once its steel bars yield, as long as it is <a href="../../02-materials/reinforced-concrete/index.html">under-reinforced</a> and well confined.<span class="sym">$M_p$ — plastic moment (kNm); $f_y$ — yield stress of the steel (MPa, for example 355); $Z$ — plastic section modulus (m³ or cm³)</span></span>
+<h2>The mechanism decides the damage</h2>
+<p>A frame pushed far enough sideways ends up as a mechanism: enough hinges that its parts can move without bending any further. Plastic theory gives the load that each possible mechanism needs from the principle of virtual work, and the frame always fails at the lowest of them. In a three-storey, one-bay frame pushed by floor forces that grow with height, two mechanisms bound the answer:</p>
+$$ \sum_i F_i\,\Delta_i = \sum_j M_{p,j}\,\theta_j \quad\Rightarrow\quad V_{\text{beam sway}} = \frac{6 M_b + 2 M_c}{\sum_i (F_i/V)\, h_i}, \qquad V_{\text{storey}} = \frac{4 M_c}{h} $$
+<span class="fx"><b>In words:</b> let a mechanism move a little. The work done by the floor forces as they move must equal the work absorbed by the hinges as they turn at their plastic moments. In beam sway the whole frame tilts by an angle $\theta$: each floor moves $h_i\theta$, and six beam-end hinges and two column-base hinges each turn by $\theta$. In a ground-storey mechanism only that storey tilts: the full base shear moves through $h\theta$, and four column hinges turn by $\theta$. For the lab's force pattern (forces in the ratio 1 : 2 : 3, storeys 3.5 m high) the denominator is 8.17 m.<span class="sym">$F_i$ — sideways force on floor $i$ (kN); $\Delta_i$ — movement of floor $i$ in the mechanism (m); $M_{p,j}$ — plastic moment of hinge $j$ (kNm); $\theta_j$ — rotation of hinge $j$ (rad); $V$ — base shear, the sum of the floor forces (kN); $h_i$ — height of floor $i$ (m); $h$ — storey height (m); $M_b, M_c$ — plastic moments of beams and columns (kNm)</span></span>
+$$ \theta_{\text{beam sway}} \approx \frac{\Delta_{\text{roof}}}{H}, \qquad \theta_{\text{storey}} \approx \frac{\Delta_{\text{roof}}}{h} $$
+<span class="fx"><b>In words:</b> the damage is in the hinge rotations. When the whole frame tilts, every hinge turns by roughly the roof drift ratio. When one storey does all the moving, its hinges turn by the roof movement divided by that one storey's height: in a three-storey frame three times as much, and in a twenty-storey building twenty times. Those column hinges also carry the weight of every floor above, which, shifted sideways, pushes them further (the <a href="../../03-beams-columns-trusses/column-buckling/index.html">P-delta effect</a>).<span class="sym">$\theta$ — hinge rotation (rad); $\Delta_{\text{roof}}$ — sideways movement of the roof (m); $H$ — height of the frame (m); $h$ — height of the storey that yields (m)</span></span>
+$$ \sum M_c \;\ge\; 1.2 \sum M_b \;\;(\text{ACI 318}), \qquad \sum M_{Rc} \;\ge\; 1.3 \sum M_{Rb} \;\;(\text{Eurocode 8}) $$
+<span class="fx"><b>In words:</b> at every beam–column joint, add the moment strengths of the column just above and just below, and of all the beams framing in; the columns must be at least 20 % (ACI 318) or 30 % (Eurocode 8) stronger. These are design-code coefficients, not a law of nature. The NIST guide to concrete special moment frames points out that a full beam mechanism needs a column-to-beam strength ratio of about four or more, so frames designed to the 1.2 rule should still expect some column yielding (an intermediate mechanism), and their columns are detailed to survive it. Both codes also have an exception at the roof, where no column continues above the joint.<span class="sym">$\sum M_c$, $\sum M_{Rc}$ — sum of the moment strengths of the columns above and below the joint (kNm); $\sum M_b$, $\sum M_{Rb}$ — sum of the moment strengths of the beams at the joint (kNm)</span></span>
+<p>The second half of capacity design protects everything that must not yield. Shear failure, a broken beam–column joint or a pulled-out anchorage is brittle: it gives no warning and drops the strength at once. So these parts are designed not for the code's earthquake forces, but for the forces that arise when the chosen hinges develop their probable strength. ACI 318 computes that probable moment with the steel's yield stress raised to 1.25 $f_y$, because real bars are usually stronger than specified, and a stronger fuse would overload the links it was meant to protect.</p>
+<div class="callout"><b>Pitfalls</b>Stronger is not always safer: adding a strong beam, or a concrete slab that nobody counted, to a frame can push the hinges into the columns. Infill walls and short "captive" columns between windows change the mechanism too (see <a href="../../06-earthquakes-wind/soft-storey/index.html">soft storeys</a>). Ductility is not automatic: a hinge only turns if it is detailed for it, with closely spaced confining hoops in concrete, or welds and connections that do not fracture in steel; in the 1994 Northridge earthquake many welded steel beam-to-column connections cracked before the beams could yield. And a structure with plenty of strength but no ductility can still fail suddenly once it is overloaded.</div>
+<div class="callout pro"><b>Job for a licensed professional</b>Seismic design, and any change to a frame's beams, columns, slabs or the walls that stiffen it, is work for a structural engineer to the local code and usually needs a building permit. This page explains how frames yield; it is not a guide to designing or altering one.</div>
+<p><b>About the model.</b> The lab is a simplified teaching model: a steel frame of one 6 m bay and three 3.5 m storeys, analysed step by step ("event to event"). Columns have a bending stiffness $EI$ of 52.5 MNm² and beams 48.3 MNm², the same whatever strengths you choose (in reality stronger members are also stiffer). Each member end stays elastic until its moment reaches the plastic moment you set, then turns into a perfect plastic hinge with no strain hardening and no limit on its rotation. The floor forces keep the ratio 1 : 2 : 3; gravity loads, axial-force effects on column strength, P-delta and unloading of hinges are left out. Real frames are designed by a licensed engineer to the local code, with safety factors and dynamic analysis.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (beams 300 kNm, columns 400 kNm, a joint strength ratio of 2.67) and press ▶: the first hinges form at the ends of the first-floor beam at a roof drift of 0.64 %, then the second-floor beam, the column bases and the roof beam. The frame becomes a beam-sway mechanism at 318 kN, and at 2.5 % roof drift the largest hinge rotation is 0.022 rad.</li>
+  <li>Press "code minimum, ratio 1.3" (columns 195 kNm, just enough for Eurocode 8 and ACI 318): the code check passes, yet the column bases yield first, and the frame ends in an intermediate mechanism, the column bases, the first-floor beam and the tops of the second-storey columns, at only 215 kN; at 2.5 % drift the largest rotation is 0.033 rad. This is the NIST guide's warning in action: the code ratio does not keep all yielding out of the columns.</li>
+  <li>Press "weak columns" (150 kNm, ratio 1.0): only the four column ends of the ground storey yield, a storey mechanism at 171 kN, exactly $4M_c/h = 4 \times 150 / 3.5$. At 2.5 % roof drift its hinges turn 0.063 rad, nearly three times the 0.022 rad of the first experiment, and they are in the columns that carry the building.</li>
+  <li>Back at beams 300 kNm, raise the columns to 1200 kNm (ratio 8): the beams still yield first, and the capacity climbs to 514 kN, the beam-sway value $(6 \times 300 + 2 \times 1200)/8.17$; the column bases now hinge only at a roof drift of 5.2 %, beyond the end of the push.</li>
+</ul></div>
+<div class="refs">References: J. P. Moehle and J. D. Hooper, "Seismic Design of Reinforced Concrete Special Moment Frames: A Guide for Practicing Engineers", NEHRP Seismic Design Technical Brief No. 1, 2nd ed. (NIST GCR 16-917-40, 2016), sections 2.4 and 3, on ACI 318 and ASCE 7; M. N. Fardis, "Seismic Design, Assessment and Retrofitting of Concrete Buildings" (Springer, 2009), section 5.4.1 on the Eurocode 8 rule; R. Park and T. Paulay, "Reinforced Concrete Structures" (Wiley, 1975); T. Paulay and M. J. N. Priestley, "Seismic Design of Reinforced Concrete and Masonry Buildings" (Wiley, 1992); M. R. Horne, "Plastic Theory of Structures" (Pergamon, 2nd ed. 1979); Royal Society Te Apārangi, obituary of Thomas Paulay (2009); Engineering New Zealand, Engineering Hall of Fame: Thomas Paulay.</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- 3-storey, 1-bay steel frame: event-to-event pushover with plastic hinges at member ends ----
+const NL = 3, HS = 3.5, SPAN = 6, EMOD = 2.1e8;            // m, m, kN/m²
+const IC = 2.5e-4, IB = 2.3e-4, AC = 0.015, AB = 0.0085;  // m⁴, m²
+const HTOT = NL * HS, XG = 3;                              // frame height (m), drawing exaggeration
+const PF = new L.Plot("#c", { height: 340, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PC = new L.Plot("#c2", { height: 240, xlim: [0, 5], ylim: [0, 400], pad: { l: 52, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  Mb: { label: "beam plastic moment M_b", min: 100, max: 600, step: 10, value: 300, fmt: (v) => v + " kNm" },
+  Mc: { label: "column plastic moment M_c", min: 100, max: 1200, step: 10, value: 400, fmt: (v) => v + " kNm" },
+  drift: { label: "push to a roof drift of", min: 0.5, max: 5, step: 0.25, value: 2.5, fmt: (v) => v.toFixed(2) + " % (" + Math.round(v * HTOT * 10) + " mm)" },
+  pre: { type: "buttons", items: [
+    { label: "strong columns", onClick: () => preset(300, 400) },
+    { label: "code minimum, ratio 1.3", onClick: () => preset(300, 195) },
+    { label: "weak columns", onClick: () => preset(300, 150) }] },
+  btns: { type: "buttons", items: [{ label: "▶ Push the frame", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { model = null; init(); draw(); });
+function preset(mb, mc) { ui.set("Mb", mb, false); ui.set("Mc", mc, false); model = null; init(); draw(); }
+
+function gsolve(A, b) {   // Gaussian elimination with partial pivoting
+  const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) { let s = M[r][n]; for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k]; x[r] = s / M[r][r]; }
+  return x;
+}
+function pushover(Mb, Mc) {
+  const nodes = []; for (let l = 0; l <= NL; l++) for (let c = 0; c < 2; c++) nodes.push([c * SPAN, l * HS]);
+  const els = [];
+  for (let l = 0; l < NL; l++) for (let c = 0; c < 2; c++) els.push({ kind: "col", lev: l, side: c, a: l * 2 + c, b: (l + 1) * 2 + c, I: IC, A: AC, Mp: Mc });
+  for (let l = 1; l <= NL; l++) els.push({ kind: "beam", lev: l, a: l * 2, b: l * 2 + 1, I: IB, A: AB, Mp: Mb });
+  els.forEach((e) => { const [xa, ya] = nodes[e.a], [xb, yb] = nodes[e.b]; e.L = Math.hypot(xb - xa, yb - ya); e.c = (xb - xa) / e.L; e.s = (yb - ya) / e.L; e.M = [0, 0]; e.hinge = [0, 0]; e.rot = [0, 0]; e.hdof = [-1, -1]; });
+  const nodeDof = (n, k) => n < 2 ? -1 : (n - 2) * 3 + k;
+  let ndof = (nodes.length - 2) * 3;
+  const F0 = new Array(ndof).fill(0); for (let l = 1; l <= NL; l++) F0[nodeDof(l * 2, 0)] = l / 6;   // floor forces 1:2:3, base shear = load factor
+  const kloc = (e) => { const L_ = e.L, EA = EMOD * e.A / L_, EI = EMOD * e.I, a = 12 * EI / L_ ** 3, b = 6 * EI / L_ ** 2, c = 4 * EI / L_, d = 2 * EI / L_;
+    return [[EA, 0, 0, -EA, 0, 0], [0, a, b, 0, -a, b], [0, b, c, 0, -b, d], [-EA, 0, 0, EA, 0, 0], [0, -a, -b, 0, a, -b], [0, b, d, 0, -b, c]]; };
+  const rotDof = (e, end) => e.hdof[end] >= 0 ? e.hdof[end] : nodeDof(end ? e.b : e.a, 2);
+  const edofs = (e) => [nodeDof(e.a, 0), nodeDof(e.a, 1), rotDof(e, 0), nodeDof(e.b, 0), nodeDof(e.b, 1), rotDof(e, 1)];
+  const toLocal = (e, g) => { const { c, s } = e; return [c * g[0] + s * g[1], -s * g[0] + c * g[1], g[2], c * g[3] + s * g[4], -s * g[3] + c * g[4], g[5]]; };
+  const gv = (e, d) => edofs(e).map((i) => i < 0 ? 0 : d[i]);
+  const dotp = (r, v) => r.reduce((s, x, i) => s + x * v[i], 0);
+  function assemble() {
+    const K = Array.from({ length: ndof }, () => new Array(ndof).fill(0));
+    els.forEach((e) => {
+      const k = kloc(e), { c, s } = e, R = [[c, s, 0, 0, 0, 0], [-s, c, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, c, s, 0], [0, 0, 0, -s, c, 0], [0, 0, 0, 0, 0, 1]];
+      const kg = L.matmul(L.T(R), L.matmul(k, R)), ds = edofs(e);
+      for (let i = 0; i < 6; i++) if (ds[i] >= 0) for (let j = 0; j < 6; j++) if (ds[j] >= 0) K[ds[i]][ds[j]] += kg[i][j];
+      [0, 1].forEach((end) => { if (e.hdof[end] < 0) return;   // a hinge: its own rotation, tied to the joint by a vanishing spring
+        const nd = nodeDof(end ? e.b : e.a, 2), h = e.hdof[end], ks = 1e-7 * 4 * EMOD * e.I / e.L;
+        K[h][h] += ks; if (nd >= 0) { K[nd][nd] += ks; K[h][nd] -= ks; K[nd][h] -= ks; } });
+    });
+    return K;
+  }
+  const endM = (e, d) => { const dl = toLocal(e, gv(e, d)), k = kloc(e); return [dotp(k[2], dl), dotp(k[5], dl)]; };
+  const roof = nodeDof(NL * 2, 0);
+  // a snapshot: node displacements, member-end rotations, hinge rotations, moments
+  const shot = (d, lam) => ({ lam, u: d[roof],
+    nd: nodes.map((_, n) => [0, 1, 2].map((k) => nodeDof(n, k) < 0 ? 0 : d[nodeDof(n, k)])),
+    er: els.map((e) => [0, 1].map((end) => { const r = rotDof(e, end); return r < 0 ? 0 : d[r]; })),
+    rot: els.map((e) => e.rot.slice()), M: els.map((e) => e.M.slice()), hinge: els.map((e) => e.hinge.slice()) });
+  let lam = 0, d = new Array(ndof).fill(0), k0 = null, mech = null;
+  const hist = [shot(d, 0)], order = [];
+  for (let it = 0; it < 40 && !mech; it++) {
+    const d1 = gsolve(assemble(), F0.concat(new Array(ndof - F0.length).fill(0)));
+    const ku = 1 / d1[roof]; if (k0 === null) k0 = ku;
+    const m1 = els.map((e) => endM(e, d1));
+    const r1 = els.map((e) => [0, 1].map((end) => { if (e.hdof[end] < 0) return 0; const nd = nodeDof(end ? e.b : e.a, 2); return d1[e.hdof[end]] - (nd >= 0 ? d1[nd] : 0); }));
+    if (ku < 2e-3 * k0) {   // a mechanism: the frame sways at constant load; keep the shape per metre of roof movement
+      const s1 = shot(d1, 0), sc = 1 / d1[roof];
+      mech = { nd: s1.nd.map((r) => r.map((v) => v * sc)), er: s1.er.map((r) => r.map((v) => v * sc)), rot: r1.map((r) => r.map((v) => v * sc)) };
+      break;
+    }
+    let best = Infinity, bi = [];
+    els.forEach((e, i) => [0, 1].forEach((end) => { if (e.hinge[end]) return; const m = m1[i][end]; if (Math.abs(m) < 1e-12) return;
+      const dl = m > 0 ? (e.Mp - e.M[end]) / m : (-e.Mp - e.M[end]) / m;
+      if (dl < best * (1 - 1e-6)) { best = dl; bi = [[i, end]]; } else if (dl <= best * (1 + 1e-6)) bi.push([i, end]); }));
+    lam += best; for (let j = 0; j < ndof; j++) d[j] += best * d1[j];
+    els.forEach((e, i) => [0, 1].forEach((end) => { e.M[end] += best * m1[i][end]; e.rot[end] += best * r1[i][end]; }));
+    bi.forEach(([i, end]) => { const e = els[i], nd = nodeDof(end ? e.b : e.a, 2); order.push([i, end]); e.hinge[end] = order.length; e.hdof[end] = ndof++; d.push(nd >= 0 ? d[nd] : 0); });
+    hist.push(shot(d, lam));
+  }
+  const hu = order.map(([i, end]) => hist.find((h) => h.hinge[i][end]).u);   // roof movement at which each hinge formed
+  return { els, nodes, hist, mech, order, hu, k0, Vmax: lam, classify: classify(els, mech) };
+}
+function classify(els, mech) {
+  if (!mech) return { type: "none", text: "no mechanism", short: "no mechanism" };
+  const act = []; els.forEach((e, i) => [0, 1].forEach((end) => { if (Math.abs(mech.rot[i][end]) * HTOT > 0.05) act.push([e, end]); }));
+  const beams = act.filter(([e]) => e.kind === "beam").length;
+  const colSt = [...new Set(act.filter(([e, end]) => e.kind === "col" && !(e.lev === 0 && end === 0) && !(e.lev === NL - 1 && end === 1)).map(([e]) => e.lev + 1))].sort();
+  if (!beams) { const st = [...new Set(act.map(([e]) => e.lev + 1))]; return { type: "storey", text: "storey mechanism in storey " + st.join(", "), short: "storey mechanism, storey " + st.join(", "), st }; }
+  if (!colSt.length) return { type: "beam", text: "beam sway (hinges in the beams and column bases)", short: "beam-sway mechanism" };
+  return { type: "mixed", text: "intermediate: columns yield in storey " + colSt.join(" and "), short: "intermediate mechanism", st: colSt };
+}
+let model = null, uNow = 0, playing = false;
+const cur = () => model || (model = pushover(ui.v.Mb, ui.v.Mc));
+function stateAt(Mo, u) {   // the frame's state at roof movement u (m), linear between events, then along the mechanism
+  const H = Mo.hist, last = H[H.length - 1];
+  const mixA = (A, B, t) => A.map((r, i) => r.map((v, j) => v + (B[i][j] - v) * t));
+  if (u <= last.u) {
+    let k = 0; while (k < H.length - 2 && H[k + 1].u < u) k++;
+    const A = H[k], B = H[k + 1], t = (u - A.u) / Math.max(1e-12, B.u - A.u);
+    return { lam: A.lam + (B.lam - A.lam) * t, u, nd: mixA(A.nd, B.nd, t), er: mixA(A.er, B.er, t), rot: mixA(A.rot, B.rot, t) };
+  }
+  const du = u - last.u, Mm = Mo.mech, add = (A, B) => A.map((r, i) => r.map((v, j) => v + B[i][j] * du));
+  return Mm ? { lam: last.lam, u, nd: add(last.nd, Mm.nd), er: add(last.er, Mm.er), rot: add(last.rot, Mm.rot) } : { lam: last.lam, u, nd: last.nd, er: last.er, rot: last.rot };
+}
+const hingeTone = (e, end) => e.kind === "beam" ? "s1" : (e.lev === 0 && end === 0) ? "s4" : "s8";
+// draws the frame into ctx inside box (x, y, w, h); st = state, upto = roof movement for which hinges are shown
+function drawFrame(c, bx, Mo, st, o = {}) {
+  const sc = Math.min(bx.w / (SPAN + 5), bx.h / (HTOT + 1.6)), x0 = bx.x + bx.w / 2 - SPAN * sc / 2 - (o.shift || 0) * sc, y0 = bx.y + bx.h - 0.7 * sc;
+  const P = (x, y) => [x0 + x * sc, y0 - y * sc];
+  c.save();
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.35; c.fillRect(x0 - 1.4 * sc, y0, SPAN * sc + 2.8 * sc + 1.5 * sc, 7); c.globalAlpha = 1;
+  // members: Hermite cubic in local axes with the member-end rotations
+  const pt = (e, i, s) => { const [xa, ya] = Mo.nodes[e.a], [xb, yb] = Mo.nodes[e.b], A = st.nd[e.a], B = st.nd[e.b], ta = st.er[i][0], tb = st.er[i][1], Lm = e.L;
+    const ua = e.c * A[0] + e.s * A[1], va = -e.s * A[0] + e.c * A[1], ub = e.c * B[0] + e.s * B[1], vb = -e.s * B[0] + e.c * B[1];
+    const h1 = 1 - 3 * s * s + 2 * s ** 3, h2 = Lm * (s - 2 * s * s + s ** 3), h3 = 3 * s * s - 2 * s ** 3, h4 = Lm * (-s * s + s ** 3);
+    const v = (h1 * va + h2 * ta + h3 * vb + h4 * tb) * XG, uu = (ua + (ub - ua) * s) * XG;
+    return P(xa + (xb - xa) * s + e.c * uu - e.s * v, ya + (yb - ya) * s + e.s * uu + e.c * v); };
+  Mo.els.forEach((e, i) => {
+    c.strokeStyle = L.col(e.kind === "beam" ? "s2" : "ink2"); c.lineWidth = e.kind === "beam" ? 4 : 3.2; c.beginPath();
+    for (let k = 0; k <= 16; k++) { const [X, Y] = pt(e, i, k / 16); k ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+    c.stroke();
+  });
+  // floor forces
+  if (o.forces !== false) for (let l = 1; l <= NL; l++) { const A = st.nd[l * 2], [X, Y] = P(A[0] * XG - 0.25, l * HS), len = (0.45 + 0.45 * l) * sc * (o.forces || 1);
+    c.strokeStyle = L.col("s7"); c.fillStyle = L.col("s7"); c.lineWidth = 2.5; c.beginPath(); c.moveTo(X - len, Y); c.lineTo(X - 6, Y); c.stroke();
+    c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 9, Y - 5); c.lineTo(X - 9, Y + 5); c.closePath(); c.fill(); }
+  // hinges
+  Mo.order.forEach(([i, end], q) => {
+    if (Mo.hu[q] > (o.upto ?? st.u) + 1e-9) return;
+    const e = Mo.els[i], [X, Y] = pt(e, i, end ? 0.9 : 0.1), tone = hingeTone(e, end), r = Math.max(5, sc * 0.17);
+    c.beginPath(); c.arc(X, Y, r, 0, 2 * Math.PI); c.fillStyle = L.col(tone); c.fill(); c.lineWidth = 2; c.strokeStyle = L.col("surface"); c.stroke();
+    if (o.numbers !== false) { const ox = e.kind === "beam" ? 0 : (e.side ? 1 : -1) * (r + 9), oy = e.kind === "beam" ? -(r + 8) : 0;
+      c.font = "700 11px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = L.col("ink"); c.fillText(String(q + 1), X + ox, Y + oy); }
+  });
+  c.restore();
+  return { P, sc };
+}
+function draw() {
+  const Mo = cur(), u = uNow, st = stateAt(Mo, u), c = PF.ctx, W = PF.W, H = PF.H;
+  PF.clear();
+  drawFrame(c, { x: 10, y: 22, w: W * 0.62, h: H - 30 }, Mo, st);
+  const tx = (s, x, y, o = {}) => PF.text(s, x, y, Object.assign({ px: true, size: 11, color: L.col("ink"), align: "left" }, o));
+  tx("roof drift " + (100 * u / HTOT).toFixed(2) + " %  ·  base shear " + st.lam.toFixed(0) + " kN", 10, 14, { weight: 700, size: 12 });
+  tx("deformation × " + XG, 10, H - 8, { color: L.col("ink2"), size: 10.5 });
+  // hinge list on the right
+  const lx = W * 0.64; let ly = 44;
+  tx("hinges in the order they form", lx, ly - 16, { weight: 700, size: 11 });
+  const name = (e, end) => e.kind === "beam" ? "beam, floor " + e.lev + (end ? " right" : " left") : "column " + (e.side ? "R" : "L") + ", storey " + (e.lev + 1) + (end ? " top" : " base");
+  Mo.order.slice(0, 12).forEach(([i, end], q) => {
+    const on = Mo.hu[q] <= u + 1e-9, e = Mo.els[i];
+    c.globalAlpha = on ? 1 : 0.35; c.beginPath(); c.arc(lx + 5, ly - 4, 5, 0, 2 * Math.PI); c.fillStyle = L.col(hingeTone(e, end)); c.fill(); c.globalAlpha = 1;
+    tx((q + 1) + ". " + name(e, end), lx + 15, ly, { size: 10.5, color: L.col(on ? "ink" : "ink2") });
+    tx("at " + (100 * Mo.hu[q] / HTOT).toFixed(2) + " %", W - 8, ly, { size: 10.5, color: L.col("ink2"), align: "right" });
+    ly += 16;
+  });
+  ly += 8; tx("→ " + Mo.classify.short, lx, ly, { size: 10.5, weight: 700, color: L.col(Mo.classify.type === "beam" ? "s3" : "s8") });
+  // pushover curve
+  const Vbs = (6 * ui.v.Mb + 2 * ui.v.Mc) / (49 / 6), Vst = 4 * ui.v.Mc / HS, top = Math.max(200, Math.ceil(Math.min(Math.max(Vbs, Mo.Vmax), 1.6 * Mo.Vmax) * 1.12 / 50) * 50);
+  PC.setLimits([0, 5], [0, top]);
+  PC.clear().axes({ xlabel: "roof drift (% of the frame height)", ylabel: "base shear (kN)" });
+  const xs = [], ys = [];
+  Mo.hist.forEach((h) => { xs.push(100 * h.u / HTOT); ys.push(h.lam); });
+  if (Mo.mech) { xs.push(5); ys.push(Mo.Vmax); }
+  PC.line(xs, ys, { color: L.col("ink2"), width: 1.5, dash: [4, 3] });
+  const xn = [], yn = []; for (let k = 0; k <= 120; k++) { const uu = u * k / 120, s2 = stateAt(Mo, uu); xn.push(100 * uu / HTOT); yn.push(s2.lam); }
+  PC.line(xn, yn, { color: L.col("s1"), width: 2.5 });
+  PC.hline(Vbs, { color: L.col("s3"), dash: [6, 4], width: 1.3 }); PC.hline(Vst, { color: L.col("s8"), dash: [2, 3], width: 1.3 });
+  PC.text("beam sway " + Vbs.toFixed(0) + " kN", 4.95, Vbs, { align: "right", dy: -6, size: 10.5, color: L.col("s3") });
+  if (Vst < top) PC.text("ground-storey mechanism " + Vst.toFixed(0) + " kN", 4.95, Vst, { align: "right", dy: -6, size: 10.5, color: L.col("s8") });
+  Mo.order.forEach(([i, end], q) => { const x = 100 * Mo.hu[q] / HTOT; if (x <= 5) PC.dot(x, stateAt(Mo, Mo.hu[q]).lam, { r: 4, color: L.col(hingeTone(Mo.els[i], end)) }); });
+  PC.dot(100 * u / HTOT, st.lam, { r: 6, color: L.col("ink") });
+  // readouts
+  let rmax = 0; Mo.els.forEach((e, i) => [0, 1].forEach((end) => { if (Mo.hu[e.hinge[end] - 1] <= u) rmax = Math.max(rmax, Math.abs(st.rot[i][end])); }));
+  const ratio = 2 * ui.v.Mc / ui.v.Mb, first = Mo.hu.length ? 100 * Mo.hu[0] / HTOT : NaN;
+  L.readout("#ro", {
+    "joint strength ratio ΣM_c / ΣM_b": ratio.toFixed(2) + " (ACI 318 ≥ 1.2: " + (ratio >= 1.2 ? "ok" : "fails") + "; EC8 ≥ 1.3: " + (ratio >= 1.3 ? "ok" : "fails") + ")",
+    "mechanism": Mo.classify.text,
+    "capacity (base shear)": Mo.Vmax.toFixed(0) + " kN",
+    "first hinge at roof drift": L.fmt(first, 2) + " %",
+    "largest hinge rotation now": rmax.toFixed(3) + " rad",
+  });
+}
+PF.ondraw = draw; PC.ondraw = draw;
+L.legend("#leg", [{ label: "beam hinge (the intended fuse)", color: L.col("s1"), kind: "dot" }, { label: "column-base hinge", color: L.col("s4"), kind: "dot" }, { label: "column hinge above the base", color: L.col("s8"), kind: "dot" }, { label: "floor forces 1 : 2 : 3", color: L.col("s7"), kind: "line" }]);
+L.legend("#leg2", [{ label: "push so far", color: L.col("s1"), kind: "line" }, { label: "whole curve", color: L.col("ink2"), kind: "dash" }, { label: "beam-sway capacity", color: L.col("s3"), kind: "dash" }, { label: "ground-storey capacity", color: L.col("s8"), kind: "dash" }]);
+const loop = L.loop((dt) => {
+  const target = ui.v.drift * HTOT / 100;
+  if (!playing) { playing = true; uNow = 0; }
+  uNow = Math.min(target, uNow + target * dt / 6); draw();
+  if (uNow >= target) { playing = false; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Push the frame", "⏸ Pause"]);
+function init() { playing = false; uNow = ui.v.drift * HTOT / 100; }
+
+// ---- mechanism flow: the strong-column frame step by step, then the weak-column frame ----
+(() => {
+  const S = pushover(300, 400), Wk = pushover(300, 150);
+  const uAt = (Mo, q) => Mo.hu[q];
+  const tgt = 0.025 * HTOT;
+  const maxRot = (Mo, u) => { const st = stateAt(Mo, u); let r = 0; Mo.els.forEach((e, i) => [0, 1].forEach((end) => { if (e.hinge[end] && Mo.hu[e.hinge[end] - 1] <= u) r = Math.max(r, Math.abs(st.rot[i][end])); })); return r; };
+  const fr = (g, Mo, u, o = {}) => drawFrame(g.ctx, { x: 6, y: 34, w: g.W * 0.56, h: g.H - 40 }, Mo, stateAt(Mo, u), o);
+  const yieldU = S.hu[0], u2 = S.hu[3] + 0.002, uM = S.hist[S.hist.length - 1].u;
+  const steps = [
+    { how: 0, title: "Pushed sideways", dur: 4,
+      text: "The floors are pushed with forces in the ratio 1 : 2 : 3. Below first yield the frame bends elastically; its stiffness is " + (S.k0).toFixed(0) + " kN per metre of roof movement.",
+      draw(g, p) { fr(g, S, yieldU * 0.95 * g.seg(p, 0, 0.8), { forces: 0.4 + 0.6 * g.seg(p, 0, 0.5) }); g.chip(g.W * 0.78, g.H * 0.35, "beams 300 kNm", { tone: "s2" }); g.chip(g.W * 0.78, g.H * 0.5, "columns 400 kNm", { tone: "ink2" });
+        g.chip(g.W * 0.78, g.H * 0.65, "V = " + (stateAt(S, yieldU * 0.95 * g.seg(p, 0, 0.8)).lam).toFixed(0) + " kN", { tone: "s7" }); } },
+    { how: 1, title: "The first plastic hinges", dur: 4,
+      text: "At a base shear of " + S.hist[1].lam.toFixed(0) + " kN (roof drift " + (100 * yieldU / HTOT).toFixed(2) + " %) both ends of the first-floor beam reach 300 kNm and become hinges: they hold that moment and turn freely.",
+      draw(g, p) { fr(g, S, yieldU + (S.hu[2] - yieldU) * 0.9 * g.seg(p, 0.4, 1), {}); g.chip(g.W * 0.78, g.H * 0.4, "M = M_p = 300 kNm", { tone: "s1", alpha: g.seg(p, 0.1, 0.4) }); g.chip(g.W * 0.78, g.H * 0.55, "the frame softens", { tone: "ink2", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "Hinge after hinge", dur: 5,
+      text: "The load moves to the parts still elastic: the second-floor beam yields, then the column bases, then the roof beam. With 8 hinges the frame is a mechanism at " + S.Vmax.toFixed(0) + " kN and sways on without taking more load.",
+      draw(g, p) { const u = yieldU + (uM + 0.01 - yieldU) * g.seg(p, 0, 0.85); fr(g, S, u, {});
+        g.chip(g.W * 0.78, g.H * 0.4, "V = " + stateAt(S, u).lam.toFixed(0) + " kN", { tone: "s7" }); g.chip(g.W * 0.78, g.H * 0.55, S.order.filter((_, q) => S.hu[q] <= u).length + " hinges", { tone: "s1" }); } },
+    { how: 3, title: "Beam sway: damage spread out", dur: 4.5,
+      text: "Pushed on to 2.5 % roof drift (about 260 mm), every storey leans by about the same angle, and the largest hinge rotation is only " + maxRot(S, tgt).toFixed(3) + " rad.",
+      draw(g, p) { fr(g, S, uM + (tgt - uM) * g.seg(p, 0, 0.7), {}); g.chip(g.W * 0.78, g.H * 0.45, "θ max = " + maxRot(S, uM + (tgt - uM) * g.seg(p, 0, 0.7)).toFixed(3) + " rad", { tone: "s3" }); } },
+    { how: 3, title: "Weak columns: one storey takes it all", dur: 5,
+      text: "With columns of only 150 kNm, the four ends of the ground-storey columns yield at " + Wk.Vmax.toFixed(0) + " kN. At the same 2.5 % roof drift those hinges turn " + maxRot(Wk, tgt).toFixed(3) + " rad, " + (maxRot(Wk, tgt) / maxRot(S, tgt)).toFixed(1) + " times as far, in the columns that hold up the building.",
+      draw(g, p) { fr(g, Wk, tgt * g.seg(p, 0, 0.75), {}); g.chip(g.W * 0.78, g.H * 0.45, "θ max = " + maxRot(Wk, tgt * g.seg(p, 0, 0.75)).toFixed(3) + " rad", { tone: "s8" }); } },
+    { how: 4, title: "Capacity design: choose the fuse", dur: 5,
+      text: "So the beams are made the fuses and the columns stronger: at each floor joint here 2 × 400 = 800 kNm of column against 300 kNm of beam, a ratio of 2.67, above the codes' 1.2 to 1.3. Shear and joints are then designed for what the hinges can deliver, not for less.",
+      draw(g, p) { fr(g, S, tgt, { numbers: false, forces: 0.6 });
+        const cx = g.W * 0.79, y0 = g.H * 0.22; g.text(cx, y0, "the chain", { size: 12, bold: true, align: "center" });
+        for (let k = 0; k < 5; k++) { const y = y0 + 22 + k * 34, duct = k === 2; g.ring(cx, y + 10, 12, { tone: duct ? "s1" : "ink2", lw: duct ? 3 + 2 * g.seg(p, 0.3, 0.6) : 3 }); }
+        g.chip(cx, y0 + 22 + 5 * 34 + 6, "one ductile link, the rest stronger", { tone: "s1", alpha: g.seg(p, 0.4, 0.8) }); } },
+  ];
+  L.flow({ title: "Watch the hinges form", steps, height: (w) => Math.max(320, Math.min(400, w * 0.6)) });
+})();
+init(); draw();
+</script>
+</body></html>

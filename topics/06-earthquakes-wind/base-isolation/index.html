@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base isolation</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="base-isolation">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand on a bus that brakes hard and you stagger; stand on a skateboard on the same bus and the bus moves under you while you hardly feel the jolt. Base isolation does this for a whole building. Instead of bolting the building rigidly to its foundation, engineers set it on a layer of bearings that are very stiff up and down but soft sideways. When the ground jerks back and forth a few times a second, the soft layer lets it slide under the building, which answers only slowly, swinging gently once every two or three seconds. The floors above then accelerate far less, so people, hospital equipment and the frame itself are spared. The price is movement: the bearings must stretch sideways by tens of centimetres, and the building needs room to do it.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>A building fixed to the ground has a short natural period (about 0.4 s for a few storeys), right where earthquake ground motion is strongest, so it shakes even harder than the ground.</li>
+    <li>Isolators, laminated rubber bearings or curved sliders, are put between the foundation and the building: stiff vertically, soft horizontally, so the period of the building on them is 2 to 3 s.</li>
+    <li>When the ground shakes, the bearings shear and the ground moves under the building; the building above moves almost as a rigid block, slowly.</li>
+    <li>Because the building swings slowly, its floors accelerate much less than those of the fixed building, and its own storeys hardly deform.</li>
+    <li>The price is displacement: the isolators move tens of centimetres, so damping is added to limit it, and a moat and flexible pipe joints give the building room to move.</li>
+  </ol>
+</div>
+<h2>From a school in Skopje to hospitals and data centres</h2>
+<p>After the 1963 earthquake that destroyed much of Skopje, the Swiss government gave the city a primary school, the Pestalozzi school, completed in 1969 and usually counted as the first building in the world set on rubber bearings. Its bearings were plain blocks of natural rubber without steel plates: soft sideways, as intended, but also soft vertically, so they bulged under the weight. After some forty years of use they were replaced by 54 modern bearings, 450 mm across, with steel plates inside and high-damping rubber. The modern bearing came from adding those plates: thin rubber layers bonded to steel shims can still shear freely, but cannot bulge, so they carry the weight with little settlement. In New Zealand Bill Robinson added a lead core that yields and absorbs energy (the lead-rubber bearing), and Victor Zayas in California developed the friction pendulum, a slider on a curved dish. The first base-isolated building in the United States, the Foothill Communities Law and Justice Center in California, was finished in 1985. In the 1994 Northridge earthquake the base-isolated USC University Hospital in Los Angeles came through undamaged, with its contents, while using only about a tenth of its isolators' displacement capacity. Today hospitals, emergency centres, museums and data centres are isolated where their contents must keep working, and older buildings, such as city halls, have been retrofitted with isolators.</p>
+$$ T_b = 2\pi \sqrt{\frac{M}{k_b}}, \qquad k_b = \frac{n\, G\, A}{t_r} $$
+<span class="fx"><b>In words:</b> the isolated building swings like one mass on one spring: the whole weight on the sideways stiffness of all its bearings together. A rubber bearing's sideways stiffness is the rubber's shear modulus times its area, divided by the total thickness of rubber: soft rubber and thick stacks make a long period. Rubber for isolators has a shear modulus of the order of 0.4 to 1 MPa, about a ten-thousandth of steel's. Quadruple the stiffness and the period halves; the bearings are chosen so that the period lands well above the building's own.<span class="sym">$T_b$ — isolated period (s); $M$ — mass of the building above the bearings (kg); $k_b$ — total horizontal stiffness of the bearings (N/m); $n$ — number of bearings; $G$ — shear modulus of the rubber (Pa); $A$ — plan area of one bearing (m²); $t_r$ — total thickness of the rubber layers of one bearing (m)</span></span>
+$$ S_d = S_a \left(\frac{T}{2\pi}\right)^2 $$
+<span class="fx"><b>In words:</b> on a <a href="../../06-earthquakes-wind/response-spectrum/index.html">response spectrum</a>, the peak acceleration $S_a$ of an oscillator falls as its period grows past the ground's strongest periods, but the peak displacement is that acceleration times the period squared over $4\pi^2$, so it grows. This is the trade of base isolation in one line: going from 0.4 s to 2.5 s divides the acceleration several times over, but multiplies the displacement too, and it now happens in the bearings instead of in the storeys.<span class="sym">$S_d$ — spectral displacement, the peak movement of the mass relative to the ground (m); $S_a$ — spectral (pseudo-)acceleration (m/s²); $T$ — period (s)</span></span>
+$$ T = 2\pi \sqrt{\frac{R}{g}} $$
+<span class="fx"><b>In words:</b> a friction pendulum bearing lets the building slide on a curved dish of radius $R$, so it swings like a pendulum of that length, whatever the building weighs; the friction of the slider damps the motion. A dish radius of 2.2 m gives a period of about 3 s.<span class="sym">$T$ — period of the sliding building (s); $R$ — radius of curvature of the dish (m); $g$ — gravity, 9.81 m/s²</span></span>
+<div class="callout"><b>Pitfalls</b>Isolation helps on firm ground with short-period shaking. On soft deep soil, where the ground itself swings slowly (as in Mexico City in 1985), lengthening the period can move the building towards resonance instead: such sites need special study. Very tall, slender buildings already have long periods and gain little. Isolators must also be left free to move: a moat cluttered with stored goods, a rigid staircase or pipe across the gap, or a neighbour too close can lock the building to the ground or let it hammer against the wall. Wind must not make the building drift on its bearings, so they are designed to stay stiff enough under everyday loads.</div>
+<p>Designing an isolated building is specialist work: the bearings, the clearance around the building, the connections of every pipe and cable that crosses the gap, and the inspection and replacement of the bearings over the building's life are all part of the design, which a licensed engineer carries out to the local code, with nonlinear analysis and tests of the bearings.</p>
+<p><b>About the model.</b> The lab is a simplified teaching model. The building is one rigid mass on a storey spring (fixed-base period 0.4 s, 5 % damping), on a base slab of a quarter of its mass. The isolators are linear: one spring set by the isolated period you choose and a viscous damper set by the damping ratio. Real lead-rubber and sliding bearings yield or slip, so their stiffness and damping change with the size of the movement. The shaking is a seeded synthetic ground motion, 20 s long with a peak ground acceleration of 0.3 g: random-phase waves shaped like firm ground (most energy near 0.4 s) or like a soft deep basin (most energy near 2 s). Both buildings feel exactly the same shaking.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (isolated period 2.5 s, damping 15 %, firm ground) and press ▶: the fixed-base building's top reaches 0.67 g, more than twice the ground's 0.30 g, while the isolated building stays at 0.08 g, an eighth of that. The isolators move up to 101 mm, and the isolated building's own storey drifts only 3.2 mm, against 27 mm in the fixed one.</li>
+  <li>Shorten the isolated period to 1.0 s: the bearings move only 35 mm, but the isolated building's acceleration nearly doubles to 0.15 g. Lengthen it to 4 s: 0.04 g, with 127 mm of movement.</li>
+  <li>At 2.5 s, compare 2 % and 30 % isolator damping: the isolator movement falls from 194 mm to 77 mm, and the acceleration from 0.13 g to 0.09 g.</li>
+  <li>Choose "soft deep basin" at 2.5 s: the ground's energy is now near the isolated period, and the isolated building accelerates 0.61 g, twice as much as the fixed one (0.31 g), on almost 0.9 m (888 mm) of isolator movement. Isolation is not for every site.</li>
+</ul></div>
+<div class="refs">References: J. M. Kelly, "Earthquake-Resistant Design with Rubber" (Springer, 2nd ed. 1997); F. Naeim and J. M. Kelly, "Design of Seismic Isolated Structures: From Theory to Practice" (Wiley, 1999); I. Gjorgjiev and M. Garevski, "Replacement of the old rubber bearings of the first base isolated building in the world", Proceedings of the 15th World Conference on Earthquake Engineering (Lisbon, 2012); M. Çelebi, "Successful performance of a base-isolated hospital building during the 17 January 1994 Northridge earthquake", The Structural Design of Tall Buildings 5 (1996), USGS; A. K. Chopra, "Dynamics of Structures" (Pearson, 5th ed. 2017), chapter on base isolation; FEMA P-749 "Earthquake-Resistant Design Concepts" (FEMA, 2010).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="viz"><canvas id="c3"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- fixed-base vs base-isolated building under the same seeded synthetic ground motion ----
+const G = 9.81, PGA = 0.3 * G, DUR = 20, DT = 0.005, TS = 0.4, ZS = 0.05, MB = 0.25;   // MB: base slab mass / building mass
+const PA = new L.Plot("#c", { height: 250, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PT = new L.Plot("#c2", { height: 200, xlim: [0, DUR], ylim: [-0.8, 0.8], pad: { l: 52, b: 32, r: 12, t: 10 } });
+const PD = new L.Plot("#c3", { height: 160, xlim: [0, DUR], ylim: [-250, 250], pad: { l: 52, b: 32, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  Tb: { label: "isolated period T_b", min: 1, max: 4, step: 0.1, value: 2.5, fmt: (v) => v.toFixed(1) + " s" },
+  zb: { label: "isolator damping", min: 2, max: 30, step: 1, value: 15, fmt: (v) => v + " %" },
+  site: { type: "select", label: "ground motion (seeded, PGA 0.3 g)", options: { firm: "firm ground (energy near 0.4 s)", soft: "soft deep basin (energy near 2 s)" }, value: "firm" },
+  btns: { type: "buttons", items: [{ label: "▶ Shake the ground", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, () => { model = null; init(); draw(); });
+// seeded synthetic ground acceleration (m/s²), sampled every DT/2: random-phase waves with a Kanai–Tajimi-like shape, enveloped, scaled to the PGA
+const AGcache = {};
+function groundMotion(site) {
+  if (AGcache[site]) return AGcache[site];
+  const R = L.Random(site === "firm" ? 7 : 19), comps = [], fg = site === "firm" ? 2.5 : 0.5, zg = site === "firm" ? 0.6 : 0.15;
+  for (let j = 0; j < 90; j++) { const f = 0.15 * Math.pow(15 / 0.15, j / 89), rr = f / fg, Hs = (1 + 4 * zg * zg * rr * rr) / ((1 - rr * rr) ** 2 + 4 * zg * zg * rr * rr), fh = f * f / (f * f + 0.04);
+    comps.push([2 * Math.PI * f, Math.sqrt(Hs * f) * fh, 2 * Math.PI * R.u()]); }
+  const env = (t) => t < 2 ? (t / 2) ** 2 : t < 10 ? 1 : Math.exp(-(t - 10) / 3);
+  const raw = (t) => env(t) * comps.reduce((s, [w, a, ph]) => s + a * Math.sin(w * t + ph), 0);
+  const n = Math.round(DUR / (DT / 2)), arr = new Float64Array(n + 1); let pk = 0;
+  for (let i = 0; i <= n; i++) { arr[i] = raw(i * DT / 2); pk = Math.max(pk, Math.abs(arr[i])); }
+  for (let i = 0; i <= n; i++) arr[i] *= PGA / pk;
+  return (AGcache[site] = arr);
+}
+// integrate both buildings (RK4, relative to the ground); masses per unit building mass
+function simulate(Tb, zb, site) {
+  const ag = groundMotion(site), n = Math.round(DUR / DT);
+  const ws = 2 * Math.PI / TS, ks = ws * ws, cs = 2 * ZS * ws;
+  const wb = 2 * Math.PI / Tb, kb = (1 + MB) * wb * wb, cb = 2 * zb * wb * (1 + MB);
+  const fFix = (y, a) => [y[1], -cs * y[1] - ks * y[0] - a];
+  const fIso = (y, a) => { const [xs, vs, xb, vb] = y, fsp = cs * (vs - vb) + ks * (xs - xb);
+    return [vs, -fsp - a, vb, (fsp - cb * vb - kb * xb) / MB - a]; };
+  const rk = (f, y, a0, a1, a2) => { const k1 = f(y, a0), y2 = y.map((v, i) => v + DT / 2 * k1[i]), k2 = f(y2, a1), y3 = y.map((v, i) => v + DT / 2 * k2[i]), k3 = f(y3, a1), y4 = y.map((v, i) => v + DT * k3[i]), k4 = f(y4, a2);
+    return y.map((v, i) => v + DT / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i])); };
+  let yf = [0, 0], yi = [0, 0, 0, 0];
+  const every = 4, out = { t: [], ag: [], af: [], ai: [], xf: [], xb: [], xs: [] }, pk = { ag: 0, af: 0, ai: 0, xf: 0, xb: 0, dr: 0 };
+  for (let s = 0; s <= n; s++) {
+    const af = -(cs * yf[1] + ks * yf[0]), ai = -(cs * (yi[1] - yi[3]) + ks * (yi[0] - yi[2]));   // absolute accelerations of the building masses
+    pk.ag = Math.max(pk.ag, Math.abs(ag[2 * s])); pk.af = Math.max(pk.af, Math.abs(af)); pk.ai = Math.max(pk.ai, Math.abs(ai));
+    pk.xf = Math.max(pk.xf, Math.abs(yf[0])); pk.xb = Math.max(pk.xb, Math.abs(yi[2])); pk.dr = Math.max(pk.dr, Math.abs(yi[0] - yi[2]));
+    if (s % every === 0) { out.t.push(s * DT); out.ag.push(ag[2 * s] / G); out.af.push(af / G); out.ai.push(ai / G); out.xf.push(yf[0]); out.xb.push(yi[2]); out.xs.push(yi[0]); }
+    if (s === n) break;
+    const a0 = ag[2 * s], a1 = ag[2 * s + 1], a2 = ag[2 * s + 2];
+    yf = rk(fFix, yf, a0, a1, a2); yi = rk(fIso, yi, a0, a1, a2);
+  }
+  return { out, pk, fdt: DT * every, Tb, zb, site };
+}
+let model = null, t = 0;
+const cur = () => model || (model = simulate(ui.v.Tb, ui.v.zb / 100, ui.v.site));
+// one building drawn in the ground's frame: base slab on bearings (isolated) or straight on the foundation
+function building(c, cx, gy, w, h, xb, xs, acc, iso, sc) {
+  const ink = L.col("ink"), hb = iso ? 18 : 0;
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.3; c.fillRect(cx - w * 0.75, gy, w * 1.5, 10); c.globalAlpha = 1;
+  if (iso) {   // moat walls, bearings
+    c.fillStyle = L.col("ink2"); c.globalAlpha = 0.45; c.fillRect(cx - w * 0.75, gy - hb - 6, 6, hb + 6); c.fillRect(cx + w * 0.75 - 6, gy - hb - 6, 6, hb + 6); c.globalAlpha = 1;
+    for (let k = 0; k < 4; k++) { const bx = cx - w * 0.4 + k * w * 0.8 / 3, d = xb * sc;
+      c.fillStyle = L.col("s4"); c.beginPath(); c.moveTo(bx - 7, gy); c.lineTo(bx + 7, gy); c.lineTo(bx + 7 + d, gy - hb + 4); c.lineTo(bx - 7 + d, gy - hb + 4); c.closePath(); c.fill(); }
+  }
+  const b0 = gy - hb + (iso ? 4 : 0), x0 = cx + (iso ? xb * sc : 0), xt = cx + xs * sc;
+  if (iso) { c.fillStyle = L.col("ink2"); c.fillRect(x0 - w / 2 - 6, b0 - 6, w + 12, 6); }
+  const top = b0 - 6 - h;
+  c.fillStyle = L.rgba(L.col("s1"), 0.14); c.strokeStyle = L.col("s1"); c.lineWidth = 2.5;
+  c.beginPath(); c.moveTo(x0 - w / 2, b0 - 6); c.lineTo(x0 + w / 2, b0 - 6); c.lineTo(xt + w / 2, top); c.lineTo(xt - w / 2, top); c.closePath(); c.fill(); c.stroke();
+  for (let k = 1; k < 4; k++) { const f = k / 4, xa = x0 + (xt - x0) * f; c.beginPath(); c.moveTo(xa - w / 2, b0 - 6 - h * f); c.lineTo(xa + w / 2, b0 - 6 - h * f); c.stroke(); }
+  // acceleration of the building mass as an arrow
+  const len = Math.max(-70, Math.min(70, acc * 90));
+  c.strokeStyle = L.col("s8"); c.fillStyle = L.col("s8"); c.lineWidth = 3; const ay = top - 14;
+  if (Math.abs(len) > 2) { c.beginPath(); c.moveTo(xt, ay); c.lineTo(xt + len, ay); c.stroke(); const sg = Math.sign(len); c.beginPath(); c.moveTo(xt + len + sg * 8, ay); c.lineTo(xt + len, ay - 5); c.lineTo(xt + len, ay + 5); c.closePath(); c.fill(); }
+  return top;
+}
+function draw() {
+  const Mo = cur(), O = Mo.out, i = Math.min(O.t.length - 1, Math.floor(t / Mo.fdt)), live = t > 0;
+  const c = PA.ctx, W = PA.W, H = PA.H, gy = H - 40, w = Math.min(W * 0.2, 120), h = Math.min(140, H - 110), sc = 10 * h / 12;   // the building is 12 m tall: movements drawn × 10
+  PA.clear();
+  const tx = (s, x, y, o = {}) => PA.text(s, x, y, Object.assign({ px: true, size: 11, color: L.col("ink"), align: "center" }, o));
+  const k = live ? i : 0;
+  building(c, W * 0.27, gy, w, h, 0, O.xf[k], O.af[k], false, sc);
+  building(c, W * 0.73, gy, w, h, O.xb[k], O.xs[k], O.ai[k], true, sc);
+  tx("fixed base, T = " + TS + " s", W * 0.27, gy + 26, { weight: 700 }); tx("isolated, T_b = " + Mo.Tb.toFixed(1) + " s", W * 0.73, gy + 26, { weight: 700 });
+  tx("t = " + (live ? O.t[i].toFixed(1) : "0.0") + " s · seen from the moving ground · movements × 10", 10, 14, { align: "left", color: L.col("ink2"), size: 10.5 });
+  if (live && t < DUR) { tx("ground " + O.ag[i].toFixed(2) + " g", W / 2, gy + 26, { color: L.col("ink2"), size: 10.5 }); }
+  // acceleration traces
+  const am = Math.max(0.4, Math.ceil(Math.max(Mo.pk.af, Mo.pk.ai, Mo.pk.ag) / G * 1.1 * 10) / 10);
+  PT.setLimits([0, DUR], [-am, am]);
+  PT.clear().axes({ xlabel: "time (s)", ylabel: "acceleration (g)", yticks: [-am, -am / 2, 0, am / 2, am], yfmt: (v) => v.toFixed(2) });
+  const upto = live ? i + 1 : O.t.length, T_ = O.t.slice(0, upto);
+  PT.line(T_, O.ag.slice(0, upto), { color: L.col("ink2"), width: 1 });
+  PT.line(T_, O.af.slice(0, upto), { color: L.col("s2"), width: 1.6 });
+  PT.line(T_, O.ai.slice(0, upto), { color: L.col("s1"), width: 2 });
+  // isolator displacement
+  const dm = Math.max(100, Math.ceil(Mo.pk.xb * 1000 * 1.15 / 50) * 50);
+  PD.setLimits([0, DUR], [-dm, dm]);
+  PD.clear().axes({ xlabel: "time (s)", ylabel: "movement (mm)", yticks: [-dm, -dm / 2, 0, dm / 2, dm], yfmt: (v) => v.toFixed(0) });
+  PD.line(T_, O.xb.slice(0, upto).map((v) => v * 1000), { color: L.col("s4"), width: 2 });
+  PD.line(T_, O.xf.slice(0, upto).map((v) => v * 1000), { color: L.col("s2"), width: 1.4 });
+  PD.text("isolator movement (amber) · fixed building's storey drift (orange)", DUR / 2, dm, { dy: 12, size: 10.5, color: L.col("ink2"), align: "center" });
+  L.readout("#ro", {
+    "peak acceleration, fixed-base top": L.fmt(Mo.pk.af / G, 2) + " g",
+    "peak acceleration, isolated building": L.fmt(Mo.pk.ai / G, 2) + " g (" + L.fmt(100 * Mo.pk.ai / Mo.pk.af, 0) + " % of fixed)",
+    "peak isolator movement": L.fmt(Mo.pk.xb * 1000, 0) + " mm",
+    "peak storey drift, fixed vs isolated": L.fmt(Mo.pk.xf * 1000, 0) + " mm vs " + L.fmt(Mo.pk.dr * 1000, 1) + " mm",
+  });
+}
+PA.ondraw = draw; PT.ondraw = draw; PD.ondraw = draw;
+L.legend("#leg", [{ label: "building (storeys)", color: L.col("s1"), kind: "box" }, { label: "bearings", color: L.col("s4"), kind: "box" }, { label: "acceleration of the building", color: L.col("s8"), kind: "line" }]);
+L.legend("#leg2", [{ label: "ground", color: L.col("ink2"), kind: "line" }, { label: "fixed-base building", color: L.col("s2"), kind: "line" }, { label: "isolated building", color: L.col("s1"), kind: "line" }]);
+const loop = L.loop((dt) => { t = Math.min(DUR, t + dt); draw(); if (t >= DUR) return false; });
+L.playButton(ui.els.play, loop, ["▶ Shake the ground", "⏸ Pause"]);
+function init() { t = 0; }
+
+// ---- mechanism flow: the start values, step by step ----
+(() => {
+  const S = simulate(2.5, 0.15, "firm"), O = S.out, ag = groundMotion("firm");
+  // 5 %-damped spectrum of the firm ground motion, for the "why" step
+  const spec = (T, z) => { const w = 2 * Math.PI / T; let x = 0, v = 0, pk = 0; const f = (x, v, a) => -2 * z * w * v - w * w * x - a;
+    for (let s = 0; s < ag.length / 2 - 1; s++) { const a0 = ag[2 * s], a1 = ag[2 * s + 1], a2 = ag[2 * s + 2];
+      const k1x = v, k1v = f(x, v, a0), k2x = v + DT / 2 * k1v, k2v = f(x + DT / 2 * k1x, v + DT / 2 * k1v, a1), k3x = v + DT / 2 * k2v, k3v = f(x + DT / 2 * k2x, v + DT / 2 * k2v, a1), k4x = v + DT * k3v, k4v = f(x + DT * k3x, v + DT * k3v, a2);
+      x += DT / 6 * (k1x + 2 * k2x + 2 * k3x + k4x); v += DT / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); pk = Math.max(pk, Math.abs(x)); }
+    return { sa: pk * w * w / G, sd: pk }; };
+  const Ts = L.linspace(0.1, 4, 40), SA = Ts.map((T) => spec(T, 0.05).sa), s04 = spec(0.4, 0.05), s25 = spec(2.5, 0.05);
+  const iPk = O.ai.reduce((b, v, j) => Math.abs(v) > Math.abs(O.ai[b]) ? j : b, 0), fPk = O.af.reduce((b, v, j) => Math.abs(v) > Math.abs(O.af[b]) ? j : b, 0);
+  const scene = (g, k, o = {}) => {   // both buildings at frame k
+    const c = g.ctx, gy = g.H - 46, w = Math.min(g.W * 0.18, 110), h = Math.min(130, g.H - 130);
+    c.save(); building(c, g.W * 0.27, gy, w, h, 0, o.fix === false ? 0 : O.xf[k], o.fix === false ? 0 : O.af[k], false, 10 * h / 12);
+    building(c, g.W * 0.73, gy, w, h, o.iso === false ? 0 : O.xb[k], o.iso === false ? 0 : O.xs[k], o.iso === false ? 0 : O.ai[k], true, 10 * h / 12); c.restore();
+    g.text(g.W * 0.27, gy + 26, "fixed base, 0.4 s", { size: 11.5, bold: true, align: "center", alpha: o.fixA ?? 1 });
+    g.text(g.W * 0.73, gy + 26, "isolated, 2.5 s", { size: 11.5, bold: true, align: "center", alpha: o.isoA ?? 1 });
+  };
+  const specFig = (g, show25) => {   // small spectrum chart between the buildings
+    const x0 = g.W * 0.4, x1 = g.W * 0.6, y0 = 28, y1 = Math.min(150, g.H * 0.42), smax = Math.ceil(Math.max(...SA) * 11) / 10, X = (T) => x0 + (x1 - x0) * T / 4, Y = (a) => y1 - (y1 - y0) * a / smax;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1 });
+    g.text(x0 - 4, y0 + 4, smax.toFixed(1) + " g", { size: 10.5, align: "right", color: "ink2" }); g.text(x0 - 4, y1, "0", { size: 10.5, align: "right", color: "ink2" });
+    g.text(x1, y1 + 12, "4 s", { size: 10.5, align: "center", color: "ink2" }); g.text((x0 + x1) / 2, y1 + 12, "period", { size: 10.5, align: "center", color: "ink2" });
+    g.text((x0 + x1) / 2, y0 - 10, "ground's spectrum, S_a", { size: 10.5, align: "center", color: "ink2" });
+    g.line(Ts.map((T, j) => [X(T), Y(SA[j])]), { color: "ink2", lw: 1.8 });
+    g.dot(X(0.4), Y(s04.sa), 5, { tone: "s2" });
+    if (show25) g.dot(X(2.5), Y(s25.sa), 5, { tone: "s1", alpha: show25 });
+  };
+  const run = (p, a, b) => Math.min(O.t.length - 1, Math.floor((a + (b - a) * p) / S.fdt));
+  const steps = [
+    { how: 0, title: "A stiff building on shaking ground", dur: 5,
+      text: "The fixed-base building has a period of 0.4 s, right where this ground motion is strongest: a 0.4 s oscillator reaches " + s04.sa.toFixed(2) + " g on its spectrum, against 0.30 g of the ground itself.",
+      draw(g, p) { const k = run(p, 2, 7); scene(g, k, { iso: false, isoA: 0.35 });
+        specFig(g, 0); } },
+    { how: 1, title: "Put it on soft bearings", dur: 4,
+      text: "Bearings that are stiff vertically but soft sideways give the building a period of 2.5 s on them. At 2.5 s the same spectrum is only " + s25.sa.toFixed(2) + " g: the slow swing does not follow the fast jerks.",
+      draw(g, p) { scene(g, 0, { fix: false, iso: false, fixA: 0.35 }); specFig(g, g.seg(p, 0.2, 0.6));
+        g.chip(g.W * 0.73, 40, "stiff up and down, soft sideways", { tone: "s4", alpha: g.seg(p, 0.3, 0.7) }); } },
+    { how: 2, title: "The ground moves under it", dur: 5,
+      text: "As the shaking builds up, the bearings shear back and forth by up to " + (S.pk.xb * 1000).toFixed(0) + " mm, while the building above moves almost as a block: its own storey drifts only " + (S.pk.dr * 1000).toFixed(1) + " mm.",
+      draw(g, p) { const k = run(p, 3, 9); scene(g, k, { fixA: 0.35, fix: false }); g.chip(g.W * 0.73, 40, "bearings " + (O.xb[k] * 1000).toFixed(0) + " mm", { tone: "s4" }); } },
+    { how: 3, title: "Far less acceleration", dur: 5,
+      text: "Side by side under the same shaking: the fixed-base building's top peaks at " + (S.pk.af / G).toFixed(2) + " g, the isolated building at " + (S.pk.ai / G).toFixed(2) + " g, about " + Math.round(S.pk.af / S.pk.ai) + " times less. The red arrows show the accelerations.",
+      draw(g, p) { const k = run(p, 4, 10); scene(g, k, {}); g.chip(g.W * 0.27, 40, "a = " + O.af[k].toFixed(2) + " g", { tone: "s2" }); g.chip(g.W * 0.73, 40, "a = " + O.ai[k].toFixed(2) + " g", { tone: "s1" }); } },
+    { how: 4, title: "The price: room to move", dur: 4.5,
+      text: "The " + (S.pk.xb * 1000).toFixed(0) + " mm of isolator movement needs a moat around the building, flexible joints in every pipe and cable that crosses it, and damping (15 % here) to keep the movement in check.",
+      draw(g, p) { scene(g, iPk, { fixA: 0.35, fix: false }); const gy = g.H - 46;
+        g.arrow(g.W * 0.73 - Math.min(g.W * 0.18, 110) * 0.75 + 6, gy - 34, g.W * 0.73 - Math.min(g.W * 0.18, 110) * 0.5 - 6, gy - 34, { color: "s7", lw: 2, p: g.seg(p, 0.2, 0.6) });
+        g.chip(g.W * 0.73, 40, "moat: room for ±" + (Math.ceil(S.pk.xb * 1000 / 50) * 50) + " mm and more", { tone: "s7", alpha: g.seg(p, 0.3, 0.7) }); } },
+  ];
+  L.flow({ title: "Watch the ground move under the building", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

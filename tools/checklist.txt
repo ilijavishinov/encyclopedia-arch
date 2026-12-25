@@ -79,12 +79,12 @@ Response spectrum | running one ground motion through buildings of every natural
 Modes & soft storeys | multi-storey buildings sway in several mode shapes, and a weak or flexible storey concentrates the drift and damage in that one level | soft-storey
 Lateral systems: braces, shear walls & moment frames | buildings resist sideways loads with diagonal bracing, solid shear walls or rigid frames, which differ greatly in stiffness, openness and cost | lateral-systems
 Diaphragms & torsion | floors act as horizontal diaphragms that deliver lateral load to walls, and when the stiff walls sit off-centre the building twists | diaphragms-torsion
-Ductility & capacity design | a ductile structure survives a big earthquake by yielding in chosen places, so engineers make columns stronger than beams so hinges form in the beams
-Base isolation | rubber or sliding bearings under a building lengthen its period so the ground moves under it while the building above barely accelerates
-Dampers & tuned mass dampers | a heavy mass on springs tuned to the building's period swings against the sway and drains its energy, cutting the resonant peak
+Ductility & capacity design | a ductile structure survives a big earthquake by yielding in chosen places, so engineers make columns stronger than beams so hinges form in the beams | capacity-design
+Base isolation | rubber or sliding bearings under a building lengthen its period so the ground moves under it while the building above barely accelerates | base-isolation
+Dampers & tuned mass dampers | a heavy mass on springs tuned to the building's period swings against the sway and drains its energy, cutting the resonant peak | tuned-mass-dampers
 Liquefaction | shaking saturated loose sand raises its pore water pressure until effective stress reaches zero and the ground behaves like a liquid
-Wind pressure, height & suction | wind speed grows with height above rough ground, and pressure is half air density times speed squared times a coefficient that is positive on the windward face and suction on roofs, sides and corners
-Vortex shedding & across-wind sway | wind sheds alternating vortices from a building's sides at a frequency set by speed over width, and when that matches the building's frequency it sways across the wind
+Wind pressure, height & suction | wind speed grows with height above rough ground, and pressure is half air density times speed squared times a coefficient that is positive on the windward face and suction on roofs, sides and corners | wind-pressure
+Vortex shedding & across-wind sway | wind sheds alternating vortices from a building's sides at a frequency set by speed over width, and when that matches the building's frequency it sways across the wind | vortex-shedding
 
 ## Heat, air & moisture
 Heat transfer: conduction, convection & radiation | heat moves through solids by conduction, with moving air by convection and across space by radiation, and every building surface uses all three

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vortex shedding &amp; across-wind sway</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="vortex-shedding">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Drag a spoon quickly through a cup of coffee and the handle wobbles from side to side, even though you pull it straight. Behind the spoon, swirls peel off first from one side, then from the other, and each one gives the spoon a small sideways kick. Wind does the same to a tall building or a chimney: it rolls up into vortices that leave alternately from the left and the right side, forming a zigzag trail downwind, and the building is pushed sideways, across the wind, in rhythm. The rhythm is set by the wind speed and the width of the building. If it happens to match the building's own natural frequency, the small pushes add up like a child pumping a swing, and the building sways across the wind more than it bends along it. Worse, the swaying itself organises the vortices so that they keep in step over a range of wind speeds.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Wind flowing round a tower cannot follow its back face: it separates at the sides, and the two separated shear layers roll up into vortices.</li>
+    <li>The vortices peel off alternately from one side and then the other and drift downwind as a staggered double row, the Kármán vortex street.</li>
+    <li>Each vortex shed leaves a low pressure on its side, so the tower feels an across-wind force that changes direction at the shedding frequency $f_s = St\,U/b$.</li>
+    <li>When $f_s$ reaches the building's natural frequency, at the critical wind speed $v_{crit} = f_n b/St$, the sway resonates, and the moving building takes control of the shedding: it locks onto the building's frequency over a band of wind speeds (lock-in).</li>
+    <li>How far it sways depends on its mass and damping, together the Scruton number; engineers add damping, shape the building to break up the vortices, or make it stiff enough that $v_{crit}$ lies above the strong winds of the site.</li>
+  </ol>
+</div>
+<h2>From singing wires to shaped skyscrapers</h2>
+<p>In 1878 the Czech physicist Vincenc Strouhal measured the tone of a wire whirled through the air, the sound of an Aeolian harp, and found that its pitch rose in proportion to the speed and fell in proportion to the wire's thickness: the number now named after him. In 1911 Theodore von Kármán, in Göttingen, showed why the wake behind a cylinder is a staggered double row of vortices rotating in opposite directions, and that only the staggered arrangement is stable. Engineers met the effect in steel chimneys, which can be set swinging across a steady breeze; the helical strakes wound round many chimneys, developed by Christopher Scruton at the National Physical Laboratory in the 1950s, break up the vortices along the height. In tall buildings across-wind motion often decides the design: slender towers are shaped so that their width or corners change with height, notched, tapered, set back or twisted, so that the vortices along the height cannot all shed in step, and many carry <a href="../../06-earthquakes-wind/tuned-mass-dampers/index.html">tuned mass dampers</a>. The European wind code, EN 1991-1-4, treats vortex shedding in its Annex E.</p>
+$$ f_s = \frac{St\; U}{b} $$
+<span class="fx"><b>In words:</b> the shedding frequency grows with the wind speed and falls with the width: a vortex pair leaves every time the wind has travelled a few widths. The Strouhal number is nearly constant for a given shape: EN 1991-1-4 Table E.1 gives 0.18 for circular sections at all Reynolds numbers, and sharp-edged square sections shed more slowly, at about 0.12 (the lab's value for a square). A 20 m wide square tower in a 15 m/s wind sheds a vortex pair every 11 s.<span class="sym">$f_s$ — shedding frequency, vortex pairs per second (Hz); $St$ — Strouhal number (no unit); $U$ — wind speed (m/s); $b$ — width of the building across the wind (m)</span></span>
+$$ v_{crit} = \frac{f_n\, b}{St} $$
+<span class="fx"><b>In words:</b> the critical wind speed is the speed at which the shedding frequency equals the building's natural frequency (EN 1991-1-4, expression E.2). A stiff, wide building has a high critical speed that the wind never reaches; a slender, flexible one may reach it in an ordinary breeze, and then sway many times a day, which also matters for fatigue. The code says vortex shedding need not be investigated when $v_{crit}$ is more than 1.25 times the mean wind speed at the height concerned (E.1.2), and only for structures whose height is more than 6 times their width.<span class="sym">$v_{crit}$ — critical wind speed (m/s); $f_n$ — natural frequency of the across-wind mode (Hz), the inverse of the <a href="../../06-earthquakes-wind/natural-period/index.html">natural period</a></span></span>
+$$ Sc = \frac{2\,\delta_s\, m_e}{\rho\, b^2}, \qquad \frac{y_{F,\max}}{b} = \frac{1}{St^2}\,\frac{1}{Sc}\,K\,K_w\,c_{lat} $$
+<span class="fx"><b>In words:</b> the Scruton number compares the structure's mass and damping with the mass of air around it; the code's first method (EN 1991-1-4, expression E.7) makes the largest across-wind sway, as a fraction of the width, inversely proportional to it and to the Strouhal number squared. Doubling the damping or the mass halves the sway. Heavy concrete towers have high Scruton numbers and sway little; light steel chimneys and masts have low ones. The factors $K$, $K_w$ and $c_{lat}$ (mode shape, correlation length and lateral force coefficient) come from the code's tables.<span class="sym">$Sc$ — Scruton number (no unit); $\delta_s$ — structural damping as a logarithmic decrement, about $2\pi$ times the damping ratio; $m_e$ — equivalent mass per metre of height (kg/m); $\rho$ — air density, 1.25 kg/m³; $y_{F,\max}$ — largest across-wind displacement (m)</span></span>
+<div class="callout"><b>Pitfalls</b>Across-wind does not mean small: for slender towers the sway across the wind can be larger than the sway along it, and it happens in steady, moderate winds, not only in storms. Lock-in means the danger is a band of speeds, not one exact speed. Vortex shedding is not flutter or galloping: the Tacoma Narrows bridge in 1940 was destroyed by a self-feeding torsional flutter (see <a href="../../06-earthquakes-wind/resonance-damping/index.html">resonance and damping</a>), a different instability that also needs checking for light, flexible structures. Neighbouring towers change the flow too: a building in the wake of another can be buffeted far more than it would be alone, which is why tall buildings are tested in wind tunnels with their surroundings.</div>
+<p>Checking a building, chimney or mast for vortex shedding is part of its wind design by a licensed engineer to the local code, usually with wind-tunnel tests for tall buildings.</p>
+<p><b>About the model.</b> Two simplified teaching models. The flow picture is a small lattice-Boltzmann simulation (D2Q9, BGK) of a tower seen in plan, at a Reynolds number of only 120 and in a narrow box; real buildings are at Reynolds numbers of about 10⁷, where the wake is far more turbulent, yet the shedding frequency, measured in the simulation from the sideways velocity behind the tower, follows a Strouhal number of the same order. The box squeezes the flow, which raises the simulated Strouhal number above the code values. The sway is a wake-oscillator model (Facchinetti, de Langre and Biolley, 2004): the building's first mode as a mass on a spring, coupled to a van der Pol oscillator that stands for the fluctuating lift, with the published constants for a circular cylinder (ε = 0.3, A = 12, C<sub>L0</sub> = 0.3), the code's Strouhal numbers and a mass ratio of 160 (a building of bulk density 200 kg/m³). It reproduces lock-in qualitatively; its amplitudes are only indicative and are not a design value.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Press ▶ to start the flow: within a few seconds the wake behind the tower starts to wag, and vortices of opposite sign (the two colours) peel off alternately. After several cycles the readout shows the Strouhal number measured in the simulation: 0.17 for the square and 0.19 for the circle, higher than the code values because the small box squeezes the flow.</li>
+  <li>Start values (a square tower 20 m wide with a natural frequency of 0.12 Hz and 1 % damping): the critical wind speed is 20 m/s. At 15 m/s the shedding frequency is 0.090 Hz, below the building's, and the model sways only 0.2 % of the width (4 cm); at 20 m/s it is locked in and sways 8.6 % of the width, 1.7 m.</li>
+  <li>Step the wind from 18.5 to 22.5 m/s: a still tower would shed at 0.111 to 0.135 Hz, but the sway frequency (purple dots) stays at 0.12 Hz, the building's own, with sways of 5 % to 9 % of the width. At 23 m/s the lock breaks and the sway drops to 0.9 %.</li>
+  <li>Raise the damping to 3 %: the peak sway falls from 9.4 % to 3.1 % of the width. Or choose the circular tower: its Strouhal number of 0.18 lowers the critical speed to 13.3 m/s.</li>
+</ul></div>
+<div class="refs">References: V. Strouhal, "Über eine besondere Art der Tonerregung", Annalen der Physik und Chemie 5 (1878); Th. von Kármán, "Über den Mechanismus des Widerstandes, den ein bewegter Körper in einer Flüssigkeit erfährt", Nachrichten der Gesellschaft der Wissenschaften zu Göttingen (1911); EN 1991-1-4:2005+A1:2010 "Eurocode 1: Actions on structures, Part 1-4: Wind actions" (CEN, 2010), Annex E; M. L. Facchinetti, E. de Langre and F. Biolley, "Coupling of structure and wake oscillators in vortex-induced vibrations", Journal of Fluids and Structures 19 (2004); C. H. K. Williamson, "Vortex dynamics in the cylinder wake", Annual Review of Fluid Mechanics 28 (1996); E. Simiu and D. H. Yeo, "Wind Effects on Structures" (Wiley, 4th ed. 2019); T. Krüger and others, "The Lattice Boltzmann Method: Principles and Practice" (Springer, 2017).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="viz"><canvas id="c3"></canvas><div id="leg3"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- part 1: small lattice-Boltzmann flow (D2Q9, BGK) round a tower seen in plan ----
+const NX = 240, NY = 96, DL = 12, U0 = 0.1, NU = 0.01, NC = NX * NY;   // lattice units: Re = U0 DL / NU = 120
+const EX = [0, 1, 0, -1, 0, 1, -1, -1, 1], EY = [0, 0, 1, 0, -1, 1, 1, -1, -1], WQ = [4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 36, 1 / 36, 1 / 36, 1 / 36], OPP = [0, 3, 4, 1, 2, 7, 8, 5, 6];
+const ST = { square: 0.12, circle: 0.18 };   // EN 1991-1-4: Table E.1 (circle, all Re); square sections about 0.12
+const PF = new L.Plot("#c", { height: 230, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const PQ = new L.Plot("#c2", { height: 200, xlim: [0, 40], ylim: [0, 0.3], pad: { l: 52, b: 34, r: 12, t: 10 } });
+const PY = new L.Plot("#c3", { height: 200, xlim: [0, 40], ylim: [0, 10], pad: { l: 52, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  U: { label: "wind speed at the top U", min: 2, max: 40, step: 0.5, value: 15, fmt: (v) => v.toFixed(1) + " m/s" },
+  b: { label: "building width b", min: 10, max: 60, step: 1, value: 20, fmt: (v) => v + " m" },
+  fn: { label: "natural frequency f_n", min: 0.05, max: 0.5, step: 0.01, value: 0.12, fmt: (v) => v.toFixed(2) + " Hz (period " + (1 / v).toFixed(1) + " s)" },
+  zeta: { label: "structural damping", min: 0.5, max: 3, step: 0.1, value: 1, fmt: (v) => v.toFixed(1) + " %" },
+  shape: { type: "select", label: "plan shape", options: { square: "square (St = 0.12)", circle: "circular (St = 0.18)" }, value: "square" },
+  btns: { type: "buttons", items: [{ label: "▶ Run the flow", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, (k) => { if (k === "shape") { init(); } draw(); });
+let F = null, G = null, SOLID = null, UX = null, UY = null, VORT = null, nstep = 0, probe = [], stSim = NaN, lbmShape = null;
+const CXL = Math.round(NX * 0.2), CYL = NY / 2;
+function lbmInit(shape) {
+  F = new Float32Array(9 * NC); G = new Float32Array(9 * NC); SOLID = new Uint8Array(NC); UX = new Float32Array(NC); UY = new Float32Array(NC); VORT = new Float32Array(NC);
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const dx = x - CXL + 0.5, dy = y - CYL + 0.5;
+    SOLID[y * NX + x] = shape === "circle" ? (dx * dx + dy * dy <= DL * DL / 4 ? 1 : 0) : (Math.abs(dx) <= DL / 2 && Math.abs(dy) <= DL / 2 ? 1 : 0); }
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * NX + x, s = SOLID[i];
+    const u = s ? 0 : U0, v = !s && x > CXL && x < CXL + 6 * DL && Math.abs(y - CYL) < DL ? 0.3 * U0 : 0;   // a sideways nudge in the wake starts the shedding early
+    for (let k = 0; k < 9; k++) { const eu = EX[k] * u + EY[k] * v; F[k * NC + i] = WQ[k] * (1 + 3 * eu + 4.5 * eu * eu - 1.5 * (u * u + v * v)); } }
+  nstep = 0; probe = []; stSim = NaN; lbmShape = shape;
+}
+function lbmStep() {
+  const om = 1 / (3 * NU + 0.5);
+  for (let i = 0; i < NC; i++) {
+    if (SOLID[i]) continue;
+    let r = 0, mx = 0, my = 0;
+    for (let k = 0; k < 9; k++) { const fk = F[k * NC + i]; r += fk; mx += EX[k] * fk; my += EY[k] * fk; }
+    const u = mx / r, v = my / r, uu = 1.5 * (u * u + v * v); UX[i] = u; UY[i] = v;
+    for (let k = 0; k < 9; k++) { const eu = EX[k] * u + EY[k] * v; F[k * NC + i] += om * (WQ[k] * r * (1 + 3 * eu + 4.5 * eu * eu - uu) - F[k * NC + i]); }
+  }
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * NX + x; if (SOLID[i]) continue;
+    for (let k = 0; k < 9; k++) { const xn = x + EX[k]; let yn = y + EY[k]; if (xn < 0 || xn >= NX) continue; if (yn < 0) yn += NY; else if (yn >= NY) yn -= NY;
+      const j = yn * NX + xn; if (SOLID[j]) G[OPP[k] * NC + i] = F[k * NC + i]; else G[k * NC + j] = F[k * NC + i]; } }
+  for (let y = 0; y < NY; y++) { const i = y * NX, o = y * NX + NX - 1;   // inlet: steady wind; outlet: copy the neighbour
+    for (let k = 0; k < 9; k++) { const eu = EX[k] * U0; G[k * NC + i] = WQ[k] * (1 + 3 * eu + 4.5 * eu * eu - 1.5 * U0 * U0); G[k * NC + o] = G[k * NC + o - 1]; } }
+  const T = F; F = G; G = T;
+  nstep++;
+  const v = UY[CYL * NX + CXL + 3 * DL]; if (nstep > 2000) { probe.push(v); if (probe.length > 5000) probe.shift(); }
+  if (nstep % 200 === 0) { if (!isFinite(v)) { lbmInit(lbmShape); return; } stSim = measureSt(); }
+}
+function measureSt() {   // upward zero crossings of the sideways velocity 3 widths behind the tower
+  const z = []; for (let i = 1; i < probe.length; i++) if (probe[i - 1] < 0 && probe[i] >= 0) z.push(i);
+  if (z.length < 4) return NaN;
+  const per = (z[z.length - 1] - z[1]) / (z.length - 2); return DL / (U0 * per);
+}
+const off = document.createElement("canvas"); off.width = NX; off.height = NY;
+const octx = off.getContext("2d"), img = octx.createImageData(NX, NY);
+let LUT = null;
+const lut = () => LUT || (LUT = L.range(201).map((j) => L.div((j - 100) / 100)));
+L.onTheme(() => { LUT = null; });
+function drawFlow() {
+  const c = PF.ctx, W = PF.W, H = PF.H, sc = Math.min(W / NX, (H - 22) / NY), w = NX * sc, h = NY * sc, x0 = (W - w) / 2, y0 = 18;
+  const vmax = 0.02, L_ = lut();
+  for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) {
+    const i = y * NX + x, p = ((NY - 1 - y) * NX + x) * 4;
+    let wv = 0;
+    if (nstep && x > 0 && x < NX - 1 && !SOLID[i]) { const yu = y + 1 < NY ? y + 1 : 0, yd = y > 0 ? y - 1 : NY - 1; wv = (UY[i + 1] - UY[i - 1] - UX[yu * NX + x] + UX[yd * NX + x]) / 2; }
+    const col = L_[Math.max(0, Math.min(200, Math.round(100 + 100 * wv / vmax)))];
+    img.data[p] = col[0]; img.data[p + 1] = col[1]; img.data[p + 2] = col[2]; img.data[p + 3] = 255;
+  }
+  octx.putImageData(img, 0, 0);
+  PF.clear(); c.imageSmoothingEnabled = true; c.drawImage(off, x0, y0, w, h);
+  // the tower
+  c.fillStyle = L.col("ink2"); c.beginPath();
+  if (lbmShape === "circle") c.arc(x0 + CXL * sc, y0 + (NY - CYL) * sc, DL / 2 * sc, 0, 2 * Math.PI); else c.rect(x0 + (CXL - DL / 2) * sc, y0 + (NY - CYL - DL / 2) * sc, DL * sc, DL * sc);
+  c.fill();
+  c.strokeStyle = L.col("ink"); c.fillStyle = L.col("ink"); c.lineWidth = 2; const ay = y0 + h * 0.15; c.beginPath(); c.moveTo(x0 + 8, ay); c.lineTo(x0 + 40, ay); c.stroke(); c.beginPath(); c.moveTo(x0 + 46, ay); c.lineTo(x0 + 38, ay - 4); c.lineTo(x0 + 38, ay + 4); c.closePath(); c.fill();
+  PF.text("wind", x0 + 8, ay - 8, { px: true, size: 10.5, color: L.col("ink"), align: "left" });
+  PF.text(nstep ? "simulated flow in plan, Re = 120, step " + nstep : "press ▶ to start the flow", 8, 12, { px: true, size: 10.5, color: L.col("ink2"), align: "left" });
+}
+// ---- part 2: wake-oscillator model of the building's across-wind sway (Facchinetti et al. 2004) ----
+const MU = 160, EPS = 0.3, AQ = 12, CL0 = 0.3, CDR = 2.0;
+const sweepCache = {};
+function sweep(shape, zeta) {   // steady amplitude (y/b) and response frequency (/ f_n) against reduced velocity Ur = U / (f_n b), wind rising
+  const key = shape + zeta; if (sweepCache[key]) return sweepCache[key];
+  const St = ST[shape], M = CL0 / (16 * Math.PI ** 2 * St ** 2 * MU), gam = CDR / (4 * Math.PI * St);
+  const urs = []; for (let r = 0.4; r < 0.85; r += 0.05) urs.push(r / St); for (let r = 0.85; r < 1.4; r += 0.0125) urs.push(r / St); for (let r = 1.4; r <= 4.01; r += 0.1) urs.push(r / St);
+  let s = [0, 0, 0.1, 0]; const out = [];
+  for (const Ur of urs) {
+    const d = 1 / (St * Ur), cy = 2 * zeta * d + gam / MU, dt = 0.08, n = Math.round(110 * 2 * Math.PI / dt), keep = Math.round(20 * 2 * Math.PI / dt);
+    const fx = (y, v, q, w) => { const acc = -cy * v - d * d * y + M * q; return [v, acc, w, -EPS * (q * q - 1) * w - q + AQ * acc]; };
+    let ymax = 0, zc = 0, t0 = 0, t1 = 0;
+    for (let i = 0; i < n; i++) {
+      const [y, v, q, w] = s, k1 = fx(y, v, q, w), k2 = fx(y + dt / 2 * k1[0], v + dt / 2 * k1[1], q + dt / 2 * k1[2], w + dt / 2 * k1[3]),
+        k3 = fx(y + dt / 2 * k2[0], v + dt / 2 * k2[1], q + dt / 2 * k2[2], w + dt / 2 * k2[3]), k4 = fx(y + dt * k3[0], v + dt * k3[1], q + dt * k3[2], w + dt * k3[3]);
+      const ns = [0, 1, 2, 3].map((j) => s[j] + dt / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
+      if (i > n - keep) { ymax = Math.max(ymax, Math.abs(ns[0])); if (s[0] < 0 && ns[0] >= 0) { if (!zc) t0 = i; t1 = i; zc++; } }
+      s = ns;
+    }
+    const fw = zc > 1 ? 2 * Math.PI * (zc - 1) / ((t1 - t0) * dt) : NaN;   // response frequency in units of the still-tower shedding frequency
+    out.push({ Ur, y: ymax, fr: fw / d });                     // fr: response frequency / f_n
+  }
+  return (sweepCache[key] = out);
+}
+const atUr = (sw, Ur) => { if (Ur <= sw[0].Ur) return sw[0]; for (let i = 1; i < sw.length; i++) if (sw[i].Ur >= Ur) { const a = sw[i - 1], c = sw[i], t = (Ur - a.Ur) / (c.Ur - a.Ur); return { Ur, y: a.y + (c.y - a.y) * t, fr: a.fr + (c.fr - a.fr) * t }; } return sw[sw.length - 1]; };
+function state() {
+  const shape = ui.v.shape, St = ST[shape], U = ui.v.U, b = ui.v.b, fn = ui.v.fn, sw = sweep(shape, ui.v.zeta / 100);
+  const fs = St * U / b, vcrit = fn * b / St, here = atUr(sw, U / (fn * b));
+  return { shape, St, U, b, fn, sw, fs, vcrit, here, Ur: U / (fn * b) };
+}
+function draw() {
+  drawFlow();
+  const S = state(), Umax = 40;
+  // frequencies
+  const fmax = Math.max(0.3, Math.ceil(S.fn * 2.2 * 20) / 20);
+  PQ.setLimits([0, Umax], [0, fmax]);
+  PQ.clear().axes({ xlabel: "wind speed (m/s)", ylabel: "frequency (Hz)" });
+  const lock = S.sw.filter((p) => Math.abs(p.fr - 1) < 0.03 && p.y > 0.01 && p.Ur * S.fn * S.b <= Umax);
+  if (lock.length) { const ua = lock[0].Ur * S.fn * S.b, ub = lock[lock.length - 1].Ur * S.fn * S.b; PQ.rect(ua, 0, ub, fmax, { color: L.col("s4"), alpha: 0.15 }); }
+  PQ.fn((u) => S.St * u / S.b, { from: 0, to: Umax, color: L.col("s1"), width: 2.2 });
+  PQ.hline(S.fn, { color: L.col("s2"), width: 2, dash: [6, 4] });
+  PQ.points(S.sw.filter((p) => p.Ur * S.fn * S.b <= Umax && isFinite(p.fr)).map((p) => [p.Ur * S.fn * S.b, p.fr * S.fn]), { r: 2.5, color: L.col("s7"), ring: false });
+  PQ.vline(S.vcrit, { color: L.col("ink2"), dash: [2, 3], width: 1 });
+  if (S.vcrit < Umax) PQ.text("v_crit " + S.vcrit.toFixed(1) + " m/s", S.vcrit, fmax, { dy: 12, dx: 4, align: "left", size: 10.5, color: L.col("ink2") });
+  PQ.dot(S.U, S.fs, { r: 5.5, color: L.col("s1") });
+  // amplitude
+  const pts = S.sw.filter((p) => p.Ur * S.fn * S.b <= Umax), ytop = Math.max(2, Math.ceil(Math.max(...pts.map((p) => 100 * p.y), 1) * 1.15));
+  PY.setLimits([0, Umax], [0, ytop]);
+  PY.clear().axes({ xlabel: "wind speed (m/s)", ylabel: "sway (% of width)" });
+  if (lock.length) PY.rect(lock[0].Ur * S.fn * S.b, 0, lock[lock.length - 1].Ur * S.fn * S.b, ytop, { color: L.col("s4"), alpha: 0.15 });
+  PY.line(pts.map((p) => p.Ur * S.fn * S.b), pts.map((p) => 100 * p.y), { color: L.col("s8"), width: 2.2 });
+  PY.dot(S.U, 100 * S.here.y, { r: 5.5, color: L.col("ink") });
+  const need = S.vcrit <= 1.25 * S.U;
+  L.readout("#ro", {
+    "shedding frequency f_s = St U / b": S.fs.toFixed(3) + " Hz (building " + S.fn.toFixed(2) + " Hz)",
+    "critical wind speed v_crit": S.vcrit.toFixed(1) + " m/s",
+    "sway across the wind (model)": L.fmt(100 * S.here.y, 1) + " % of the width = " + L.fmt(S.here.y * S.b, 2) + " m",
+    "EN 1991-1-4 E.1.2 at this wind": need ? "v_crit ≤ 1.25 U: check vortex shedding" : "v_crit > 1.25 U: no check needed",
+    "St measured in the simulation": isFinite(stSim) ? stSim.toFixed(3) + " (" + lbmShape + ", Re = 120)" : "– (run the flow)",
+  });
+}
+PF.ondraw = draw; PQ.ondraw = draw; PY.ondraw = draw;
+L.legend("#leg", [{ label: "vortices turning one way", color: L.rgbStr(L.div(-0.8)), kind: "box" }, { label: "the other way", color: L.rgbStr(L.div(0.8)), kind: "box" }, { label: "tower (plan)", color: L.col("ink2"), kind: "box" }]);
+L.legend("#leg2", [{ label: "shedding frequency of a still tower", color: L.col("s1"), kind: "line" }, { label: "building's natural frequency", color: L.col("s2"), kind: "dash" }, { label: "sway frequency (model)", color: L.col("s7"), kind: "dot" }, { label: "lock-in band", color: L.col("s4"), kind: "box" }]);
+L.legend("#leg3", [{ label: "steady sway amplitude (wind rising)", color: L.col("s8"), kind: "line" }, { label: "this wind speed", color: L.col("ink"), kind: "dot" }]);
+const loop = L.loop(() => { const n = Math.max(2, Math.min(10, Math.round(10 * ui.v.U / 30))); for (let k = 0; k < n; k++) lbmStep(); draw(); });
+L.playButton(ui.els.play, loop, ["▶ Run the flow", "⏸ Pause"]);
+function init() { lbmInit(ui.v.shape); }
+
+// ---- mechanism flow: a sketch of the vortex street and the lock-in, with the start values ----
+(() => {
+  const St = 0.12, b = 20, fn = 0.12, U = 15, fs = St * U / b, vcrit = fn * b / St, sw = sweep("square", 0.01);
+  const lockPts = sw.filter((p) => Math.abs(p.fr - 1) < 0.03 && p.y > 0.01), uA = lockPts[0].Ur * fn * b, uB = lockPts[lockPts.length - 1].Ur * fn * b, ypk = Math.max(...sw.map((p) => p.y));
+  // a Kármán street: vortices shed alternately, drifting at 0.85 U; spacing a, rows h = 0.281 a apart (von Kármán's stable ratio)
+  const street = (g, ph, o = {}) => {
+    const cx = g.W * 0.18, cy = g.H * 0.45, R = Math.min(g.W, g.H) * 0.06, a = R * 5.2, hh = 0.281 * a;
+    g.ctx.save(); g.ctx.fillStyle = g.c("ink2"); g.ctx.fillRect(cx - R + (o.sway || 0) * 0, cy - R + (o.y || 0), 2 * R, 2 * R); g.ctx.restore();
+    for (let k = 0; k < 8; k++) { const s = (ph + k * 0.5), x = cx + R + s * a, up = k % 2 === 0, y = cy + (o.y || 0) * 0 + (up ? -hh : hh) * Math.min(1, s * 0.8);
+      if (x > (o.maxX || g.W - 20) || s < 0) continue; const al = Math.max(0.15, 1 - s / 4.5) * (o.vAlpha ?? 1);
+      g.ctx.save(); g.ctx.globalAlpha = al; g.ring(x, y, R * 0.55, { tone: up ? "s1" : "s8", lw: 3 }); g.ctx.restore(); g.dot(x, y, R * 0.3, { tone: up ? "s1" : "s8", alpha: al * 0.5 }); }
+    g.arrow(20, cy - 3 * R, cx - 2 * R, cy - 3 * R, { color: "ink2", lw: 2 }); g.text(20, cy - 3 * R - 10, "wind " + U + " m/s", { size: 11, color: "ink2", align: "left" });
+    return { cx, cy, R };
+  };
+  const chart = (g, p, showLock) => { const x0 = g.W * 0.58, x1 = g.W - 16, y0 = g.H * 0.12, y1 = g.H * 0.82, Um = 40, ym = Math.ceil(100 * ypk * 1.15), X = (u) => x0 + (x1 - x0) * u / Um, Y = (v) => y1 - (y1 - y0) * v / ym;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.text((x0 + x1) / 2, y1 + 14, "wind speed (0 to 40 m/s)", { size: 10.5, align: "center", color: "ink2" });
+    g.text(x0 + 4, y0 - 6, "sway (% of width)", { size: 10.5, color: "ink2" });
+    if (showLock) { g.ctx.save(); g.ctx.globalAlpha = 0.18; g.ctx.fillStyle = g.c("s4"); g.ctx.fillRect(X(uA), y0, X(uB) - X(uA), y1 - y0); g.ctx.restore(); }
+    const pts = sw.filter((q) => q.Ur * fn * b <= Um), n = Math.max(2, Math.round(pts.length * p));
+    g.line(pts.slice(0, n).map((q) => [X(q.Ur * fn * b), Y(100 * q.y)]), { color: "s8", lw: 2.2 }); };
+  const steps = [
+    { how: 0, title: "The flow separates", dur: 4,
+      text: "Wind at " + U + " m/s meets a square tower 20 m wide. It cannot turn round the sharp back corners: the flow separates at the sides and the two shear layers start to roll up.",
+      draw(g, p) { street(g, -0.6 + 0.6 * p, { vAlpha: g.seg(p, 0.3, 1) }); } },
+    { how: 1, title: "A street of vortices", dur: 5,
+      text: "The vortices peel off alternately, one turning each way, and drift downwind in two staggered rows: the Kármán vortex street.",
+      draw(g, p) { street(g, (p * 2) % 1); } },
+    { how: 2, title: "An alternating sideways push", dur: 5,
+      text: "Each vortex leaving one side lowers the pressure there, so the tower is pulled sideways, first one way, then the other: at $f_s = St\\,U/b = 0.12 \\times 15 / 20 = " + fs.toFixed(3) + "$ Hz, one full cycle every " + (1 / fs).toFixed(0) + " s.",
+      draw(g, p) { const ph = (p * 2) % 1, o = street(g, ph), dir = Math.sin(2 * Math.PI * (p * 2)) > 0 ? -1 : 1;
+        g.arrow(o.cx, o.cy, o.cx, o.cy + dir * o.R * 2.6, { color: "s7", lw: 3 }); g.chip(o.cx, g.H - 24, "across-wind force", { tone: "s7" }); } },
+    { how: 3, title: "Resonance and lock-in", dur: 5.5,
+      text: "With a natural frequency of 0.12 Hz, the tower resonates at $v_{crit} = f_n b / St = " + vcrit.toFixed(0) + "$ m/s. In the model its sway then jumps to about " + (100 * ypk).toFixed(0) + " % of the width, and stays locked to 0.12 Hz from about " + uA.toFixed(0) + " to " + uB.toFixed(0) + " m/s.",
+      draw(g, p) { street(g, (p * 2) % 1, { vAlpha: 0.5, maxX: g.W * 0.54 }); chart(g, g.seg(p, 0, 0.8), p > 0.6); } },
+    { how: 4, title: "Mass, damping and shape", dur: 5,
+      text: "With 3 % damping instead of 1 %, the model's peak sway falls to about " + (100 * Math.max(...sweep("square", 0.03).map((q) => q.y))).toFixed(0) + " % of the width. Designers add damping, change the shape along the height, or stiffen the tower so that v_crit is above the site's strong winds.",
+      draw(g, p) { street(g, (p * 2) % 1, { vAlpha: 0.4, maxX: g.W * 0.54 }); chart(g, 1, true); const s3 = sweep("square", 0.03), x0 = g.W * 0.58, x1 = g.W - 16, y0 = g.H * 0.12, y1 = g.H * 0.82, ym = Math.ceil(100 * ypk * 1.15);
+        const n = Math.max(2, Math.round(s3.length * g.seg(p, 0.2, 0.9))); g.line(s3.filter((q) => q.Ur * fn * b <= 40).slice(0, n).map((q) => [x0 + (x1 - x0) * q.Ur * fn * b / 40, y1 - (y1 - y0) * 100 * q.y / ym]), { color: "s3", lw: 2.2 });
+        g.chip(x1 - 40, y0 + 14, "3 % damping", { tone: "s3", alpha: g.seg(p, 0.5, 0.9) }); } },
+  ];
+  L.flow({ title: "Watch the vortices push the tower", steps, height: (w) => Math.max(300, Math.min(380, w * 0.56)) });
+})();
+init(); draw();
+</script>
+</body></html>

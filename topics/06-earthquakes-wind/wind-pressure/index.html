@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind pressure, height &amp; suction</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="wind-pressure">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Hold your hand out of a car window: tilt it and the air pushes it up or down, and twice the speed pushes four times as hard. Wind on a building works the same way, with three twists. First, the ground slows the wind down: near the ground, trees and houses brake it, so it blows harder the higher you go, and harder over open sea than over a city. Second, the wind cannot follow the sharp edges of a building: it stops against the windward wall and pushes, but it shoots off the eaves and corners and leaves a region of low pressure behind, so the roof, the side walls and the back wall are sucked outwards. On a light roof that suction can be stronger than the roof's weight, which is why storms lift roofs off rather than push buildings over. Third, the air inside the building pushes too, and an open door on the windward side turns the whole house into a balloon pressing up on the roof.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Friction with the ground slows the wind near it: the mean wind speed grows with height, roughly with the logarithm of the height, more slowly over rough ground (towns, forests) than over smooth ground (sea, open fields).</li>
+    <li>Gusts ride on top of the mean wind; codes combine the two into a peak velocity pressure, the mean pressure $\tfrac12\rho v_m^2$ raised by the turbulence of the site.</li>
+    <li>On the windward wall the wind is brought to a stop and pushes with about 0.7 to 0.8 times that pressure (a pressure coefficient $c_{pe} \approx +0.8$).</li>
+    <li>At the eaves, the ridge and the corners the flow separates and leaves suction: on the roof, the side walls and the leeward wall the coefficients are negative, strongest near edges and corners.</li>
+    <li>The air inside the building adds an internal pressure ($c_{pi}$), small for a closed building but large if a big opening on the windward side lets the wind in.</li>
+    <li>The net upward pull on the roof, outside suction plus inside pressure, is compared with the roof's weight; when it is larger, the roof must be tied down all the way to the foundations.</li>
+  </ol>
+</div>
+<h2>From "no understood rule" to the boundary-layer wind tunnel</h2>
+<p>When the Tay Bridge in Scotland blew down with a train on it in December 1879, the court of inquiry found that there was no Board of Trade requirement for wind pressure and no understood rule in the engineering profession; designers had guessed. Over the following century engineers learned that wind is a boundary layer: a flow slowed near the ground by its roughness, turbulent, with gusts that last seconds. In 1958 the Danish engineer Martin Jensen showed that wind-tunnel tests on buildings only give the right pressures if the model sits in a scaled version of that rough, turbulent boundary layer, and from the 1960s Alan Davenport in Canada built the statistical methods and the boundary-layer wind tunnels that modern codes rest on. The European code EN 1991-1-4 (Eurocode 1, wind actions) follows the chain on this page: a basic wind speed for the site, a profile with height for the terrain, a peak velocity pressure, and pressure coefficients for each face; the American ASCE 7 uses the same chain with different numbers.</p>
+$$ v_m(z) = k_r \ln\!\frac{z}{z_0}\; v_b, \qquad k_r = 0.19 \left(\frac{z_0}{0.05\ \text{m}}\right)^{0.07} $$
+<span class="fx"><b>In words:</b> the mean wind speed at height $z$ is the basic wind speed of the region (a 10-minute mean at 10 m over open country) scaled by a logarithmic profile. The roughness length $z_0$ describes the ground: 0.003 m for sea, 0.05 m for open country with low vegetation, 0.3 m for suburbs and forest, 1.0 m for city centres (EN 1991-1-4, Table 4.1). Rougher ground slows the wind more near the ground, and below a minimum height (2 m in open country, 10 m in a city) the code keeps the speed constant. This is the code's recommended profile for flat terrain; hills, cliffs and neighbouring buildings change it.<span class="sym">$v_m$ — mean wind speed (m/s); $z$ — height above ground (m); $z_0$ — roughness length of the terrain (m); $k_r$ — terrain factor; $v_b$ — basic wind speed (m/s), set by the national annex, roughly 20 to 30 m/s in much of Europe</span></span>
+$$ q_p(z) = \left[1 + 7\, I_v(z)\right]\tfrac12 \rho\, v_m^2(z), \qquad I_v(z) = \frac{1}{\ln(z/z_0)} $$
+<span class="fx"><b>In words:</b> air of density 1.25 kg/m³ moving at speed $v$ carries a velocity pressure $\tfrac12\rho v^2$: about 0.48 kPa at 100 km/h (27.8 m/s), and four times that at twice the speed. The turbulence intensity $I_v$, the size of the gusts relative to the mean, is larger near rough ground; the factor $1 + 7 I_v$ turns the mean pressure into the peak pressure of the gusts (the 7 comes from a peak factor of 3.5 in the code). Over open country at 10 m it multiplies the mean pressure by 2.3.<span class="sym">$q_p$ — peak velocity pressure (Pa); $I_v$ — turbulence intensity (no unit); $\rho$ — air density, 1.25 kg/m³ recommended</span></span>
+$$ w = q_p(z_e)\,\left(c_{pe} - c_{pi}\right) $$
+<span class="fx"><b>In words:</b> the net wind pressure on a wall or roof is the peak velocity pressure at the reference height times the difference of the outside and inside pressure coefficients; positive pushes the surface inwards, negative pulls it out. The coefficients are design-code values measured in wind tunnels: on the windward wall $c_{pe}$ = +0.7 to +0.8, on the leeward wall −0.3 to −0.7, on the side walls −0.5 to −1.2 (EN 1991-1-4, Table 7.1). On a duopitch roof they depend on the pitch (Table 7.4a): at 5° the windward edge strip has −1.2 and the corners −1.7, while above about 30° the windward slope is pushed down instead of being lifted. For a closed building the code takes $c_{pi}$ as the more onerous of +0.2 and −0.3; with a dominant opening, at least three times the area of the other openings, $c_{pi}$ is 0.9 times the outside coefficient at that opening.<span class="sym">$w$ — net wind pressure on the surface (Pa, positive towards the surface); $z_e$ — reference height (m), here the ridge; $c_{pe}$ — external pressure coefficient of the zone; $c_{pi}$ — internal pressure coefficient</span></span>
+<div class="callout"><b>Pitfalls</b>Suction is not small: on most roofs the net force is upwards, and the strongest suction acts on the edges and corners, which is where roofs start to peel. Coefficients for small areas, such as one sheet or one fixing (the code's $c_{pe,1}$), are more severe still: down to −2.5 at the corners of a low-pitched roof. A roof that is heavy enough on average can still lose its edge sheets. Wind speed is not the same everywhere: hills, cliff tops, gaps between tall buildings and the open side of a coast all speed it up. And the strength of the load path matters as much as the cladding: the tie-down of the roof to the wall plate, of the wall to the foundation, and the windows and doors that keep the inside closed.</div>
+<div class="callout safety"><b>Safety first</b>In a storm, keep away from the windward side of loose roofs, sheds, fences and scaffolding, and close windows and doors on the windward side so that the inside does not pressurise. Checking or strengthening how a roof is tied down is work for a builder or structural engineer, done to the local code.</div>
+<p><b>About the model.</b> The lab uses the recommended procedure of EN 1991-1-4 in simplified form: flat terrain (orography factor 1), no neighbouring buildings, the recommended air density, turbulence factor and peak factor, and the recommended coefficients $c_{pe,10}$ of Tables 7.1 and 7.4a, interpolated linearly in the roof pitch and in the height-to-depth ratio; national annexes may change any of these. The building is a duopitch shed 12 m deep and 24 m wide with the wind blowing straight at its long side. The reference height is taken as the ridge height for every face, the side walls (zones A to C) and the roof's corner zones F are only listed in the readout, and the zones of the section are those through the middle of the building. There are no safety factors: real roofs are designed by an engineer to the local code, with the national annex's values and partial factors.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values (basic wind speed 27 m/s, open country, eaves 4 m, pitch 15°, closed building, roof weight 0.50 kN/m²): the peak velocity pressure at the 5.6 m ridge is 0.91 kPa, and the net uplift averages 0.59 kPa, more than the roof's weight, so the roof must be held down. At the corners (zone F) the uplift is 1.00 kPa.</li>
+  <li>Switch the terrain to "sea or coast" and then to "city centre" at the same basic wind speed: the peak velocity pressure at the ridge goes from 1.22 kPa to 0.54 kPa, and the uplift from 0.79 to 0.35 kPa. Rough ground slows the wind near it.</li>
+  <li>Back in open country, raise the pitch to 30°: the windward slope's suction falls to −0.5 and −0.2, but the uplift is still 0.54 kPa. Choose the "pressure set": the windward slope is now pushed down (+0.7 and +0.4) and the roof as a whole is pressed down slightly (−0.04 kPa). The code makes the designer check both.</li>
+  <li>At 15° again, choose "big opening on the windward side": the inside is pressurised with $c_{pi}$ = 0.9 × 0.73 = +0.66, and the average uplift jumps to 1.01 kPa, twice the roof's weight. This is why roofs often go after a door or window fails.</li>
+</ul></div>
+<div class="refs">References: EN 1991-1-4:2005+A1:2010 "Eurocode 1: Actions on structures, Part 1-4: General actions, Wind actions" (CEN, 2010), sections 4.3–4.5, 5.2 and 7.2 with Tables 4.1, 7.1 and 7.4a; ASCE/SEI 7-16 "Minimum Design Loads and Associated Criteria for Buildings and Other Structures" (ASCE, 2017), chapters 26–30; N. J. Cook, "The Designer's Guide to Wind Loading of Building Structures" (Butterworths, 1985–1990); E. Simiu and D. H. Yeo, "Wind Effects on Structures" (Wiley, 4th ed. 2019); M. Jensen, "The model-law for phenomena in natural wind", Ingeniøren 2 (1958); Court of Inquiry, "Report upon the Circumstances Attending the Fall of a Portion of the Tay Bridge" (1880).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas><div id="leg2"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- EN 1991-1-4 recommended procedure, simplified: profile, peak velocity pressure, cpe for walls (Table 7.1) and duopitch roofs (Table 7.4a, θ = 0°) ----
+const RHO = 1.25, DEP = 12, WID = 24;   // air density (kg/m³), building depth along the wind and width across it (m)
+const TERR = { "0": { z0: 0.003, zmin: 1, name: "0: sea or coast" }, "I": { z0: 0.01, zmin: 1, name: "I: lakes, flat open land" }, "II": { z0: 0.05, zmin: 2, name: "II: open country, low vegetation" },
+  "III": { z0: 0.3, zmin: 5, name: "III: suburbs, villages, forest" }, "IV": { z0: 1.0, zmin: 10, name: "IV: city centre" } };
+// Table 7.4a, duopitch, θ = 0°, c_pe,10 for zones [F, G, H, I, J]: the suction set and the pressure set (0.0 entries are given for interpolation)
+const ROOF = [[5, [-1.7, -1.2, -0.6, -0.6, -0.6], [0.0, 0.0, 0.0, -0.6, 0.2]], [15, [-0.9, -0.8, -0.3, -0.4, -1.0], [0.2, 0.2, 0.2, 0.0, 0.0]],
+  [30, [-0.5, -0.5, -0.2, -0.4, -0.5], [0.7, 0.7, 0.4, 0.0, 0.0]], [45, [0.0, 0.0, 0.0, -0.2, -0.3], [0.7, 0.7, 0.6, 0.0, 0.0]], [60, [0.7, 0.7, 0.7, -0.2, -0.3], [0.7, 0.7, 0.7, -0.2, -0.3]]];
+// Table 7.1, vertical walls, c_pe,10 by h/d: zones A, B, C (side walls), D (windward), E (leeward)
+const WALL = [[0.25, [-1.2, -0.8, -0.5, 0.7, -0.3]], [1, [-1.2, -0.8, -0.5, 0.8, -0.5]], [5, [-1.2, -0.8, -0.5, 0.8, -0.7]]];
+const P1 = new L.Plot("#c", { height: 290, xlim: [0, 1], ylim: [0, 1], pad: { l: 4, r: 4, t: 4, b: 4 } });
+const P2 = new L.Plot("#c2", { height: 230, xlim: [0, 60], ylim: [0, 50], pad: { l: 46, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  vb: { label: "basic wind speed v_b", min: 18, max: 40, step: 1, value: 27, fmt: (v) => v + " m/s (" + Math.round(v * 3.6) + " km/h)" },
+  terr: { type: "select", label: "terrain category (EN 1991-1-4)", options: Object.fromEntries(Object.entries(TERR).map(([k, t]) => [k, t.name + ", z₀ = " + t.z0 + " m"])), value: "II" },
+  he: { label: "eaves height", min: 2.5, max: 20, step: 0.5, value: 4, fmt: (v) => v.toFixed(1) + " m" },
+  pitch: { label: "roof pitch", min: 5, max: 60, step: 1, value: 15, fmt: (v) => v + "°" },
+  gk: { label: "roof weight (per m² of plan)", min: 0.2, max: 1.5, step: 0.05, value: 0.5, fmt: (v) => v.toFixed(2) + " kN/m²" },
+  cpi: { type: "select", label: "inside the building", options: { p: "closed, c_pi = +0.2 (pushes out)", m: "closed, c_pi = −0.3 (sucks in)", dom: "big opening on the windward side" }, value: "p" },
+  set: { type: "select", label: "roof coefficients", options: { neg: "suction set (uplift case)", pos: "pressure set" }, value: "neg" },
+}, () => draw());
+const interp = (tab, x) => { if (x <= tab[0][0]) return tab[0].slice(1); const last = tab[tab.length - 1]; if (x >= last[0]) return last.slice(1);
+  let k = 0; while (tab[k + 1][0] < x) k++; const [x0, ...a] = tab[k], [x1, ...b] = tab[k + 1], t = (x - x0) / (x1 - x0); return a.map((arr, j) => arr.map((v, i) => v + (b[j][i] - v) * t)); };
+function profile(z, vb, t) { const zz = Math.max(z, t.zmin), kr = 0.19 * Math.pow(t.z0 / 0.05, 0.07), lnz = Math.log(zz / t.z0), vm = kr * lnz * vb, Iv = 1 / lnz;
+  return { vm, Iv, qp: (1 + 7 * Iv) * 0.5 * RHO * vm * vm, vpk: vm * Math.sqrt(1 + 7 * Iv) }; }
+function model() {
+  const vb = ui.v.vb, t = TERR[ui.v.terr], he = ui.v.he, a = ui.v.pitch, hr = he + DEP / 2 * Math.tan(a * Math.PI / 180);
+  const pr = profile(hr, vb, t), qp = pr.qp / 1000;   // kPa
+  const [wall] = interp(WALL, hr / DEP), [neg, pos] = interp(ROOF, a), roof = ui.v.set === "neg" ? neg : pos;
+  const cpi = ui.v.cpi === "p" ? 0.2 : ui.v.cpi === "m" ? -0.3 : 0.9 * wall[3];
+  const e = Math.min(WID, 2 * hr), strip = Math.min(e / 10, DEP / 2);
+  // plan widths of the zones through the middle: G, H on the windward slope; J, I on the leeward slope
+  const zones = [["G", roof[1], strip], ["H", roof[2], DEP / 2 - strip], ["J", roof[4], strip], ["I", roof[3], DEP / 2 - strip]];
+  const up = zones.reduce((s, [, c, w]) => s + (cpi - c) * qp * w, 0) / DEP;   // average net upward pressure on the plan (kPa)
+  const upF = (cpi - roof[0]) * qp;
+  return { vb, t, he, a, hr, pr, qp, wall, roof, cpi, e, strip, zones, up, upF, neg, pos };
+}
+function draw() {
+  const M = model(), c = P1.ctx, W = P1.W, H = P1.H;
+  P1.clear();
+  // section of the building, wind from the left
+  const sc = Math.min((W - 250) / DEP, (H - 90) / Math.max(M.hr, 8)), gx = 150, gy = H - 34, X = (x) => gx + x * sc, Y = (y) => gy - y * sc;
+  const tx = (s, x, y, o = {}) => P1.text(s, x, y, Object.assign({ px: true, size: 10.5, color: L.col("ink"), align: "center" }, o));
+  c.fillStyle = L.col("ink2"); c.globalAlpha = 0.3; c.fillRect(10, gy, W - 20, 6); c.globalAlpha = 1;
+  const pts = [[0, 0], [0, M.he], [DEP / 2, M.hr], [DEP, M.he], [DEP, 0]];
+  c.fillStyle = L.rgba(L.col("ink2"), 0.08); c.strokeStyle = L.col("ink"); c.lineWidth = 2; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y))); c.closePath(); c.fill(); c.stroke();
+  const pmax = Math.max(0.5, 1.8 * M.qp), alen = (p) => 46 * Math.min(1.6, Math.abs(p) / pmax * 1.8);
+  // arrows normal to a face: p > 0 pushes onto the face, p < 0 pulls away; n = outward normal
+  const faceArrows = (x0, y0, x1, y1, nx, ny, p, k) => { const col = L.col(p >= 0 ? "s1" : "s8"), len = alen(p);
+    for (let j = 0; j < k; j++) { const s = (j + 0.5) / k, px = X(x0 + (x1 - x0) * s), py = Y(y0 + (y1 - y0) * s), ox = nx, oy = -ny;
+      const [ax, ay, bx, by] = p >= 0 ? [px + ox * (len + 4), py + oy * (len + 4), px + ox * 4, py + oy * 4] : [px + ox * 4, py + oy * 4, px + ox * (len + 4), py + oy * (len + 4)];
+      if (len < 3) continue;
+      c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+      const ang = Math.atan2(by - ay, bx - ax); c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - 7 * Math.cos(ang - 0.4), by - 7 * Math.sin(ang - 0.4)); c.lineTo(bx - 7 * Math.cos(ang + 0.4), by - 7 * Math.sin(ang + 0.4)); c.closePath(); c.fill(); } };
+  const ar = M.a * Math.PI / 180, nW = [-Math.sin(ar), Math.cos(ar)], nL = [Math.sin(ar), Math.cos(ar)], ht = Math.tan(ar);
+  faceArrows(0, 0, 0, M.he, -1, 0, M.wall[3], 3);
+  faceArrows(DEP, 0, DEP, M.he, 1, 0, M.wall[4], 3);
+  const s = M.strip;
+  faceArrows(0, M.he, s, M.he + s * ht, nW[0], nW[1], M.roof[1], 1);
+  faceArrows(s, M.he + s * ht, DEP / 2, M.hr, nW[0], nW[1], M.roof[2], 2);
+  faceArrows(DEP / 2, M.hr, DEP / 2 + s, M.hr - s * ht, nL[0], nL[1], M.roof[4], 1);
+  faceArrows(DEP / 2 + s, M.hr - s * ht, DEP, M.he, nL[0], nL[1], M.roof[3], 2);
+  // zone labels
+  const lab = (zone, cp, x, y, dx, dy) => tx(zone + " " + (cp >= 0 ? "+" : "−") + Math.abs(cp).toFixed(2), X(x) + dx, Y(y) + dy, { size: 10.5, weight: 700, color: L.col(cp >= 0 ? "s1" : "s8") });
+  lab("D", M.wall[3], 0, M.he * 0.5, -66, -16); lab("E", M.wall[4], DEP, M.he * 0.5, 66, -16);
+  const mid = (x) => (x <= DEP / 2 ? M.he + x * ht : M.he + (DEP - x) * ht);
+  [["G", M.roof[1], s / 2], ["H", M.roof[2], (s + DEP / 2) / 2], ["J", M.roof[4], DEP / 2 + s / 2], ["I", M.roof[3], DEP / 2 + (s + DEP / 2) / 2]].forEach(([z, cp, x]) => lab(z, cp, x, mid(x), x < DEP / 2 ? -8 : 8, -60));
+  // internal pressure
+  const ip = M.cpi, icol = L.col("s7"), cx = X(DEP / 2), cy = Y(M.he * 0.5), il = 16 * Math.min(2.5, Math.abs(ip) / 0.3);
+  c.strokeStyle = icol; c.fillStyle = icol; c.lineWidth = 2;
+  [[0, -1], [1, 0], [-1, 0]].forEach(([dx, dy]) => { const a0 = ip >= 0 ? 6 : 6 + il, a1 = ip >= 0 ? 6 + il : 6; const x0 = cx + dx * a0, y0 = cy + dy * a0, x1 = cx + dx * a1, y1 = cy + dy * a1;
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); const ang = Math.atan2(y1 - y0, x1 - x0); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - 6 * Math.cos(ang - 0.45), y1 - 6 * Math.sin(ang - 0.45)); c.lineTo(x1 - 6 * Math.cos(ang + 0.45), y1 - 6 * Math.sin(ang + 0.45)); c.closePath(); c.fill(); });
+  tx("inside c_pi " + (ip >= 0 ? "+" : "−") + Math.abs(ip).toFixed(2), cx, cy + 30, { color: icol, weight: 700 });
+  // wind arrows on the left
+  for (let k = 0; k < 4; k++) { const y = Y(Math.max(M.hr, 4) * (0.15 + 0.25 * k)), l = 10 + 14 * Math.log(1 + 6 * (0.15 + 0.25 * k)); c.strokeStyle = L.col("ink2"); c.lineWidth = 1.6; c.beginPath(); c.moveTo(14, y); c.lineTo(14 + l, y); c.stroke(); c.beginPath(); c.moveTo(14 + l + 6, y); c.lineTo(14 + l, y - 4); c.lineTo(14 + l, y + 4); c.closePath(); c.fillStyle = L.col("ink2"); c.fill(); }
+  tx("wind", 26, Y(Math.max(M.hr, 4) * 0.95) - 6, { color: L.col("ink2") });
+  tx("ridge " + M.hr.toFixed(1) + " m", X(DEP / 2), Y(M.hr) - 74, { color: L.col("ink2") });
+  // uplift vs weight bar
+  const bx = W - 46, bt = 24, bh = H - 80, top = Math.max(1, Math.ceil(Math.max(M.up, ui.v.gk, 0) * 1.2 * 4) / 4), Yb = (v) => bt + bh - bh * v / top;
+  tx("kN/m²", bx, bt - 8, { color: L.col("ink2") });
+  c.fillStyle = L.col("s8"); c.globalAlpha = 0.8; c.fillRect(bx - 18, Yb(Math.max(0, M.up)), 14, bt + bh - Yb(Math.max(0, M.up))); c.globalAlpha = 1;
+  c.fillStyle = L.col("s3"); c.globalAlpha = 0.8; c.fillRect(bx + 2, Yb(ui.v.gk), 14, bt + bh - Yb(ui.v.gk)); c.globalAlpha = 1;
+  tx(M.up.toFixed(2), bx - 11, Yb(Math.max(0, M.up)) - 7, { size: 10.5, color: L.col("s8"), weight: 700 }); tx(ui.v.gk.toFixed(2), bx + 9, Yb(ui.v.gk) - 7, { size: 10.5, color: L.col("s3"), weight: 700 });
+  tx("uplift", bx - 11, bt + bh + 12, { size: 10.5, color: L.col("ink2") }); tx("weight", bx + 11, bt + bh + 24, { size: 10.5, color: L.col("ink2") });
+  // wind profile
+  const zmax = Math.max(30, Math.ceil(M.hr * 1.6 / 10) * 10), zs = L.linspace(0.5, zmax, 200), vmax = Math.ceil(profile(zmax, M.vb, TERR["0"]).vpk / 10) * 10 + 5;
+  P2.setLimits([0, vmax], [0, zmax]);
+  P2.clear().axes({ xlabel: "wind speed (m/s)", ylabel: "height (m)" });
+  P2.line(zs.map((z) => profile(z, M.vb, TERR.II).vm), zs, { color: L.col("ink2"), width: 1.3, dash: [5, 4] });
+  P2.line(zs.map((z) => profile(z, M.vb, M.t).vpk), zs, { color: L.col("s2"), width: 1.8, dash: [2, 3] });
+  P2.line(zs.map((z) => profile(z, M.vb, M.t).vm), zs, { color: L.col("s1"), width: 2.5 });
+  P2.hline(M.hr, { color: L.col("ink"), width: 1, dash: [3, 3] });
+  P2.text("ridge", vmax * 0.02, M.hr, { dy: -6, align: "left", size: 10.5, color: L.col("ink") });
+  P2.dot(M.pr.vm, M.hr, { r: 4.5, color: L.col("s1") }); P2.dot(M.pr.vpk, M.hr, { r: 4.5, color: L.col("s2") });
+  const verdict = M.up > ui.v.gk ? "uplift exceeds the weight by " + (M.up - ui.v.gk).toFixed(2) + " kN/m²: the roof must be tied down" : M.up > 0 ? "weight holds it down, with " + (ui.v.gk - M.up).toFixed(2) + " kN/m² to spare (no safety factors)" : "the wind pushes the roof down";
+  L.readout("#ro", {
+    "mean wind at the ridge": M.pr.vm.toFixed(1) + " m/s (gusts " + M.pr.vpk.toFixed(1) + " m/s)",
+    "peak velocity pressure q_p": M.qp.toFixed(2) + " kPa (" + (M.qp * 20.885).toFixed(0) + " psf)",
+    "average net uplift on the roof": M.up.toFixed(2) + " kPa",
+    "roof against the wind": verdict,
+    "corner zone F, side walls A / B / C": "F " + M.roof[0].toFixed(2) + " (uplift " + M.upF.toFixed(2) + " kPa); walls " + M.wall.slice(0, 3).map((v) => v.toFixed(1)).join(" / "),
+  });
+}
+P1.ondraw = draw; P2.ondraw = draw;
+L.legend("#leg", [{ label: "pressure (pushes on the face)", color: L.col("s1"), kind: "line" }, { label: "suction (pulls the face out)", color: L.col("s8"), kind: "line" }, { label: "internal pressure", color: L.col("s7"), kind: "line" }, { label: "roof weight", color: L.col("s3"), kind: "box" }]);
+L.legend("#leg2", [{ label: "mean wind, this terrain", color: L.col("s1"), kind: "line" }, { label: "gust (peak) speed", color: L.col("s2"), kind: "dash" }, { label: "mean wind, open country", color: L.col("ink2"), kind: "dash" }]);
+function init() {}
+
+// ---- mechanism flow: the start values, from wind speed to uplift ----
+(() => {
+  const vb = 27, t2 = TERR.II, t4 = TERR.IV, t0 = TERR["0"], he = 4, a = 15, hr = he + DEP / 2 * Math.tan(a * Math.PI / 180);
+  const p = profile(hr, vb, t2), qm = 0.5 * RHO * p.vm * p.vm / 1000, qp = p.qp / 1000;
+  const [wall] = interp(WALL, hr / DEP), [neg] = interp(ROOF, a), strip = Math.min(2 * hr, WID) / 10;
+  const zones = [["G", neg[1], strip], ["H", neg[2], DEP / 2 - strip], ["J", neg[4], strip], ["I", neg[3], DEP / 2 - strip]];
+  const upOf = (cpi) => zones.reduce((s, [, c, w]) => s + (cpi - c) * qp * w, 0) / DEP, up = upOf(0.2), upD = upOf(0.9 * wall[3]);
+  const house = (g, o = {}) => {   // a small section of the shed in the flow
+    const sc = Math.min(g.W * 0.32 / DEP, g.H * 0.55 / hr), gx = g.W * 0.45, gy = g.H - 40, X = (x) => gx + x * sc, Y = (y) => gy - y * sc;
+    g.line([[g.W * 0.3, gy], [g.W - 20, gy]], { color: "ink2", lw: 5 });
+    g.line([[X(0), Y(0)], [X(0), Y(he)], [X(DEP / 2), Y(hr)], [X(DEP), Y(he)], [X(DEP), Y(0)]], { color: "ink", lw: 2, close: true, fill: g.a("ink2", 0.08) });
+    return { X, Y, sc };
+  };
+  const prof = (g, p, terr, tone, show) => { const x0 = 30, x1 = g.W * 0.36, y0 = 30, y1 = g.H - 40, zmax = 30, vmx = 45;
+    g.line([[x0, y0], [x0, y1], [x1, y1]], { color: "axis", lw: 1 }); g.text(x1, y1 + 14, "speed", { size: 10.5, align: "right", color: "ink2" }); g.text(x0 + 4, y0 - 6, "height 30 m", { size: 10.5, color: "ink2" });
+    terr.forEach(([t, tn, lb], j) => { const zs = L.linspace(0.5, zmax, 60), n = Math.max(2, Math.round(60 * (j === 0 ? show : 1)));
+      g.line(zs.slice(0, n).map((z) => [x0 + (x1 - x0) * profile(z, vb, t).vm / vmx, y1 - (y1 - y0) * z / zmax]), { color: tn, lw: 2.2 });
+      g.text(x1 + 8, y0 + 8 + 15 * j, lb, { size: 10.5, color: tn, align: "left", bold: true }); }); };
+  const steps = [
+    { how: 0, title: "Wind grows with height", dur: 4.5,
+      text: "With a basic wind speed of 27 m/s, the mean wind at the 5.6 m ridge is " + p.vm.toFixed(1) + " m/s in open country; at 30 m it would be " + profile(30, vb, t2).vm.toFixed(1) + " m/s over open country, " + profile(30, vb, t0).vm.toFixed(1) + " over the sea and " + profile(30, vb, t4).vm.toFixed(1) + " over a city centre.",
+      draw(g, pr) { prof(g, pr, [[t2, "s1", "open country"], [t0, "s3", "sea"], [t4, "s7", "city"]], "s1", g.seg(pr, 0, 0.8)); house(g); } },
+    { how: 1, title: "Gusts raise the pressure", dur: 4,
+      text: "Mean wind of " + p.vm.toFixed(1) + " m/s gives ½ρv² = " + qm.toFixed(2) + " kPa. The turbulence there is " + (100 * p.Iv).toFixed(0) + " %, so the peak velocity pressure is (1 + 7 × " + p.Iv.toFixed(2) + ") × " + qm.toFixed(2) + " = " + qp.toFixed(2) + " kPa.",
+      draw(g, pr) { prof(g, pr, [[t2, "s1", "open country"]], "s1", 1); house(g); g.chip(g.W * 0.68, 40, "mean " + qm.toFixed(2) + " kPa", { tone: "ink2" }); g.chip(g.W * 0.68, 66, "peak q_p = " + qp.toFixed(2) + " kPa", { tone: "s2", alpha: g.seg(pr, 0.3, 0.7) }); } },
+    { how: 2, title: "The windward wall is pushed", dur: 4,
+      text: "Where the wind is stopped, the wall is pushed with $c_{pe}$ = +" + wall[3].toFixed(2) + ": " + (wall[3] * qp).toFixed(2) + " kPa.",
+      draw(g, pr) { const { X, Y } = house(g); for (let k = 0; k < 3; k++) { const y = Y(he * (k + 0.5) / 3); g.arrow(X(0) - 60, y, X(0) - 4, y, { color: "s1", lw: 2.5, p: g.seg(pr, 0.1, 0.6) }); } g.chip(X(0) - 40, Y(he) - 26, "D +" + wall[3].toFixed(2), { tone: "s1" }); } },
+    { how: 3, title: "Edges leave suction", dur: 5,
+      text: "The flow separates at the eaves and the ridge: the windward slope is sucked with " + neg[1].toFixed(1) + " near the eaves and " + neg[2].toFixed(1) + " beyond, the leeward slope with " + neg[4].toFixed(1) + " behind the ridge and " + neg[3].toFixed(1) + " beyond, the leeward wall with " + wall[4].toFixed(1) + ".",
+      draw(g, pr) { const { X, Y } = house(g), ar = a * Math.PI / 180;
+        for (let k = 0; k < 3; k++) { const y = Y(he * (k + 0.5) / 3); g.arrow(X(0) - 60, y, X(0) - 4, y, { color: "s1", lw: 2.5 }); g.arrow(X(DEP) + 4, y, X(DEP) + 4 + 50 * -wall[4], y, { color: "s8", lw: 2.5, p: g.seg(pr, 0.5, 0.9) }); }
+        [[0.07, neg[1]], [0.3, neg[2]], [0.57, neg[4]], [0.8, neg[3]]].forEach(([f, cp], j) => { const x = f * DEP, y = x <= DEP / 2 ? he + x * Math.tan(ar) : he + (DEP - x) * Math.tan(ar), n = x <= DEP / 2 ? [-Math.sin(ar), Math.cos(ar)] : [Math.sin(ar), Math.cos(ar)], L_ = 55 * -cp;
+          g.arrow(X(x) + n[0] * 4, Y(y) - n[1] * 4, X(x) + n[0] * (4 + L_), Y(y) - n[1] * (4 + L_), { color: "s8", lw: 2.5, p: g.seg(pr, 0.1 + 0.1 * j, 0.5 + 0.1 * j) }); });
+        g.chip(g.W * 0.27, 40, "flow separates at the eaves", { tone: "s8", alpha: g.seg(pr, 0.2, 0.5) }); } },
+    { how: 4, title: "The inside pushes too", dur: 4.5,
+      text: "A closed building is taken with $c_{pi}$ = +0.2: the inside pushes up on the roof. A big opening on the windward side would raise that to 0.9 × " + wall[3].toFixed(2) + " = +" + (0.9 * wall[3]).toFixed(2) + ".",
+      draw(g, pr) { const { X, Y } = house(g), cx = X(DEP / 2), cy = Y(he * 0.5), l = 16 + 40 * g.seg(pr, 0.5, 0.9);
+        [[0, -1], [1, 0], [-1, 0]].forEach(([dx, dy]) => g.arrow(cx + dx * 6, cy + dy * 6, cx + dx * (6 + l), cy + dy * (6 + l), { color: "s7", lw: 2.5 }));
+        g.chip(cx, g.H * 0.22, g.seg(pr, 0.5, 0.9) > 0.5 ? "open door: c_pi +" + (0.9 * wall[3]).toFixed(2) : "closed: c_pi +0.2", { tone: "s7" }); } },
+    { how: 5, title: "Uplift against weight", dur: 4.5,
+      text: "Averaged over the roof, outside suction and inside pressure pull up with " + up.toFixed(2) + " kPa, more than a light roof's 0.50 kN/m²; with the windward door open, " + upD.toFixed(2) + " kPa. Light roofs are tied down through the walls to the foundations.",
+      draw(g, pr) { house(g); const bx = g.W * 0.2, by = g.H - 40, sc = 120; const bars = [["closed", up, "s8"], ["door open", upD, "s8"], ["weight", 0.5, "s3"]];
+        bars.forEach(([lb, v, tn], j) => { const x = bx - 76 + j * 58, hgt = sc * v * g.seg(pr, 0.1 + 0.2 * j, 0.5 + 0.2 * j); g.ctx.fillStyle = g.c(tn); g.ctx.fillRect(x, by - hgt, 30, hgt);
+          g.text(x + 15, by - hgt - 8, v.toFixed(2), { size: 10.5, align: "center", bold: true }); g.text(x + 15, by + 14, lb, { size: 10.5, align: "center", color: "ink2", max: 56 }); });
+        g.text(bx - 2, 40, "uplift and weight, kN/m²", { size: 11, align: "center", bold: true }); } },
+  ];
+  L.flow({ title: "Watch the wind load a roof", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

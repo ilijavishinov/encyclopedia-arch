@@ -308,8 +308,8 @@
   G("snow drift|drift load|drift wedge", "A wedge of snow piled by the wind in a sheltered place, such as against a roof step or a parapet, where the load can be several times the average.", "snow-loads");
   G("shape coefficient|snow load shape coefficient", "The code factor that turns ground snow into roof snow for a given roof form: 0.8 for a roof up to 30°, less for steeper ones, more in drifts.", "snow-loads");
 
-  G("velocity pressure|dynamic pressure", "The pressure moving air can exert on a surface that stops it, half the air density times the wind speed squared: 1.0 kPa at 40 m/s.", "lateral-loads-intro");
-  G("pressure coefficient|external pressure coefficient", "The code factor that turns the wind's velocity pressure into the push or suction on one face of a building, for example +0.8 windward and −0.5 leeward.", "lateral-loads-intro");
+  G("velocity pressure|dynamic pressure", "The pressure moving air can exert on a surface that stops it, half the air density times the wind speed squared: 1.0 kPa at 40 m/s.", "wind-pressure");
+  G("pressure coefficient|external pressure coefficient", "The code factor that turns the wind's velocity pressure into the push or suction on one face of a building, for example +0.8 windward and −0.5 leeward.", "wind-pressure");
   G("seismic coefficient", "The design sideways earthquake force as a fraction of a building's weight, from the site's hazard, the building's period and its ductility.", "lateral-loads-intro");
   G("equivalent lateral force method|equivalent static method|lateral force method", "A code method that replaces earthquake shaking by static sideways forces at each floor, sharing the base shear out by mass times height.", "lateral-loads-intro");
   G("lateral load|sideways load", "A load that pushes a building sideways, mainly wind and earthquake (also earth and water pressure on walls).", "lateral-loads-intro");
@@ -354,7 +354,7 @@
   G("key element", "A member whose loss cannot be bridged, so it is designed to resist an accidental pressure (34 kN/m² recommended in EN 1991-1-7) instead.", "robustness");
   G("consequence class", "A category in the Eurocodes (1, 2a, 2b, 3) for how serious a building's failure would be, based on its use, size and occupancy; it sets the robustness measures required.", "robustness");
   G("horizontal ties|vertical ties|tie force", "Steel or reinforcement running continuously through floors (horizontal) or columns (vertical) that holds a building together so loads can be redistributed when a member is lost.", "robustness");
-  G("plastic hinge|plastic moment", "A section of a steel or reinforced beam that has yielded through its depth and rotates at a constant moment, the plastic moment; enough hinges turn the beam into a mechanism.", "robustness");
+  G("plastic hinge|plastic moment", "A section of a steel or reinforced beam that has yielded through its depth and rotates at a constant moment, the plastic moment; enough hinges turn the beam into a mechanism.", "capacity-design");
 
   G("linear thermal transmittance|psi-value|psi value", "The extra heat loss of a junction (a balcony, a slab edge, a window reveal) per metre of its length and per kelvin, on top of the losses of the plain elements; in W/(m·K).", "thermal-bridges");
   G("temperature factor|fRsi", "Where the coldest inner surface temperature lies between outside (0) and inside (1) air temperature; dwellings should reach at least 0.75 to avoid mould.", "thermal-bridges");
@@ -372,7 +372,7 @@
   G("dynamic amplification factor|dynamic amplification", "How many times larger the steady sway under a rhythmic force is than the sway the same force would cause if applied slowly and held.", "resonance-damping");
   G("frequency ratio", "The forcing frequency divided by the natural frequency (equal to the natural period divided by the forcing period); resonance is at a ratio of one.", "resonance-damping");
   G("forcing period|forcing frequency", "The period (or its inverse, the frequency) of a repeated push on a structure, such as gusts, footsteps, machines or ground shaking.", "resonance-damping");
-  G("tuned mass damper|TMD", "A heavy mass on springs and dampers near the top of a tall building or a bridge, tuned to swing against the structure's motion and soak up its energy.", "resonance-damping");
+  G("tuned mass damper|TMD", "A heavy mass on springs and dampers near the top of a tall building or a bridge, tuned to swing against the structure's motion and soak up its energy.", "tuned-mass-dampers");
   G("aeroelastic flutter", "A self-feeding vibration in which a structure's own motion changes the wind forces on it so that they push it further; it destroyed the Tacoma Narrows bridge in 1940.", "resonance-damping");
 
   G("vertical irregularity|structural irregularity", "A design-code term for an abrupt change up the height of a building, such as a soft or weak storey or a sudden change of mass, that brings extra seismic design requirements.", "soft-storey");
@@ -522,13 +522,57 @@
   G("spectral acceleration", "The largest acceleration (as a force per mass) that a given earthquake causes in a simple building of a given natural period and damping.", "response-spectrum");
   G("peak ground acceleration|PGA", "The largest acceleration of the ground itself during an earthquake, often given as a fraction of gravity.", "response-spectrum");
   G("design spectrum|elastic design spectrum", "The smooth response spectrum of a building code, which covers many possible earthquakes at a site.", "response-spectrum");
-  G("base isolation|seismic isolation", "Soft bearings between a building and its foundation that lengthen its natural period, so that the ground can move without dragging the building along.", "response-spectrum");
+  G("base isolation|seismic isolation", "Soft bearings between a building and its foundation that lengthen its natural period, so that the ground can move without dragging the building along.", "base-isolation");
   G("diaphragm|diaphragms", "A floor or roof that works as a flat, deep beam and carries sideways load to the walls, braces or frames.", "diaphragms-torsion");
   G("centre of rigidity|center of rigidity|centre of stiffness", "The balance point of the sideways stiffness of all walls and frames in a plan; a push through it moves the floor without turning it.", "diaphragms-torsion");
   G("centre of mass|center of mass", "The balance point of a floor's weight, where the push of an earthquake acts.", "diaphragms-torsion");
   G("torsional irregularity|torsionally irregular", "A code term for a building whose one end sways clearly more than the average of both ends, because it twists.", "diaphragms-torsion");
   G("collector beam|drag strut", "A beam in a floor that gathers sideways load and leads it into a wall shorter than the building.", "diaphragms-torsion");
   G("torsional stiffness", "How strongly walls and frames resist the turning of a floor: each stiffness times its distance from the centre of rigidity squared, added up.", "diaphragms-torsion");
+
+  G("capacity design", "Seismic design that chooses where a structure may yield (usually the beam ends) and makes every other part stronger than those fuses can ever load it, so it bends instead of breaking.", "capacity-design");
+  G("strong column, weak beam|strong-column/weak-beam|strong-column weak-beam", "The capacity-design rule that the columns at a joint must be stronger than the beams, so plastic hinges form in the beams; ACI 318 asks for 1.2 times, Eurocode 8 for 1.3 times.", "capacity-design");
+  G("beam-sway mechanism|beam sway", "The intended collapse mechanism of a ductile frame: plastic hinges at the beam ends of every floor and at the column bases, so the frame leans evenly over its whole height.", "capacity-design");
+  G("storey mechanism|story mechanism|column-sway mechanism", "A frame failure in which the columns of one storey hinge at top and bottom, so all the sideways movement happens in that storey; very dangerous because those columns carry the floors above.", "capacity-design");
+  G("response modification coefficient|behaviour factor|behavior factor", "The code factor (R in ASCE 7, q in Eurocode 8) by which the elastic earthquake force is divided for a ductile structure; ASCE 7 allows R = 8 for special moment frames.", "capacity-design");
+  G("probable moment strength", "The moment a yielding beam is expected to actually reach, with the steel's yield stress raised (to 1.25 fy in ACI 318), used to design the parts capacity design must protect.", "capacity-design");
+  G("special moment frame", "A moment frame detailed under the seismic chapters of the codes so its beams and columns can yield through many cycles; the most ductile frame category in US codes.", "capacity-design");
+  G("plastic section modulus", "The section property Z that, times the yield stress, gives the plastic moment of a fully yielded cross-section.", "capacity-design");
+
+  G("laminated rubber bearing|elastomeric bearing|elastomeric isolator", "A seismic isolator of thin rubber layers bonded to steel plates: the plates stop the rubber bulging, so it carries the weight stiffly but shears easily sideways.", "base-isolation");
+  G("lead-rubber bearing|lead rubber bearing", "A laminated rubber bearing with a lead plug in its core that yields in an earthquake and soaks up energy; developed by W. H. Robinson in New Zealand.", "base-isolation");
+  G("friction pendulum bearing|friction pendulum", "A seismic isolator in which the building slides on a curved steel dish, so it swings like a pendulum with period 2π√(R/g) and is damped by friction.", "base-isolation");
+  G("isolated period", "The natural period of a base-isolated building swinging on its bearings, usually 2 to 3 seconds or more, far longer than its fixed-base period.", "base-isolation");
+  G("seismic gap|isolation moat", "The clear space left around a base-isolated building so it can move on its bearings without hitting the ground or its neighbours.", "base-isolation");
+  G("high-damping rubber", "A rubber compound that turns part of each deformation cycle into heat, so the isolator damps the motion on its own (7 to 9 % damping for the bearings now under the Skopje school).", "base-isolation");
+
+  G("dynamic vibration absorber|vibration absorber", "A small mass on a spring attached to a vibrating machine or structure and tuned to its troublesome frequency, so that it swings against the vibration; patented by Hermann Frahm in 1909.", "tuned-mass-dampers");
+  G("tuning ratio", "The natural frequency of a tuned mass damper divided by the frequency of the structure mode it is meant to damp; Den Hartog's optimum is 1/(1 + μ).", "tuned-mass-dampers");
+  G("tuned liquid damper|tuned sloshing damper", "A tank of water near the top of a building whose sloshing is tuned to the building's sway, so the water moves against it and its turbulence drains energy.", "tuned-mass-dampers");
+  G("viscous damper|viscous fluid damper|fluid viscous damper", "A piston that forces oil through small holes, resisting movement in proportion to its speed; built into braces or bridges, it turns vibration into heat.", "tuned-mass-dampers");
+  G("modal mass|effective modal mass", "The mass of the single oscillator that behaves like a structure in one of its modes of vibration; for the first mode of a tall building, a large fraction of its total mass.", "tuned-mass-dampers");
+  G("equivalent damping|effective damping", "The damping ratio a structure alone would need to have the same peak response as with an added device, such as a tuned mass damper.", "tuned-mass-dampers");
+
+  G("peak velocity pressure", "The velocity pressure of the gusts at a given height that wind codes start from: in EN 1991-1-4 the mean ½ρv² multiplied by 1 + 7 times the turbulence intensity.", "wind-pressure");
+  G("roughness length", "A length (z₀) that describes how rough the ground is for the wind: about 0.003 m over the sea, 0.05 m over open country and 1 m over a city centre.", "wind-pressure");
+  G("terrain category", "A code class of ground roughness upwind of a site, from sea and open country to suburbs and city centres, that sets the wind profile.", "wind-pressure");
+  G("basic wind speed|basic wind velocity", "The reference wind speed of a region from the code's wind map: in EN 1991-1-4 the characteristic 10-minute mean wind speed at 10 m above open country.", "wind-pressure");
+  G("turbulence intensity", "The typical size of the gusts relative to the mean wind speed; larger near rough ground and close to the ground.", "wind-pressure");
+  G("internal pressure coefficient|internal pressure", "The factor for the air pressure inside a building: +0.2 or −0.3 for a closed building in EN 1991-1-4, much more with a large opening on the windward side.", "wind-pressure");
+  G("dominant opening|dominant face", "An opening (an open door or a broken window) so large compared with the other leaks that it sets the internal pressure to nearly the outside pressure at that face.", "wind-pressure");
+  G("atmospheric boundary layer", "The lowest few hundred metres of moving air, slowed and stirred up by the roughness of the ground, in which the wind speed grows with height.", "wind-pressure");
+  G("flow separation|separated flow", "The breaking away of a flow from a surface at a sharp edge, such as an eave or a corner, leaving a region of low pressure and eddies behind it.", "wind-pressure");
+  G("roof uplift|wind uplift", "The net upward pull of the wind on a roof, from suction outside and pressure inside; light roofs must be tied down against it.", "wind-pressure");
+
+  G("vortex shedding", "The alternate peeling-off of swirls from the two sides of a bluff body in a flow, which pushes the body sideways, across the flow, at a regular frequency.", "vortex-shedding");
+  G("Strouhal number", "The shedding frequency times the width of a body, divided by the flow speed; nearly constant for a shape: 0.18 for circular sections in EN 1991-1-4, about 0.12 for squares.", "vortex-shedding");
+  G("Kármán vortex street|Karman vortex street|vortex street", "The staggered double row of vortices, turning in opposite directions, that trails behind a cylinder or tower in a steady flow; explained by Theodore von Kármán in 1911.", "vortex-shedding");
+  G("lock-in", "The range of wind speeds over which a swaying structure forces the vortices to shed at its own natural frequency instead of the frequency the wind alone would give.", "vortex-shedding");
+  G("critical wind speed|critical wind velocity", "The wind speed at which the vortex shedding frequency equals a natural frequency of the structure: its natural frequency times its width divided by the Strouhal number.", "vortex-shedding");
+  G("Scruton number", "A measure of how well a structure resists vortex-induced sway: twice its damping (as a logarithmic decrement) times its mass per metre, over the air density times its width squared.", "vortex-shedding");
+  G("helical strakes|Scruton strakes", "Fins wound in a spiral round a chimney or mast that break up the vortices along its height so they cannot shed in step.", "vortex-shedding");
+  G("across-wind response|across-wind sway|crosswind response", "The movement of a tall structure at right angles to the wind, mainly caused by vortex shedding; for slender towers it can exceed the along-wind sway.", "vortex-shedding");
+  G("lattice Boltzmann method", "A way of simulating fluid flow in which packets of particles hop between the points of a grid and collide, which together reproduce the flow equations; cheap enough to run in a browser.", "vortex-shedding");
 
   window.GLOSSARY = out;
 })();
