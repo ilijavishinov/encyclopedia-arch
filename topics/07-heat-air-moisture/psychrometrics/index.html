@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humid air &amp; the dew point</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="psychrometrics" data-noterms="moisture content">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Take a can out of the fridge on a summer day and it is soon wet on the outside. The water was not in the can: it came out of the air. Air always carries some invisible water vapour, and how much it can carry depends on its temperature: warm air can hold a lot, cold air little. The thin layer of air touching the cold can is cooled until it cannot hold all the vapour it had, and the excess appears as droplets. The temperature at which this starts is the air's <i>dew point</i>. The same thing happens on a cold window pane, behind a wardrobe on a cold outside wall, inside a badly built wall, and on purpose in the cooling coil of an air conditioner.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>At each temperature air can hold only so much water vapour before it is saturated, and that limit roughly doubles for every 11 °C warmer.</li>
+    <li>Relative humidity says how full the air is: its actual vapour content as a percentage of the limit at its own temperature.</li>
+    <li>Cooling air without adding or removing water keeps its vapour content but lowers the limit, so the relative humidity rises.</li>
+    <li>At the dew point the limit has fallen to the actual content: the air is saturated, 100 % relative humidity.</li>
+    <li>Cool it further and the excess vapour condenses as water on the coldest surface; warm the air again afterwards and it is drier than before.</li>
+  </ol>
+</div>
+<h2>Carrier's chart</h2>
+<p>The relation between temperature and the water that air can hold was measured through the nineteenth century, with the wet-and-dry-bulb thermometer, the psychrometer, as the standard instrument. In 1902 the young engineer Willis Carrier designed a plant for a Brooklyn printing works that controlled humidity by cooling air below its dew point, often called the first modern air-conditioning system, and in December 1911 he presented his "Rational Psychrometric Formulae" to the American Society of Mechanical Engineers, with a chart that let engineers read off every property of moist air. Richard Mollier published the equivalent enthalpy–moisture diagram in Germany in 1923, still standard in much of Europe. Today the equations of the ASHRAE Handbook, based on the formulas of Hyland and Wexler (1983), are used in design software; the lab uses them.</p>
+$$ p_{ws}(t) = \exp\!\left(\frac{C_8}{T} + C_9 + C_{10}T + C_{11}T^2 + C_{12}T^3 + C_{13}\ln T\right) $$
+<span class="fx"><b>In words:</b> the saturation vapour pressure, the most water vapour air can carry, written as a pressure: it climbs steeply with temperature. It is 611 Pa at 0 °C, 1228 Pa at 10 °C, 2339 Pa at 20 °C and 4246 Pa at 30 °C. This is the ASHRAE (Hyland–Wexler) equation over liquid water; below 0 °C a similar equation over ice is used.<span class="sym">$p_{ws}$ — saturation vapour pressure (Pa); $T$ — absolute temperature (K, = $t$ + 273.15); $C_8 \dots C_{13}$ — fitted constants (for example $C_8$ = −5800.2206)</span></span>
+$$ \varphi = \frac{p_w}{p_{ws}(t)}, \qquad W = 0.62198\,\frac{p_w}{p - p_w} $$
+<span class="fx"><b>In words:</b> the relative humidity $\varphi$ is the actual vapour pressure over the saturation pressure at the same temperature. The humidity ratio $W$ (moisture content) is the mass of water vapour carried by each kilogram of dry air; 0.622 is the ratio of the molar masses of water and air. Air at 20 °C and 60 % carries 8.7 g of water per kg; saturated, it could carry 14.7 g.<span class="sym">$\varphi$ — relative humidity (0 to 1, or %); $p_w$ — partial pressure of the water vapour (Pa); $W$ — humidity ratio (kg of water per kg of dry air; × 1000 for g/kg); $p$ — total air pressure, 101 325 Pa at sea level</span></span>
+$$ p_{ws}(t_d) = p_w $$
+<span class="fx"><b>In words:</b> the dew point is the temperature at which the air's actual vapour pressure would be the saturation pressure: cool the air to it and it is saturated. It depends only on how much water the air carries, not on its temperature: air at 20 °C and 60 % and air at 25 °C and 44 % have the same dew point, about 12 °C. Below 0 °C it is called the frost point, because the vapour forms ice.<span class="sym">$t_d$ — dew-point temperature (°C)</span></span>
+$$ h = 1.006\,t + W\,(2501 + 1.805\,t) $$
+<span class="fx"><b>In words:</b> the enthalpy, the heat content of moist air per kilogram of dry air: warming the dry air takes about 1 kJ per degree, and the vapour carries the large heat of evaporation, 2501 kJ per kg of water, plus its own warming. This is why drying air by condensing out its water costs so much cooling energy.<span class="sym">$h$ — specific enthalpy (kJ per kg of dry air); $t$ — temperature (°C); $W$ — humidity ratio (kg/kg)</span></span>
+<h2>Where it matters in a building</h2>
+<p>A room at 20 °C and 60 % relative humidity has a dew point of 12 °C: any surface colder than that gets wet. In winter that can be single glazing, an aluminium window frame, a <a href="../../07-heat-air-moisture/thermal-bridges/index.html">thermal bridge</a> at a slab edge, or a wall corner behind furniture where the warm air does not reach. Mould does not even need liquid water: it can grow where the air touching a surface stays above about 80 % relative humidity for long, which happens a few degrees above the dew point. Inside walls and roofs, moist room air that diffuses or leaks into the construction can reach its dew point at a cold layer; the <a href="../../07-heat-air-moisture/glaser-condensation/index.html">Glaser method</a> checks where. The cure is the same everywhere: warmer surfaces (insulation, better windows), less moisture in the room (extract fans, <a href="../../10-services-fire/ventilation-co2/index.html">ventilation</a>), and keeping moist air out of cold parts of the structure.</p>
+<div class="callout"><b>Pitfalls</b>Relative humidity alone does not say how much water is in the air: cold outdoor air at 90 % holds far less than warm room air at 40 %. This is why heating outdoor winter air makes it so dry indoors, and why opening a window in winter dries a damp room even when it is raining outside. A dehumidifier and an air conditioner both work by cooling air below its dew point; a heater alone does not remove water, it only lowers the relative humidity.</div>
+<p><b>About the model.</b> Moist air at sea-level pressure (101 325 Pa), treated as a mixture of ideal gases with the ASHRAE Handbook equations (Fundamentals 2001, chapter 6): Hyland–Wexler saturation pressure over water above 0 °C and over ice below, the humidity ratio, the enthalpy and the specific volume $v = 0.2871\,(t + 273.15)(1 + 1.6078\,W)/p$ (p in kPa). The dew point is found by solving $p_{ws}(t_d) = p_w$ numerically. Cooling is idealised: the whole parcel of air cools evenly and the condensed water leaves it at once, as on a cooling coil; real condensation happens only in the thin air layer at the cold surface. The room readout assumes 50 m³ of air.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, a room at 20 °C and 60 %: the air carries 8.7 g of water per kg and its dew point is 12.0 °C. Press ▶ to cool it to 5 °C, like the air touching a cold glass: it reaches saturation at 12.0 °C and then drops 3.3 g of water per kg, about 200 g from the air of a 50 m³ room.</li>
+  <li>After that cooling, set the target back to 20 °C and press ▶ again: the air returns to 20 °C at only 37 % relative humidity, because it has lost water.</li>
+  <li>Set 0 °C and 90 % (a damp winter day outside) and heat it to 20 °C: the relative humidity falls to 24 %, which is why heated rooms feel dry in winter.</li>
+  <li>Find the limit for a window pane whose inner face is at 10 °C in a 20 °C room: set 20 °C and the target 10 °C, then raise the humidity until water just condenses: it starts at about 53 %.</li>
+</ul></div>
+<div class="refs">References: ASHRAE Handbook "Fundamentals" (SI), chapter "Psychrometrics" (ASHRAE, 2001 and later editions); R. W. Hyland and A. Wexler, "Formulations for the thermodynamic properties of the saturated phases of H2O from 173.15 K to 473.15 K" (ASHRAE Transactions, 1983); W. H. Carrier, "Rational psychrometric formulae" (Transactions of the ASME, 1911); R. Mollier, "Ein neues Diagramm für Dampfluftgemische" (Zeitschrift des VDI, 1923); CIBSE Guide C "Reference data", psychrometric tables (CIBSE); BS EN ISO 13788 "Hygrothermal performance of building components: internal surface temperature to avoid critical surface humidity and interstitial condensation" (ISO).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- moist air at sea level: ASHRAE Fundamentals (2001, ch. 6) perfect-gas relations ----
+const PATM = 101325, ROOM = 50;
+function pws(t) {   // saturation vapour pressure (Pa), Hyland-Wexler: over ice below 0 °C, over water above
+  const T = t + 273.15;
+  if (t < 0) return Math.exp(-5.6745359e3 / T + 6.3925247 - 9.677843e-3 * T + 6.2215701e-7 * T * T + 2.0747825e-9 * T ** 3 - 9.484024e-13 * T ** 4 + 4.1635019 * Math.log(T));
+  return Math.exp(-5.8002206e3 / T + 1.3914993 - 4.8640239e-2 * T + 4.1764768e-5 * T * T - 1.4452093e-8 * T ** 3 + 6.5459673 * Math.log(T));
+}
+const Wof = (pw) => 0.62198 * pw / (PATM - pw), pwOf = (W) => PATM * W / (0.62198 + W), Ws = (t) => Wof(pws(t));
+function dewPoint(pw) { let lo = -60, hi = 100; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (pws(m) < pw) lo = m; else hi = m; } return (lo + hi) / 2; }
+const enth = (t, W) => 1.006 * t + W * (2501 + 1.805 * t), vol = (t, W) => 0.2871 * (t + 273.15) * (1 + 1.6078 * W) / (PATM / 1000);
+const PC = new L.Plot("#c", { height: 340, xlim: [-10, 40], ylim: [0, 30], pad: { l: 48, b: 36, r: 14, t: 10 } });
+const ui = L.controls("#ctl", {
+  t: { label: "air temperature", min: -10, max: 40, step: 0.5, value: 20, fmt: (v) => v + " °C" },
+  rh: { label: "relative humidity", min: 5, max: 100, step: 1, value: 60, fmt: (v) => v + " %" },
+  tt: { label: "cool or heat the air to", min: -10, max: 40, step: 0.5, value: 5, fmt: (v) => v + " °C" },
+  btns: { type: "buttons", items: [{ label: "▶ Change the temperature", primary: true, id: "play" }, { label: "Reset", onClick: () => { init(); draw(); } }] },
+}, (key) => { if (key !== "tt") init(); draw(); });
+let cur = null, start = null, cond = 0, rebase = false;   // cur = {t, W}; start = state set by the sliders (or the end of the last run)
+function init() { const W0 = Wof(ui.v.rh / 100 * pws(ui.v.t)); start = { t: ui.v.t, W: W0 }; cur = { t: ui.v.t, W: W0 }; cond = 0; rebase = false; }
+function moveTo(t) { const W = Math.min(start.W - cond, Ws(t)); cond += Math.max(0, cur.W - W) ; cur = { t, W: Math.min(cur.W, Ws(t)) }; }
+function pathPts(t0, W0, t1) { const pts = [], n = 80; let W = W0; for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n; W = Math.min(W, Ws(t)); pts.push([t, W * 1000]); } return pts; }
+function draw() {
+  PC.clear(); PC.clip(true);
+  // fog region above saturation
+  const ts = L.linspace(-10, 40, 101);
+  PC.band(ts, ts.map((t) => Math.min(31, Ws(t) * 1000)), ts.map(() => 31), { color: L.col("ink2"), alpha: 0.12 });
+  [10, 20, 30, 40, 50, 60, 70, 80, 90].forEach((r) => PC.line(ts, ts.map((t) => Wof(r / 100 * pws(t)) * 1000), { color: L.col("ink2"), width: 1, alpha: 0.55 }));
+  PC.line(ts, ts.map((t) => Ws(t) * 1000), { color: L.col("s1"), width: 3 });
+  PC.clip(false);
+  PC.axes({ xlabel: "air temperature (°C)", ylabel: "moisture content (g of water per kg of air)", grid: true });
+  [20, 40, 60, 80].forEach((r) => { const t = 37, y = Wof(r / 100 * pws(t)) * 1000; if (y < 29) PC.text(r + " %", t, y, { size: 10.5, color: L.col("ink2"), dy: -7 }); });
+  PC.text("100 % = saturated", 27.5, Ws(27.5) * 1000, { size: 11, weight: 700, align: "right", dx: -6, color: L.col("s1") });
+  PC.text("air cannot hold this much: water condenses", -9, 27, { size: 10.5, align: "left", color: L.col("ink2") });
+  // planned path from the starting state to the target, and the dew point
+  const td = dewPoint(pwOf(start.W)), plan = pathPts(start.t, start.W, ui.v.tt);
+  PC.polyline(plan, { color: L.col("s8"), width: 1.5, dash: [5, 4] });
+  if (td > -10) { PC.marker(td, start.W * 1000, { r: 7, color: L.col("s1") }); PC.text("dew point " + L.fmt(td, 1) + " °C", td, start.W * 1000, { size: 11, weight: 700, align: "right", dx: -10, dy: -10, color: L.col("ink") }); }
+  PC.polyline(pathPts(start.t, start.W, cur.t), { color: L.col("s8"), width: 3 });
+  PC.dot(start.t, start.W * 1000, { r: 5, color: L.col("s2") });
+  if (cond > 1e-6) { PC.arrow(cur.t, start.W * 1000, cur.t, cur.W * 1000, { color: L.col("s1"), width: 2, head: 8 }); PC.text(L.fmt(cond * 1000, 1) + " g/kg condensed", cur.t, (start.W + cur.W) * 500, { size: 11, align: "left", dx: 8, color: L.col("s1"), weight: 700 }); }
+  PC.dot(cur.t, cur.W * 1000, { r: 7, color: L.col("s8") });
+  const pw = pwOf(cur.W), rhNow = pw / pws(cur.t), mAir = ROOM / vol(start.t, start.W);
+  L.readout("#ro", {
+    "air temperature now": L.fmt(cur.t, 1) + " °C", "relative humidity now": L.pct(Math.min(1, rhNow), 0), "moisture content": L.fmt(cur.W * 1000, 1) + " g/kg",
+    "dew point of the starting air": L.fmt(td, 1) + " °C" + (td < 0 ? " (frost point)" : ""), "water condensed": L.fmt(cond * 1000, 1) + " g per kg of air",
+    "…from a 50 m³ room": L.fmt(cond * mAir * 1000, 0) + " g", "vapour pressure": L.fmt(pw, 0) + " Pa", "enthalpy": L.fmt(enth(cur.t, cur.W), 1) + " kJ/kg",
+  });
+}
+PC.ondraw = draw;
+L.legend("#leg", [{ label: "saturation (100 %)", color: L.col("s1"), kind: "line" }, { label: "10 % … 90 % relative humidity", color: L.col("ink2"), kind: "line" },
+  { label: "starting air", color: L.col("s2"), kind: "dot" }, { label: "the air now and its path", color: L.col("s8"), kind: "line" }, { label: "dew point", color: L.col("s1"), kind: "dot" }]);
+const loop = L.loop((dt) => {
+  if (rebase) { start = { t: cur.t, W: cur.W }; cond = 0; rebase = false; }   // a new run continues from where the last one ended
+  const tt = ui.v.tt, step = Math.sign(tt - cur.t) * Math.min(Math.abs(tt - cur.t), 8 * Math.min(dt, 0.05));
+  moveTo(cur.t + step); draw();
+  if (Math.abs(tt - cur.t) < 1e-9) { rebase = true; return false; }
+});
+L.playButton(ui.els.play, loop, ["▶ Change the temperature", "⏸ Pause"]);
+
+// ---- mechanism flow: room air 20 °C, 60 % cooled to 5 °C ----
+(() => {
+  const W0 = Wof(0.6 * pws(20)), td = dewPoint(pwOf(W0)), W5 = Ws(5), rhBack = pwOf(W5) / pws(20), mAir = ROOM / vol(20, W0), g1 = (x) => x.toFixed(1);
+  const chart = (g) => {
+    const x0 = g.W * 0.1, x1 = g.W * 0.94, y0 = g.H * 0.08, y1 = g.H * 0.84, X = (t) => x0 + (x1 - x0) * (t + 5) / 40, Y = (w) => y1 - (y1 - y0) * w / 30;
+    g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1.5 }); g.line([[x0, y1], [x0, y0]], { color: "axis", lw: 1.5 });
+    [0, 10, 20, 30].forEach((t) => g.text(X(t), y1 + 13, t + " °C", { size: 10.5, color: "ink2" }));
+    [0, 10, 20].forEach((w) => g.text(x0 - 6, Y(w), w + " g/kg", { size: 10.5, align: "right", base: "middle", color: "ink2" }));
+    const sat = []; for (let t = -5; t <= 35; t += 0.5) { const w = Ws(t) * 1000; if (w <= 30) sat.push([X(t), Y(w)]); }
+    g.line(sat, { color: "s1", lw: 3 });
+    const r60 = []; for (let t = -5; t <= 35; t += 0.5) { const w = Wof(0.6 * pws(t)) * 1000; if (w <= 30) r60.push([X(t), Y(w)]); }
+    return { X, Y, x0, x1, y0, y1, r60 };
+  };
+  const steps = [
+    { how: 0, title: "A limit that rises with temperature", dur: 4.5,
+      text: "The blue curve is the most water vapour air can carry: " + g1(Ws(10) * 1000) + " g per kg at 10 °C, " + g1(Ws(20) * 1000) + " at 20 °C, " + g1(Ws(30) * 1000) + " at 30 °C, nearly doubling every 10 to 11 degrees.",
+      draw(g, p) { const k = chart(g); [10, 20, 30].forEach((t, i) => { const a = g.seg(p, 0.2 + i * 0.2, 0.4 + i * 0.2); g.dot(k.X(t), k.Y(Ws(t) * 1000), 5, { tone: "s1", alpha: a }); g.chip(k.X(t), k.Y(Ws(t) * 1000) - 18, g1(Ws(t) * 1000) + " g/kg", { tone: "s1", alpha: a }); }); } },
+    { how: 1, title: "Room air: 60 % full", dur: 4,
+      text: "Room air at 20 °C and 60 % relative humidity carries " + g1(W0 * 1000) + " g of water per kg: 60 % of the " + g1(Ws(20) * 1000) + " g it could hold.",
+      draw(g, p) { const k = chart(g); g.line(k.r60, { color: "ink2", lw: 1.5, alpha: g.seg(p, 0, 0.4) }); g.dot(k.X(20), k.Y(W0 * 1000), 7, { tone: "s2" });
+        g.line([[k.X(20), k.Y(0)], [k.X(20), k.Y(W0 * 1000)]], { color: "s2", lw: 6, alpha: g.seg(p, 0.3, 0.6) }); g.line([[k.X(20), k.Y(W0 * 1000)], [k.X(20), k.Y(Ws(20) * 1000)]], { color: "grid", lw: 6, alpha: g.seg(p, 0.3, 0.6) });
+        g.chip(k.X(20) + 12, k.Y(W0 * 1000), "8.7 of 14.7 g/kg = 60 %", { tone: "s2", align: "left", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "Cooling: same water, fuller air", dur: 4.5,
+      text: "As the air cools it keeps its " + g1(W0 * 1000) + " g/kg, so it moves left on the chart, towards the curve. At 15 °C it is already " + Math.round(pwOf(W0) / pws(15) * 100) + " % full.",
+      draw(g, p) { const k = chart(g), t = 20 - (20 - td - 0.3) * p; g.line([[k.X(20), k.Y(W0 * 1000)], [k.X(t), k.Y(W0 * 1000)]], { color: "s8", lw: 3 }); g.dot(k.X(t), k.Y(W0 * 1000), 7, { tone: "s8" });
+        g.chip(k.X(t), k.Y(W0 * 1000) + 22, g1(t) + " °C · " + Math.round(Math.min(1, pwOf(W0) / pws(t)) * 100) + " %", { tone: "s8" }); } },
+    { how: 3, title: "The dew point: 100 %", dur: 4,
+      text: "At " + g1(td) + " °C the limit has fallen to the " + g1(W0 * 1000) + " g/kg the air carries: it is saturated. This is the dew point of the room air.",
+      draw(g, p) { const k = chart(g); g.line([[k.X(20), k.Y(W0 * 1000)], [k.X(td), k.Y(W0 * 1000)]], { color: "s8", lw: 3 }); g.ring(k.X(td), k.Y(W0 * 1000), 9 + 4 * Math.sin(p * 10), { tone: "s1", lw: 2.5 }); g.dot(k.X(td), k.Y(W0 * 1000), 6, { tone: "s8" });
+        g.chip(k.X(td) - 12, k.Y(W0 * 1000) - 20, "dew point " + g1(td) + " °C", { tone: "s1", align: "right", alpha: g.seg(p, 0.2, 0.5) }); } },
+    { how: 4, title: "Colder still: water drops out", dur: 5.5,
+      text: "Cooled on to 5 °C the air must follow the curve down to " + g1(W5 * 1000) + " g/kg: " + g1((W0 - W5) * 1000) + " g/kg condense, about " + Math.round((W0 - W5) * mAir * 1000) + " g from a 50 m³ room. Warmed back to 20 °C it is now only " + Math.round(rhBack * 100) + " % humid.",
+      draw(g, p) { const k = chart(g), a = g.seg(p, 0, 0.6), t = td - (td - 5) * a, pts = [[k.X(20), k.Y(W0 * 1000)], [k.X(td), k.Y(W0 * 1000)]];
+        for (let s = td; s >= t; s -= 0.25) pts.push([k.X(s), k.Y(Ws(s) * 1000)]); g.line(pts, { color: "s8", lw: 3 });
+        const cw = Math.min(W0, Ws(t)) * 1000; g.dot(k.X(t), k.Y(cw), 7, { tone: "s8" });
+        for (let j = 0; j < 5; j++) { const u = (p * 2 + j / 5) % 1; if (a > 0.1) g.dot(k.X(t) + (j - 2) * 7, k.Y(cw) + 10 + u * 34, 3.5, { tone: "s1", alpha: 1 - u }); }
+        g.chip(k.X(t) + 14, k.Y(cw) + 30, g1((W0 - cw / 1000) * 1000) + " g/kg condensed", { tone: "s1", align: "left", alpha: g.seg(p, 0.3, 0.6) });
+        const b = g.seg(p, 0.7, 1); if (b > 0) { g.line([[k.X(5), k.Y(W5 * 1000)], [k.X(5 + 15 * b), k.Y(W5 * 1000)]], { color: "s2", lw: 3, dash: [6, 4] }); g.chip(k.X(20), k.Y(W5 * 1000) - 18, "back at 20 °C: " + Math.round(rhBack * 100) + " %", { tone: "s2", alpha: b }); } } },
+  ];
+  L.flow({ title: "Watch room air reach its dew point", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

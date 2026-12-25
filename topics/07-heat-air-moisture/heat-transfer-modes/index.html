@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat transfer: conduction, convection &amp; radiation</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="heat-transfer-modes">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Stand next to a cold window in winter and you feel heat leave you in three different ways. The glass is cold to the touch: heat flows into it from your hand by <i>conduction</i>, molecule to molecule. A chilly draught runs down the pane: air that touched the glass cools, sinks and carries heat away by <i>convection</i>. And your face feels cold even without touching anything: your skin sends infrared light to the cold glass and gets less back, which is <i>radiation</i>. Every wall, roof and window passes heat in the same three steps: from the room to its inner face by convection and radiation, through its body by conduction, and from its outer face to the wind and the sky by convection and radiation again.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Warm room air brushes the colder inner face of the wall and hands it heat: convection, about 2.5 W for each square metre and each degree of difference.</li>
+    <li>At the same time the warmer surfaces of the room radiate infrared to the wall face, about twice as much again; how much depends on the face's emissivity.</li>
+    <li>Inside the solid wall the heat is passed on by conduction, in proportion to the conductivity and the temperature fall, and inversely to the thickness.</li>
+    <li>The outer face gives the heat to the wind by convection, faster the windier it is, and radiates it to the surroundings and the sky.</li>
+    <li>Once things settle, the same heat flow passes all three stages: their resistances add up in series and give the wall's U-value.</li>
+  </ol>
+</div>
+<h2>Three laws from three centuries</h2>
+<p>The three modes were understood one at a time. Isaac Newton described in 1701 how a hot body cools faster the hotter it is compared with the air around it, the start of the convection rule. Joseph Fourier published the law of conduction in 1822 in his "Analytical theory of heat", and with it the mathematics of heat flow through solids that every insulation calculation still uses. Radiation came last: Josef Stefan found from measurements in 1879 that a hot body radiates in proportion to the fourth power of its absolute temperature, and Ludwig Boltzmann derived the same law from thermodynamics in 1884. Building physics combines all three; the international standard ISO 6946 packs the two surface modes into fixed design values, the surface resistances that appear in every <a href="../../07-heat-air-moisture/u-values/index.html">U-value calculation</a>.</p>
+$$ q_{cond} = \lambda\,\frac{T_1 - T_2}{d} $$
+<span class="fx"><b>In words:</b> Fourier's law: the heat flowing through a solid layer grows with how well the material conducts and with the temperature fall across it, and shrinks with its thickness. 225 mm of brick ($\lambda$ = 0.77) with a 12.5 °C fall across it passes about 43 W through each square metre.<span class="sym">$q_{cond}$ — heat flux density (W/m²); $\lambda$ — thermal conductivity (W/(m·K)); $T_1, T_2$ — temperatures of the two faces (°C or K); $d$ — thickness (m)</span></span>
+$$ q_{conv} = h_c\,(T_{air} - T_s), \qquad h_{ce} \approx 4 + 4v $$
+<span class="fx"><b>In words:</b> convection: moving air carries heat to or from a surface in proportion to the temperature difference between air and surface. The coefficient $h_c$ hides all the complexity of the airflow: indoors, where the air only creeps, ISO 6946 takes 2.5 W/m²K for a wall; outdoors the wind thins the slow air film on the surface, and the standard's simple rule gives 4 W/m²K in still air plus 4 more for every metre per second of wind.<span class="sym">$q_{conv}$ — convective heat flux (W/m²); $h_c$ — convective heat transfer coefficient (W/(m²K)); $h_{ce}$ — its outdoor value; $v$ — wind speed near the surface (m/s); $T_{air}$, $T_s$ — air and surface temperatures</span></span>
+$$ q_{rad} = \varepsilon\,\sigma\,(T_1^4 - T_2^4) \;\approx\; h_r\,(T_1 - T_2), \qquad h_r = 4\,\varepsilon\,\sigma\,T_m^3 $$
+<span class="fx"><b>In words:</b> the Stefan–Boltzmann law: every surface sends out infrared light in proportion to the fourth power of its absolute temperature, and the net flow between a surface and its surroundings is the difference of what each sends. For the small differences in buildings it behaves like a straight line with the coefficient $h_r$: at room temperature about 5.7 W/m²K for a perfect radiator, 5.1 for an ordinary surface with $\varepsilon$ = 0.9. A shiny metal or low-emissivity coating ($\varepsilon$ ≈ 0.05 to 0.2) cuts it almost to nothing.<span class="sym">$q_{rad}$ — net radiant flux (W/m²); $\varepsilon$ — emissivity of the surface (0 to 1; about 0.9 for brick, plaster, paint, wood and glass); $\sigma$ = 5.67×10⁻⁸ W/(m²K⁴) — Stefan–Boltzmann constant; $T_1, T_2$ — absolute temperatures (K = °C + 273.15); $T_m$ — their mean (K); $h_r$ — radiative heat transfer coefficient (W/(m²K))</span></span>
+$$ R_s = \frac{1}{h_c + h_r}, \qquad U = \frac{1}{R_{si} + d/\lambda + R_{se}} $$
+<span class="fx"><b>In words:</b> at each face convection and radiation work side by side, so their coefficients add, and one over the sum is the surface resistance. Inside: $1/(2.5 + 5.1) \approx 0.13$ m²K/W; outside at 4 m/s of wind: $1/(20 + 4.1) \approx 0.04$ m²K/W. These are exactly the design values that ISO 6946 tabulates for walls ($R_{si}$ = 0.13, $R_{se}$ = 0.04; 0.10 and 0.17 inside for heat flowing up and down). The surface resistances and the wall's own resistance then add like links in a chain.<span class="sym">$R_s$ — surface resistance (m²K/W); $R_{si}$, $R_{se}$ — inner and outer surface resistances; $U$ — thermal transmittance (W/(m²K))</span></span>
+<h2>What this means in a building</h2>
+<p>In a thick or insulated wall the conduction resistance is so large that the surfaces hardly matter: they add 0.17 m²K/W to an insulated wall's 3 or more. In a thin element they decide almost everything. A single pane of glass has a resistance of only 0.004 m²K/W, so its U-value of about 5.5 to 6 W/m²K comes almost entirely from the two air films; this is why a pane loses more heat on a windy day, and why the gaps, gas fills and low-emissivity coatings of double and triple glazing, which attack convection and radiation in the space between the panes, matter so much more than the glass itself.</p>
+<p>Radiation needs no air: it crosses a vacuum and a still air gap alike. A shiny foil therefore only helps where it faces an air space; pressed against plaster it conducts like any metal. Outdoors, a roof or a parked car facing a clear night sky radiates to space, which is far colder than the air, and can cool several degrees below the air temperature: the reason for frost on roofs and dew on cars on clear nights while the air stays above freezing.</p>
+<div class="callout"><b>Pitfalls</b>"Heat rises" is wrong: warm <i>air</i> rises, by convection, but heat flows in every direction from warm to cold, downward through a floor as readily as upward through a ceiling. Insulation such as mineral wool or foam works mostly by trapping air in tiny cells so that it cannot move, which shuts down convection and leaves only the slow conduction of still air. Emissivity is about infrared, not visible colour: white paint and black paint both have an emissivity near 0.9; only bare metal and special coatings are low.</div>
+<p><b>About the model.</b> One flat wall layer in steady state, room air at 20 °C, with the room's other surfaces assumed to be at the air temperature and the outdoor surroundings (ground, buildings, sky) assumed at the outdoor air temperature, so night-sky cooling and sunshine are left out. Indoor convection is the ISO 6946 design value 2.5 W/m²K; outdoor convection follows the simple rule 4 + 4v of the standard's annex. Radiation is the exact Stefan–Boltzmann exchange of a grey surface with large surroundings. The emissivity control changes only the inner face; the outer face keeps ε = 0.9. Conductivities are typical design values (brick 0.77, dense concrete block 1.13, aerated concrete block 0.15, softwood 0.13, mineral wool 0.035, glass 1.0 W/(m·K)); real products vary. The dashed line in the lower chart is the U-value with the fixed ISO 6946 surface resistances (0.13 and 0.04).</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, 225 mm of solid brick, 0 °C outside, 4 m/s of wind: 43 W/m² flows out. At the inner face radiation carries two thirds of it (29 W/m²) and convection one third (14 W/m²); at the outer face the wind takes 35 W/m² and radiation only 7. The U-value, 2.14 W/m²K, is within 1 % of the ISO value.</li>
+  <li>Set the wind to 0: the outer face now loses heat half by convection and half by radiation, and the brick wall's U-value falls only to 1.83. Now choose mineral wool, 100 mm: its U-value barely notices the wind (0.33 at 4 m/s, 0.32 in calm air).</li>
+  <li>Choose single window glass, 4 mm, and slide the wind from 0 to 10 m/s: the U-value climbs from 3.9 to 6.1 W/m²K, because in calm air the outer air film is almost half (46 %) of the pane's whole resistance, and the wind thins it to a sixth of that.</li>
+  <li>With the glass at 4 m/s, lower the inner-face emissivity to 0.15, like a low-emissivity coating: the radiation into the pane drops from 72 to 14 W/m² and the U-value halves, from 5.5 to 2.9 W/m²K. (Real coated panes do a little worse: window standards assume livelier air movement on glass than the 2.5 W/m²K used here for walls.)</li>
+</ul></div>
+<div class="refs">References: J. Fourier, "Théorie analytique de la chaleur" (Paris, 1822); J. Stefan, "Über die Beziehung zwischen der Wärmestrahlung und der Temperatur" (Sitzungsberichte der Akademie der Wissenschaften, Wien, 1879); L. Boltzmann, "Ableitung des Stefan'schen Gesetzes" (Annalen der Physik, 1884); ISO 6946 "Building components and building elements: thermal resistance and thermal transmittance, calculation method" (ISO, 1996 and 2017), table of surface resistances and its annex on surface heat transfer; F. P. Incropera, D. P. DeWitt et al., "Fundamentals of Heat and Mass Transfer" (Wiley); CIBSE Guide A "Environmental design", chapter 3 (CIBSE, 2015).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- steady heat flow through one wall layer: convection + radiation at each face, conduction through the body ----
+const SIG = 5.670e-8, TI = 20, HCI = 2.5, EPS_OUT = 0.9;
+const MATS = {
+  brick: { name: "solid brick", lam: 0.77, d: 225, tone: "s8" }, block: { name: "dense concrete block", lam: 1.13, d: 200, tone: "s1" },
+  aircrete: { name: "aerated concrete block", lam: 0.15, d: 200, tone: "s7" }, timber: { name: "softwood", lam: 0.13, d: 50, tone: "s6" },
+  wool: { name: "mineral wool", lam: 0.035, d: 100, tone: "s4" }, glass: { name: "single window glass", lam: 1.0, d: 4, tone: "s1" },
+};
+function solve(lam, d, Te, v, epsI) {   // fixed-point iteration on the (exact) radiative coefficients
+  const hce = 4 + 4 * v, K = 273.15; let Tsi = TI - 2, Tse = Te + 0.5, r = null;
+  for (let it = 0; it < 80; it++) {
+    const a = TI + K, b = Tsi + K, c = Tse + K, e = Te + K;
+    const hri = epsI * SIG * (a * a + b * b) * (a + b), hre = EPS_OUT * SIG * (c * c + e * e) * (c + e);
+    const Ri = 1 / (HCI + hri), Re = 1 / (hce + hre), Rw = d / 1000 / lam, q = (TI - Te) / (Ri + Rw + Re);
+    Tsi = TI - q * Ri; Tse = Te + q * Re;
+    r = { q, U: q / (TI - Te), Tsi, Tse, Ri, Re, Rw, hri, hre, hce, ci: HCI * (TI - Tsi), ri: hri * (TI - Tsi), ce: hce * (Tse - Te), re: hre * (Tse - Te) };
+  }
+  r.Uiso = 1 / (0.13 + r.Rw + 0.04);
+  return r;
+}
+const PS = new L.Plot("#c", { height: 300, xlim: [0, 100], ylim: [0, 60], pad: { l: 8, b: 8, r: 8, t: 8 } });
+const PU = new L.Plot("#c2", { height: 200, xlim: [0, 10], ylim: [0, 3], pad: { l: 48, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  mat: { type: "select", label: "wall material", options: Object.fromEntries(Object.entries(MATS).map(([k, m]) => [k, m.name + " (λ " + m.lam + ")"])), value: "brick" },
+  d: { label: "thickness", min: 2, max: 400, step: 1, value: 225, fmt: (v) => v + " mm" },
+  Te: { label: "outside air temperature (inside 20 °C)", min: -15, max: 15, step: 1, value: 0, fmt: (v) => v + " °C" },
+  v: { label: "wind speed at the outer face", min: 0, max: 10, step: 0.5, value: 4, fmt: (v) => v + " m/s" },
+  eps: { label: "emissivity of the inner face", min: 0.05, max: 0.95, step: 0.05, value: 0.9, fmt: (v) => v.toFixed(2) },
+}, (key, v) => { if (key === "mat") ui.set("d", MATS[v].d, false); draw(); });
+let S = null;
+function fatArrow(ctx, x0, y, x1, w, col, wavy) {   // horizontal arrow in pixels, thickness w
+  const head = Math.max(8, w * 1.1), xe = x1 - head;
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = "butt"; ctx.beginPath();
+  if (wavy) { for (let x = x0; x <= xe; x += 2) { const yy = y + Math.sin((x - x0) / 6) * Math.min(6, 2 + w * 0.3); x === x0 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); } }
+  else { ctx.moveTo(x0, y); ctx.lineTo(xe, y); }
+  ctx.stroke(); ctx.beginPath(); const hw = Math.max(w * 0.9, 6); ctx.moveTo(x1, y); ctx.lineTo(xe, y - hw); ctx.lineTo(xe, y + hw); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+const wArrow = (q) => L.clamp(q * 0.2, 1.5, 26);
+function draw() {
+  const m = MATS[ui.v.mat], d = ui.v.d, Te = ui.v.Te, v = ui.v.v; S = solve(m.lam, d, Te, v, ui.v.eps);
+  PS.clear(); const ctx = PS.ctx, X = (x) => PS.X(x), Y = (y) => PS.Y(y);
+  PS.rect(0, 0, 38, 60, { color: L.col("s2"), alpha: 0.07 }); PS.rect(58, 0, 100, 60, { color: L.col("s1"), alpha: 0.07 });
+  PS.rect(38, 0, 58, 60, { color: L.col(m.tone), alpha: 0.35, stroke: L.col("ink2"), width: 1 });
+  PS.text("room 20 °C", 2, 57, { size: 11.5, align: "left", weight: 700, color: L.col("ink") });
+  PS.text("outside " + Te + " °C", 98, 57, { size: 11.5, align: "right", weight: 700, color: L.col("ink") });
+  PS.text(m.name, 48, 57, { size: 10.5, color: L.col("ink") }); PS.text(d + " mm", 48, 53, { size: 10.5, color: L.col("ink") });
+  // arrows: widths in proportion to the flux of each mode
+  const rows = [
+    { x0: 4, x1: 37.5, y: 40, q: S.ci, col: L.col("s2"), wavy: false, lab: "convection " + L.fmt(S.ci, 1) + " W/m²" },
+    { x0: 4, x1: 37.5, y: 25, q: S.ri, col: L.col("s7"), wavy: true, lab: "radiation " + L.fmt(S.ri, 1) + " W/m²" },
+    { x0: 59, x1: 96, y: 40, q: S.ce, col: L.col("s2"), wavy: false, lab: "convection " + L.fmt(S.ce, 1) + " W/m²" },
+    { x0: 59, x1: 96, y: 25, q: S.re, col: L.col("s7"), wavy: true, lab: "radiation " + L.fmt(S.re, 1) + " W/m²" },
+  ];
+  rows.forEach((r) => { fatArrow(ctx, X(r.x0), Y(r.y), X(r.x1), wArrow(r.q), r.col, r.wavy); PS.text(r.lab, (r.x0 + r.x1) / 2, r.y, { size: 11, color: L.col("ink"), dy: -wArrow(r.q) / 2 - 10 }); });
+  fatArrow(ctx, X(39), Y(32.5), X(57.5), wArrow(S.q), L.col("s8"), false);
+  PS.text("conduction", 48, 32.5, { size: 10.5, color: L.col("ink"), dy: -wArrow(S.q) / 2 - 18 }); PS.text(L.fmt(S.q, 1) + " W/m²", 48, 32.5, { size: 10.5, weight: 700, color: L.col("ink"), dy: -wArrow(S.q) / 2 - 6 });
+  // wind streaks
+  for (let k = 0; k < Math.round(v); k++) { const yy = 53 - (k % 4) * 1.4, xx = 62 + (k * 7) % 24; PS.line([xx, xx + 5], [yy, yy], { color: L.col("s1"), width: 1.5 }); }
+  // temperature profile in the bottom band
+  const lo = Math.min(Te, -15), T2y = (T) => 4 + 12 * (T - lo) / (TI - lo);
+  PS.line([0, 30, 38, 58, 66, 100], [T2y(TI), T2y(TI), T2y(S.Tsi), T2y(S.Tse), T2y(Te), T2y(Te)], { color: L.col("s8"), width: 2.5 });
+  PS.dot(38, T2y(S.Tsi), { r: 4, color: L.col("s8") }); PS.dot(58, T2y(S.Tse), { r: 4, color: L.col("s8") });
+  PS.text(L.fmt(S.Tsi, 1) + " °C", 38, T2y(S.Tsi), { size: 11, align: "right", dx: -6, dy: -9, weight: 700, color: L.col("s8") });
+  PS.text(L.fmt(S.Tse, 1) + " °C", 58, T2y(S.Tse), { size: 11, align: "left", dx: 6, dy: -9, weight: 700, color: L.col("s8") });
+  PS.text("temperature", 2, 19, { size: 10.5, align: "left", color: L.col("ink2") });
+  // U against wind speed
+  const vs = L.linspace(0, 10, 41), Us = vs.map((w) => solve(m.lam, d, Te, w, ui.v.eps).U), top = Math.max(S.Uiso, ...Us) * 1.18;
+  PU.setLimits([0, 10], [0, top]);
+  PU.clear().axes({ xlabel: "wind speed (m/s)", ylabel: "U-value (W/m²K)", grid: true });
+  PU.hline(S.Uiso, { color: L.col("ink2"), width: 1.5, dash: [6, 4] });
+  PU.line(vs, Us, { color: L.col("s1"), width: 2.5 }); PU.dot(v, S.U, { r: 5, color: L.col("s8") });
+  L.readout("#ro", {
+    "heat flow through the wall": L.fmt(S.q, 1) + " W/m²", "U-value (this model)": L.fmt(S.U, 2) + " W/m²K", "U-value with ISO 6946 Rsi, Rse": L.fmt(S.Uiso, 2) + " W/m²K",
+    "inner face: radiation share": L.pct(S.ri / S.q, 0), "outer face: convection share": L.pct(S.ce / S.q, 0),
+    "inner surface resistance": L.fmt(S.Ri, 3) + " m²K/W", "outer surface resistance": L.fmt(S.Re, 3) + " m²K/W",
+    "inner / outer surface temperature": L.fmt(S.Tsi, 1) + " / " + L.fmt(S.Tse, 1) + " °C",
+  });
+}
+PS.ondraw = draw; PU.ondraw = draw;
+L.legend("#leg", [{ label: "convection", color: L.col("s2"), kind: "box" }, { label: "radiation", color: L.col("s7"), kind: "box" }, { label: "conduction", color: L.col("s8"), kind: "box" },
+  { label: "U with ISO Rsi, Rse", color: L.col("ink2"), kind: "dash" }, { label: "U, this model", color: L.col("s1"), kind: "line" }]);
+function init() {}
+
+// ---- mechanism flow: the 225 mm brick wall, 20 °C inside, 0 °C outside, 4 m/s wind ----
+(() => {
+  const F = solve(0.77, 225, 0, 4, 0.9), f1 = (x) => x.toFixed(1);
+  const lay = (g, hl) => {
+    const wx0 = g.W * 0.4, wx1 = g.W * 0.6, y0 = g.H * 0.12, y1 = g.H * 0.88;
+    g.box(8, y0, wx0 - 12, y1 - y0, { fill: g.a("s2", hl === "in" ? 0.16 : 0.07), stroke: "grid", r: 4 });
+    g.box(wx1 + 4, y0, g.W - wx1 - 12, y1 - y0, { fill: g.a("s1", hl === "out" ? 0.16 : 0.07), stroke: "grid", r: 4 });
+    g.box(wx0, y0, wx1 - wx0, y1 - y0, { fill: g.a("s8", hl === "wall" ? 0.45 : 0.25), stroke: "ink2", r: 0, glow: hl === "wall" ? 1 : 0 });
+    g.text(14, y0 + 14, "room 20 °C", { size: 11.5, align: "left", bold: true, color: "ink" });
+    g.text(g.W - 14, y0 + 14, "outside 0 °C", { size: 11.5, align: "right", bold: true, color: "ink" });
+    g.text((wx0 + wx1) / 2, y0 + 14, "brick 225 mm", { size: 10.5, color: "ink" });
+    return { wx0, wx1, y0, y1 };
+  };
+  const wave = (g, x0, x1, y, p, tone) => { const pts = []; for (let x = x0; x <= x0 + (x1 - x0) * p; x += 3) pts.push([x, y + Math.sin((x - x0) / 7) * 5]); if (pts.length > 1) g.line(pts, { color: tone, lw: 2.5 }); };
+  const steps = [
+    { how: 0, title: "Room air brushes the cold face", dur: 4,
+      text: "The inner face of the wall is at " + f1(F.Tsi) + " °C, colder than the 20 °C room. Air that touches it gives up heat, cools and sinks: convection carries " + f1(F.ci) + " W per square metre.",
+      draw(g, p) { const k = lay(g, "in"); for (let j = 0; j < 9; j++) { const u = (p * 1.5 + j / 9) % 1, y = g.lerp(k.y0 + 30, k.y1 - 10, u); g.dot(k.wx0 - 10 - Math.sin(u * 3) * 6, y, 4.5, { tone: u < 0.3 ? "s2" : "s1", alpha: 0.9 }); }
+        g.arrow(k.wx0 - 70, k.y0 + 50, k.wx0 - 6, k.y0 + 50, { p: g.seg(p, 0, 0.5), color: "s2", lw: 3 });
+        g.chip(k.wx0 * 0.5, k.y1 - 24, "convection " + f1(F.ci) + " W/m²", { tone: "s2", alpha: g.seg(p, 0.4, 0.7) }); } },
+    { how: 1, title: "Warm surfaces radiate to it", dur: 4,
+      text: "The room's other surfaces, at about 20 °C, send infrared light to the colder wall face and get less back. With an emissivity of 0.9 this carries " + f1(F.ri) + " W/m², twice as much as the air does.",
+      draw(g, p) { const k = lay(g, "in"); [0.35, 0.5, 0.65].forEach((f, i) => wave(g, 20, k.wx0 - 4, g.lerp(k.y0, k.y1, f), g.seg(p, i * 0.15, i * 0.15 + 0.5), "s7"));
+        g.chip(k.wx0 * 0.5, k.y1 - 24, "radiation " + f1(F.ri) + " W/m²", { tone: "s7", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "Conduction through the brick", dur: 4.5,
+      text: "Inside the brick the heat passes from molecule to molecule. Its resistance $d/\\lambda$ = 0.225/0.77 = " + F.Rw.toFixed(2) + " m²K/W, so " + f1(F.q) + " W/m² need a fall from " + f1(F.Tsi) + " to " + f1(F.Tse) + " °C.",
+      draw(g, p) { const k = lay(g, "wall"); for (let j = 0; j < 16; j++) { const u = (j % 4) / 3, x = g.lerp(k.wx0 + 10, k.wx1 - 10, u) + Math.sin(p * 40 + j) * 2.5, y = g.lerp(k.y0 + 40, k.y1 - 20, Math.floor(j / 4) / 3); g.dot(x, y, 4, { tone: "s8", alpha: 0.9 - u * 0.5 }); }
+        g.arrow(k.wx0 + 6, (k.y0 + k.y1) / 2, k.wx1 - 6, (k.y0 + k.y1) / 2, { p: g.seg(p, 0.1, 0.6), color: "s8", lw: 4 });
+        g.chip((k.wx0 + k.wx1) / 2, k.y1 - 14, f1(F.q) + " W/m²", { tone: "s8", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 3, title: "Wind and sky take it away", dur: 4.5,
+      text: "The outer face is only " + f1(F.Tse) + " °C. The 4 m/s wind scrubs away " + f1(F.ce) + " W/m² by convection ($h_c$ = 4 + 4×4 = 20 W/m²K), and radiation to the cold surroundings another " + f1(F.re) + ".",
+      draw(g, p) { const k = lay(g, "out"); for (let j = 0; j < 7; j++) { const u = (p * 1.4 + j / 7) % 1, x = g.lerp(k.wx1 + 10, g.W - 20, u), y = k.y0 + 40 + j * (k.y1 - k.y0 - 60) / 7; g.line([[x, y], [x + 22, y]], { color: "s1", lw: 2 }); }
+        wave(g, k.wx1 + 8, g.W - 24, k.y1 - 70, g.seg(p, 0.3, 0.8), "s7");
+        g.chip((k.wx1 + g.W) / 2, k.y1 - 44, "convection " + f1(F.ce) + " W/m²", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) });
+        g.chip((k.wx1 + g.W) / 2, k.y1 - 18, "radiation " + f1(F.re) + " W/m²", { tone: "s7", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 4, title: "Three resistances in a chain", dur: 5,
+      text: "Inside face 0.13, brick " + F.Rw.toFixed(2) + ", outside face 0.04 m²K/W: in total " + (F.Ri + F.Rw + F.Re).toFixed(2) + " m²K/W, so $U$ = " + F.U.toFixed(2) + " W/m²K and 20 K of difference drive " + f1(F.q) + " W/m².",
+      draw(g, p) { const vals = [F.Ri, F.Rw, F.Re], tones = ["s2", "s8", "s1"], names = ["inside face", "brick", "outside face"], RT = L.sum(vals), x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.38, h = 40; let acc = 0;
+        vals.forEach((v, i) => { const a = g.seg(p, i * 0.2, i * 0.2 + 0.25); if (a <= 0) return; const ww = w * v / RT; g.box(x0 + w * acc / RT, y, ww * a, h, { fill: g.a(tones[i], 0.7), stroke: "surface", r: 2 });
+          g.text(x0 + w * (acc + v / 2) / RT, y + h + 16, names[i] + " " + v.toFixed(2), { size: 11, color: "ink", alpha: a }); acc += v; });
+        g.text(x0, y - 14, "total resistance, room air to outside air (m²K/W)", { size: 11.5, align: "left", color: "ink2" });
+        g.chip(g.W / 2, y + h + 50, "U = 1 / " + RT.toFixed(2) + " = " + F.U.toFixed(2) + " W/m²K", { tone: "s3", alpha: g.seg(p, 0.7, 1) }); } },
+  ];
+  L.flow({ title: "Watch heat cross a brick wall", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

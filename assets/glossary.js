@@ -127,12 +127,12 @@
   G("thermal conductivity|lambda value", "How well a material conducts heat: the heat flow through 1 m of it per square metre and per degree of temperature difference, in W/(m·K).", "u-values");
   G("thermal resistance|R-value", "How strongly a layer holds back heat flow: its thickness divided by its conductivity, in m²K/W; resistances of layers in series add up.", "u-values");
   G("U-value|thermal transmittance", "The heat flow through one square metre of a building element for each degree of temperature difference between the air on its two sides, in W/(m²K); one over the total resistance.", "u-values");
-  G("surface resistance", "The thermal resistance of the thin film of still air on a surface: 0.13 m²K/W inside and 0.04 outside a wall in ISO 6946.", "u-values");
-  G("heating degree-days|degree-days", "The sum over a year of how many degrees each day's outdoor temperature lies below an indoor base temperature; a measure of how much heating a climate needs.", "u-values");
+  G("surface resistance", "The thermal resistance of the thin film of still air on a surface: 0.13 m²K/W inside and 0.04 outside a wall in ISO 6946.", "heat-transfer-modes");
+  G("heating degree-days|degree-days", "The sum over a year of how many degrees each day's outdoor temperature lies below an indoor base temperature; a measure of how much heating a climate needs.", "heat-loss");
   G("thermal bridge|cold bridge", "A spot where heat bypasses the insulation, such as a steel tie, a stud, a slab edge or a window reveal; it adds heat loss and creates cold, damp-prone spots.", "thermal-bridges");
   G("vapour pressure|vapor pressure", "The part of the air pressure due to water vapour, in pascals (Pa); vapour diffuses from high to low vapour pressure.", "glaser-condensation");
-  G("saturation vapour pressure|saturation pressure", "The highest vapour pressure air can hold at a given temperature before the vapour condenses; it roughly doubles for every 11 °C warmer.", "glaser-condensation");
-  G("relative humidity", "The vapour pressure of the air as a percentage of the saturation vapour pressure at its temperature.", "glaser-condensation");
+  G("saturation vapour pressure|saturation pressure", "The highest vapour pressure air can hold at a given temperature before the vapour condenses; it roughly doubles for every 11 °C warmer.", "psychrometrics");
+  G("relative humidity", "The vapour pressure of the air as a percentage of the saturation vapour pressure at its temperature.", "psychrometrics");
   G("vapour resistance factor|mu value", "How many times more a material resists water vapour than a layer of still air of the same thickness (μ); 1 for mineral wool, about 200 for plywood.", "glaser-condensation");
   G("sd value|equivalent air layer thickness|vapour-equivalent air layer thickness", "A layer's vapour resistance written as the thickness of still air that resists the same: its thickness times its vapour resistance factor, in metres.", "glaser-condensation");
   G("interstitial condensation|condensation plane", "Water that forms inside a wall or roof where the diffusing vapour reaches the saturation pressure of a cold layer.", "glaser-condensation");
@@ -573,6 +573,46 @@
   G("helical strakes|Scruton strakes", "Fins wound in a spiral round a chimney or mast that break up the vortices along its height so they cannot shed in step.", "vortex-shedding");
   G("across-wind response|across-wind sway|crosswind response", "The movement of a tall structure at right angles to the wind, mainly caused by vortex shedding; for slender towers it can exceed the along-wind sway.", "vortex-shedding");
   G("lattice Boltzmann method", "A way of simulating fluid flow in which packets of particles hop between the points of a grid and collide, which together reproduce the flow equations; cheap enough to run in a browser.", "vortex-shedding");
+
+  G("conduction|heat conduction", "Heat passing through a material from molecule to molecule, from the warmer to the colder side, without the material itself moving.", "heat-transfer-modes");
+  G("Fourier's law|law of heat conduction", "The rule that heat conducted through a layer is its conductivity times the temperature fall across it, divided by its thickness.", "heat-transfer-modes");
+  G("convection|convective heat transfer", "Heat carried by a moving fluid, such as air that warms at a radiator, rises and gives the heat to a cooler surface.", "heat-transfer-modes");
+  G("thermal radiation|infrared radiation|radiant heat", "Heat sent as infrared light from every surface to the surfaces it can see, in proportion to its emissivity and the fourth power of its absolute temperature; it needs no air.", "heat-transfer-modes");
+  G("emissivity|emittance", "How well a surface sends out (and absorbs) infrared heat radiation compared with a perfect radiator: about 0.9 for brick, plaster, paint and glass, 0.05 to 0.2 for bare metal or low-e coatings.", "heat-transfer-modes");
+  G("Stefan–Boltzmann law|Stefan-Boltzmann law|Stefan–Boltzmann constant", "The law that a surface radiates heat in proportion to the fourth power of its absolute temperature: emissivity times 5.67×10⁻⁸ W/(m²K⁴) times T⁴.", "heat-transfer-modes");
+  G("heat transfer coefficient|surface heat transfer coefficient", "The heat that passes between a surface and the air or surroundings per square metre and per degree of difference, in W/(m²K); convection and radiation each have one, and they add.", "heat-transfer-modes");
+  G("low-emissivity coating|low-e coating|low-e glass", "A microscopically thin metal or metal-oxide film on glass that reflects infrared heat radiation while letting most daylight through.", "heat-transfer-modes");
+
+  G("heat loss coefficient|heat transfer coefficient H|H-value", "A whole building's heat loss in watts for every degree between inside and outside: the sum of U times area of all elements, the thermal bridges and the ventilation air, in W/K.", "heat-loss");
+  G("fabric heat loss|transmission heat loss", "The heat a building loses by conduction through its walls, roof, floor and windows, as opposed to the heat carried away by air.", "heat-loss");
+  G("ventilation heat loss|infiltration heat loss", "The heat needed to warm the outdoor air that replaces indoor air, through vents, open windows and leaks: about 0.33 W per cubic metre per hour of air flow and per degree.", "heat-loss");
+  G("design heat load|design heat loss", "The heating power a building needs to stay at its indoor temperature on a cold design day; boilers, heat pumps and radiators are sized for it.", "heat-loss");
+  G("heat demand|heating demand|space heating demand", "The heat a building's rooms need over a year to stay at their set temperature, usually in kWh or kWh per square metre of floor area.", "heat-loss");
+
+  G("g-value|solar factor|total solar energy transmittance", "The share of the solar energy falling on a glazing that ends up inside as heat, counting both the light let through and the heat the warmed glass gives off inwards; about 0.85 for single clear glass, 0.6 for low-e double glazing.", "solar-gain-glazing");
+  G("solar heat gain coefficient|SHGC", "The North American name for the share of solar energy a whole window (glass and frame) lets into the building as heat, from 0 to 1.", "solar-gain-glazing");
+  G("solar gain|solar gains|solar heat gain", "Heat a building receives from sunshine, mostly through its windows; welcome in winter, a cause of overheating in summer.", "solar-gain-glazing");
+  G("solar irradiance|irradiance", "The power of sunlight falling on a surface, in W/m²; up to about 1000 W/m² on a surface facing a high sun on a clear day.", "solar-gain-glazing");
+  G("direct normal irradiance|beam irradiance", "The power of the sun's direct beam on a surface held square to it, in W/m²; a surface tilted away receives it times the cosine of the angle of incidence.", "solar-gain-glazing");
+  G("angle of incidence", "The angle between the sun's rays and the line square to a surface; at 0° the sun strikes it head-on, at 90° it only grazes it.", "solar-gain-glazing");
+  G("frame fraction", "The share of a window's area taken up by its frame, which lets in no sunlight; often 20 to 30 %.", "solar-gain-glazing");
+
+  G("thermal mass", "The ability of heavy building materials such as concrete, brick and stone to store heat and give it back later, damping and delaying temperature swings.", "thermal-mass");
+  G("heat capacity|specific heat capacity|volumetric heat capacity", "How much heat a material stores for each degree it warms: per kilogram (about 1000 J/(kg·K) for concrete and masonry) or per cubic metre (density times specific heat).", "thermal-mass");
+  G("thermal diffusivity", "How fast a temperature change spreads through a material: its conductivity divided by its heat capacity per cubic metre, in m²/s; low values mean slow, damped temperature waves.", "thermal-mass");
+  G("decrement factor", "How much of a daily outdoor temperature swing a wall passes to the room as heat-flow swing, compared with a wall of the same U-value but no mass; 1 means no damping.", "thermal-mass");
+  G("time lag|thermal time lag", "How many hours later the peak of a daily heat wave arrives on the inside of a wall than outside; about 6 hours through 200 mm of concrete.", "thermal-mass");
+  G("admittance|thermal admittance", "How much heat a room surface takes up and gives back for each degree of daily swing in the room's temperature, in W/(m²K); high for bare concrete or brick, low for plasterboard on insulation.", "thermal-mass");
+  G("periodic penetration depth", "The depth at which a daily temperature wave in a material has shrunk to about 37 % of its size at the surface; about 13 cm in concrete.", "thermal-mass");
+  G("periodic thermal transmittance", "The swing of heat flow into a room per degree of outdoor temperature swing for a wall under a daily cycle, in W/(m²K); smaller than the U-value for heavy walls.", "thermal-mass");
+
+  G("dew point|dew-point temperature", "The temperature to which air must be cooled, keeping its water vapour, for it to become saturated; any surface colder than the dew point gets wet with condensation.", "psychrometrics");
+  G("frost point", "The dew point below 0 °C: the temperature at which the vapour in the air starts to form ice (frost) instead of water.", "psychrometrics");
+  G("humidity ratio|mixing ratio", "The mass of water vapour in air per kilogram of dry air, usually in grams per kilogram; it stays the same when air is only warmed or cooled.", "psychrometrics");
+  G("psychrometric chart|Mollier diagram|h-x diagram", "A chart of the properties of moist air: temperature along one axis, moisture content along the other, with curves of relative humidity and the saturation curve.", "psychrometrics");
+  G("psychrometer|wet-bulb temperature", "An instrument with a dry and a wetted thermometer: evaporation cools the wet one (the wet-bulb temperature) the more, the drier the air, which gives the humidity.", "psychrometrics");
+  G("saturated air", "Air holding the most water vapour it can at its temperature (100 % relative humidity); cooling it any further makes water condense.", "psychrometrics");
+  G("specific enthalpy|enthalpy of moist air", "The heat content of moist air per kilogram of dry air, in kJ/kg, counting both its warmth and the heat stored in its water vapour.", "psychrometrics");
 
   window.GLOSSARY = out;
 })();

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar gain through glass</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="solar-gain-glazing">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Sit in a car parked in the sun on a cold, bright day and it gets warm inside: sunlight passes through the glass, is absorbed by the seats and turns into heat, and that heat cannot get back out through the glass as easily as the light came in. A window in a house does the same, but it also leaks heat out all day and all night, because glass is a poor insulator. So every window keeps two accounts: what the sun brings in, which depends on where the sun is compared with the window and on how much of the sunlight the glass lets through (its g-value), and what leaks out, which depends on the U-value and the temperature difference. A south window in winter can bring in more than it loses; a north window almost never does.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Sunlight reaches the window: the direct beam, strongest when the sun faces the window square-on, plus diffuse light from the sky and light reflected from the ground.</li>
+    <li>The glass lets the fraction $g$ of that energy into the room as heat, part as transmitted light and part as heat the warmed glass gives off inwards; the frame lets almost nothing through.</li>
+    <li>The light is absorbed by floors, walls and furniture and becomes heat; the glass holds most of that heat in, because it blocks the long-wave infrared that warm surfaces give off.</li>
+    <li>Day and night the window loses $U$ times the temperature difference for each square metre.</li>
+    <li>Over a day the balance is gains minus losses: positive for south-facing glass on clear winter days, negative for north-facing glass, and in summer the gain turns into a risk of overheating.</li>
+  </ol>
+</div>
+<h2>Glass as a heater</h2>
+<p>Greenhouses used the effect for centuries before houses did. In the 1930s and 1940s the Chicago architect George Fred Keck built houses with large south-facing glass that were warmed by the low winter sun, and the term "solar house" became popular; after the oil crises of the 1970s passive solar design became a field of its own (see the <a href="../../12-sustainability/sun-path/index.html">sun path</a> for the geometry). Two numbers describe a glazing today. The g-value, or total solar energy transmittance (defined in the European standard EN 410), is the share of the solar energy falling on the glass that ends up inside as heat; in North America the same idea for the whole window is called the solar heat gain coefficient, SHGC. The U-value describes the heat it loses by conduction, convection and radiation (see <a href="../../07-heat-air-moisture/heat-transfer-modes/index.html">heat transfer</a>). Low-emissivity coatings lowered the U-value of double glazing from about 2.8 to about 1.1 W/m²K, at the price of a lower g-value; solar-control glass lowers g deliberately, to keep offices from overheating.</p>
+$$ \Phi_{sol} = F_W\,g\,(1 - F_F)\,A_w\,I_{sol} $$
+<span class="fx"><b>In words:</b> the solar heat gain of a window is the sunlight falling on it, times its area, times the share the glass lets in, reduced by the share of the opening taken by the frame and by a factor for light not arriving square-on. This is the form used in ISO 13790, the European method for heating energy. With $g$ = 0.6, a 30 % frame and $F_W$ = 0.9, about 38 % of the sunlight that reaches the window ends up as heat in the room.<span class="sym">$\Phi_{sol}$ — solar heat gain (W); $F_W$ — correction for light that does not arrive perpendicular (about 0.9); $g$ — total solar energy transmittance of the glass at normal incidence (0 to 1); $F_F$ — frame fraction of the window area (about 0.2 to 0.3); $A_w$ — window area (m²); $I_{sol}$ — solar irradiance on the window plane (W/m²)</span></span>
+$$ I_{sol} = I_{DN}\,\max(0, \cos\theta) + I_{sky} + I_{ground}, \qquad \cos\theta = \cos\beta\,\cos(\gamma_s - \gamma_w) $$
+<span class="fx"><b>In words:</b> the sunlight on a vertical window is the direct beam, reduced by the cosine of the angle between the sun's direction and the window's normal, plus sky and ground light. The angle combines how high the sun stands and how far round it is from the direction the window faces: a low winter sun due south strikes a south window almost square-on, a high summer sun only glances across it.<span class="sym">$I_{DN}$ — direct normal irradiance, the beam measured square to the sun (W/m²); $\theta$ — angle of incidence on the window; $\beta$ — sun altitude; $\gamma_s$, $\gamma_w$ — compass directions of the sun and of the window's outward normal; $I_{sky}$, $I_{ground}$ — diffuse sky light and ground-reflected light on the window (W/m²)</span></span>
+$$ I_{DN} = A\,e^{-B/\sin\beta} $$
+<span class="fx"><b>In words:</b> the ASHRAE clear-sky model: the beam is weakened by the air it crosses, and the path through the atmosphere grows as one over the sine of the sun's altitude, so a low sun loses much more. $A$ and $B$ are tabulated for each month; the diffuse sky light on a horizontal surface is taken as $C\,I_{DN}$, with $C$ about 0.10 to 0.14.<span class="sym">$A$ — apparent beam irradiance outside the atmosphere, about 1100 to 1200 W/m²; $B$ — atmospheric extinction coefficient, about 0.14 to 0.19; $C$ — diffuse sky factor</span></span>
+$$ Q_{net} = \sum_{day} \Phi_{sol}\,\Delta t \;-\; U\,A_w\,(T_i - \bar T_e)\cdot 24\ \text{h} $$
+<span class="fx"><b>In words:</b> the window's daily account: the solar gains added up hour by hour, minus the heat it leaks over 24 hours at the day's mean outdoor temperature.<span class="sym">$Q_{net}$ — net daily heat (Wh); $\Delta t$ — time step (h); $U$ — window U-value (W/(m²K)); $T_i$ — inside temperature (°C); $\bar T_e$ — daily mean outdoor temperature (°C)</span></span>
+<h2>Choosing glass and orientation</h2>
+<p>The balance is a trade between the two numbers. Typical glazings: single clear glass $g$ ≈ 0.85, $U$ ≈ 5.8; double clear glass 0.75 and 2.8; double glazing with a low-emissivity coating and argon 0.6 and 1.1; triple low-e glazing about 0.5 and 0.6; solar-control glass 0.25 to 0.4 at similar U-values. In a heating climate a south-facing window (north-facing in the southern hemisphere) gains most in winter, when the sun is low, and least in summer, when the high sun strikes it at a glancing angle and a small overhang shades it easily. East and west windows are the opposite: modest gain in winter, but in summer the low morning and evening sun hits them almost square-on, which is why west-facing offices and bedrooms overheat. The net gain also feeds the whole-house balance on the <a href="../../07-heat-air-moisture/heat-loss/index.html">heat loss</a> page.</p>
+<div class="callout"><b>Pitfalls</b>A clear winter day is the best case: in a cloudy northern winter the sun shines only a fraction of the days, and a window that wins on a clear day loses on most others. Gains are only useful when the house needs heat and can store it; in a light building a sunny afternoon simply overheats the room. A low U-value matters on every day, including the dark ones, so it usually counts more than a high g-value in cold, cloudy climates; in hot climates a low g-value is what matters.</div>
+<p><b>About the model.</b> One square metre of vertical window (or a skylight's worth of the same glass turned vertical), latitude 51.5° N, on the 21st of the chosen month, in solar time. Sunlight comes from the ASHRAE clear-sky model with the monthly $A$ and $B$ constants as reproduced in the EnergyPlus engineering reference and diffuse factors $C$ from the same model family; the sky is treated as uniformly bright and the ground reflects 20 %. The sunshine slider scales only the direct beam, a crude stand-in for cloud. Gain is $0.9\,g\,(1 - 0.3)$ times the light on the window, the same factor at every angle (real glass lets less in at grazing angles). The outdoor temperature is a fixed daily mean for the month, roughly London's (6 °C in December and January, 19 °C in July); inside is 20 °C. No shading, no frame heat loss detail, no storage: the account is per day.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, a south window in December with low-e double glazing ($g$ 0.6, $U$ 1.2) on a clear day: it gains 1.35 kWh per m² and loses 0.40, a net gain of about 0.95 kWh/m². The lower chart shows the same glass facing north losing 0.29 kWh/m² that day.</li>
+  <li>Turn the sunshine down to 30 %, more like an average northern winter day: the south window only just breaks even (net +0.06 kWh/m²).</li>
+  <li>Choose June: the south window's peak gain falls to 214 W/m² against 279 in December, while east and west windows now catch 286 W/m², the most of any orientation, and gain 1.87 kWh/m² a day. This is overheating, not free heating.</li>
+  <li>Back in December, compare old single glazing ($g$ 0.85, $U$ 4.8) facing south: more sunlight gets in (1.92 kWh/m²) but it loses 1.61, so the net is only 0.30. Facing north it loses 1.45 kWh/m² a day.</li>
+</ul></div>
+<div class="refs">References: ISO 13790:2008 "Energy performance of buildings: calculation of energy use for space heating and cooling", clause on solar heat gains (ISO, 2008), and ISO 52016-1:2017; EN 410 "Glass in building: determination of luminous and solar characteristics of glazing" (CEN); ASHRAE Handbook "Fundamentals", chapter on fenestration and the clear-sky solar radiation model (ASHRAE); US Department of Energy, "EnergyPlus Engineering Reference", section on the ASHRAE clear-sky model (2013); NOAA Global Monitoring Laboratory, "General solar position calculations"; J. A. Duffie and W. A. Beckman, "Solar Engineering of Thermal Processes" (Wiley).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- one square metre of vertical window on a clear day (ASHRAE clear-sky model), latitude 51.5 N ----
+const LAT = 51.5 * Math.PI / 180, TI = 20, FW = 0.9, FF = 0.3, RHOG = 0.2, DT = 0.1;
+const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const CA = [1202, 1187, 1164, 1130, 1106, 1092, 1093, 1107, 1136, 1166, 1190, 1204], CB = [0.141, 0.142, 0.149, 0.164, 0.177, 0.185, 0.186, 0.182, 0.165, 0.152, 0.144, 0.141];
+const CC = [0.103, 0.104, 0.109, 0.120, 0.130, 0.137, 0.138, 0.134, 0.121, 0.111, 0.106, 0.103], DAYN = [21, 52, 80, 111, 141, 172, 202, 233, 264, 294, 325, 355];
+const TE = [6, 6, 8, 11, 14, 17, 19, 19, 16, 13, 9, 6];   // rough monthly mean outdoor temperatures (°C), London-like
+const ORI = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
+function decl(n) { const g = 2 * Math.PI / 365 * (n - 1); return 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g); }
+function dayRun(m, az, g, U, sun) {
+  const d = decl(DAYN[m]), a = az * Math.PI / 180, hrs = [], inc = [], gain = [];
+  let G = 0, peak = 0, sunh = 0;
+  for (let i = 0; i < 24 / DT; i++) {
+    const t = (i + 0.5) * DT, w = (15 * (t - 12)) * Math.PI / 180;
+    const E = -Math.cos(d) * Math.sin(w), N = Math.sin(d) * Math.cos(LAT) - Math.cos(d) * Math.sin(LAT) * Math.cos(w), Up = Math.sin(d) * Math.sin(LAT) + Math.cos(d) * Math.cos(LAT) * Math.cos(w);
+    let I = 0;
+    if (Up > 0.01) { const Idn = CA[m] * Math.exp(-CB[m] / Up), ct = E * Math.sin(a) + N * Math.cos(a);
+      I = sun * Idn * Math.max(ct, 0) + CC[m] * Idn * 0.5 + RHOG * (sun * Idn * Up + CC[m] * Idn) * 0.5; if (ct > 0) sunh += DT; }
+    const q = FW * g * (1 - FF) * I; G += q * DT; peak = Math.max(peak, q); hrs.push(t); inc.push(I); gain.push(q);
+  }
+  const loss = U * (TI - TE[m]) * 24;
+  return { hrs, inc, gain, G, loss, net: G - loss, peak, sunh, noon: Math.asin(Math.sin(d) * Math.sin(LAT) + Math.cos(d) * Math.cos(LAT)) * 180 / Math.PI };
+}
+const PD = new L.Plot("#c", { height: 280, xlim: [0, 24], ylim: [-100, 500], pad: { l: 50, b: 34, r: 12, t: 10 } });
+const PO = new L.Plot("#c2", { height: 200, xlim: [-0.6, 7.6], ylim: [-1.5, 2], pad: { l: 50, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  m: { type: "select", label: "month (21st, clear-sky model)", options: Object.fromEntries(MON.map((n, i) => [i, n])), value: "11" },
+  ori: { type: "select", label: "window faces", options: { N: "north", NE: "north-east", E: "east", SE: "south-east", S: "south", SW: "south-west", W: "west", NW: "north-west" }, value: "S" },
+  g: { label: "g-value of the glass", min: 0.1, max: 0.9, step: 0.01, value: 0.6, fmt: (v) => v.toFixed(2) },
+  U: { label: "U-value of the window", min: 0.5, max: 5.8, step: 0.1, value: 1.2, fmt: (v) => v.toFixed(1) + " W/m²K" },
+  sun: { label: "sunshine (share of the clear-sky beam)", min: 0, max: 1, step: 0.05, value: 1, fmt: (v) => L.pct(v, 0) },
+}, () => draw());
+let R = null;
+function draw() {
+  const m = +ui.v.m, g = ui.v.g, U = ui.v.U, sun = ui.v.sun; R = dayRun(m, ORI[ui.v.ori], g, U, sun);
+  const lossW = U * (TI - TE[m]), top = Math.max(300, ...R.inc) * 1.1, bottom = -Math.max(110, lossW * 2.4);
+  PD.setLimits([0, 24], [bottom, top]);
+  PD.clear().axes({ xlabel: "solar time (hours)", ylabel: "W per m² of window", grid: true, xticks: [0, 3, 6, 9, 12, 15, 18, 21, 24] });
+  PD.area(R.hrs, R.gain, { color: L.col("s4"), alpha: 0.45 }); PD.line(R.hrs, R.gain, { color: L.col("s4"), width: 2.5 });
+  PD.line(R.hrs, R.inc, { color: L.col("s2"), width: 1.5, dash: [5, 4] });
+  PD.rect(0, -lossW, 24, 0, { color: L.col("s1"), alpha: 0.3 }); PD.hline(-lossW, { color: L.col("s1"), width: 2 }); PD.hline(0, { color: L.col("ink2"), width: 1 });
+  PD.text("heat loss " + L.fmt(lossW, 0) + " W/m² all day", 0.3, -lossW, { size: 10.5, align: "left", dy: 13, color: L.col("ink") });
+  // net daily balance for every orientation
+  const keys = Object.keys(ORI), nets = keys.map((k) => dayRun(m, ORI[k], g, U, sun).net / 1000), lo = Math.min(-0.5, ...nets) * 1.2, hi = Math.max(0.5, ...nets) * 1.2;
+  PO.setLimits([-0.6, 7.6], [lo, hi]);
+  PO.clear().axes({ ylabel: "net kWh/m² per day", xticks: [], grid: true });
+  keys.forEach((k, i) => { const v = nets[i]; PO.rect(i - 0.35, Math.min(0, v), i + 0.35, Math.max(0, v), { color: L.col(v >= 0 ? "s3" : "s8"), alpha: k === ui.v.ori ? 0.9 : 0.4 });
+    PO.text(k, i, lo, { size: 11, dy: 14, weight: k === ui.v.ori ? 700 : 400, color: L.col("ink") }); PO.text(L.fmt(v, 2), i, v, { size: 10, dy: v >= 0 ? -8 : 10, color: L.col("ink2") }); });
+  PO.hline(0, { color: L.col("ink2"), width: 1 });
+  L.readout("#ro", {
+    "solar gain per day": L.fmt(R.G / 1000, 2) + " kWh/m²", "heat loss per day": L.fmt(R.loss / 1000, 2) + " kWh/m²", "net balance": (R.net >= 0 ? "+" : "") + L.fmt(R.net / 1000, 2) + " kWh/m²",
+    "peak gain": L.fmt(R.peak, 0) + " W/m²", "hours of direct sun on the glass": L.fmt(R.sunh, 1) + " h", "outdoor mean / noon sun height": TE[m] + " °C / " + L.fmt(R.noon, 0) + "°",
+  });
+}
+PD.ondraw = draw; PO.ondraw = draw;
+L.legend("#leg", [{ label: "sunlight on the window", color: L.col("s2"), kind: "dash" }, { label: "solar gain into the room", color: L.col("s4"), kind: "box" }, { label: "heat loss through the window", color: L.col("s1"), kind: "box" },
+  { label: "net gain / loss per day (lower chart)", color: L.col("s3"), kind: "box" }]);
+function init() {}
+
+// ---- mechanism flow: a south window on 21 December, g 0.6, U 1.2 ----
+(() => {
+  const F = dayRun(11, 180, 0.6, 1.2, 1), Fn = dayRun(11, 0, 0.6, 1.2, 1), iN = Math.round(12 / DT - 0.5), Inoon = F.inc[iN], qnoon = F.gain[iN], lossW = 1.2 * 14, f0 = (x) => x.toFixed(0), f2 = (x) => x.toFixed(2);
+  const room = (g, o = {}) => {   // section: outside left, window, room right
+    const wx = g.W * 0.42, y0 = g.H * 0.1, y1 = g.H * 0.86, yW0 = g.H * 0.3, yW1 = g.H * 0.62;
+    g.box(wx + 6, y0, g.W - wx - 14, y1 - y0, { fill: g.a("s2", 0.07), stroke: "grid", r: 4 });
+    g.line([[wx, y0], [wx, yW0]], { color: "ink2", lw: 10 }); g.line([[wx, yW1], [wx, y1]], { color: "ink2", lw: 10 });
+    g.line([[wx, yW0], [wx, yW1]], { color: "s1", lw: 4, alpha: o.glass ? 1 : 0.6 });
+    g.line([[wx + 6, y1], [g.W - 8, y1]], { color: "ink2", lw: 3 });
+    g.text(g.W * 0.06, y1 - 8, "outside 6 °C", { size: 11.5, align: "left", color: "s1" }); g.text(g.W - 14, y0 + 16, "room 20 °C", { size: 11.5, align: "right", bold: true, color: "ink" });
+    return { wx, y0, y1, yW0, yW1 };
+  };
+  const sunAt = (g) => [g.W * 0.1, g.H * 0.18];
+  const steps = [
+    { how: 0, title: "Sunlight reaches the glass", dur: 4.5,
+      text: "At noon on 21 December the sun stands only " + f0(F.noon) + "° high, due south: almost square-on to a south window. About " + f0(Inoon) + " W/m² of beam, sky and ground light fall on the glass.",
+      draw(g, p) { const k = room(g), [sx, sy] = sunAt(g); g.dot(sx, sy, 14, { tone: "s4" });
+        [0.25, 0.5, 0.75].forEach((f, i) => g.arrow(sx + 14, sy + 6, k.wx - 4, g.lerp(k.yW0, k.yW1, f), { p: g.seg(p, i * 0.15, i * 0.15 + 0.5), color: "s4", lw: 2.5 }));
+        g.chip(g.W * 0.2, k.yW1 + 30, f0(Inoon) + " W/m² on the glass", { tone: "s2", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 1, title: "The g-value decides what gets in", dur: 4.5,
+      text: "With $g$ = 0.6, a 30 % frame and the 0.9 angle factor, $0.9 \\times 0.6 \\times 0.7$ = 0.38 of it enters as heat: " + f0(qnoon) + " W per m² of window at noon.",
+      draw(g, p) { const k = room(g, { glass: 1 }), [sx, sy] = sunAt(g); g.dot(sx, sy, 14, { tone: "s4" });
+        [0.25, 0.5, 0.75].forEach((f) => { const y = g.lerp(k.yW0, k.yW1, f); g.arrow(sx + 14, sy + 6, k.wx - 4, y, { color: "s4", lw: 2.5 }); g.arrow(k.wx + 6, y, k.wx + 6 + (g.W * 0.25) * g.seg(p, 0.2, 0.7), y + 40 * g.seg(p, 0.2, 0.7), { color: "s4", lw: 1.5 }); });
+        g.chip(k.wx + 60, k.yW0 - 18, "×0.38 → " + f0(qnoon) + " W/m²", { tone: "s4", align: "left", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 2, title: "Light becomes heat in the room", dur: 4,
+      text: "The light is absorbed by the floor and furniture, which warm up. They give off long-wave infrared, which the glass does not let back out: the heat stays in the room.",
+      draw(g, p) { const k = room(g); const fx = g.lerp(k.wx + 40, g.W - 30, 0.5); g.box(k.wx + 30, k.y1 - 12, g.W - k.wx - 60, 10, { fill: g.a("s8", 0.2 + 0.5 * g.seg(p, 0, 0.5)), stroke: "s8", r: 2 });
+        for (let j = 0; j < 4; j++) { const x = g.lerp(k.wx + 50, g.W - 50, j / 3), u = g.seg(p, 0.3 + j * 0.1, 0.8 + j * 0.05); if (u > 0) g.line([[x, k.y1 - 14], [x - 6, k.y1 - 14 - 40 * u], [x + 2, k.y1 - 14 - 70 * u]], { color: "s8", lw: 2 }); }
+        g.chip(fx, k.y0 + 50, "absorbed, stays as heat", { tone: "s8", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 3, title: "And the window leaks heat all day", dur: 4,
+      text: "20 °C inside, 6 °C outside: the window loses $U \\Delta T$ = 1.2 × 14 = " + f0(lossW) + " W/m², every hour of the day and night: " + f2(F.loss / 1000) + " kWh/m² in 24 hours.",
+      draw(g, p) { const k = room(g, { glass: 1 }); for (let j = 0; j < 4; j++) { const y = g.lerp(k.yW0 + 10, k.yW1 - 10, j / 3); g.arrow(k.wx + 50, y, k.wx + 50 - 110 * g.seg(p, 0, 0.6), y, { color: "s1", lw: 2.5 }); }
+        g.chip(g.W * 0.2, k.yW1 + 30, "loss " + f0(lossW) + " W/m²", { tone: "s1", alpha: g.seg(p, 0.5, 0.8) }); } },
+    { how: 4, title: "The day's account", dur: 5,
+      text: "Added up over the day: " + f2(F.G / 1000) + " kWh/m² of gain against " + f2(F.loss / 1000) + " of loss, a net gain of " + f2(F.net / 1000) + ". The same window facing north would lose " + f2(-Fn.net / 1000) + " kWh/m².",
+      draw(g, p) { const x0 = g.W * 0.14, x1 = g.W * 0.9, yz = g.H * 0.58, sc = (g.H * 0.4) / 1.4, vals = [[F.G / 1000, "south: gain", "s4"], [-F.loss / 1000, "loss", "s1"], [F.net / 1000, "south: net", "s3"], [Fn.net / 1000, "north: net", "s8"]], bw = (x1 - x0) / 4;
+        g.line([[x0, yz], [x1, yz]], { color: "axis", lw: 1.5 });
+        vals.forEach(([v, lab, tone], i) => { const a = g.seg(p, i * 0.2, i * 0.2 + 0.25), h = v * sc * a, bx = x0 + i * bw + bw * 0.18; g.box(bx, Math.min(yz, yz - h), bw * 0.64, Math.abs(h), { fill: g.a(tone, 0.75), stroke: tone, r: 2 });
+          g.text(bx + bw * 0.32, v >= 0 ? yz + 14 : yz - 10, lab, { size: 11, color: "ink" }); g.text(bx + bw * 0.32, v >= 0 ? yz - h - 10 : yz - h + 14, (v >= 0 ? "+" : "") + v.toFixed(2), { size: 11.5, bold: true, color: "ink", alpha: a }); });
+        g.text(x0, g.H * 0.08, "kWh per m² of window on 21 December", { size: 11.5, align: "left", color: "ink2" }); } },
+  ];
+  L.flow({ title: "Watch a window keep its accounts", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

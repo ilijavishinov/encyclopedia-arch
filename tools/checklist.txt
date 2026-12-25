@@ -87,13 +87,13 @@ Wind pressure, height & suction | wind speed grows with height above rough groun
 Vortex shedding & across-wind sway | wind sheds alternating vortices from a building's sides at a frequency set by speed over width, and when that matches the building's frequency it sways across the wind | vortex-shedding
 
 ## Heat, air & moisture
-Heat transfer: conduction, convection & radiation | heat moves through solids by conduction, with moving air by convection and across space by radiation, and every building surface uses all three
+Heat transfer: conduction, convection & radiation | heat moves through solids by conduction, with moving air by convection and across space by radiation, and every building surface uses all three | heat-transfer-modes
 Insulation, R-values & U-values | thermal resistances of layers add up in series, and the U-value is one over the total, so the temperature drops mostly across the insulation | u-values
 Thermal bridges | where a conductive element bypasses the insulation, heat flows in two dimensions, the inner surface gets cold and the loss is counted with a psi-value | thermal-bridges
-Heat loss & heating demand | a building's heat loss is fabric (U times area) plus air leakage and ventilation, multiplied by degree days to get the yearly heating energy
-Solar gain through glass | windows let sunlight in according to their g-value and lose heat according to their U-value, so orientation and glass type decide whether a window is a net gain
-Thermal mass, time lag & decrement | heavy walls absorb and release heat slowly, delaying and flattening the daily temperature swing, and insulation position decides which side benefits
-Humid air & the dew point | warm air can hold more water vapour, and cooling air to its dew point makes the excess condense, as on a cold glass
+Heat loss & heating demand | a building's heat loss is fabric (U times area) plus air leakage and ventilation, multiplied by degree days to get the yearly heating energy | heat-loss
+Solar gain through glass | windows let sunlight in according to their g-value and lose heat according to their U-value, so orientation and glass type decide whether a window is a net gain | solar-gain-glazing
+Thermal mass, time lag & decrement | heavy walls absorb and release heat slowly, delaying and flattening the daily temperature swing, and insulation position decides which side benefits | thermal-mass
+Humid air & the dew point | warm air can hold more water vapour, and cooling air to its dew point makes the excess condense, as on a cold glass | psychrometrics
 Condensation in walls: the Glaser method | vapour diffuses from warm humid inside to cold outside, and where the actual vapour pressure reaches the saturation pressure inside a wall it condenses | glaser-condensation
 Surface condensation & mould | cold inside surfaces, at corners and thermal bridges, raise the local humidity, and mould grows where surface humidity stays above about 80 percent
 Airtightness & blower-door testing | uncontrolled leaks waste heat and carry moisture into walls, and a blower door measures them by pressurising the house and recording the flow

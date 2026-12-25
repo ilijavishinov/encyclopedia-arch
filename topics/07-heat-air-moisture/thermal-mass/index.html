@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal mass, time lag &amp; decrement</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="thermal-mass">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>Put your hand on a stone wall at sunset after a hot day and it is still warm; touch it at dawn and it is cool, long after the night air has turned mild again. A heavy wall behaves like a big sponge for heat: when the outside warms up, the first few centimetres soak up most of the heat and warm only slowly, so very little reaches the far side; when the outside cools, the stored heat flows back out. The daily wave of warm and cold creeps into the wall, getting weaker and later the deeper it goes. Through enough masonry the afternoon heat arrives in the evening or at night, much reduced: that delay is the <i>time lag</i>, the reduction the <i>decrement</i>.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>During the day the outdoor air warms the outer face of the wall, and heat starts to flow inwards.</li>
+    <li>The outer layers store most of that heat, warming slowly because of their large heat capacity, instead of passing it on.</li>
+    <li>The warm wave creeps inwards, weaker and later the deeper it goes: through 200 mm of concrete it needs about 6 hours.</li>
+    <li>When the outside cools in the evening, much of the stored heat flows back out, so only a fraction of the swing ever reaches the room.</li>
+    <li>Where the insulation sits decides the room's side: insulation outside leaves the mass in contact with the room, where it can soak up and return the room's own heat; insulation inside cuts it off.</li>
+  </ol>
+</div>
+<h2>Heavy walls, slow waves</h2>
+<p>Builders in hot, dry climates have long used thick walls of stone, adobe or rammed earth to keep interiors cool by day and mild by night, from the mud-brick houses of the Middle East to the pueblos of New Mexico. The physics is Fourier's heat equation (see <a href="../../07-heat-air-moisture/heat-transfer-modes/index.html">conduction, convection and radiation</a>) with a daily periodic temperature at the surface: the temperature wave that enters a solid shrinks and lags behind exponentially with depth. Engineers made it a design tool in the twentieth century with the admittance method of the UK's Building Research Station and CIBSE, and the international standard ISO 13786 now defines the dynamic quantities used here: the periodic thermal transmittance, the decrement factor, the time lag and the admittance of a wall.</p>
+$$ \delta = \sqrt{\frac{\lambda\,P}{\pi\,\rho\,c}} = \sqrt{\frac{a\,P}{\pi}} $$
+<span class="fx"><b>In words:</b> the periodic penetration depth: over this distance a daily temperature wave shrinks to 1/e, about 37 %, of its size, and falls behind by about 3.8 hours (one radian of the 24-hour cycle). It depends only on the thermal diffusivity, how fast a material passes heat compared with how much it stores: about 0.13 m for dense concrete and brick, 0.08 m for aerated concrete and 0.07 m for softwood.<span class="sym">$\delta$ — periodic penetration depth (m); $\lambda$ — thermal conductivity (W/(m·K)); $\rho$ — density (kg/m³); $c$ — specific heat capacity (J/(kg·K)); $a = \lambda/(\rho c)$ — thermal diffusivity (m²/s); $P$ = 86 400 s — period of one day</span></span>
+$$ f = \frac{|Y_{12}|}{U}, \qquad \Delta t = \frac{P}{2\pi}\,\arg(\dots) $$
+<span class="fx"><b>In words:</b> the decrement factor compares the heat that a daily outdoor swing actually drives into the room with what a wall of the same U-value but no mass would let through at once. $|Y_{12}|$, the periodic thermal transmittance, is the swing of heat flow into the room per degree of outdoor swing; $f$ = 1 means no damping, $f$ = 0.2 means only a fifth of the swing arrives. The time lag is how many hours later the peak arrives, read from the phase of the same complex number.<span class="sym">$f$ — decrement factor (0 to 1); $Y_{12}$ — periodic thermal transmittance, a complex number (W/(m²K)); $U$ — steady-state U-value (W/(m²K)); $\Delta t$ — time lag (h)</span></span>
+$$ \begin{pmatrix} \hat\theta_1 \\ \hat q_1 \end{pmatrix} = \begin{pmatrix} \cosh kd & \dfrac{\sinh kd}{\lambda k} \\ \lambda k \sinh kd & \cosh kd \end{pmatrix} \begin{pmatrix} \hat\theta_2 \\ \hat q_2 \end{pmatrix}, \qquad k = \frac{1+i}{\delta} $$
+<span class="fx"><b>In words:</b> the transfer matrix of one layer for a daily wave: it connects the swing of temperature and heat flow on one face to the other. Multiply the matrices of all the layers and the two surface films (a resistance $R$ has the matrix with 1, $R$, 0, 1) and the whole wall's dynamic behaviour follows: $Y_{12}$ is one over the top-right element, and the room-side admittance is the top-left divided by the top-right element. For a thin layer the matrix shrinks back to the familiar steady resistance $d/\lambda$.<span class="sym">$\hat\theta$, $\hat q$ — complex amplitudes of the temperature (K) and heat-flow (W/m²) swings on each face; $k$ — complex wave number (1/m); $d$ — layer thickness (m); $i$ — the imaginary unit</span></span>
+<h2>Mass inside, insulation outside</h2>
+<p>Two different things get mixed up under the name "thermal mass". The first is the damping of the outdoor swing, measured by the decrement factor and time lag: it depends on the diffusivity and the thickness, and aerated concrete, light but slow, does it well. The second is how much of the room's own heat swing a surface can absorb and give back, the admittance: a room with high admittance surfaces stays cooler on a sunny afternoon and warmer at night, because the walls take up the surplus. Admittance needs dense, conductive material in direct contact with the room: bare concrete, brick or stone, about 4 to 6 W/m²K; plasterboard on studs or insulation reaches only about 1. This is why insulation outside a heavy wall works best for comfort: the mass stays on the room's side. The same idea, combined with cool night air, is the basis of passive cooling by night ventilation.</p>
+<div class="callout"><b>Pitfalls</b>Thermal mass does not reduce the average heat loss of a wall: the daily mean flow is set by the <a href="../../07-heat-air-moisture/u-values/index.html">U-value</a> alone, and a heavy uninsulated wall still loses a lot of heat in winter. Mass helps most where the outdoor temperature swings around a comfortable mean, in sunny or hot climates and in summer; in a cold, cloudy winter insulation matters far more. A long time lag is only useful if the heat arrives when it is welcome: an 8-hour lag on a west wall can bring the afternoon heat into a bedroom at night.</div>
+<p><b>About the model.</b> One-dimensional heat flow through flat layers. The inside air is held at a steady 22 °C and the outdoor air swings sinusoidally around the same 22 °C, peaking at 15:00; sunshine on the wall is left out (in practice it is added through the "sol-air" temperature). Surface resistances are the ISO 6946 values 0.13 and 0.04 m²K/W. Typical design properties (conductivity W/(m·K), density kg/m³, specific heat J/(kg·K)): dense concrete 1.4, 2300, 1000; clay brick 0.77, 1700, 800; aerated concrete 0.15, 600, 1000; softwood 0.13, 500, 1600; mineral wool 0.035, 30, 1030; real products vary. The animation is a finite-difference simulation (about 10 mm cells, 5-minute implicit steps) that starts from the periodic state; the readouts come from the exact periodic solution with the transfer matrices above, as in ISO 13786.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, 200 mm of dense concrete without insulation: the heat flow into the room peaks 6.1 hours after the outdoor peak and swings half as much as it would through a wall without mass (decrement factor 0.50).</li>
+  <li>Make it 300 mm: the lag grows to 9.0 hours and the decrement falls to 0.28; at 400 mm, 12 hours, so the afternoon heat arrives around 3 in the morning.</li>
+  <li>Choose aerated concrete, 300 mm: much lighter, yet its lag is 11.8 hours and its decrement 0.22, because it passes heat so slowly. But its room-side admittance is only 2.0 W/m²K against 5.5 for concrete.</li>
+  <li>Back to 200 mm of concrete, add 100 mm of mineral wool outside: U falls to 0.32, the decrement to 0.16 and the admittance stays 5.6 W/m²K. Move the wool inside: the same U, but the admittance collapses to 0.34 W/m²K: the room no longer sees the concrete at all.</li>
+</ul></div>
+<div class="refs">References: ISO 13786:2017 "Thermal performance of building components: dynamic thermal characteristics, calculation methods" (ISO, 2017); CIBSE Guide A "Environmental design", chapters 3 and 5 on thermal properties and the admittance method (CIBSE, 2015); ISO 10456 "Building materials and products: hygrothermal properties, tabulated design values" (ISO); H. S. Carslaw and J. C. Jaeger, "Conduction of Heat in Solids" (Oxford, 2nd ed. 1959), periodic heat flow; N. O. Milbank and J. Harrington-Lynn, "Thermal response and the admittance procedure" (Building Research Establishment, 1974); B. Givoni, "Climate Considerations in Building and Urban Design" (Wiley, 1998).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- periodic heat flow through a wall: exact transfer matrices (ISO 13786 style) + implicit finite differences ----
+const PER = 86400, OM = 2 * Math.PI / PER, RSI = 0.13, RSE = 0.04, TM = 22, TPEAK = 15, DTS = 300;
+const MATS = {
+  conc: { name: "dense concrete", lam: 1.4, rho: 2300, c: 1000, tone: "s1" }, brick: { name: "clay brick", lam: 0.77, rho: 1700, c: 800, tone: "s8" },
+  aac: { name: "aerated concrete", lam: 0.15, rho: 600, c: 1000, tone: "s7" }, wood: { name: "softwood", lam: 0.13, rho: 500, c: 1600, tone: "s6" },
+  wool: { name: "mineral wool", lam: 0.035, rho: 30, c: 1030, tone: "s4" },
+};
+// complex numbers as [re, im]
+const cx = { add: (a, b) => [a[0] + b[0], a[1] + b[1]], mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]],
+  div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; },
+  abs: (a) => Math.hypot(a[0], a[1]), arg: (a) => Math.atan2(a[1], a[0]),
+  cosh: (z) => [Math.cosh(z[0]) * Math.cos(z[1]), Math.sinh(z[0]) * Math.sin(z[1])], sinh: (z) => [Math.sinh(z[0]) * Math.cos(z[1]), Math.cosh(z[0]) * Math.sin(z[1])] };
+function layerM(m, d) {   // transfer matrix of a layer of thickness d (m) for the daily period
+  const M = MATS[m], dl = Math.sqrt(2 * M.lam / (M.rho * M.c) / OM), k = [1 / dl, 1 / dl], kd = [d / dl, d / dl], lk = [M.lam * k[0], M.lam * k[1]];
+  const ch = cx.cosh(kd), sh = cx.sinh(kd); return [[ch, cx.div(sh, lk)], [cx.mul(lk, sh), ch]];
+}
+const resM = (R) => [[[1, 0], [R, 0]], [[0, 0], [1, 0]]];
+const mm = (A, B) => [[cx.add(cx.mul(A[0][0], B[0][0]), cx.mul(A[0][1], B[1][0])), cx.add(cx.mul(A[0][0], B[0][1]), cx.mul(A[0][1], B[1][1]))],
+  [cx.add(cx.mul(A[1][0], B[0][0]), cx.mul(A[1][1], B[1][0])), cx.add(cx.mul(A[1][0], B[0][1]), cx.mul(A[1][1], B[1][1]))]];
+const mv = (A, v) => [cx.add(cx.mul(A[0][0], v[0]), cx.mul(A[0][1], v[1])), cx.add(cx.mul(A[1][0], v[0]), cx.mul(A[1][1], v[1]))];
+function buildLayers(mat, d, ins) {   // listed from the INSIDE face outwards
+  const Lm = [{ m: mat, d: d / 1000 }]; if (ins === "out") Lm.push({ m: "wool", d: 0.1 }); if (ins === "in") Lm.unshift({ m: "wool", d: 0.1 }); return Lm;
+}
+function analytic(Lm) {
+  let M = resM(RSE); for (let i = Lm.length - 1; i >= 0; i--) M = mm(M, layerM(Lm[i].m, Lm[i].d)); M = mm(M, resM(RSI));   // outside -> inside
+  const R = RSI + RSE + L.sum(Lm.map((l) => l.d / MATS[l.m].lam)), U = 1 / R, Y12 = cx.div([1, 0], M[0][1]), Yin = cx.div(M[0][0], M[0][1]);
+  let lag = cx.arg(M[0][1]) / OM / 3600; while (lag < 0) lag += 24;
+  return { M, U, R, Y12: cx.abs(Y12), f: cx.abs(Y12) / U, lag, Yin: cx.abs(Yin) };
+}
+// periodic complex temperature amplitude at depth x (m, from the inside surface) for an outdoor swing of 1 K peaking at TPEAK
+function profileAmp(Lm, A, xs) {
+  const th_e = [Math.cos(-OM * TPEAK * 3600), Math.sin(-OM * TPEAK * 3600)], q2 = cx.mul(th_e, cx.div([1, 0], A.M[0][1]));
+  let st = mv(resM(RSI), [[0, 0], q2]), x0 = 0; const out = xs.map(() => null);
+  Lm.forEach((l) => { xs.forEach((x, j) => { if (x >= x0 - 1e-9 && x <= x0 + l.d + 1e-9 && !out[j]) out[j] = mv(layerM(l.m, x - x0), st)[0]; }); st = mv(layerM(l.m, l.d), st); x0 += l.d; });
+  return { amp: out, surfIn: mv(resM(RSI), [[0, 0], q2])[0], q2 };
+}
+// ---- finite differences (backward Euler), nodes from the inside face outwards ----
+let FD = null, hist = [], tSim = 0, A0 = null, LM = null;
+function buildFD(Lm, amp) {
+  const nodes = []; let x0 = 0;
+  Lm.forEach((l) => { const n = Math.max(3, Math.round(l.d / 0.01)), dx = l.d / n, M = MATS[l.m]; for (let i = 0; i < n; i++) nodes.push({ x: x0 + (i + 0.5) * dx, dx, lam: M.lam, C: M.rho * M.c * dx }); x0 += l.d; });
+  const N = nodes.length, G = new Float64Array(N + 1);   // G[i] links node i-1 and i; G[0] room air - node 0; G[N] node N-1 - outdoor air
+  G[0] = 1 / (RSI + nodes[0].dx / 2 / nodes[0].lam); G[N] = 1 / (RSE + nodes[N - 1].dx / 2 / nodes[N - 1].lam);
+  for (let i = 1; i < N; i++) G[i] = 1 / (nodes[i - 1].dx / 2 / nodes[i - 1].lam + nodes[i].dx / 2 / nodes[i].lam);
+  const pa = profileAmp(Lm, A0, nodes.map((n) => n.x)), T = new Float64Array(N);
+  nodes.forEach((n, i) => { T[i] = TM + amp * pa.amp[i][0]; });   // start in the periodic state at t = 0 (midnight)
+  return { nodes, N, G, T, D: x0, a: new Float64Array(N), b: new Float64Array(N), c: new Float64Array(N), r: new Float64Array(N) };
+}
+const Tout = (t) => TM + ui.v.amp * Math.cos(OM * (t - TPEAK * 3600));
+function stepFD() {
+  const F = FD, N = F.N, G = F.G, T = F.T, te = Tout(tSim + DTS);
+  for (let i = 0; i < N; i++) { const Ci = F.nodes[i].C / DTS; F.a[i] = -G[i]; F.c[i] = -G[i + 1]; F.b[i] = Ci + G[i] + G[i + 1]; F.r[i] = Ci * T[i]; }
+  F.r[0] += G[0] * TM; F.a[0] = 0; F.r[N - 1] += G[N] * te; F.c[N - 1] = 0;
+  for (let i = 1; i < N; i++) { const w = F.a[i] / F.b[i - 1]; F.b[i] -= w * F.c[i - 1]; F.r[i] -= w * F.r[i - 1]; }   // Thomas algorithm
+  T[N - 1] = F.r[N - 1] / F.b[N - 1]; for (let i = N - 2; i >= 0; i--) T[i] = (F.r[i] - F.c[i] * T[i + 1]) / F.b[i];
+  tSim += DTS;
+  hist.push({ t: tSim / 3600, q: G[0] * (T[0] - TM), q0: A0.U * (te - TM), te }); if (hist.length > 48 * 3600 / DTS + 1) hist.shift();
+}
+const PP = new L.Plot("#c", { height: 270, xlim: [0, 1], ylim: [0, 1], pad: { l: 46, b: 34, r: 12, t: 12 } });
+const PT = new L.Plot("#c2", { height: 210, xlim: [0, 48], ylim: [-1, 1], pad: { l: 50, b: 34, r: 12, t: 10 } });
+const ui = L.controls("#ctl", {
+  mat: { type: "select", label: "wall material", options: Object.fromEntries(Object.entries(MATS).filter(([k]) => k !== "wool").map(([k, m]) => [k, m.name])), value: "conc" },
+  d: { label: "thickness of the wall material", min: 50, max: 400, step: 10, value: 200, fmt: (v) => v + " mm" },
+  ins: { type: "select", label: "100 mm of mineral wool", options: { none: "none", out: "on the outside", in: "on the inside" }, value: "none" },
+  amp: { label: "outdoor daily swing (around 22 °C)", min: 2, max: 15, step: 1, value: 10, fmt: (v) => "± " + v + " K" },
+  btns: { type: "buttons", items: [{ label: "▶ Run the days", primary: true, id: "play" }] },
+}, () => { init(); draw(); });
+function init() {
+  LM = buildLayers(ui.v.mat, ui.v.d, ui.v.ins); A0 = analytic(LM); FD = buildFD(LM, ui.v.amp); tSim = 0; hist = [];
+  for (let i = 0; i < 48 * 3600 / DTS; i++) stepFD();   // two days already on the chart
+}
+const hh = (t) => { const h = ((t % 24) + 24) % 24; return String(Math.floor(h)).padStart(2, "0") + ":" + String(Math.round((h % 1) * 60) % 60).padStart(2, "0"); };
+function draw() {
+  const F = FD, D = F.D * 1000, amp = ui.v.amp, film = Math.max(20, D * 0.1), te = Tout(tSim);
+  PP.setLimits([-film, D + film], [TM - amp - 2, TM + amp + 2]);
+  PP.clear(); let x0 = 0; PP.clip(true);
+  LM.forEach((l) => { PP.rect(x0 * 1000, -100, (x0 + l.d) * 1000, 100, { color: L.col(MATS[l.m].tone), alpha: 0.22 }); x0 += l.d; }); PP.clip(false);
+  PP.axes({ xlabel: "position through the wall, inside → outside (mm)", ylabel: "temperature (°C)", grid: true });
+  x0 = 0; LM.forEach((l) => { const w = PP.sx(l.d * 1000); if (w > 60) PP.text(MATS[l.m].name, (x0 + l.d / 2) * 1000, TM + amp + 1.2, { size: 10.5, color: L.col("ink") }); x0 += l.d; });
+  // envelope of the daily wave (exact periodic solution)
+  const xs = L.linspace(0, F.D, 80), pa = profileAmp(LM, A0, xs), env = pa.amp.map((z) => amp * cx.abs(z));
+  PP.line(xs.map((x) => x * 1000), env.map((e) => TM + e), { color: L.col("s8"), width: 1.5, dash: [5, 4] });
+  PP.line(xs.map((x) => x * 1000), env.map((e) => TM - e), { color: L.col("s1"), width: 1.5, dash: [5, 4] });
+  // current temperatures (simulation)
+  const px = [-film, ...F.nodes.map((n) => n.x * 1000), D + film], py = [TM, ...F.T, te];
+  PP.line(px, py, { color: L.col("ink"), width: 2.5 });
+  PP.text("room 22 °C", -film, TM, { size: 10.5, align: "left", dx: 3, dy: -10, color: L.col("ink2") });
+  PP.text("outside " + L.fmt(te, 1) + " °C", D + film, te, { size: 10.5, align: "right", dx: -3, dy: te > TM ? 12 : -10, color: L.col("ink2") });
+  PP.text("time " + hh(tSim / 3600), D + film, TM - amp - 2, { size: 11, align: "right", dx: -4, dy: -10, weight: 700, color: L.col("ink") });
+  // heat flow into the room over the last two days
+  const t1 = tSim / 3600, t0 = t1 - 48, qmax = Math.max(1, A0.U * amp) * 1.15;
+  PT.setLimits([t0, t1], [-qmax, qmax]);
+  PT.clear().axes({ xlabel: "time (hours; ticks at midnight and noon)", ylabel: "heat into the room (W/m²)", grid: true, xticks: L.range(Math.ceil(t0 / 12), Math.floor(t1 / 12) + 1).map((k) => k * 12), xfmt: (v) => hh(v) });
+  PT.hline(0, { color: L.col("ink2"), width: 1 });
+  PT.line(hist.map((h) => h.t), hist.map((h) => h.q0), { color: L.col("ink2"), width: 1.5, dash: [6, 4] });
+  PT.line(hist.map((h) => h.t), hist.map((h) => h.q), { color: L.col("s8"), width: 2.5 });
+  L.readout("#ro", {
+    "U-value": L.fmt(A0.U, 2) + " W/m²K", "decrement factor f": L.fmt(A0.f, 2), "time lag": L.fmt(A0.lag, 1) + " h",
+    "peak heat into the room": L.fmt(A0.Y12 * amp, 1) + " W/m² (no mass: " + L.fmt(A0.U * amp, 1) + ")", "room-side admittance": L.fmt(A0.Yin, 2) + " W/m²K",
+    "time": hh(tSim / 3600) + ", day " + (Math.floor(tSim / PER) + 1),
+  });
+}
+PP.ondraw = draw; PT.ondraw = draw;
+L.legend("#leg", [{ label: "temperature now", color: L.col("ink"), kind: "line" }, { label: "daily highest", color: L.col("s8"), kind: "dash" }, { label: "daily lowest", color: L.col("s1"), kind: "dash" },
+  { label: "heat into the room (lower chart)", color: L.col("s8"), kind: "line" }, { label: "same U, no mass", color: L.col("ink2"), kind: "dash" }]);
+let ran = 0;
+const loop = L.loop(() => { for (let k = 0; k < 2; k++) stepFD(); ran += 2; draw(); if (ran >= 3 * 24 * 3600 / DTS) { ran = 0; return false; } });
+L.playButton(ui.els.play, loop, ["▶ Run the days", "⏸ Pause"]);
+
+// ---- mechanism flow: 200 mm of dense concrete, outdoor swing ±10 K ----
+(() => {
+  const LMf = buildLayers("conc", 200, "none"), Af = analytic(LMf), xs = L.linspace(0, 0.2, 41), pa = profileAmp(LMf, Af, xs), amp = 10;
+  const prof = (t) => pa.amp.map((z) => TM + amp * (z[0] * Math.cos(OM * t * 3600) - z[1] * Math.sin(OM * t * 3600)));
+  const LMo = buildLayers("conc", 200, "out"), LMi = buildLayers("conc", 200, "in"), Yo = analytic(LMo).Yin, Yi = analytic(LMi).Yin;
+  const env = pa.amp.map((z) => amp * cx.abs(z)), surf = (t) => prof(t)[0], tPeakIn = TPEAK + Af.lag;
+  const frame = (g, t, o = {}) => {
+    const x0 = g.W * 0.2, x1 = g.W * 0.8, y0 = g.H * 0.12, y1 = g.H * 0.82, Y = (T) => y1 - (y1 - y0) * (T - (TM - 12)) / 24, X = (x) => x0 + (x1 - x0) * x / 0.2;
+    g.box(x0, y0, x1 - x0, y1 - y0, { fill: g.a("s1", 0.12), stroke: "grid", r: 0 });
+    g.text(x0 - 6, y1 + 16, "room", { size: 11, align: "right", color: "ink2" }); g.text(x1 + 6, y1 + 16, "outside", { size: 11, align: "left", color: "ink2" });
+    g.text((x0 + x1) / 2, y1 + 16, "200 mm dense concrete", { size: 11, color: "ink2" });
+    if (o.env) { g.line(xs.map((x, i) => [X(x), Y(TM + env[i])]), { color: "s8", lw: 1.5, dash: [5, 4] }); g.line(xs.map((x, i) => [X(x), Y(TM - env[i])]), { color: "s1", lw: 1.5, dash: [5, 4] }); }
+    const pr = prof(t), te = TM + amp * Math.cos(OM * (t - TPEAK) * 3600);
+    g.line([[x0 - 40, Y(TM)], ...xs.map((x, i) => [X(x), Y(pr[i])]), [x1 + 40, Y(te)]], { color: "ink", lw: 2.5 });
+    g.chip(x1 + 40, Y(te) - 14, L.fmt(te, 1) + " °C", { tone: "s2", align: "right" });
+    g.chip(g.W / 2, y0 + 14, "time " + hh(t), { tone: "ink2" });
+    return { X, Y, x0, x1, y0, y1 };
+  };
+  const steps = [
+    { how: 0, title: "Morning: the outside warms up", dur: 4, text: "From 9:00 to 15:00 the air outside rises towards 32 °C. The outer face warms first and heat starts to flow into the concrete.",
+      draw(g, p) { frame(g, 9 + 6 * p); } },
+    { how: 1, title: "The outer layers soak it up", dur: 4.5, text: "At 15:00 the outer 5 cm are already warm, but the heat they took in went into warming them, not through them: the inner half of the wall has barely moved.",
+      draw(g, p) { const k = frame(g, 15); g.box(k.X(0.15), k.y0 + 30, k.X(0.2) - k.X(0.15), k.y1 - k.y0 - 40, { fill: g.a("s4", 0.25 * g.seg(p, 0, 0.5)), stroke: "s4", r: 2, alpha: g.seg(p, 0, 0.5) }); g.chip(k.X(0.175), k.y1 - 22, "stored heat", { tone: "s4", alpha: g.seg(p, 0.3, 0.6) }); } },
+    { how: 2, title: "The wave creeps inwards", dur: 5, text: "Through the evening the warm bulge travels inwards, getting weaker. The dashed lines show the day's highest and lowest temperatures at each depth: the swing shrinks from the outside in.",
+      draw(g, p) { frame(g, 15 + 6 * p, { env: true }); } },
+    { how: 3, title: "It arrives late and weak", dur: 5, text: "The heat flow into the room peaks at about " + hh(tPeakIn) + ", " + Af.lag.toFixed(1) + " hours after the outdoor peak, and swings only " + Math.round(Af.f * 100) + " % as much as through a wall of the same U-value without mass. Meanwhile the outside has cooled and pulls the outer heat back out.",
+      draw(g, p) { const k = frame(g, 21 + (tPeakIn - 21) * p, { env: true }); g.dot(k.X(0), k.Y(surf(21 + (tPeakIn - 21) * p)), 6, { tone: "s8" }); g.chip(k.x0 + 6, k.y1 - 20, "inner face peaks " + hh(tPeakIn), { tone: "s8", align: "left", alpha: g.seg(p, 0.6, 0.9) }); } },
+    { how: 4, title: "Which side gets the mass", dur: 5, text: "Room-side admittance, how much of the room's own heat swing a wall can take up: with the insulation outside the concrete " + Yo.toFixed(1) + " W/m²K, with it inside only " + Yi.toFixed(2) + ". Insulate outside to keep the mass working for the room.",
+      draw(g, p) { const x0 = g.W * 0.22, w = g.W * 0.5, y = g.H * 0.3, h = 34, sc = w / 6;
+        [[Yo, "wool outside, concrete faces the room", "s3"], [Yi, "wool inside, concrete cut off", "s8"]].forEach(([v, lab, tone], i) => { const a = g.seg(p, i * 0.3, i * 0.3 + 0.4), yy = y + i * (h + 44);
+          g.box(x0, yy, Math.max(2, v * sc * a), h, { fill: g.a(tone, 0.75), stroke: tone, r: 3 }); g.text(x0, yy - 10, lab, { size: 11.5, align: "left", color: "ink" });
+          g.text(x0 + v * sc * a + 8, yy + h / 2, v.toFixed(2) + " W/m²K", { size: 12, bold: true, align: "left", base: "middle", color: "ink", alpha: a }); }); } },
+  ];
+  L.flow({ title: "Watch a daily heat wave cross a wall", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat loss &amp; heating demand</title>
+<link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script defer src="../../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../../assets/topics.js"></script>
+<script src="../../../assets/lib.js"></script>
+</head>
+<body data-topic="heat-loss">
+<div class="layout">
+<article class="lesson">
+<div class="intuition"><b>The intuition</b>
+  <p>A heated house is like a bucket with holes that you keep topped up with a hose. Each wall, the roof, the floor and every window is a hole whose size is its U-value times its area; the fresh air that comes in through gaps and vents is another hole, because every cubic metre of warm air that leaves takes its heat with it. The bigger the temperature difference between inside and outside, the harder the water is pushed through the holes. Add up the holes and you know how much heating power the house needs on the coldest day; add up how cold it is over the whole winter, the degree-days, and you know how much heat it uses in a year.</p>
+  <div class="how-title">How it works, step by step</div>
+  <ol class="how">
+    <li>Each element of the envelope loses $U \times A$ watts for every degree of temperature difference: walls, roof and ground floor.</li>
+    <li>Windows are a small part of the area but have U-values five to twenty times those of insulated walls, so they take a large share.</li>
+    <li>Air leaking in and fresh air from vents must be warmed from outside to inside temperature: about $0.33\,nV$ watts per degree.</li>
+    <li>The sum is the heat loss coefficient $H$; on the coldest design day $H$ times the temperature difference is the heating power needed.</li>
+    <li>Over a year, $H$ times the degree-days times 24 hours is the heat the heating system has to deliver.</li>
+  </ol>
+</div>
+<h2>From fuel forecasts to energy certificates</h2>
+<p>Engineers have added up heat losses element by element since heating engineering began: one U-value per element, multiplied by its area, plus the air. The degree-day, the idea that fuel use follows how far and for how long the outdoor temperature lies below a base temperature, was taken up in the early twentieth century by engineers and gas suppliers to forecast how much fuel their customers would burn. Today the same bookkeeping is standardised: EN 12831 gives the design heat load used to size boilers, heat pumps and radiators, and ISO 13790 and its successor ISO 52016-1 compute the yearly energy need, adding the free heat from the sun and from people and appliances. The kilowatt-hours per square metre of floor area on an energy certificate come from this kind of calculation.</p>
+$$ H_T = \sum_i U_i A_i \;\Big(+ \sum_k \psi_k\,\ell_k\Big) $$
+<span class="fx"><b>In words:</b> the fabric (or transmission) heat loss coefficient is each element's U-value times its area, all added up; the <a href="../../07-heat-air-moisture/thermal-bridges/index.html">thermal bridges</a> at junctions add their psi-value times their length. 153 m² of wall at 0.18 W/m²K lose 27.5 W for every degree of difference; 27 m² of window at 1.2 lose 32 W, more than all the walls.<span class="sym">$H_T$ — transmission heat loss coefficient (W/K); $U_i$ — U-value of element $i$ (W/(m²K)); $A_i$ — its area (m²); $\psi_k$ — linear thermal transmittance of junction $k$ (W/(m·K)); $\ell_k$ — its length (m)</span></span>
+$$ H_V = \frac{\rho\,c_p\,n\,V}{3600} \approx 0.33\,n\,V $$
+<span class="fx"><b>In words:</b> the ventilation heat loss coefficient: each hour $n$ times the house's air volume is replaced by outdoor air that has to be warmed. A cubic metre of air weighs about 1.2 kg and needs about 1000 J to warm by one degree, so 1200 J per cubic metre per degree, or 0.33 Wh. A 400 m³ house at 0.6 air changes per hour loses 80 W per degree this way.<span class="sym">$H_V$ — ventilation heat loss coefficient (W/K); $\rho$ — density of air (about 1.2 kg/m³); $c_p$ — its specific heat (about 1005 J/(kg·K)); $n$ — air change rate (per hour); $V$ — heated air volume (m³); 3600 — seconds per hour</span></span>
+$$ \Phi_{design} = (H_T + H_V)\,(T_i - T_{e,design}) $$
+<span class="fx"><b>In words:</b> the design heat load: the heating power needed to hold the inside temperature on a cold design day. It is what a boiler or heat pump and its radiators are sized for.<span class="sym">$\Phi_{design}$ — design heat load (W); $T_i$ — inside temperature (°C); $T_{e,design}$ — outdoor design temperature, a cold but not extreme value for the location (°C)</span></span>
+$$ Q_{year} \approx H \cdot DD \cdot 24\ \text{h} $$
+<span class="fx"><b>In words:</b> the annual heat demand is the heat loss coefficient times the heating degree-days times 24 hours (divide by 1000 for kWh). Degree-days count how many degrees, summed day by day over the year, the outdoor mean falls below a base temperature such as 15.5 °C; a base below the indoor 20 °C is used because the sun, people and appliances supply the last few degrees for free. Typical values run from about 1000 K·d in a mild climate to 2000–3000 in north-western and central Europe and 4000–6000 in Scandinavia, Canada and inland Russia.<span class="sym">$Q_{year}$ — annual heat demand (Wh); $H = H_T + H_V$ — total heat loss coefficient (W/K); $DD$ — heating degree-days (K·day)</span></span>
+<h2>Where the heat goes</h2>
+<p>In an old house with solid walls the walls and roof dominate, and insulating them (see <a href="../../07-heat-air-moisture/u-values/index.html">U-values</a>) can cut the heat loss by more than half. As the fabric gets better, the share of the air grows: in a well-insulated house half or more of the heat can leave with the ventilation air. This is why low-energy houses are built airtight and supply fresh air through ventilation with heat recovery, which passes the heat of the stale outgoing air to the incoming fresh air and recovers 75 to 90 % of it. Fresh air itself cannot be cut: people need it to keep CO₂ and moisture down (see <a href="../../10-services-fire/ventilation-co2/index.html">ventilation and CO₂</a>).</p>
+<div class="callout"><b>Pitfalls</b>The heat loss coefficient is not the energy bill: free heat from the sun through the windows (see <a href="../../07-heat-air-moisture/solar-gain-glazing/index.html">solar gain through glass</a>), from cooking, appliances and people covers part of it, and the heating system adds its own losses. Measured use also depends strongly on how warm people keep their homes and how many rooms they heat. Degree-day totals only make sense with their base temperature; figures with base 15.5 °C and 18 °C are not comparable.</div>
+<p><b>About the model.</b> A detached two-storey house, 10 m by 8 m, 5 m of heated height: 160 m² of floor area, 400 m³ of air, 180 m² of gross wall (minus the windows), 80 m² of roof (insulated top-floor ceiling) and 80 m² of ground floor. The insulation levels set typical U-values (W/m²K) for walls, roof, floor and windows: uninsulated solid walls 2.1, 2.3, 0.7, 4.8 (single glazing); 1970s 1.0, 0.6, 0.7, 2.8; around 2000 0.35, 0.25, 0.25, 2.0; new build today 0.18, 0.11, 0.13, 1.2; Passive House 0.12, 0.10, 0.12, 0.8. They are illustrations, not the rules of a particular country. Steady state, no thermal bridges, the floor treated like any other element (the ground really damps it), and no solar or internal gains, which the degree-day base partly stands in for. The annual figure is the heat delivered to the rooms, before boiler or heat-pump losses.</p>
+<div class="callout try"><b>Try this</b><ul>
+  <li>Start values, a new house with 15 % of its wall glazed and 0.6 air changes per hour: H = 159 W/K, of which the air takes 50 % and the 27 m² of windows 20 %, more than the 153 m² of walls (17 %). At 2500 degree-days it needs about 9 500 kWh a year (60 kWh/m²) and a 4.0 kW heater at −5 °C outside.</li>
+  <li>Choose uninsulated solid walls and set the air changes to 1.0: H jumps to 824 W/K, the walls alone take 39 %, the yearly need is about 49 500 kWh (309 kWh/m²) and the design load 20.6 kW, five times the new house.</li>
+  <li>Choose Passive House: the fabric is down to 58 W/K and the air, still at 1.0 air change per hour, is 70 % of the total. Lower the air change to 0.2 (an airtight house with heat recovery behaves roughly like this): the need falls to about 5 100 kWh (32 kWh/m²), a tenth of the old house.</li>
+  <li>Back to the new house, raise the glazed share from 15 % to 40 %: H grows from 159 to 205 W/K, nearly a third more, unless the extra sun through the glass pays it back.</li>
+</ul></div>
+<div class="refs">References: EN 12831-1:2017 "Energy performance of buildings: method for calculation of the design heat load" (CEN, 2017); ISO 13790:2008 "Energy performance of buildings: calculation of energy use for space heating and cooling" (ISO, 2008) and ISO 52016-1:2017; CIBSE Guide A "Environmental design" (CIBSE, 2015) and CIBSE TM41 "Degree-days: theory and application" (CIBSE, 2006); ASHRAE Handbook "Fundamentals", chapters on heat, air and moisture and on residential load calculations (ASHRAE).</div>
+</article>
+<aside class="lab">
+<div class="viz"><canvas id="c"></canvas><div id="leg"></div></div>
+<div class="viz"><canvas id="c2"></canvas></div>
+<div class="controls" id="ctl"></div>
+<div id="ro"></div>
+</aside>
+</div>
+<script>
+// ---- steady heat-loss bookkeeping for a simple detached house ----
+const TI = 20, FLOOR = 160, VOL = 400, WALLG = 180, ROOF = 80, GRND = 80, RHOC = 1200 / 3600;   // Wh/(m³K)
+const LEVELS = {
+  old: { name: "solid walls, no insulation", U: { wall: 2.1, roof: 2.3, floor: 0.7, win: 4.8 } },
+  y70: { name: "1970s house", U: { wall: 1.0, roof: 0.6, floor: 0.7, win: 2.8 } },
+  y00: { name: "around 2000", U: { wall: 0.35, roof: 0.25, floor: 0.25, win: 2.0 } },
+  now: { name: "new build today", U: { wall: 0.18, roof: 0.11, floor: 0.13, win: 1.2 } },
+  ph: { name: "Passive House", U: { wall: 0.12, roof: 0.10, floor: 0.12, win: 0.8 } },
+};
+const PARTS = [{ k: "wall", name: "walls", tone: "s8" }, { k: "roof", name: "roof", tone: "s2" }, { k: "floor", name: "ground floor", tone: "s6" }, { k: "win", name: "windows", tone: "s1" }, { k: "air", name: "air (ventilation, leaks)", tone: "s7" }];
+function calc(lev, wwr, n) {
+  const U = LEVELS[lev].U, Aw = WALLG * wwr, Aop = WALLG - Aw;
+  const h = { wall: U.wall * Aop, roof: U.roof * ROOF, floor: U.floor * GRND, win: U.win * Aw, air: RHOC * n * VOL };
+  const H = L.sum(Object.values(h));
+  return { h, H, Aw, Aop };
+}
+const PS = new L.Plot("#c", { height: 300, xlim: [0, 100], ylim: [0, 100], pad: { l: 6, b: 6, r: 6, t: 6 } });
+const PB = new L.Plot("#c2", { height: 220, xlim: [0, 1], ylim: [0, 1], pad: { l: 150, b: 34, r: 16, t: 8 } });
+const ui = L.controls("#ctl", {
+  lev: { type: "select", label: "insulation level", options: Object.fromEntries(Object.entries(LEVELS).map(([k, l]) => [k, l.name])), value: "now" },
+  wwr: { label: "share of the walls that is window", min: 0.05, max: 0.4, step: 0.01, value: 0.15, fmt: (v) => L.pct(v, 0) },
+  n: { label: "air changes per hour", min: 0.1, max: 2, step: 0.05, value: 0.6, fmt: (v) => v.toFixed(2) + " /h" },
+  dd: { label: "heating degree-days of the climate", min: 500, max: 6000, step: 100, value: 2500, fmt: (v) => v + " K·d" },
+  te: { label: "outdoor design temperature", min: -20, max: 5, step: 1, value: -5, fmt: (v) => v + " °C" },
+}, () => draw());
+let C = null;
+function band(ctx, x0, y0a, y0b, x1, y1a, y1b, col) {   // a Sankey ribbon from [y0a,y0b] at x0 to [y1a,y1b] at x1 (pixels)
+  const xm = (x0 + x1) / 2; ctx.beginPath(); ctx.moveTo(x0, y0a); ctx.bezierCurveTo(xm, y0a, xm, y1a, x1, y1a); ctx.lineTo(x1, y1b);
+  ctx.bezierCurveTo(xm, y1b, xm, y0b, x0, y0b); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+}
+function draw() {
+  C = calc(ui.v.lev, ui.v.wwr, ui.v.n); const dT = TI - ui.v.te, Q = C.H * ui.v.dd * 24 / 1000;
+  PS.clear(); const ctx = PS.ctx, W = PS.w || PS.canvas.clientWidth;
+  const top = PS.Y(94), bot = PS.Y(6), avail = bot - top, scale = avail * 0.62 / 1300;   // pixels per W/K: same scale for every house
+  const gap = Math.max(10, avail * 0.38 / 4), xL = PS.X(4), xS = PS.X(16), xR = PS.X(58);
+  const tot = C.H * scale, ys = top + (avail - tot) / 2 * 0.5;
+  ctx.fillStyle = L.col("s4"); ctx.fillRect(xL, ys, xS - xL, Math.max(tot, 2));
+  PS.text("heat supplied", (xL + xS) / 2, 0, { px: true, size: 11, weight: 700, color: L.col("ink"), dy: ys - 10 });
+  PS.text(L.fmt(C.H * dT / 1000, 1) + " kW", xL, 0, { px: true, size: 11, align: "left", color: L.col("ink"), dy: ys + Math.max(tot, 2) + 12 });
+  let a = ys, b = top; const labY = [];
+  PARTS.forEach((pt) => { const w = C.h[pt.k] * scale; band(ctx, xS, a, a + w, xR, b, b + w, L.rgba(L.col(pt.tone), 0.55)); ctx.fillStyle = L.col(pt.tone); ctx.fillRect(xR, b, 6, Math.max(w, 1.5));
+    labY.push(b + w / 2); a += w; b += w + gap; });
+  // labels to the right, nudged apart so they never overlap
+  for (let i = 1; i < labY.length; i++) labY[i] = Math.max(labY[i], labY[i - 1] + 30);
+  PARTS.forEach((pt, i) => { const v = C.h[pt.k];
+    PS.text(pt.name, xR + 12, labY[i] - 7, { px: true, size: 11.5, weight: 700, align: "left", color: L.col("ink") });
+    PS.text(L.fmt(v, 1) + " W/K · " + L.pct(v / C.H, 0) + " · " + L.fmt(v * dT / 1000, 2) + " kW", xR + 12, labY[i] + 8, { px: true, size: 11, align: "left", color: L.col("ink2") }); });
+  // comparison of the five levels at the current window share, air change and climate
+  const keys = Object.keys(LEVELS), all = keys.map((k) => calc(k, ui.v.wwr, ui.v.n)), mx = Math.max(...all.map((r) => r.H)) * ui.v.dd * 24 / 1000 / FLOOR;
+  PB.setLimits([0, mx * 1.12], [0.4, keys.length + 0.6]);
+  PB.clear().axes({ xlabel: "heat demand per year (kWh per m² of floor)", yticks: [], grid: true });
+  keys.forEach((k, i) => { const y = keys.length - i; let x = 0;
+    PARTS.forEach((pt) => { const w = all[i].h[pt.k] * ui.v.dd * 24 / 1000 / FLOOR; PB.rect(x, y - 0.32, x + w, y + 0.32, { color: L.col(pt.tone), alpha: k === ui.v.lev ? 0.9 : 0.4 }); x += w; });
+    PB.text(LEVELS[k].name, PB.X(0) - 6, PB.Y(y), { px: true, size: 11, align: "right", weight: k === ui.v.lev ? 700 : 400, color: L.col("ink") });
+    PB.text(L.fmt(x, 0), x, y, { size: 10.5, align: "left", dx: 5, color: L.col("ink2") }); });
+  L.readout("#ro", {
+    "heat loss coefficient H": L.fmt(C.H, 0) + " W/K", "fabric / air": L.fmt(C.H - C.h.air, 0) + " / " + L.fmt(C.h.air, 0) + " W/K",
+    "design heat load": L.fmt(C.H * dT / 1000, 1) + " kW at " + ui.v.te + " °C", "heat demand per year": L.fmt(Math.round(Q / 100) * 100, 0) + " kWh",
+    "per m² of floor": L.fmt(Q / FLOOR, 0) + " kWh/m²", "window area": L.fmt(C.Aw, 0) + " m²",
+  });
+}
+PS.ondraw = draw; PB.ondraw = draw;
+L.legend("#leg", PARTS.map((pt) => ({ label: pt.name, color: L.col(pt.tone), kind: "box" })));
+function init() {}
+
+// ---- mechanism flow: the new house at the start values ----
+(() => {
+  const F = calc("now", 0.15, 0.6), dT = 25, f1 = (x) => x.toFixed(1), Q = F.H * 2500 * 24 / 1000;
+  const house = (g, hl) => {   // a simple two-storey section
+    const x0 = g.W * 0.3, x1 = g.W * 0.7, yG = g.H * 0.8, yE = g.H * 0.32, yR = g.H * 0.12, cx = (x0 + x1) / 2;
+    g.line([[x0, yG], [x0, yE], [cx, yR], [x1, yE], [x1, yG], [x0, yG]], { color: "ink2", lw: 2, fill: g.a("s4", 0.1), close: true });
+    const on = (k) => (hl === k || hl === "all" ? 1 : 0.25);
+    g.line([[x0, yG], [x0, yE]], { color: "s8", lw: 6, alpha: on("wall") }); g.line([[x1, yG], [x1, yE]], { color: "s8", lw: 6, alpha: on("wall") });
+    g.line([[x0, yE], [cx, yR], [x1, yE]], { color: "s2", lw: 6, alpha: on("roof") }); g.line([[x0, yG], [x1, yG]], { color: "s6", lw: 6, alpha: on("floor") });
+    [[x0, 0.45], [x0, 0.68], [x1, 0.45], [x1, 0.68]].forEach(([x, f]) => g.box(x - 4, g.H * f - 12, 8, 24, { fill: g.c("s1"), stroke: "s1", r: 1, alpha: on("win") }));
+    g.text(cx, (yE + yG) / 2, "20 °C", { size: 13, bold: true, color: "ink" }); g.text(g.W * 0.1, g.H * 0.2, "outside −5 °C", { size: 11.5, color: "s1" });
+    return { x0, x1, yG, yE, yR, cx };
+  };
+  const out = (g, k, x, y, dx, dy, tone, p) => g.arrow(x, y, x + dx * p, y + dy * p, { color: tone, lw: 3 });
+  const steps = [
+    { how: 0, title: "U times A for each element", dur: 5,
+      text: "Walls: 153 m² × 0.18 = " + f1(F.h.wall) + " W/K. Roof: 80 m² × 0.11 = " + f1(F.h.roof) + ". Ground floor: 80 m² × 0.13 = " + f1(F.h.floor) + ". Each figure is watts lost for every degree between inside and outside.",
+      draw(g, p) { const k = house(g, "wall"); [0.5, 0.7].forEach((f) => { out(g, 0, k.x0 - 8, g.H * f, -40, 0, "s8", g.seg(p, 0, 0.4)); out(g, 0, k.x1 + 8, g.H * f, 40, 0, "s8", g.seg(p, 0, 0.4)); });
+        out(g, 0, k.cx, k.yR - 4, 0, -24, "s2", g.seg(p, 0.3, 0.6)); out(g, 0, k.cx, k.yG + 6, 0, 26, "s6", g.seg(p, 0.5, 0.8));
+        g.chip(k.x1 + 70, g.H * 0.6, "walls " + f1(F.h.wall), { tone: "s8", align: "left", alpha: g.seg(p, 0.2, 0.4) }); g.chip(k.cx + 20, k.yR - 18, "roof " + f1(F.h.roof), { tone: "s2", align: "left", alpha: g.seg(p, 0.4, 0.6) });
+        g.chip(k.cx + 20, k.yG + 26, "floor " + f1(F.h.floor) + " W/K", { tone: "s6", align: "left", alpha: g.seg(p, 0.6, 0.8) }); } },
+    { how: 1, title: "Windows: small area, big share", dur: 4.5,
+      text: "Only 27 m² of window, but at $U$ = 1.2 they lose 27 × 1.2 = " + f1(F.h.win) + " W/K: more than the 153 m² of insulated wall around them.",
+      draw(g, p) { const k = house(g, "win"); [[k.x0, 0.45, -1], [k.x0, 0.68, -1], [k.x1, 0.45, 1], [k.x1, 0.68, 1]].forEach(([x, f, s]) => out(g, 0, x + s * 8, g.H * f, s * 50, 0, "s1", g.seg(p, 0, 0.5)));
+        g.chip(k.x1 + 70, g.H * 0.3, "windows " + f1(F.h.win) + " W/K", { tone: "s1", align: "left", alpha: g.seg(p, 0.4, 0.7) }); } },
+    { how: 2, title: "Warm air out, cold air in", dur: 4.5,
+      text: "0.6 air changes per hour replace 240 m³ of the 400 m³ of air every hour. Warming it costs $0.33 \\times 0.6 \\times 400$ = " + f1(F.h.air) + " W/K, half of the whole house.",
+      draw(g, p) { const k = house(g, "none"); for (let j = 0; j < 8; j++) { const u = (p * 1.3 + j / 8) % 1, inn = j % 2 === 0;
+          const x = inn ? g.lerp(k.x0 - 60, k.x0 + 30, u) : g.lerp(k.x1 - 30, k.x1 + 60, u), y = g.H * (0.42 + 0.05 * (j % 4)); g.dot(x, y, 5, { tone: inn ? "s1" : "s8", alpha: 0.9 }); }
+        g.chip(k.cx, g.H * 0.9, "air " + f1(F.h.air) + " W/K", { tone: "s7", alpha: g.seg(p, 0.4, 0.7) }); } },
+    { how: 3, title: "Add up: H and the design load", dur: 4.5,
+      text: "$H$ = " + f1(F.h.wall) + " + " + f1(F.h.roof) + " + " + f1(F.h.floor) + " + " + f1(F.h.win) + " + " + f1(F.h.air) + " = " + F.H.toFixed(0) + " W/K. At −5 °C outside, 25 K below the room: " + F.H.toFixed(0) + " × 25 = " + (F.H * dT / 1000).toFixed(1) + " kW of heating.",
+      draw(g, p) { const x0 = g.W * 0.08, w = g.W * 0.84, y = g.H * 0.36, h = 40; let acc = 0;
+        PARTS.forEach((pt, i) => { const v = F.h[pt.k], a = g.seg(p, i * 0.12, i * 0.12 + 0.15); if (a <= 0) return; const ww = w * v / F.H; g.box(x0 + w * acc / F.H, y, ww * a, h, { fill: g.a(pt.tone, 0.75), stroke: "surface", r: 2 });
+          g.text(x0 + w * (acc + v / 2) / F.H, y + (i % 2 ? h + 30 : h + 14), pt.k === "air" ? "air " + v.toFixed(0) : pt.name + " " + v.toFixed(0), { size: 10.5, color: "ink", alpha: a }); acc += v; });
+        g.text(x0, y - 14, "heat loss coefficient H, W/K", { size: 11.5, align: "left", color: "ink2" });
+        g.chip(g.W / 2, y + h + 62, "H = " + F.H.toFixed(0) + " W/K  →  " + (F.H * dT / 1000).toFixed(1) + " kW at −5 °C", { tone: "s3", alpha: g.seg(p, 0.75, 1) }); } },
+    { how: 4, title: "Over the year: degree-days", dur: 5,
+      text: "With 2500 degree-days: " + F.H.toFixed(0) + " W/K × 2500 K·d × 24 h ≈ " + (Math.round(Q / 100) * 100).toLocaleString("en").replace(",", " ") + " kWh a year, about " + (Q / FLOOR).toFixed(0) + " kWh per m² of floor.",
+      draw(g, p) { const x0 = g.W * 0.1, x1 = g.W * 0.9, y0 = g.H * 0.18, y1 = g.H * 0.72, n = 12, mon = [16, 14, 12, 9, 5, 2, 0, 0, 3, 7, 11, 15], tot = L.sum(mon), bw = (x1 - x0) / n;
+        g.line([[x0, y1], [x1, y1]], { color: "axis", lw: 1.5 });
+        mon.forEach((m, i) => { const a = g.seg(p, i / n * 0.7, i / n * 0.7 + 0.1), bh = (y1 - y0) * m / 16 * a; if (bh > 0) g.box(x0 + i * bw + 3, y1 - bh, bw - 6, bh, { fill: g.a("s4", 0.7), stroke: "s4", r: 2 });
+          g.text(x0 + (i + 0.5) * bw, y1 + 13, "JFMAMJJASOND"[i], { size: 11, color: "ink2" }); });
+        g.text(x0, y0 - 10, "share of the year's degree-days, month by month (illustration)", { size: 11, align: "left", color: "ink2" });
+        g.chip(g.W / 2, y1 + 40, "≈ " + (Math.round(Q / 100) * 100) + " kWh a year", { tone: "s4", alpha: g.seg(p, 0.75, 1) }); } },
+  ];
+  L.flow({ title: "Watch a house lose heat", steps, height: (w) => Math.max(300, Math.min(380, w * 0.58)) });
+})();
+init(); draw();
+</script>
+</body></html>
